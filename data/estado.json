@@ -6,22 +6,22 @@
   "mensajes": 349,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-11-28 18:59 UTC",
+  "ultima_ejecucion": "2026-11-28 20:56 UTC",
   "sesiones_total": 6,
-  "ultima_conexion_ok": "2026-11-28 18:59 UTC",
+  "ultima_conexion_ok": "2026-11-28 20:56 UTC",
   "ultima_sesion": "2026-11-21 16:47 Q JUNIOR CUP"
  },
  "kartodromo-lucas-guerrero": {
   "nombre": "Kartódromo Lucas Guerrero",
   "conectado": true,
   "conexiones": 1,
-  "mensajes": 350,
+  "mensajes": 349,
   "sesiones": 0,
   "errores_lectura": 0,
   "titulo": "Carrera 8",
-  "ultima_ejecucion": "2026-11-28 18:59 UTC",
+  "ultima_ejecucion": "2026-11-28 20:56 UTC",
   "sesiones_total": 9,
-  "ultima_conexion_ok": "2026-11-28 18:59 UTC",
+  "ultima_conexion_ok": "2026-11-28 20:56 UTC",
   "ultima_sesion": "2026-11-26 17:11 Carrera 8"
  },
  "kartodromodeviana": {
@@ -31,23 +31,23 @@
   "mensajes": 349,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-11-28 18:59 UTC",
+  "ultima_ejecucion": "2026-11-28 20:56 UTC",
   "sesiones_total": 3,
-  "ultima_conexion_ok": "2026-11-28 18:59 UTC",
+  "ultima_conexion_ok": "2026-11-28 20:56 UTC",
   "ultima_sesion": "2026-11-21 11:20 GP 5 + 10+10 - Final"
  },
  "karting-vendrell": {
   "nombre": "Karting Vendrell",
   "conectado": true,
   "conexiones": 1,
-  "mensajes": 940,
+  "mensajes": 939,
   "sesiones": 3,
   "errores_lectura": 0,
   "titulo": "CARRERA 1 4T ZUERA",
   "ultima_sesion": "2026-11-28 17:00 CARRERA 1 4T ZUERA",
-  "ultima_ejecucion": "2026-11-28 18:59 UTC",
-  "sesiones_total": 25,
-  "ultima_conexion_ok": "2026-11-28 18:59 UTC"
+  "ultima_ejecucion": "2026-11-28 20:56 UTC",
+  "sesiones_total": 28,
+  "ultima_conexion_ok": "2026-11-28 20:56 UTC"
  },
  "karting-sevilla": {
   "nombre": "Karting Sevilla",
@@ -56,9 +56,9 @@
   "mensajes": 349,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-11-28 18:59 UTC",
+  "ultima_ejecucion": "2026-11-28 20:56 UTC",
   "sesiones_total": 0,
-  "ultima_conexion_ok": "2026-11-28 18:59 UTC",
+  "ultima_conexion_ok": "2026-11-28 20:56 UTC",
   "ultima_sesion": null
  },
  "karting-rivas": {
@@ -68,9 +68,9 @@
   "mensajes": 349,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-11-28 18:59 UTC",
+  "ultima_ejecucion": "2026-11-28 20:56 UTC",
   "sesiones_total": 0,
-  "ultima_conexion_ok": "2026-11-28 18:59 UTC",
+  "ultima_conexion_ok": "2026-11-28 20:56 UTC",
   "ultima_sesion": null
  },
  "henakart": {
@@ -80,9 +80,9 @@
   "mensajes": 349,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-11-28 18:59 UTC",
+  "ultima_ejecucion": "2026-11-28 20:56 UTC",
   "sesiones_total": 1,
-  "ultima_conexion_ok": "2026-11-28 18:59 UTC",
+  "ultima_conexion_ok": "2026-11-28 20:56 UTC",
   "ultima_sesion": "2026-11-22 12:39 INDIVIDUAL 1H - CARRERA"
  },
  "karting-campillos": {
@@ -93,23 +93,23 @@
   "sesiones": 0,
   "errores_lectura": 0,
   "titulo": "15´",
-  "ultima_ejecucion": "2026-11-28 18:59 UTC",
+  "ultima_ejecucion": "2026-11-28 20:56 UTC",
   "sesiones_total": 79,
-  "ultima_conexion_ok": "2026-11-28 18:59 UTC",
+  "ultima_conexion_ok": "2026-11-28 20:56 UTC",
   "ultima_sesion": "2026-11-26 18:08 15´"
  },
  "circuito-dr7": {
   "nombre": "DR7",
   "conectado": true,
   "conexiones": 1,
-  "mensajes": 4637,
-  "sesiones": 13,
+  "mensajes": 2371,
+  "sesiones": 5,
   "errores_lectura": 0,
   "titulo": "85B face2face 2",
   "ultima_sesion": "2026-11-28 17:10 85B R2",
-  "ultima_ejecucion": "2026-11-28 18:59 UTC",
-  "sesiones_total": 72,
-  "ultima_conexion_ok": "2026-11-28 18:59 UTC"
+  "ultima_ejecucion": "2026-11-28 20:56 UTC",
+  "sesiones_total": 77,
+  "ultima_conexion_ok": "2026-11-28 20:56 UTC"
  },
  "karting-cabanillas": {
   "nombre": "Karting Cabanillas",
@@ -118,21 +118,21 @@
   "mensajes": 349,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-11-28 18:59 UTC",
+  "ultima_ejecucion": "2026-11-28 20:56 UTC",
   "sesiones_total": 6,
-  "ultima_conexion_ok": "2026-11-28 18:59 UTC",
+  "ultima_conexion_ok": "2026-11-28 20:56 UTC",
   "ultima_sesion": "2026-11-22 17:46 Sesión 35"
  },
  "karting-los-santos": {
   "nombre": "Karting Los Santos",
   "conectado": true,
   "conexiones": 1,
-  "mensajes": 349,
+  "mensajes": 348,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-11-28 18:59 UTC",
+  "ultima_ejecucion": "2026-11-28 20:56 UTC",
   "sesiones_total": 0,
-  "ultima_conexion_ok": "2026-11-28 18:59 UTC",
+  "ultima_conexion_ok": "2026-11-28 20:56 UTC",
   "ultima_sesion": null
  }
 }
