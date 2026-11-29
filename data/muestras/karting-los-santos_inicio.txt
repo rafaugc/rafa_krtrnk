@@ -1074,14 +1074,6 @@ r15c2|sf| ⏎
 init|p| ⏎ best|hide| ⏎ css|no10|border-bottom-color:#FF8080 !important; color:#000000 !important; ⏎ css|no19|border-bottom-color:#0000FF !important; color:#FFFFFF !important; ⏎ css|no18|border-bottom-color:#CA2DD7 !important; color:#FFFFFF !important; ⏎ css|no15|border-bottom-color:#BDFB04 !important; color:#000000 !important; ⏎ css|no16|border-bottom-color:#808000 !important; color:#FFFFFF !important; ⏎ css|no17|border-bottom-color:#FFFF00 !important; color:#000000 !important; ⏎ css|no20|border-bottom-color:#FF8000 !important; color:#FFFFFF !important; ⏎ css|no5|border-bottom-color:#80FF00 !important; color:#000000 !important; ⏎ css|no6|border-bottom-color:#8080FF !important; color:#FFFFFF !important; ⏎ css|no7|border-bottom-color:#FFFFFF !important; color:#000000 !important; ⏎ css|no9|border-bottom-color:#FF8000 !important; color:#FFFFFF !important; ⏎ css|no8|border-bottom-color:#000000 !important; color:#FFFFFF !important; ⏎ css|no1|border-bottom-color:#00FFFF !important; color:#000000 !important; ⏎ css|no13|border-bottom-color:#FF8040 !important; color:#000000 !important; ⏎ css|no12|border-bottom-color:#C0C0C0 !important; color:#000000 !important; ⏎ css|no11|border-bottom-color:#400040 !important; color:#FFFFFF !important; ⏎ css|pena1|color:#f00; font-size:11px; font-weight: bold; text-align:center; ⏎ effects||Mostrar Efectos ⏎ comments||Comentarios ⏎ title1|| ⏎ title2||Sesión 9 ⏎ dyn1|countdown|590358 ⏎ light|lg| ⏎ wth1|| ⏎ wth2|| ⏎ wth3|| ⏎ track||ADULTO (1100m) ⏎ com|| ⏎ grid||<tbody><tr data-id="r0" class="head" data-pos="0"><td data-id="c1" data-type="grp" data-pr="6"></td><td data-id="c2" data-type="sta" data-pr="1"></td><td data-id="c3" data-type="rk" data-pr="1">Clasif.</td><td data-id="c4" data-type="no" data-pr="1">Kart</td><td data-id="c5" data-type="dr" data-pr="1" data-width="34" data-min="16">Piloto</td><td data-id="c6" data-type="llp" data-pr="2" data-width="21" data-min="7">Última vuelta</td><td data-id="c7" data-type="blp" data-pr="1" data-width="21" data-min="7">Mejor vuelta</td><td data-id="c8" data-type="gap" data-pr="4" data-width="14" data-min="7">Gap</td><td data-id="c9" data-type="tlp" data-pr="5" data-width="8" data-min="4">Vueltas</td></tr><tr data-id="r17" data-pos="1"><td data-id="r17c1" class="in"></td><td data-id="r17c2" class="in"></td><td class="rk"><div><p data-id="r17c3" class=""></p></div></td><td class="no"><div data-id="r17c4" class="no10">3</div></td><td data-id="r17c5" class="dr">VLENTINO_ROSSI</td><td data-id="r17c6" class=""></td><td data-id="r17c7" class="ib"></td><td data-id="r17c8" class="in"></td><td data-id="r17c9" class="in"></td></tr><tr data-id="r18" data-pos="2"><td data-id="r18c1" class="in"></td><td data-id="r18c2" class="sr"></td><td class="rk"><div><p data-id="r18c3" class=""></p></div></td><td class="no"><div data-id="r18c4" class="no10">30</div></td><td data-id="r18c5" class="dr">BIS_08</td><td data-id="r18c6" class=""></td><td data-id="r18c7" class="ib"></td><td data-id="r18c8" class="in"></td><td data-id="r18c9" class="in"></td></tr></tbody> ⏎ msg|| ⏎ 
 r18c2|in| ⏎ 
 dyn1|countdown|560334 ⏎ 
-dyn1|countdown|530237 ⏎ 
-r17c1|gs| ⏎ 
-r17c2|su| ⏎ r17c3||1 ⏎ r17c6|tb|1:14.570 ⏎ r17c7|ib|1:14.570 ⏎ r17c9|in|2 ⏎ r17|*|74570| ⏎ 
-r18c1|gs| ⏎ r18c2|su| ⏎ r18c3||2 ⏎ r18c6|ti|1:18.895 ⏎ r18c7|ib|1:18.895 ⏎ r18c8|in|4.325 ⏎ r18c9|in|2 ⏎ r18|*|78895| ⏎ 
-r17c2|in| ⏎ 
-r18c2|in| ⏎ 
-dyn1|countdown|500097 ⏎ 
-dyn1|countdown|470034 ⏎ 
 r17c2|sr| ⏎ 
 r17c6|tn|1:18.086 ⏎ r17c9|in|3 ⏎ r17|*|74570| ⏎ 
 r18c2|sr| ⏎ r18c6|ti|1:17.394 ⏎ r18c7|ib|1:17.394 ⏎ r18c8|in|2.824 ⏎ r18c9|in|3 ⏎ r18|*|77394| ⏎ 
@@ -1130,6 +1122,7 @@ light|lf| ⏎
 com||<p><b>18:08</b><span data-flag="chequered"></span>Llegada</p> ⏎ dyn1|text| ⏎ 
 r17c2|sf| ⏎ r17c6|tb|1:13.168 ⏎ r17c7|ib|1:13.168 ⏎ r17c9|in|9 ⏎ r18c8|in|0.500 ⏎ r17|*|| ⏎ 
 r18c1|gf| ⏎ r18c2|sf| ⏎ r18c3||1 ⏎ r18c6|tb|1:12.793 ⏎ r18c7|ib|1:12.793 ⏎ r18c8|in| ⏎ r18c9|in|9 ⏎ r17c1|gl| ⏎ r17c3||2 ⏎ r17c6|ti|1:13.168 ⏎ r17c8|in|0.375 ⏎ r17|#|2 ⏎ r18|*|| ⏎ r18|#|1 ⏎ 
+ ⏎ 
  ⏎ 
  ⏎ 
  ⏎ 
