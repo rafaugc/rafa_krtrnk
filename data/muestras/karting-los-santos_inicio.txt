@@ -1011,3 +1011,5 @@ light|lf| ⏎
 com||<p><b>17:42</b><span data-flag="chequered"></span>Llegada</p> ⏎ dyn1|text| ⏎ 
  ⏎ 
 r13c2|sf| ⏎ 
+r14c2|sf| ⏎ 
+ ⏎ 
