@@ -808,3 +808,10 @@ r8c2|in| ⏎
 r5c2|in| ⏎ 
 r7c2|sr| ⏎ r7c6|tn|1:18.981 ⏎ r7c9|in|8 ⏎ r7|*|78464| ⏎ 
 dyn1|countdown|17088 ⏎ 
+r7c2|in| ⏎ 
+light|lf| ⏎ 
+com||<p><b>16:31</b><span data-flag="chequered"></span>Llegada</p> ⏎ dyn1|text| ⏎ 
+r8c1|gf| ⏎ r8c2|sf| ⏎ r8c3||2 ⏎ r8c6|ti|1:18.426 ⏎ r8c7|ib|1:18.426 ⏎ r8c8|in|3.368 ⏎ r8c9|in|8 ⏎ r7c1|gl| ⏎ r7c3||3 ⏎ r7|#|3 ⏎ r8|*|| ⏎ r8|#|2 ⏎ r6c2|sf| ⏎ r6c6|tn|1:41.781 ⏎ r6c9|in|7 ⏎ r6|*|| ⏎ 
+r5c2|sf| ⏎ 
+r5c6|tn|1:18.941 ⏎ r5c9|in|9 ⏎ r5|*|| ⏎ 
+r7c2|sf| ⏎ 
