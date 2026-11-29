@@ -1066,3 +1066,7 @@ r16c2|in| ⏎
 r15c2|sr| ⏎ r15c6|ti|1:19.410 ⏎ r15c7|ib|1:19.410 ⏎ r15c8|in|4.386 ⏎ r15c9|in|8 ⏎ r15|*|79410| ⏎ 
 r15c2|in| ⏎ 
 dyn1|countdown|20378 ⏎ 
+light|lf| ⏎ com||<p><b>17:56</b><span data-flag="chequered"></span>Llegada</p> ⏎ 
+dyn1|text| ⏎ 
+r16c2|sf| ⏎ 
+r15c2|sf| ⏎ 
