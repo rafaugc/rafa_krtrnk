@@ -1025,3 +1025,11 @@ r16c2|su| ⏎ r16c3||2 ⏎ r16c6|ti|1:23.824 ⏎ r16c7|ib|1:23.824 ⏎ r16c8|in|
 r15c2|in| ⏎ 
 r16c2|in| ⏎ 
 dyn1|countdown|501609 ⏎ 
+dyn1|countdown|471494 ⏎ 
+dyn1|countdown|441426 ⏎ 
+r16c2|su| ⏎ r16c3||1 ⏎ r16c6|tb|1:18.344 ⏎ r16c7|ib|1:18.344 ⏎ r16c8|in| ⏎ r16c9|in|3 ⏎ r15c3||2 ⏎ r15c6|ti|1:22.429 ⏎ r15c8|in|4.085 ⏎ r15|#|2 ⏎ r16|*|78344| ⏎ r16|#|1 ⏎ 
+r15c2|sr| ⏎ r15c6|tn|1:26.793 ⏎ r15c9|in|3 ⏎ r15|*|82429| ⏎ 
+r16c2|in| ⏎ 
+r15c2|in| ⏎ 
+dyn1|countdown|411435 ⏎ 
+dyn1|countdown|381324 ⏎ 
