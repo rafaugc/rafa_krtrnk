@@ -956,3 +956,14 @@ init|p| ⏎ best|hide| ⏎ css|no10|border-bottom-color:#FF8080 !important; colo
 r13c2|in| ⏎ 
 r14c2|in| ⏎ 
 dyn1|countdown|561484 ⏎ 
+dyn1|countdown|531448 ⏎ 
+r14c1|gs| ⏎ r14c2|su| ⏎ r14c3||1 ⏎ r14c6|tb|1:17.031 ⏎ r14c7|ib|1:17.031 ⏎ r14c9|in|2 ⏎ r13|#|2 ⏎ r14|*|77031| ⏎ r14|#|1 ⏎ 
+r14c2|in| ⏎ 
+r13c1|gs| ⏎ 
+r13c2|su| ⏎ r13c3||2 ⏎ r13c6|ti|1:38.743 ⏎ r13c7|ib|1:38.743 ⏎ r13c8|in|21.712 ⏎ r13c9|in|2 ⏎ r13|*|98743| ⏎ 
+dyn1|countdown|501476 ⏎ 
+r13c2|in| ⏎ 
+dyn1|countdown|471392 ⏎ 
+r14c2|sr| ⏎ r14c6|tn|1:19.832 ⏎ r14c9|in|3 ⏎ r14|*|77031| ⏎ 
+dyn1|countdown|441335 ⏎ 
+r14c2|in| ⏎ 
