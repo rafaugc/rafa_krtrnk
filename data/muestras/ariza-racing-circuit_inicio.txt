@@ -1,1 +1,826 @@
-init|p| ⏎ best|hide| ⏎ css|no6|border-bottom-color:#000000 !important; color:#FFFFFF !important; ⏎ css|no2|border-bottom-color:#0000FF !important; color:#FFFFFF !important; ⏎ css|no5|border-bottom-color:#FFFF00 !important; color:#000000 !important; ⏎ css|no7|border-bottom-color:#FF0000 !important; color:#FFFFFF !important; ⏎ css|no8|border-bottom-color:#FF8000 !important; color:#FFFFFF !important; ⏎ css|no9|border-bottom-color:#00FF00 !important; color:#000000 !important; ⏎ css|no10|border-bottom-color:#FF00FF !important; color:#FFFFFF !important; ⏎ css|no1|border-bottom-color:#00FFFF !important; color:#000000 !important; ⏎ css|no3|border-bottom-color:#FF8000 !important; color:#FFFFFF !important; ⏎ css|no4|border-bottom-color:#00FF00 !important; color:#000000 !important; ⏎ css|pena1|color:#f00; font-size:11px; font-weight: bold; text-align:center; ⏎ effects||Mostrar Efectos ⏎ comments||Comentarios ⏎ title1|| ⏎ title2||Sesión 7 ⏎ dyn1|text| ⏎ light|lf| ⏎ wth1|| ⏎ wth2|| ⏎ wth3|| ⏎ track||Pista Principal (700m) ⏎ com||<p><b>18:16</b><span data-flag="chequered"></span>Llegada</p><p><b>18:04</b><span data-flag="green"></span>Start</p> ⏎ grid||<tbody><tr data-id="r0" class="head" data-pos="0"><td data-id="c1" data-type="grp" data-pr="6"></td><td data-id="c2" data-type="sta" data-pr="1"></td><td data-id="c3" data-type="rk" data-pr="1">Clasif.</td><td data-id="c4" data-type="no" data-pr="1">Kart</td><td data-id="c5" data-type="dr" data-pr="1" data-width="31" data-min="16">Piloto</td><td data-id="c6" data-type="llp" data-pr="2" data-width="22" data-min="7">Última vuelta</td><td data-id="c7" data-type="blp" data-pr="1" data-width="22" data-min="7">Mejor vuelta</td><td data-id="c8" data-type="gap" data-pr="4" data-width="15" data-min="7">Gap</td><td data-id="c9" data-type="tlp" data-pr="5" data-width="8" data-min="4">Vueltas</td></tr><tr data-id="r16" data-pos="1"><td data-id="r16c1" class="gs"></td><td data-id="r16c2" class="sf"></td><td class="rk"><div><p data-id="r16c3" class="">1</p></div></td><td class="no"><div data-id="r16c4" class="no10">12</div></td><td data-id="r16c5" class="dr">KART 12</td><td data-id="r16c6" class="tn">56.062</td><td data-id="r16c7" class="ib">50.703</td><td data-id="r16c8" class="in"></td><td data-id="r16c9" class="in">13</td></tr><tr data-id="r17" data-pos="2"><td data-id="r17c1" class="gs"></td><td data-id="r17c2" class="sf"></td><td class="rk"><div><p data-id="r17c3" class="">2</p></div></td><td class="no"><div data-id="r17c4" class="no8">7</div></td><td data-id="r17c5" class="dr">KART 7</td><td data-id="r17c6" class="ti">51.883</td><td data-id="r17c7" class="ib">51.883</td><td data-id="r17c8" class="in">1.180</td><td data-id="r17c9" class="in">7</td></tr><tr data-id="r18" data-pos="3"><td data-id="r18c1" class="gs"></td><td data-id="r18c2" class="sf"></td><td class="rk"><div><p data-id="r18c3" class="">3</p></div></td><td class="no"><div data-id="r18c4" class="no8">12</div></td><td data-id="r18c5" class="dr">KART 12</td><td data-id="r18c6" class="tn">1:29.520</td><td data-id="r18c7" class="ib">59.496</td><td data-id="r18c8" class="in">8.793</td><td data-id="r18c9" class="in">11</td></tr><tr data-id="r19" data-pos="4"><td data-id="r19c1" class="in"></td><td data-id="r19c2" class="sf"></td><td class="rk"><div><p data-id="r19c3" class=""></p></div></td><td class="no"><div data-id="r19c4" class="no2">31</div></td><td data-id="r19c5" class="dr">KART 31</td><td data-id="r19c6" class=""></td><td data-id="r19c7" class="ib"></td><td data-id="r19c8" class="in"></td><td data-id="r19c9" class="in"></td></tr></tbody> ⏎ msg|| ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+init|p| ⏎ best|hide| ⏎ css|no6|border-bottom-color:#000000 !important; color:#FFFFFF !important; ⏎ css|no2|border-bottom-color:#0000FF !important; color:#FFFFFF !important; ⏎ css|no5|border-bottom-color:#FFFF00 !important; color:#000000 !important; ⏎ css|no7|border-bottom-color:#FF0000 !important; color:#FFFFFF !important; ⏎ css|no8|border-bottom-color:#FF8000 !important; color:#FFFFFF !important; ⏎ css|no9|border-bottom-color:#00FF00 !important; color:#000000 !important; ⏎ css|no10|border-bottom-color:#FF00FF !important; color:#FFFFFF !important; ⏎ css|no1|border-bottom-color:#00FFFF !important; color:#000000 !important; ⏎ css|no3|border-bottom-color:#FF8000 !important; color:#FFFFFF !important; ⏎ css|no4|border-bottom-color:#00FF00 !important; color:#000000 !important; ⏎ css|pena1|color:#f00; font-size:11px; font-weight: bold; text-align:center; ⏎ effects||Mostrar Efectos ⏎ comments||Comentarios ⏎ title1|| ⏎ title2||Sesión 3 ⏎ dyn1|countdown|610831 ⏎ light|lg| ⏎ wth1|| ⏎ wth2|| ⏎ wth3|| ⏎ track||Pista Principal (700m) ⏎ com|| ⏎ grid||<tbody><tr data-id="r0" class="head" data-pos="0"><td data-id="c1" data-type="grp" data-pr="6"></td><td data-id="c2" data-type="sta" data-pr="1"></td><td data-id="c3" data-type="rk" data-pr="1">Clasif.</td><td data-id="c4" data-type="no" data-pr="1">Kart</td><td data-id="c5" data-type="dr" data-pr="1" data-width="31" data-min="16">Piloto</td><td data-id="c6" data-type="llp" data-pr="2" data-width="22" data-min="7">Última vuelta</td><td data-id="c7" data-type="blp" data-pr="1" data-width="22" data-min="7">Mejor vuelta</td><td data-id="c8" data-type="gap" data-pr="4" data-width="15" data-min="7">Gap</td><td data-id="c9" data-type="tlp" data-pr="5" data-width="8" data-min="4">Vueltas</td></tr><tr data-id="r10" data-pos="1"><td data-id="r10c1" class="gs"></td><td data-id="r10c2" class="su"></td><td class="rk"><div><p data-id="r10c3" class="">1</p></div></td><td class="no"><div data-id="r10c4" class="no8">12</div></td><td data-id="r10c5" class="dr">KART 12</td><td data-id="r10c6" class="tb">53.789</td><td data-id="r10c7" class="ib">53.789</td><td data-id="r10c8" class="in"></td><td data-id="r10c9" class="in">2</td></tr><tr data-id="r4" data-pos="2"><td data-id="r4c1" class="gs"></td><td data-id="r4c2" class="in"></td><td class="rk"><div><p data-id="r4c3" class="">2</p></div></td><td class="no"><div data-id="r4c4" class="no10">9</div></td><td data-id="r4c5" class="dr">JOSITO95</td><td data-id="r4c6" class="ti">58.602</td><td data-id="r4c7" class="ib">58.602</td><td data-id="r4c8" class="in">4.813</td><td data-id="r4c9" class="in">1</td></tr><tr data-id="r9" data-pos="3"><td data-id="r9c1" class="gs"></td><td data-id="r9c2" class="in"></td><td class="rk"><div><p data-id="r9c3" class="">3</p></div></td><td class="no"><div data-id="r9c4" class="no8">14</div></td><td data-id="r9c5" class="dr">KART 14</td><td data-id="r9c6" class="ti">1:02.668</td><td data-id="r9c7" class="ib">1:02.668</td><td data-id="r9c8" class="in">8.879</td><td data-id="r9c9" class="in">1</td></tr><tr data-id="r11" data-pos="4"><td data-id="r11c1" class="gs"></td><td data-id="r11c2" class="in"></td><td class="rk"><div><p data-id="r11c3" class="">4</p></div></td><td class="no"><div data-id="r11c4" class="no8">7</div></td><td data-id="r11c5" class="dr">KART 7</td><td data-id="r11c6" class="ti">1:10.875</td><td data-id="r11c7" class="ib">1:10.875</td><td data-id="r11c8" class="in">17.086</td><td data-id="r11c9" class="in">1</td></tr><tr data-id="r5" data-pos="5"><td data-id="r5c1" class="in"></td><td data-id="r5c2" class="in"></td><td class="rk"><div><p data-id="r5c3" class=""></p></div></td><td class="no"><div data-id="r5c4" class="no10">16</div></td><td data-id="r5c5" class="dr">CE28112000-</td><td data-id="r5c6" class=""></td><td data-id="r5c7" class="ib"></td><td data-id="r5c8" class="in"></td><td data-id="r5c9" class="in"></td></tr></tbody> ⏎ msg|| ⏎ 
+r10c2|in| ⏎ 
+r4c2|su| ⏎ r4c6|tn|59.125 ⏎ r4c9|in|2 ⏎ r4|*|58602| ⏎ r9c2|su| ⏎ r9c6|ti|59.824 ⏎ r9c7|ib|59.824 ⏎ r9c8|in|6.035 ⏎ r9c9|in|2 ⏎ r9|*|59824| ⏎ 
+r4c2|sr| ⏎ r9c2|sr| ⏎ 
+r4c2|in| ⏎ r9c2|in| ⏎ 
+r5c1|gs| ⏎ r5c2|su| ⏎ r5c3||4 ⏎ r5c6|ti|1:03.618 ⏎ r5c7|ib|1:03.618 ⏎ r5c8|in|9.829 ⏎ r5c9|in|1 ⏎ r11c3||5 ⏎ r11|#|5 ⏎ r5|*|63618| ⏎ r5|#|4 ⏎ 
+r11c2|sr| ⏎ r11c6|ti|1:05.672 ⏎ r11c7|ib|1:05.672 ⏎ r11c8|in|11.883 ⏎ r11c9|in|2 ⏎ r11|*|65672| ⏎ 
+dyn1|countdown|580171 ⏎ 
+r5c2|in| ⏎ 
+r11c2|in| ⏎ 
+r10c2|sr| ⏎ r10c6|tb|53.043 ⏎ r10c7|ib|53.043 ⏎ r10c9|in|3 ⏎ r4c8|in|5.559 ⏎ r9c8|in|6.781 ⏎ r5c8|in|10.575 ⏎ r11c8|in|12.629 ⏎ r10|*|53043| ⏎ 
+dyn1|countdown|550157 ⏎ 
+r4c1|gf| ⏎ r4c2|su| ⏎ r4c3||1 ⏎ r4c6|tb|52.640 ⏎ r4c7|ib|52.640 ⏎ r4c8|in| ⏎ r4c9|in|3 ⏎ r10c1|gl| ⏎ r10c3||2 ⏎ r10c6|ti|53.043 ⏎ r10c8|in|0.403 ⏎ r9c8|in|7.184 ⏎ r5c8|in|10.978 ⏎ r11c8|in|13.032 ⏎ r10|#|2 ⏎ r4|*|52640| ⏎ r4|#|1 ⏎ 
+r9c2|sr| ⏎ r9c6|tn|1:00.000 ⏎ r9c9|in|3 ⏎ r9|*|59824| ⏎ 
+r4c2|in| ⏎ 
+r9c2|in| ⏎ 
+dyn1|countdown|520111 ⏎ 
+r5c2|sr| ⏎ 
+r5c6|tn|1:04.242 ⏎ r5c9|in|2 ⏎ r5|*|63618| ⏎ 
+r11c2|sr| ⏎ 
+r11c6|ti|1:03.699 ⏎ r11c7|ib|1:03.699 ⏎ r11c8|in|11.059 ⏎ r11c9|in|3 ⏎ r11|*|63699| ⏎ 
+r5c2|in| ⏎ 
+r11c2|in| ⏎ 
+r10c2|sr| ⏎ r10c6|ti|52.773 ⏎ r10c7|ib|52.773 ⏎ r10c8|in|0.133 ⏎ r10c9|in|4 ⏎ r10|*|52773| ⏎ 
+r10c2|in| ⏎ 
+r4c2|sr| ⏎ r4c6|tb|52.375 ⏎ r4c7|ib|52.375 ⏎ r4c9|in|4 ⏎ r10c8|in|0.398 ⏎ r9c8|in|7.449 ⏎ r5c1|gf| ⏎ r5c8|in|11.243 ⏎ r11c1|gl| ⏎ r11c8|in|11.324 ⏎ r4|*|52375| ⏎ 
+dyn1|countdown|489941 ⏎ 
+r4c2|in| ⏎ 
+r9c2|sr| ⏎ r9c6|ti|58.368 ⏎ r9c7|ib|58.368 ⏎ r9c8|in|5.993 ⏎ r9c9|in|4 ⏎ r9|*|58368| ⏎ 
+r9c2|in| ⏎ 
+dyn1|countdown|459868 ⏎ 
+r5c2|sr| ⏎ r5c6|tn|1:04.312 ⏎ r5c9|in|3 ⏎ r5|*|63932| ⏎ 
+r10c2|sr| ⏎ r10c6|tn|52.829 ⏎ r10c9|in|5 ⏎ r10|*|52773| ⏎ 
+r11c2|sr| ⏎ r11c6|tn|1:06.539 ⏎ r11c9|in|4 ⏎ r11|*|63699| ⏎ 
+r5c2|in| ⏎ 
+r10c2|in| ⏎ 
+r11c2|in| ⏎ 
+r4c2|sr| ⏎ r4c6|tn|53.430 ⏎ r4c9|in|5 ⏎ r4|*|52375| ⏎ 
+r4c2|in| ⏎ dyn1|countdown|429916 ⏎ 
+r9c2|sr| ⏎ r9c6|tn|1:00.457 ⏎ r9c9|in|5 ⏎ r9|*|58368| ⏎ 
+r9c2|in| ⏎ 
+r10c1|gs| ⏎ r10c2|su| ⏎ r10c3||1 ⏎ r10c6|tb|51.304 ⏎ r10c7|ib|51.304 ⏎ r10c8|in| ⏎ r10c9|in|6 ⏎ r4c1|gs| ⏎ r4c3||2 ⏎ r4c8|in|1.071 ⏎ r9c8|in|7.064 ⏎ r5c8|in|12.314 ⏎ r11c8|in|12.395 ⏎ r10|*|51304| ⏎ r10|#|1 ⏎ r4|#|2 ⏎ 
+dyn1|countdown|399783 ⏎ 
+r10c2|in| ⏎ 
+r5c1|gs| ⏎ r5c2|sr| ⏎ r5c6|ti|1:02.953 ⏎ r5c7|ib|1:02.953 ⏎ r5c8|in|11.649 ⏎ r5c9|in|4 ⏎ r11c1|gs| ⏎ r5|*|62953| ⏎ 
+r11c2|su| ⏎ r11c3||4 ⏎ r11c6|ti|1:01.821 ⏎ r11c7|ib|1:01.821 ⏎ r11c8|in|10.517 ⏎ r11c9|in|5 ⏎ r5c3||5 ⏎ r11|*|61821| ⏎ r11|#|4 ⏎ r5|#|5 ⏎ 
+r4c2|sr| ⏎ r4c6|tn|53.102 ⏎ r4c9|in|6 ⏎ r4|*|52741| ⏎ 
+r5c2|in| ⏎ 
+r11c2|in| ⏎ 
+r4c2|in| ⏎ 
+dyn1|countdown|369687 ⏎ 
+r9c2|sr| ⏎ r9c6|tn|58.957 ⏎ r9c9|in|6 ⏎ r9|*|58664| ⏎ 
+r10c2|sr| ⏎ r10c6|tb|51.282 ⏎ r10c7|ib|51.282 ⏎ r10c9|in|7 ⏎ r4c8|in|1.093 ⏎ r9c8|in|7.086 ⏎ r11c8|in|10.539 ⏎ r5c8|in|11.671 ⏎ r10|*|51282| ⏎ 
+r9c2|in| ⏎ 
+r10c2|in| ⏎ 
+dyn1|countdown|339655 ⏎ 
+r4c2|sr| ⏎ r4c6|tn|54.347 ⏎ r4c9|in|7 ⏎ r4|*|52898| ⏎ 
+r5c2|sr| ⏎ r5c6|ti|1:02.645 ⏎ r5c7|ib|1:02.645 ⏎ r5c8|in|11.363 ⏎ r5c9|in|5 ⏎ r5|*|62645| ⏎ 
+r4c2|in| ⏎ 
+r5c2|in| ⏎ 
+dyn1|countdown|309508 ⏎ 
+r9c2|sr| ⏎ r9c6|tn|58.914 ⏎ r9c9|in|7 ⏎ r11c2|sr| ⏎ r11c6|tn|1:29.429 ⏎ r11c9|in|6 ⏎ r9|*|58761| ⏎ r11|*|61821| ⏎ 
+r10c2|sr| ⏎ r10c6|tn|51.371 ⏎ r10c9|in|8 ⏎ r10|*|51282| ⏎ 
+r9c2|in| ⏎ r11c2|in| ⏎ 
+r10c2|in| ⏎ 
+r10c1|gf| ⏎ r4c1|gl| ⏎ r4c2|sr| ⏎ r4c6|ti|52.274 ⏎ r4c7|ib|52.274 ⏎ r4c8|in|0.992 ⏎ r4c9|in|8 ⏎ r4|*|52274| ⏎ 
+dyn1|countdown|279467 ⏎ 
+r4c2|in| ⏎ 
+r5c2|su| ⏎ r5c3||4 ⏎ r5c6|ti|1:00.953 ⏎ r5c7|ib|1:00.953 ⏎ r5c8|in|9.671 ⏎ r5c9|in|6 ⏎ r11c3||5 ⏎ r11|#|5 ⏎ r5|*|60953| ⏎ r5|#|4 ⏎ 
+r5c2|in| ⏎ 
+dyn1|countdown|249358 ⏎ 
+r10c2|sr| ⏎ r10c6|tn|52.726 ⏎ r10c9|in|9 ⏎ r10|*|51326| ⏎ 
+r9c2|sr| ⏎ r9c6|tn|59.347 ⏎ r9c9|in|8 ⏎ r9|*|58859| ⏎ 
+r10c2|in| ⏎ 
+r9c2|in| ⏎ 
+r11c2|sr| ⏎ r11c6|tn|1:12.129 ⏎ r11c9|in|7 ⏎ r11|*|67016| ⏎ 
+r4c2|sr| ⏎ 
+r4c6|ti|52.043 ⏎ r4c7|ib|52.043 ⏎ r4c8|in|0.761 ⏎ r4c9|in|9 ⏎ r4|*|52043| ⏎ 
+r11c2|in| ⏎ 
+dyn1|countdown|219291 ⏎ 
+r4c2|in| ⏎ 
+r5c2|sr| ⏎ r5c6|tn|1:01.895 ⏎ r5c9|in|7 ⏎ r5|*|60953| ⏎ 
+r5c2|in| ⏎ 
+r10c1|gs| ⏎ r10c2|sr| ⏎ r10c6|tb|51.012 ⏎ r10c7|ib|51.012 ⏎ r10c9|in|10 ⏎ r4c1|gs| ⏎ r4c8|in|1.031 ⏎ r9c8|in|7.356 ⏎ r5c8|in|9.941 ⏎ r11c8|in|10.809 ⏎ r10|*|51012| ⏎ 
+dyn1|countdown|189143 ⏎ 
+r10c2|in| ⏎ 
+r9c2|sr| ⏎ r9c6|ti|58.176 ⏎ r9c7|ib|58.176 ⏎ r9c8|in|7.164 ⏎ r9c9|in|9 ⏎ r9|*|58176| ⏎ 
+r9c2|in| ⏎ 
+r4c2|sr| ⏎ r4c6|tn|57.472 ⏎ r4c9|in|10 ⏎ r4|*|52043| ⏎ 
+r4c2|in| ⏎ 
+dyn1|countdown|159096 ⏎ 
+r10c2|sr| ⏎ r10c6|tn|52.031 ⏎ r10c9|in|11 ⏎ r10|*|51012| ⏎ 
+r11c2|sr| ⏎ r11c6|tn|1:27.367 ⏎ r11c9|in|8 ⏎ r11|*|69242| ⏎ 
+r5c2|sr| ⏎ r5c6|tn|1:05.941 ⏎ r5c9|in|8 ⏎ r5|*|61427| ⏎ 
+r10c2|in| ⏎ 
+r11c2|in| ⏎ 
+r5c2|in| ⏎ 
+dyn1|countdown|128939 ⏎ 
+r9c2|sr| ⏎ r9c6|tn|58.766 ⏎ r9c9|in|10 ⏎ r9|*|58176| ⏎ 
+r4c2|sr| ⏎ r4c6|tn|52.258 ⏎ r4c9|in|11 ⏎ r4|*|52151| ⏎ 
+r9c2|in| ⏎ 
+r4c2|in| ⏎ 
+dyn1|countdown|98931 ⏎ 
+r10c2|sr| ⏎ r10c6|tb|50.992 ⏎ r10c7|ib|50.992 ⏎ r10c9|in|12 ⏎ r4c8|in|1.051 ⏎ r9c8|in|7.184 ⏎ r5c8|in|9.961 ⏎ r11c8|in|10.829 ⏎ r10|*|50992| ⏎ 
+r10c2|in| ⏎ 
+r5c2|sr| ⏎ 
+r5c6|tn|1:01.914 ⏎ r5c9|in|9 ⏎ r5|*|61640| ⏎ 
+r11c2|sr| ⏎ r11c6|tn|1:03.668 ⏎ r11c9|in|9 ⏎ r11|*|63483| ⏎ 
+r5c2|in| ⏎ 
+r11c2|in| ⏎ 
+r9c2|sr| ⏎ r9c6|tn|59.781 ⏎ r9c9|in|11 ⏎ r9|*|58473| ⏎ 
+r4c2|sr| ⏎ r4c6|tn|53.656 ⏎ r4c9|in|12 ⏎ r4|*|52197| ⏎ 
+r9c2|in| ⏎ 
+r4c2|in| ⏎ 
+r10c2|sr| ⏎ r10c6|tn|51.176 ⏎ r10c9|in|13 ⏎ r10|*|50992| ⏎ 
+dyn1|countdown|38730 ⏎ 
+r10c2|in| ⏎ 
+r5c2|sr| ⏎ r5c6|tn|1:01.234 ⏎ r5c9|in|10 ⏎ r5|*|61205| ⏎ 
+r11c2|sr| ⏎ r11c6|tn|1:03.992 ⏎ r11c9|in|10 ⏎ r11|*|63668| ⏎ 
+dyn1|countdown|8783 ⏎ 
+r5c2|in| ⏎ 
+r9c2|sr| ⏎ r9c6|ti|57.855 ⏎ r9c7|ib|57.855 ⏎ r9c8|in|6.863 ⏎ r9c9|in|12 ⏎ r9|*|57855| ⏎ 
+r4c2|sr| ⏎ r4c6|tn|57.946 ⏎ r4c9|in|13 ⏎ r4|*|52941| ⏎ 
+r11c2|in| ⏎ 
+light|lf| ⏎ com||<p><b>16:45</b><span data-flag="chequered"></span>Llegada</p> ⏎ 
+dyn1|text| ⏎ 
+r9c2|in| ⏎ 
+r4c2|in| ⏎ 
+r10c2|sf| ⏎ 
+r5c2|sf| ⏎ 
+r4c2|sf| ⏎ 
+r11c2|sf| ⏎ 
+r9c2|sf| ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+init|p| ⏎ best|hide| ⏎ css|no6|border-bottom-color:#000000 !important; color:#FFFFFF !important; ⏎ css|no2|border-bottom-color:#0000FF !important; color:#FFFFFF !important; ⏎ css|no5|border-bottom-color:#FFFF00 !important; color:#000000 !important; ⏎ css|no7|border-bottom-color:#FF0000 !important; color:#FFFFFF !important; ⏎ css|no8|border-bottom-color:#FF8000 !important; color:#FFFFFF !important; ⏎ css|no9|border-bottom-color:#00FF00 !important; color:#000000 !important; ⏎ css|no10|border-bottom-color:#FF00FF !important; color:#FFFFFF !important; ⏎ css|no1|border-bottom-color:#00FFFF !important; color:#000000 !important; ⏎ css|no3|border-bottom-color:#FF8000 !important; color:#FFFFFF !important; ⏎ css|no4|border-bottom-color:#00FF00 !important; color:#000000 !important; ⏎ css|pena1|color:#f00; font-size:11px; font-weight: bold; text-align:center; ⏎ effects||Mostrar Efectos ⏎ comments||Comentarios ⏎ title1|| ⏎ title2||Sesión 4 ⏎ dyn1|text|00:12:00 ⏎ light|lr| ⏎ wth1|| ⏎ wth2|| ⏎ wth3|| ⏎ track||Pista Principal (700m) ⏎ com|| ⏎ grid||<tbody><tr data-id="r0" class="head" data-pos="0"><td data-id="c1" data-type="grp" data-pr="6"></td><td data-id="c2" data-type="sta" data-pr="1"></td><td data-id="c3" data-type="rk" data-pr="1">Clasif.</td><td data-id="c4" data-type="no" data-pr="1">Kart</td><td data-id="c5" data-type="dr" data-pr="1" data-width="31" data-min="16">Piloto</td><td data-id="c6" data-type="llp" data-pr="2" data-width="22" data-min="7">Última vuelta</td><td data-id="c7" data-type="blp" data-pr="1" data-width="22" data-min="7">Mejor vuelta</td><td data-id="c8" data-type="gap" data-pr="4" data-width="15" data-min="7">Gap</td><td data-id="c9" data-type="tlp" data-pr="5" data-width="8" data-min="4">Vueltas</td></tr><tr data-id="r4" data-pos="1"><td data-id="r4c1" class="in"></td><td data-id="r4c2" class="in"></td><td class="rk"><div><p data-id="r4c3" class=""></p></div></td><td class="no"><div data-id="r4c4" class="no10">9</div></td><td data-id="r4c5" class="dr">JOSITO95</td><td data-id="r4c6" class=""></td><td data-id="r4c7" class="ib"></td><td data-id="r4c8" class="in"></td><td data-id="r4c9" class="in"></td></tr><tr data-id="r5" data-pos="2"><td data-id="r5c1" class="in"></td><td data-id="r5c2" class="in"></td><td class="rk"><div><p data-id="r5c3" class=""></p></div></td><td class="no"><div data-id="r5c4" class="no10">16</div></td><td data-id="r5c5" class="dr">CE28112000-</td><td data-id="r5c6" class=""></td><td data-id="r5c7" class="ib"></td><td data-id="r5c8" class="in"></td><td data-id="r5c9" class="in"></td></tr><tr data-id="r7" data-pos="3"><td data-id="r7c1" class="in"></td><td data-id="r7c2" class="in"></td><td class="rk"><div><p data-id="r7c3" class=""></p></div></td><td class="no"><div data-id="r7c4" class="no2">47</div></td><td data-id="r7c5" class="dr">MANU42</td><td data-id="r7c6" class=""></td><td data-id="r7c7" class="ib"></td><td data-id="r7c8" class="in"></td><td data-id="r7c9" class="in"></td></tr><tr data-id="r8" data-pos="4"><td data-id="r8c1" class="in"></td><td data-id="r8c2" class="in"></td><td class="rk"><div><p data-id="r8c3" class=""></p></div></td><td class="no"><div data-id="r8c4" class="no10">11</div></td><td data-id="r8c5" class="dr">JUANEST97</td><td data-id="r8c6" class=""></td><td data-id="r8c7" class="ib"></td><td data-id="r8c8" class="in"></td><td data-id="r8c9" class="in"></td></tr></tbody> ⏎ msg|| ⏎ 
+light|lg| ⏎ com||<p><b>17:06</b><span data-flag="green"></span>Start</p> ⏎ r7c2|sr| ⏎ r7|*|| ⏎ dyn1|countdown|720417 ⏎ 
+r7c2|in| ⏎ 
+r4c2|sr| ⏎ 
+r4|*|| ⏎ 
+r8c2|sr| ⏎ r8|*|| ⏎ 
+r4c2|in| ⏎ 
+r8c2|in| ⏎ 
+dyn1|countdown|690459 ⏎ 
+r7c1|gs| ⏎ 
+r7c2|su| ⏎ r7c3||1 ⏎ r7c6|tb|49.278 ⏎ r7c7|ib|49.278 ⏎ r7c9|in|1 ⏎ r4|#|2 ⏎ r5|#|3 ⏎ r7|*|49278| ⏎ r7|#|1 ⏎ 
+r7c2|in| ⏎ 
+dyn1|countdown|660387 ⏎ 
+r5c2|sr| ⏎ r5|*|| ⏎ 
+r4c1|gs| ⏎ r4c2|su| ⏎ r4c3||2 ⏎ r4c6|ti|57.438 ⏎ r4c7|ib|57.438 ⏎ r4c8|in|8.160 ⏎ r4c9|in|1 ⏎ r4|*|57438| ⏎ 
+r8c1|gs| ⏎ 
+r8c2|su| ⏎ r8c3||2 ⏎ r8c6|ti|56.262 ⏎ r8c7|ib|56.262 ⏎ r8c8|in|6.984 ⏎ r8c9|in|1 ⏎ r4c2|sr| ⏎ r4c3||3 ⏎ r4|#|3 ⏎ r5|#|4 ⏎ r8|*|56262| ⏎ r8|#|2 ⏎ 
+r5c2|in| ⏎ 
+r4c2|in| ⏎ 
+r8c2|in| ⏎ 
+dyn1|countdown|630418 ⏎ 
+r7c2|sr| ⏎ 
+r7c6|tb|47.277 ⏎ r7c7|ib|47.277 ⏎ r7c9|in|2 ⏎ r8c8|in|8.985 ⏎ r4c8|in|10.161 ⏎ r7|*|47277| ⏎ 
+r7c2|in| ⏎ 
+dyn1|countdown|600314 ⏎ 
+r5c1|gf| ⏎ r5c2|su| ⏎ r5c3||2 ⏎ r5c6|ti|56.183 ⏎ r5c7|ib|56.183 ⏎ r5c8|in|8.906 ⏎ r5c9|in|1 ⏎ r8c1|gl| ⏎ r8c3||3 ⏎ r4c3||4 ⏎ r4|#|4 ⏎ r5|*|56183| ⏎ r5|#|2 ⏎ r8|#|3 ⏎ 
+r4c1|gf| ⏎ 
+r4c2|su| ⏎ r4c3||2 ⏎ r4c6|ti|56.086 ⏎ r4c7|ib|56.086 ⏎ r4c8|in|8.809 ⏎ r4c9|in|2 ⏎ r5c1|gm| ⏎ r5c2|sr| ⏎ r5c3||3 ⏎ r8c3||4 ⏎ r4|*|56086| ⏎ r4|#|2 ⏎ r5|#|3 ⏎ r8|#|4 ⏎ 
+r8c2|sr| ⏎ 
+r8c6|ti|56.250 ⏎ r8c7|ib|56.250 ⏎ r8c8|in|8.973 ⏎ r8c9|in|2 ⏎ r8|*|56250| ⏎ 
+r5c2|in| ⏎ r5c9|in|2 ⏎ r5|*|56183| ⏎ 
+r4c2|in| ⏎ 
+r8c2|in| ⏎ 
+r7c2|sr| ⏎ r7c6|tn|47.297 ⏎ r7c9|in|3 ⏎ r7|*|47277| ⏎ 
+dyn1|countdown|570332 ⏎ 
+r7c2|in| ⏎ 
+r4c1|gs| ⏎ 
+r4c2|sr| ⏎ r4c6|ti|51.648 ⏎ r4c7|ib|51.648 ⏎ r4c8|in|4.371 ⏎ r4c9|in|3 ⏎ r5c1|gf| ⏎ r4|*|51648| ⏎ 
+r8c1|gs| ⏎ 
+r8c2|su| ⏎ r8c3||3 ⏎ r8c6|ti|53.379 ⏎ r8c7|ib|53.379 ⏎ r8c8|in|6.102 ⏎ r8c9|in|3 ⏎ r5c1|gs| ⏎ r5c3||4 ⏎ r5|#|4 ⏎ r8|*|53379| ⏎ r8|#|3 ⏎ 
+r5c2|sr| ⏎ 
+r5c6|tn|56.215 ⏎ r5c9|in|3 ⏎ r5|*|56183| ⏎ 
+dyn1|countdown|540301 ⏎ 
+r4c2|in| ⏎ 
+r8c2|in| ⏎ 
+r5c2|in| ⏎ 
+r7c2|sr| ⏎ 
+r7c6|tb|45.934 ⏎ r7c7|ib|45.934 ⏎ r7c9|in|4 ⏎ r4c8|in|5.714 ⏎ r8c8|in|7.445 ⏎ r5c8|in|10.249 ⏎ r7|*|45934| ⏎ 
+r7c2|in| ⏎ 
+dyn1|countdown|510158 ⏎ 
+r4c2|sr| ⏎ r4c6|ti|50.817 ⏎ r4c7|ib|50.817 ⏎ r4c8|in|4.883 ⏎ r4c9|in|4 ⏎ r4|*|50817| ⏎ 
+r8c2|sr| ⏎ 
+r8c6|ti|51.109 ⏎ r8c7|ib|51.109 ⏎ r8c8|in|5.175 ⏎ r8c9|in|4 ⏎ r8|*|51109| ⏎ 
+r5c2|sr| ⏎ 
+r5c6|ti|54.992 ⏎ r5c7|ib|54.992 ⏎ r5c8|in|9.058 ⏎ r5c9|in|4 ⏎ r5|*|54992| ⏎ 
+r7c2|sr| ⏎ 
+r7c6|tn|46.191 ⏎ r7c9|in|5 ⏎ r4c2|in| ⏎ r7|*|45934| ⏎ 
+r8c2|in| ⏎ 
+dyn1|countdown|480038 ⏎ 
+r5c2|in| ⏎ 
+r7c2|in| ⏎ 
+dyn1|countdown|450065 ⏎ 
+r4c2|sr| ⏎ 
+r4c6|ti|50.242 ⏎ r4c7|ib|50.242 ⏎ r4c8|in|4.308 ⏎ r4c9|in|5 ⏎ r4|*|50242| ⏎ 
+r4c1|gf| ⏎ 
+r8c1|gl| ⏎ r8c2|sr| ⏎ r8c6|ti|50.305 ⏎ r8c7|ib|50.305 ⏎ r8c8|in|4.371 ⏎ r8c9|in|5 ⏎ r8|*|50305| ⏎ 
+r7c2|sr| ⏎ 
+r7c6|tb|45.520 ⏎ r7c7|ib|45.520 ⏎ r7c9|in|6 ⏎ r4c8|in|4.722 ⏎ r8c8|in|4.785 ⏎ r5c8|in|9.472 ⏎ r7|*|45520| ⏎ 
+r4c2|in| ⏎ 
+r8c2|in| ⏎ 
+r7c2|in| ⏎ 
+r5c2|sr| ⏎ 
+r5c6|tn|56.336 ⏎ r5c9|in|5 ⏎ r5|*|54992| ⏎ 
+dyn1|countdown|420028 ⏎ 
+r5c2|in| ⏎ 
+r4c2|sr| ⏎ r4c6|tn|50.801 ⏎ r4c9|in|6 ⏎ r4|*|50242| ⏎ 
+r7c2|sr| ⏎ 
+r7c6|tn|46.199 ⏎ r7c9|in|7 ⏎ r7|*|45520| ⏎ 
+r8c1|gf| ⏎ r8c2|su| ⏎ r8c3||2 ⏎ r8c6|ti|50.043 ⏎ r8c7|ib|50.043 ⏎ r8c8|in|4.523 ⏎ r8c9|in|6 ⏎ r4c1|gl| ⏎ r4c3||3 ⏎ r4|#|3 ⏎ r8|*|50043| ⏎ r8|#|2 ⏎ 
+dyn1|countdown|389884 ⏎ 
+r4c2|in| ⏎ 
+r7c2|in| ⏎ 
+r8c2|in| ⏎ 
+r5c2|sr| ⏎ 
+r5c6|tn|56.707 ⏎ r5c9|in|6 ⏎ r5|*|55669| ⏎ 
+r5c2|in| ⏎ 
+dyn1|countdown|359819 ⏎ 
+r7c2|sr| ⏎ 
+r7c6|tn|45.801 ⏎ r7c9|in|8 ⏎ r7|*|45661| ⏎ 
+r4c2|sr| ⏎ r4c6|tn|51.379 ⏎ r4c9|in|7 ⏎ r4|*|50523| ⏎ 
+r8c2|sr| ⏎ r8c6|ti|49.968 ⏎ r8c7|ib|49.968 ⏎ r8c8|in|4.448 ⏎ r8c9|in|7 ⏎ r8|*|49968| ⏎ 
+r7c2|in| ⏎ 
+r4c2|in| ⏎ 
+r8c2|in| ⏎ 
+dyn1|countdown|329852 ⏎ 
+r5c2|sr| ⏎ 
+r5c6|tn|56.821 ⏎ r5c9|in|7 ⏎ r5|*|56146| ⏎ 
+r5c2|in| ⏎ 
+r7c2|sr| ⏎ r7c6|tb|45.285 ⏎ r7c7|ib|45.285 ⏎ r7c9|in|9 ⏎ r8c8|in|4.683 ⏎ r4c8|in|4.957 ⏎ r5c8|in|9.707 ⏎ r7|*|45285| ⏎ 
+dyn1|countdown|299766 ⏎ 
+r7c2|in| ⏎ 
+r8c2|sr| ⏎ r8c6|tn|50.797 ⏎ r8c9|in|8 ⏎ r8|*|49968| ⏎ 
+r4c2|sr| ⏎ 
+r4c6|tn|52.738 ⏎ r4c9|in|8 ⏎ r4|*|50935| ⏎ 
+r8c2|in| ⏎ 
+r4c2|in| ⏎ 
+dyn1|countdown|269692 ⏎ 
+r5c2|sr| ⏎ r5c6|tn|57.761 ⏎ r5c9|in|8 ⏎ r5|*|56526| ⏎ 
+r7c2|sr| ⏎ 
+r7c6|tn|45.504 ⏎ r7c9|in|10 ⏎ r7|*|45285| ⏎ 
+r5c2|in| ⏎ 
+r7c2|in| ⏎ 
+r8c1|gs| ⏎ r8c2|sr| ⏎ r8c6|ti|49.219 ⏎ r8c7|ib|49.219 ⏎ r8c8|in|3.934 ⏎ r8c9|in|9 ⏎ r4c1|gs| ⏎ r8|*|49219| ⏎ 
+dyn1|countdown|239640 ⏎ 
+r4c2|sr| ⏎ 
+r4c6|tn|50.805 ⏎ r4c9|in|9 ⏎ r4|*|50747| ⏎ 
+r8c2|in| ⏎ 
+r4c2|in| ⏎ 
+r7c2|sr| ⏎ 
+r7c6|tn|45.687 ⏎ r7c9|in|11 ⏎ r7|*|45395| ⏎ 
+dyn1|countdown|209609 ⏎ 
+r7c2|in| ⏎ 
+r5c2|sr| ⏎ 
+r5c6|tn|58.047 ⏎ r5c9|in|9 ⏎ r5|*|57225| ⏎ 
+r5c2|in| ⏎ 
+r4c2|sr| ⏎ r4c6|tn|50.300 ⏎ r4c9|in|10 ⏎ r4|*|50300| ⏎ 
+r8c2|sr| ⏎ 
+r8c6|tn|59.691 ⏎ r8c9|in|10 ⏎ r8|*|49219| ⏎ 
+dyn1|countdown|179591 ⏎ 
+r4c2|in| ⏎ 
+r8c2|in| ⏎ 
+r7c2|sr| ⏎ 
+r7c6|tn|45.484 ⏎ r7c9|in|12 ⏎ r7|*|45428| ⏎ 
+r7c2|in| ⏎ 
+dyn1|countdown|149475 ⏎ 
+r5c2|sr| ⏎ r5c6|tn|57.707 ⏎ r5c9|in|10 ⏎ r5|*|57447| ⏎ 
+r4c2|sr| ⏎ r4c6|tn|51.223 ⏎ r4c9|in|11 ⏎ r4|*|50300| ⏎ 
+r5c2|in| ⏎ 
+r4c2|in| ⏎ 
+r8c2|sr| ⏎ r8c6|tn|58.993 ⏎ r8c9|in|11 ⏎ r8|*|54145| ⏎ 
+r7c2|sr| ⏎ r7c6|tn|45.688 ⏎ r7c9|in|13 ⏎ r7|*|45464| ⏎ 
+dyn1|countdown|119403 ⏎ 
+r8c2|in| ⏎ 
+r7c2|in| ⏎ 
+dyn1|countdown|89440 ⏎ 
+r4c2|sr| ⏎ 
+r4c6|tn|51.813 ⏎ r4c9|in|12 ⏎ r4|*|50765| ⏎ 
+r5c2|sr| ⏎ 
+r5c6|tn|57.700 ⏎ r5c9|in|11 ⏎ r5|*|57612| ⏎ 
+r4c2|in| ⏎ 
+r5c2|in| ⏎ 
+r7c2|sr| ⏎ 
+r7c6|tn|45.703 ⏎ r7c9|in|14 ⏎ r7|*|45586| ⏎ 
+r8c2|sr| ⏎ 
+r8c6|tn|49.593 ⏎ r8c9|in|12 ⏎ r8|*|49488| ⏎ 
+r7c2|in| ⏎ 
+r8c2|in| ⏎ 
+dyn1|countdown|59295 ⏎ 
+r4c2|sr| ⏎ r4c6|tn|50.730 ⏎ r4c9|in|13 ⏎ r4|*|50609| ⏎ 
+dyn1|countdown|29228 ⏎ 
+r7c2|sr| ⏎ r7c6|tn|47.047 ⏎ r7c9|in|15 ⏎ r7|*|45638| ⏎ 
+r5c2|sr| ⏎ 
+r5c6|tn|58.523 ⏎ r5c9|in|12 ⏎ r5|*|57700| ⏎ 
+r4c2|in| ⏎ 
+r7c2|in| ⏎ 
+r5c2|in| ⏎ 
+r8c2|sr| ⏎ 
+r8c6|tn|56.864 ⏎ r8c9|in|13 ⏎ r8|*|49555| ⏎ 
+r8c2|in| ⏎ 
+light|lf| ⏎ 
+com||<p><b>17:18</b><span data-flag="chequered"></span>Llegada</p><p><b>17:06</b><span data-flag="green"></span>Start</p> ⏎ dyn1|text| ⏎ 
+r7c2|sf| ⏎ r7c6|tn|45.754 ⏎ r7c9|in|16 ⏎ r7|*|| ⏎ 
+r4c2|sf| ⏎ 
+r4c6|tn|1:01.508 ⏎ r4c9|in|14 ⏎ r4|*|| ⏎ 
+r5c2|sf| ⏎ r5c6|tn|58.297 ⏎ r5c9|in|13 ⏎ r5|*|| ⏎ 
+r8c2|sf| ⏎ r8c6|tn|50.062 ⏎ r8c9|in|14 ⏎ r8|*|| ⏎ 
+ ⏎ 
+ ⏎ 
+init|p| ⏎ best|hide| ⏎ css|no6|border-bottom-color:#000000 !important; color:#FFFFFF !important; ⏎ css|no2|border-bottom-color:#0000FF !important; color:#FFFFFF !important; ⏎ css|no5|border-bottom-color:#FFFF00 !important; color:#000000 !important; ⏎ css|no7|border-bottom-color:#FF0000 !important; color:#FFFFFF !important; ⏎ css|no8|border-bottom-color:#FF8000 !important; color:#FFFFFF !important; ⏎ css|no9|border-bottom-color:#00FF00 !important; color:#000000 !important; ⏎ css|no10|border-bottom-color:#FF00FF !important; color:#FFFFFF !important; ⏎ css|no1|border-bottom-color:#00FFFF !important; color:#000000 !important; ⏎ css|no3|border-bottom-color:#FF8000 !important; color:#FFFFFF !important; ⏎ css|no4|border-bottom-color:#00FF00 !important; color:#000000 !important; ⏎ css|pena1|color:#f00; font-size:11px; font-weight: bold; text-align:center; ⏎ effects||Mostrar Efectos ⏎ comments||Comentarios ⏎ title1|| ⏎ title2||Sesión 6 ⏎ dyn1|text|00:12:00 ⏎ light|lr| ⏎ wth1|| ⏎ wth2|| ⏎ wth3|| ⏎ track||Pista Principal (700m) ⏎ com|| ⏎ grid||<tbody><tr data-id="r0" class="head" data-pos="0"><td data-id="c1" data-type="grp" data-pr="6"></td><td data-id="c2" data-type="sta" data-pr="1"></td><td data-id="c3" data-type="rk" data-pr="1">Clasif.</td><td data-id="c4" data-type="no" data-pr="1">Kart</td><td data-id="c5" data-type="dr" data-pr="1" data-width="31" data-min="16">Piloto</td><td data-id="c6" data-type="llp" data-pr="2" data-width="22" data-min="7">Última vuelta</td><td data-id="c7" data-type="blp" data-pr="1" data-width="22" data-min="7">Mejor vuelta</td><td data-id="c8" data-type="gap" data-pr="4" data-width="15" data-min="7">Gap</td><td data-id="c9" data-type="tlp" data-pr="5" data-width="8" data-min="4">Vueltas</td></tr></tbody> ⏎ msg|| ⏎ 
+light|lg| ⏎ com||<p><b>17:21</b><span data-flag="green"></span>Start</p> ⏎ 
+dyn1|countdown|720629 ⏎ 
+init|p| ⏎ best|hide| ⏎ css|no6|border-bottom-color:#000000 !important; color:#FFFFFF !important; ⏎ css|no2|border-bottom-color:#0000FF !important; color:#FFFFFF !important; ⏎ css|no5|border-bottom-color:#FFFF00 !important; color:#000000 !important; ⏎ css|no7|border-bottom-color:#FF0000 !important; color:#FFFFFF !important; ⏎ css|no8|border-bottom-color:#FF8000 !important; color:#FFFFFF !important; ⏎ css|no9|border-bottom-color:#00FF00 !important; color:#000000 !important; ⏎ css|no10|border-bottom-color:#FF00FF !important; color:#FFFFFF !important; ⏎ css|no1|border-bottom-color:#00FFFF !important; color:#000000 !important; ⏎ css|no3|border-bottom-color:#FF8000 !important; color:#FFFFFF !important; ⏎ css|no4|border-bottom-color:#00FF00 !important; color:#000000 !important; ⏎ css|pena1|color:#f00; font-size:11px; font-weight: bold; text-align:center; ⏎ effects||Mostrar Efectos ⏎ comments||Comentarios ⏎ title1|| ⏎ title2||Sesión 6 ⏎ dyn1|countdown|709398 ⏎ light|lg| ⏎ wth1|| ⏎ wth2|| ⏎ wth3|| ⏎ track||Pista Principal (700m) ⏎ com||<p><b>17:21</b><span data-flag="green"></span>Start</p> ⏎ grid||<tbody><tr data-id="r0" class="head" data-pos="0"><td data-id="c1" data-type="grp" data-pr="6"></td><td data-id="c2" data-type="sta" data-pr="1"></td><td data-id="c3" data-type="rk" data-pr="1">Clasif.</td><td data-id="c4" data-type="no" data-pr="1">Kart</td><td data-id="c5" data-type="dr" data-pr="1" data-width="31" data-min="16">Piloto</td><td data-id="c6" data-type="llp" data-pr="2" data-width="22" data-min="7">Última vuelta</td><td data-id="c7" data-type="blp" data-pr="1" data-width="22" data-min="7">Mejor vuelta</td><td data-id="c8" data-type="gap" data-pr="4" data-width="15" data-min="7">Gap</td><td data-id="c9" data-type="tlp" data-pr="5" data-width="8" data-min="4">Vueltas</td></tr><tr data-id="r12" data-pos="1"><td data-id="r12c1" class="in"></td><td data-id="r12c2" class="in"></td><td class="rk"><div><p data-id="r12c3" class=""></p></div></td><td class="no"><div data-id="r12c4" class="no8">12</div></td><td data-id="r12c5" class="dr">KART 12</td><td data-id="r12c6" class=""></td><td data-id="r12c7" class="ib"></td><td data-id="r12c8" class="in"></td><td data-id="r12c9" class="in"></td></tr><tr data-id="r13" data-pos="2"><td data-id="r13c1" class="in"></td><td data-id="r13c2" class="in"></td><td class="rk"><div><p data-id="r13c3" class=""></p></div></td><td class="no"><div data-id="r13c4" class="no8">14</div></td><td data-id="r13c5" class="dr">KART 14</td><td data-id="r13c6" class=""></td><td data-id="r13c7" class="ib"></td><td data-id="r13c8" class="in"></td><td data-id="r13c9" class="in"></td></tr><tr data-id="r14" data-pos="3"><td data-id="r14c1" class="in"></td><td data-id="r14c2" class="sr"></td><td class="rk"><div><p data-id="r14c3" class=""></p></div></td><td class="no"><div data-id="r14c4" class="no8">7</div></td><td data-id="r14c5" class="dr">KART 7</td><td data-id="r14c6" class=""></td><td data-id="r14c7" class="ib"></td><td data-id="r14c8" class="in"></td><td data-id="r14c9" class="in"></td></tr></tbody> ⏎ msg|| ⏎ 
+r14c2|in| ⏎ 
+dyn1|countdown|679366 ⏎ 
+r12c1|gs| ⏎ 
+r12c2|su| ⏎ r12c3||1 ⏎ r12c6|tb|1:01.840 ⏎ r12c7|ib|1:01.840 ⏎ r12c9|in|1 ⏎ r12|*|61840| ⏎ 
+r12c1|gf| ⏎ 
+r13c1|gl| ⏎ r13c2|su| ⏎ r13c3||2 ⏎ r13c6|ti|1:02.586 ⏎ r13c7|ib|1:02.586 ⏎ r13c8|in|0.746 ⏎ r13c9|in|1 ⏎ r13|*|62586| ⏎ 
+dyn1|countdown|649321 ⏎ r12c2|in| ⏎ 
+r13c2|in| ⏎ 
+r14c1|gs| ⏎ r14c2|su| ⏎ r14c3||3 ⏎ r14c6|ti|1:18.977 ⏎ r14c7|ib|1:18.977 ⏎ r14c8|in|17.137 ⏎ r14c9|in|1 ⏎ r14|*|78977| ⏎ 
+r14c2|in| ⏎ 
+dyn1|countdown|619197 ⏎ 
+r13c1|gs| ⏎ r13c2|su| ⏎ r13c3||1 ⏎ r13c6|tb|53.437 ⏎ r13c7|ib|53.437 ⏎ r13c8|in| ⏎ r13c9|in|2 ⏎ r12c1|gs| ⏎ r12c3||2 ⏎ r12c6|ti|1:01.840 ⏎ r12c8|in|8.403 ⏎ r14c8|in|25.540 ⏎ r12|#|2 ⏎ r13|*|53437| ⏎ r13|#|1 ⏎ 
+r12c2|sr| ⏎ r12c6|ti|58.051 ⏎ r12c7|ib|58.051 ⏎ r12c8|in|4.614 ⏎ r12c9|in|2 ⏎ r12|*|58051| ⏎ 
+r13c2|in| ⏎ 
+r12c2|in| ⏎ 
+dyn1|countdown|589119 ⏎ 
+r14c2|sr| ⏎ 
+r14c6|ti|1:11.266 ⏎ r14c7|ib|1:11.266 ⏎ r14c8|in|17.829 ⏎ r14c9|in|2 ⏎ r14|*|71266| ⏎ 
+dyn1|countdown|559093 ⏎ 
+r14c2|in| ⏎ 
+r13c2|sr| ⏎ r13c6|tb|53.293 ⏎ r13c7|ib|53.293 ⏎ r13c9|in|3 ⏎ r12c8|in|4.758 ⏎ r14c8|in|17.973 ⏎ r13|*|53293| ⏎ 
+r13c2|in| ⏎ 
+r12c2|sr| ⏎ 
+r12c6|tn|1:00.808 ⏎ r12c9|in|3 ⏎ r12|*|58051| ⏎ 
+r12c2|in| ⏎ 
+dyn1|countdown|529064 ⏎ 
+dyn1|countdown|498993 ⏎ 
+r13c2|sr| ⏎ 
+r13c6|tn|53.777 ⏎ r13c9|in|4 ⏎ r13|*|53293| ⏎ 
+r14c2|sr| ⏎ r14c6|tn|1:15.937 ⏎ r14c9|in|3 ⏎ r14|*|71266| ⏎ 
+r13c2|in| ⏎ 
+r14c2|in| ⏎ 
+r12c2|sr| ⏎ 
+r12c6|tn|59.192 ⏎ r12c9|in|4 ⏎ r12|*|58626| ⏎ 
+r12c2|in| ⏎ 
+dyn1|countdown|468942 ⏎ 
+r13c2|sr| ⏎ r13c6|tb|52.813 ⏎ r13c7|ib|52.813 ⏎ r13c9|in|5 ⏎ r12c8|in|5.238 ⏎ r14c8|in|18.453 ⏎ r13|*|52813| ⏎ 
+dyn1|countdown|438891 ⏎ 
+r13c2|in| ⏎ 
+r12c2|sr| ⏎ r12c6|tn|1:00.668 ⏎ r12c9|in|5 ⏎ r12|*|58872| ⏎ 
+r12c2|in| ⏎ 
+dyn1|countdown|408806 ⏎ 
+r13c2|sr| ⏎ r13c6|tn|53.348 ⏎ r13c9|in|6 ⏎ r13|*|52813| ⏎ 
+r14c2|ss| ⏎ 
+r13c2|in| ⏎ 
+dyn1|countdown|378733 ⏎ 
+r12c2|sr| ⏎ r12c6|ti|57.816 ⏎ r12c7|ib|57.816 ⏎ r12c8|in|5.003 ⏎ r12c9|in|6 ⏎ r12|*|57816| ⏎ 
+r12c2|in| ⏎ 
+dyn1|countdown|348707 ⏎ 
+r14c2|sr| ⏎ r14c6|tn|2:34.211 ⏎ r14c9|in|4 ⏎ r14|*|73620| ⏎ 
+r13c2|sr| ⏎ r13c6|tn|59.261 ⏎ r13c9|in|7 ⏎ r13|*|53082| ⏎ 
+r14c2|in| ⏎ 
+r13c2|in| ⏎ 
+dyn1|countdown|318677 ⏎ 
+r12c2|sr| ⏎ 
+r12c6|tn|59.364 ⏎ r12c9|in|7 ⏎ r12|*|57816| ⏎ 
+r12c2|in| ⏎ 
+dyn1|countdown|288697 ⏎ 
+r13c2|sr| ⏎ r13c6|tn|53.395 ⏎ r13c9|in|8 ⏎ r13|*|53221| ⏎ 
+r13c2|in| ⏎ 
+dyn1|countdown|258634 ⏎ 
+r14c2|sr| ⏎ r14c6|tn|1:19.293 ⏎ r14c9|in|5 ⏎ r14|*|76320| ⏎ 
+r14c2|in| ⏎ 
+r12c2|sr| ⏎ r12c6|tn|58.824 ⏎ r12c9|in|8 ⏎ r12|*|58324| ⏎ 
+r12c2|in| ⏎ 
+dyn1|countdown|228480 ⏎ 
+r13c2|sr| ⏎ r13c6|tn|52.914 ⏎ r13c9|in|9 ⏎ r13|*|52903| ⏎ 
+r13c2|in| ⏎ 
+dyn1|countdown|198430 ⏎ 
+r14c2|sr| ⏎ r14c6|ti|1:04.098 ⏎ r14c7|ib|1:04.098 ⏎ r14c8|in|11.285 ⏎ r14c9|in|6 ⏎ r14|*|64098| ⏎ 
+r12c2|sr| ⏎ 
+r12c6|tn|58.390 ⏎ r12c9|in|9 ⏎ r12|*|58229| ⏎ 
+r14c2|in| ⏎ 
+r12c2|in| ⏎ 
+r13c2|sr| ⏎ 
+r13c6|tb|52.793 ⏎ r13c7|ib|52.793 ⏎ r13c9|in|10 ⏎ r12c8|in|5.023 ⏎ r14c8|in|11.305 ⏎ r13|*|52793| ⏎ 
+dyn1|countdown|168319 ⏎ 
+r13c2|in| ⏎ 
+dyn1|countdown|138183 ⏎ 
+r14c2|sr| ⏎ 
+r14c6|tn|1:10.554 ⏎ r14c9|in|7 ⏎ r14|*|64098| ⏎ 
+r12c2|sr| ⏎ 
+r12c6|tn|1:02.625 ⏎ r12c9|in|10 ⏎ r12|*|58332| ⏎ 
+r13c2|sr| ⏎ r13c6|tb|52.683 ⏎ r13c7|ib|52.683 ⏎ r13c9|in|11 ⏎ r12c8|in|5.133 ⏎ r14c8|in|11.415 ⏎ r13|*|52683| ⏎ 
+r14c2|in| ⏎ 
+r12c2|in| ⏎ 
+r13c2|in| ⏎ 
+dyn1|countdown|108108 ⏎ 
+dyn1|countdown|78002 ⏎ 
+r13c2|sr| ⏎ r13c6|tn|54.258 ⏎ r13c9|in|12 ⏎ r13|*|52683| ⏎ 
+r12c2|sr| ⏎ 
+r12c6|tn|1:01.731 ⏎ r12c9|in|11 ⏎ r12|*|60073| ⏎ 
+r13c2|in| ⏎ 
+r12c2|in| ⏎ 
+dyn1|countdown|48051 ⏎ 
+r14c2|sr| ⏎ r14c6|tn|1:21.110 ⏎ r14c9|in|8 ⏎ r14|*|67351| ⏎ 
+r14c2|in| ⏎ 
+dyn1|countdown|17974 ⏎ 
+r13c2|sr| ⏎ r13c6|tn|52.770 ⏎ r13c9|in|13 ⏎ r13|*|52726| ⏎ 
+r13c2|in| ⏎ 
+light|lf| ⏎ com||<p><b>17:33</b><span data-flag="chequered"></span>Llegada</p><p><b>17:21</b><span data-flag="green"></span>Start</p> ⏎ dyn1|text| ⏎ 
+r12c2|sf| ⏎ r12c6|tn|1:02.312 ⏎ r12c9|in|12 ⏎ r12|*|| ⏎ 
+r14c2|sf| ⏎ 
+r14c6|tn|1:14.480 ⏎ r14c9|in|9 ⏎ r14|*|| ⏎ 
+r13c2|sf| ⏎ 
+r13c6|tn|52.687 ⏎ r13c9|in|14 ⏎ r13|*|| ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+init|p| ⏎ best|hide| ⏎ css|no6|border-bottom-color:#000000 !important; color:#FFFFFF !important; ⏎ css|no2|border-bottom-color:#0000FF !important; color:#FFFFFF !important; ⏎ css|no5|border-bottom-color:#FFFF00 !important; color:#000000 !important; ⏎ css|no7|border-bottom-color:#FF0000 !important; color:#FFFFFF !important; ⏎ css|no8|border-bottom-color:#FF8000 !important; color:#FFFFFF !important; ⏎ css|no9|border-bottom-color:#00FF00 !important; color:#000000 !important; ⏎ css|no10|border-bottom-color:#FF00FF !important; color:#FFFFFF !important; ⏎ css|no1|border-bottom-color:#00FFFF !important; color:#000000 !important; ⏎ css|no3|border-bottom-color:#FF8000 !important; color:#FFFFFF !important; ⏎ css|no4|border-bottom-color:#00FF00 !important; color:#000000 !important; ⏎ css|pena1|color:#f00; font-size:11px; font-weight: bold; text-align:center; ⏎ effects||Mostrar Efectos ⏎ comments||Comentarios ⏎ title1|| ⏎ title2||Sesión 5 ⏎ dyn1|text|00:12:00 ⏎ light|lr| ⏎ wth1|| ⏎ wth2|| ⏎ wth3|| ⏎ track||Pista Principal (700m) ⏎ com|| ⏎ grid||<tbody><tr data-id="r0" class="head" data-pos="0"><td data-id="c1" data-type="grp" data-pr="6"></td><td data-id="c2" data-type="sta" data-pr="1"></td><td data-id="c3" data-type="rk" data-pr="1">Clasif.</td><td data-id="c4" data-type="no" data-pr="1">Kart</td><td data-id="c5" data-type="dr" data-pr="1" data-width="31" data-min="16">Piloto</td><td data-id="c6" data-type="llp" data-pr="2" data-width="22" data-min="7">Última vuelta</td><td data-id="c7" data-type="blp" data-pr="1" data-width="22" data-min="7">Mejor vuelta</td><td data-id="c8" data-type="gap" data-pr="4" data-width="15" data-min="7">Gap</td><td data-id="c9" data-type="tlp" data-pr="5" data-width="8" data-min="4">Vueltas</td></tr><tr data-id="r7" data-pos="1"><td data-id="r7c1" class="in"></td><td data-id="r7c2" class="in"></td><td class="rk"><div><p data-id="r7c3" class=""></p></div></td><td class="no"><div data-id="r7c4" class="no2">47</div></td><td data-id="r7c5" class="dr">MANU42</td><td data-id="r7c6" class=""></td><td data-id="r7c7" class="ib"></td><td data-id="r7c8" class="in"></td><td data-id="r7c9" class="in"></td></tr><tr data-id="r8" data-pos="2"><td data-id="r8c1" class="in"></td><td data-id="r8c2" class="in"></td><td class="rk"><div><p data-id="r8c3" class=""></p></div></td><td class="no"><div data-id="r8c4" class="no10">11</div></td><td data-id="r8c5" class="dr">JUANEST97</td><td data-id="r8c6" class=""></td><td data-id="r8c7" class="ib"></td><td data-id="r8c8" class="in"></td><td data-id="r8c9" class="in"></td></tr></tbody> ⏎ msg|| ⏎ 
+light|lg| ⏎ com||<p><b>17:45</b><span data-flag="green"></span>Start</p> ⏎ r7c2|sr| ⏎ r7|*|| ⏎ 
+dyn1|countdown|720598 ⏎ 
+r8c2|sr| ⏎ 
+r8|*|| ⏎ 
+r7c2|in| ⏎ 
+r8c2|in| ⏎ 
+dyn1|countdown|690400 ⏎ 
+dyn1|countdown|660395 ⏎ 
+r7c1|gs| ⏎ r7c3||1 ⏎ r7c6|tb|47.820 ⏎ r7c7|ib|47.820 ⏎ r7c9|in|1 ⏎ r8c1|gs| ⏎ r8c3||2 ⏎ r8c6|ti|59.687 ⏎ r8c7|ib|59.687 ⏎ r8c8|in|11.867 ⏎ r8c9|in|1 ⏎ r7|*|47820| ⏎ r8|*|59687| ⏎ 
+dyn1|countdown|630408 ⏎ 
+r7c2|su| ⏎ r7c6|tb|46.161 ⏎ r7c7|ib|46.161 ⏎ r7c9|in|2 ⏎ r8c8|in|13.526 ⏎ r7|*|46161| ⏎ 
+r7c2|sr| ⏎ 
+r7c2|in| ⏎ 
+r8c2|sr| ⏎ r8c6|ti|54.047 ⏎ r8c7|ib|54.047 ⏎ r8c8|in|7.886 ⏎ r8c9|in|2 ⏎ r8|*|54047| ⏎ 
+dyn1|countdown|600343 ⏎ 
+r8c2|in| ⏎ 
+init|p| ⏎ best|hide| ⏎ css|no6|border-bottom-color:#000000 !important; color:#FFFFFF !important; ⏎ css|no2|border-bottom-color:#0000FF !important; color:#FFFFFF !important; ⏎ css|no5|border-bottom-color:#FFFF00 !important; color:#000000 !important; ⏎ css|no7|border-bottom-color:#FF0000 !important; color:#FFFFFF !important; ⏎ css|no8|border-bottom-color:#FF8000 !important; color:#FFFFFF !important; ⏎ css|no9|border-bottom-color:#00FF00 !important; color:#000000 !important; ⏎ css|no10|border-bottom-color:#FF00FF !important; color:#FFFFFF !important; ⏎ css|no1|border-bottom-color:#00FFFF !important; color:#000000 !important; ⏎ css|no3|border-bottom-color:#FF8000 !important; color:#FFFFFF !important; ⏎ css|no4|border-bottom-color:#00FF00 !important; color:#000000 !important; ⏎ css|pena1|color:#f00; font-size:11px; font-weight: bold; text-align:center; ⏎ effects||Mostrar Efectos ⏎ comments||Comentarios ⏎ title1|| ⏎ title2||Sesión 5 ⏎ dyn1|countdown|589199 ⏎ light|lg| ⏎ wth1|| ⏎ wth2|| ⏎ wth3|| ⏎ track||Pista Principal (700m) ⏎ com||<p><b>17:45</b><span data-flag="green"></span>Start</p> ⏎ grid||<tbody><tr data-id="r0" class="head" data-pos="0"><td data-id="c1" data-type="grp" data-pr="6"></td><td data-id="c2" data-type="sta" data-pr="1"></td><td data-id="c3" data-type="rk" data-pr="1">Clasif.</td><td data-id="c4" data-type="no" data-pr="1">Kart</td><td data-id="c5" data-type="dr" data-pr="1" data-width="31" data-min="16">Piloto</td><td data-id="c6" data-type="llp" data-pr="2" data-width="22" data-min="7">Última vuelta</td><td data-id="c7" data-type="blp" data-pr="1" data-width="22" data-min="7">Mejor vuelta</td><td data-id="c8" data-type="gap" data-pr="4" data-width="15" data-min="7">Gap</td><td data-id="c9" data-type="tlp" data-pr="5" data-width="8" data-min="4">Vueltas</td></tr><tr data-id="r7" data-pos="1"><td data-id="r7c1" class="gs"></td><td data-id="r7c2" class="in"></td><td class="rk"><div><p data-id="r7c3" class="">1</p></div></td><td class="no"><div data-id="r7c4" class="no2">47</div></td><td data-id="r7c5" class="dr">MANU42</td><td data-id="r7c6" class="tb">46.161</td><td data-id="r7c7" class="ib">46.161</td><td data-id="r7c8" class="in"></td><td data-id="r7c9" class="in">2</td></tr><tr data-id="r8" data-pos="2"><td data-id="r8c1" class="gs"></td><td data-id="r8c2" class="in"></td><td class="rk"><div><p data-id="r8c3" class="">2</p></div></td><td class="no"><div data-id="r8c4" class="no10">11</div></td><td data-id="r8c5" class="dr">JUANEST97</td><td data-id="r8c6" class="ti">54.047</td><td data-id="r8c7" class="ib">54.047</td><td data-id="r8c8" class="in">7.886</td><td data-id="r8c9" class="in">2</td></tr><tr data-id="r15" data-pos="3"><td data-id="r15c1" class="in"></td><td data-id="r15c2" class="sr"></td><td class="rk"><div><p data-id="r15c3" class=""></p></div></td><td class="no"><div data-id="r15c4" class="no2">31</div></td><td data-id="r15c5" class="dr">KART 31</td><td data-id="r15c6" class=""></td><td data-id="r15c7" class="ib"></td><td data-id="r15c8" class="in"></td><td data-id="r15c9" class="in"></td></tr></tbody> ⏎ msg|| ⏎ 
+r7c2|sr| ⏎ r7c6|tn|46.316 ⏎ r7c9|in|3 ⏎ r7|*|46161| ⏎ 
+r15c2|in| ⏎ 
+r7c2|in| ⏎ 
+dyn1|countdown|559180 ⏎ 
+r8c2|sr| ⏎ 
+r8c6|ti|49.563 ⏎ r8c7|ib|49.563 ⏎ r8c8|in|3.402 ⏎ r8c9|in|3 ⏎ r8|*|49563| ⏎ 
+r8c2|in| ⏎ 
+r15c1|gs| ⏎ 
+r15c2|su| ⏎ r15c3||2 ⏎ r15c6|ti|48.261 ⏎ r15c7|ib|48.261 ⏎ r15c8|in|2.100 ⏎ r15c9|in|1 ⏎ r8c3||3 ⏎ r8|#|3 ⏎ r15|*|48261| ⏎ r15|#|2 ⏎ 
+r7c2|sr| ⏎ 
+r7c6|tb|46.078 ⏎ r7c7|ib|46.078 ⏎ r7c9|in|4 ⏎ r15c8|in|2.183 ⏎ r8c8|in|3.485 ⏎ r7|*|46078| ⏎ 
+r15c2|in| ⏎ 
+dyn1|countdown|529067 ⏎ 
+r7c2|in| ⏎ 
+r8c2|sr| ⏎ r8c6|tn|50.589 ⏎ r8c9|in|4 ⏎ r8|*|49563| ⏎ 
+dyn1|countdown|499007 ⏎ 
+r15c1|gf| ⏎ r15c2|su| ⏎ r15c3||1 ⏎ r15c6|tb|45.731 ⏎ r15c7|ib|45.731 ⏎ r15c8|in| ⏎ r15c9|in|2 ⏎ r7c1|gl| ⏎ r7c3||2 ⏎ r7c6|ti|46.078 ⏎ r7c8|in|0.347 ⏎ r8c8|in|3.832 ⏎ r7|#|2 ⏎ r15|*|45731| ⏎ r15|#|1 ⏎ 
+r8c2|in| ⏎ 
+r7c1|gf| ⏎ 
+r7c2|su| ⏎ r7c3||1 ⏎ r7c6|tb|45.039 ⏎ r7c7|ib|45.039 ⏎ r7c8|in| ⏎ r7c9|in|5 ⏎ r15c1|gl| ⏎ r15c2|sr| ⏎ r15c3||2 ⏎ r15c6|ti|45.731 ⏎ r15c8|in|0.692 ⏎ r8c8|in|4.524 ⏎ r7|*|45039| ⏎ r7|#|1 ⏎ r15|#|2 ⏎ 
+r15c2|in| ⏎ 
+r7c2|in| ⏎ 
+dyn1|countdown|468894 ⏎ 
+r8c2|sr| ⏎ r8c6|tn|50.555 ⏎ r8c9|in|5 ⏎ r8|*|50062| ⏎ 
+r15c1|gf| ⏎ 
+r15c2|su| ⏎ r15c3||1 ⏎ r15c6|tb|44.918 ⏎ r15c7|ib|44.918 ⏎ r15c8|in| ⏎ r15c9|in|3 ⏎ r7c1|gl| ⏎ r7c3||2 ⏎ r7c6|ti|45.039 ⏎ r7c8|in|0.121 ⏎ r8c8|in|4.645 ⏎ r7|#|2 ⏎ r15|*|44918| ⏎ r15|#|1 ⏎ 
+r7c2|sr| ⏎ r7c6|ti|44.945 ⏎ r7c7|ib|44.945 ⏎ r7c8|in|0.027 ⏎ r7c9|in|6 ⏎ r7|*|44945| ⏎ 
+r8c2|in| ⏎ 
+r15c2|in| ⏎ 
+dyn1|countdown|438809 ⏎ 
+r7c2|in| ⏎ 
+dyn1|countdown|408671 ⏎ 
+r15c2|sr| ⏎ 
+r15c6|tn|45.590 ⏎ r15c9|in|4 ⏎ r15|*|44918| ⏎ 
+r8c2|sr| ⏎ 
+r8c6|ti|49.516 ⏎ r8c7|ib|49.516 ⏎ r8c8|in|4.598 ⏎ r8c9|in|6 ⏎ r8|*|49516| ⏎ 
+r7c2|sr| ⏎ r7c6|tn|45.094 ⏎ r7c9|in|7 ⏎ r7|*|44945| ⏎ 
+r15c2|in| ⏎ 
+r8c2|in| ⏎ 
+r7c2|in| ⏎ 
+dyn1|countdown|378497 ⏎ 
+r15c2|sr| ⏎ 
+r15c6|tb|44.707 ⏎ r15c7|ib|44.707 ⏎ r15c9|in|5 ⏎ r7c8|in|0.238 ⏎ r8c8|in|4.809 ⏎ r15|*|44707| ⏎ 
+r7c2|sr| ⏎ r7c6|tn|45.297 ⏎ r7c9|in|8 ⏎ r7|*|45020| ⏎ 
+r8c2|sr| ⏎ r8c6|tn|51.586 ⏎ r8c9|in|7 ⏎ r8|*|49516| ⏎ 
+r15c2|in| ⏎ 
+dyn1|countdown|348542 ⏎ 
+r7c2|in| ⏎ 
+r8c2|in| ⏎ 
+dyn1|countdown|318438 ⏎ 
+r15c2|sr| ⏎ 
+r15c6|tn|44.902 ⏎ r15c9|in|6 ⏎ r15|*|44707| ⏎ 
+ ⏎ 
+ ⏎ 
+init|p| ⏎ best|hide| ⏎ css|no6|border-bottom-color:#000000 !important; color:#FFFFFF !important; ⏎ css|no2|border-bottom-color:#0000FF !important; color:#FFFFFF !important; ⏎ css|no5|border-bottom-color:#FFFF00 !important; color:#000000 !important; ⏎ css|no7|border-bottom-color:#FF0000 !important; color:#FFFFFF !important; ⏎ css|no8|border-bottom-color:#FF8000 !important; color:#FFFFFF !important; ⏎ css|no9|border-bottom-color:#00FF00 !important; color:#000000 !important; ⏎ css|no10|border-bottom-color:#FF00FF !important; color:#FFFFFF !important; ⏎ css|no1|border-bottom-color:#00FFFF !important; color:#000000 !important; ⏎ css|no3|border-bottom-color:#FF8000 !important; color:#FFFFFF !important; ⏎ css|no4|border-bottom-color:#00FF00 !important; color:#000000 !important; ⏎ css|pena1|color:#f00; font-size:11px; font-weight: bold; text-align:center; ⏎ effects||Mostrar Efectos ⏎ comments||Comentarios ⏎ title1|| ⏎ title2||Sesión 7 ⏎ dyn1|text|00:12:00 ⏎ light|lr| ⏎ wth1|| ⏎ wth2|| ⏎ wth3|| ⏎ track||Pista Principal (700m) ⏎ com|| ⏎ grid||<tbody><tr data-id="r0" class="head" data-pos="0"><td data-id="c1" data-type="grp" data-pr="6"></td><td data-id="c2" data-type="sta" data-pr="1"></td><td data-id="c3" data-type="rk" data-pr="1">Clasif.</td><td data-id="c4" data-type="no" data-pr="1">Kart</td><td data-id="c5" data-type="dr" data-pr="1" data-width="31" data-min="16">Piloto</td><td data-id="c6" data-type="llp" data-pr="2" data-width="22" data-min="7">Última vuelta</td><td data-id="c7" data-type="blp" data-pr="1" data-width="22" data-min="7">Mejor vuelta</td><td data-id="c8" data-type="gap" data-pr="4" data-width="15" data-min="7">Gap</td><td data-id="c9" data-type="tlp" data-pr="5" data-width="8" data-min="4">Vueltas</td></tr></tbody> ⏎ msg|| ⏎ 
+light|lg| ⏎ com||<p><b>18:04</b><span data-flag="green"></span>Start</p> ⏎ 
+dyn1|countdown|720493 ⏎ 
+init|p| ⏎ best|hide| ⏎ css|no6|border-bottom-color:#000000 !important; color:#FFFFFF !important; ⏎ css|no2|border-bottom-color:#0000FF !important; color:#FFFFFF !important; ⏎ css|no5|border-bottom-color:#FFFF00 !important; color:#000000 !important; ⏎ css|no7|border-bottom-color:#FF0000 !important; color:#FFFFFF !important; ⏎ css|no8|border-bottom-color:#FF8000 !important; color:#FFFFFF !important; ⏎ css|no9|border-bottom-color:#00FF00 !important; color:#000000 !important; ⏎ css|no10|border-bottom-color:#FF00FF !important; color:#FFFFFF !important; ⏎ css|no1|border-bottom-color:#00FFFF !important; color:#000000 !important; ⏎ css|no3|border-bottom-color:#FF8000 !important; color:#FFFFFF !important; ⏎ css|no4|border-bottom-color:#00FF00 !important; color:#000000 !important; ⏎ css|pena1|color:#f00; font-size:11px; font-weight: bold; text-align:center; ⏎ effects||Mostrar Efectos ⏎ comments||Comentarios ⏎ title1|| ⏎ title2||Sesión 7 ⏎ dyn1|countdown|716549 ⏎ light|lg| ⏎ wth1|| ⏎ wth2|| ⏎ wth3|| ⏎ track||Pista Principal (700m) ⏎ com||<p><b>18:04</b><span data-flag="green"></span>Start</p> ⏎ grid||<tbody><tr data-id="r0" class="head" data-pos="0"><td data-id="c1" data-type="grp" data-pr="6"></td><td data-id="c2" data-type="sta" data-pr="1"></td><td data-id="c3" data-type="rk" data-pr="1">Clasif.</td><td data-id="c4" data-type="no" data-pr="1">Kart</td><td data-id="c5" data-type="dr" data-pr="1" data-width="31" data-min="16">Piloto</td><td data-id="c6" data-type="llp" data-pr="2" data-width="22" data-min="7">Última vuelta</td><td data-id="c7" data-type="blp" data-pr="1" data-width="22" data-min="7">Mejor vuelta</td><td data-id="c8" data-type="gap" data-pr="4" data-width="15" data-min="7">Gap</td><td data-id="c9" data-type="tlp" data-pr="5" data-width="8" data-min="4">Vueltas</td></tr><tr data-id="r16" data-pos="1"><td data-id="r16c1" class="in"></td><td data-id="r16c2" class="sr"></td><td class="rk"><div><p data-id="r16c3" class=""></p></div></td><td class="no"><div data-id="r16c4" class="no10">12</div></td><td data-id="r16c5" class="dr">KART 12</td><td data-id="r16c6" class=""></td><td data-id="r16c7" class="ib"></td><td data-id="r16c8" class="in"></td><td data-id="r16c9" class="in"></td></tr><tr data-id="r17" data-pos="2"><td data-id="r17c1" class="in"></td><td data-id="r17c2" class="sr"></td><td class="rk"><div><p data-id="r17c3" class=""></p></div></td><td class="no"><div data-id="r17c4" class="no8">7</div></td><td data-id="r17c5" class="dr">KART 7</td><td data-id="r17c6" class=""></td><td data-id="r17c7" class="ib"></td><td data-id="r17c8" class="in"></td><td data-id="r17c9" class="in"></td></tr></tbody> ⏎ msg|| ⏎ 
+r16c2|in| ⏎ 
+r17c2|in| ⏎ 
+init|p| ⏎ best|hide| ⏎ css|no6|border-bottom-color:#000000 !important; color:#FFFFFF !important; ⏎ css|no2|border-bottom-color:#0000FF !important; color:#FFFFFF !important; ⏎ css|no5|border-bottom-color:#FFFF00 !important; color:#000000 !important; ⏎ css|no7|border-bottom-color:#FF0000 !important; color:#FFFFFF !important; ⏎ css|no8|border-bottom-color:#FF8000 !important; color:#FFFFFF !important; ⏎ css|no9|border-bottom-color:#00FF00 !important; color:#000000 !important; ⏎ css|no10|border-bottom-color:#FF00FF !important; color:#FFFFFF !important; ⏎ css|no1|border-bottom-color:#00FFFF !important; color:#000000 !important; ⏎ css|no3|border-bottom-color:#FF8000 !important; color:#FFFFFF !important; ⏎ css|no4|border-bottom-color:#00FF00 !important; color:#000000 !important; ⏎ css|pena1|color:#f00; font-size:11px; font-weight: bold; text-align:center; ⏎ effects||Mostrar Efectos ⏎ comments||Comentarios ⏎ title1|| ⏎ title2||Sesión 7 ⏎ dyn1|countdown|703727 ⏎ light|lg| ⏎ wth1|| ⏎ wth2|| ⏎ wth3|| ⏎ track||Pista Principal (700m) ⏎ com||<p><b>18:04</b><span data-flag="green"></span>Start</p> ⏎ grid||<tbody><tr data-id="r0" class="head" data-pos="0"><td data-id="c1" data-type="grp" data-pr="6"></td><td data-id="c2" data-type="sta" data-pr="1"></td><td data-id="c3" data-type="rk" data-pr="1">Clasif.</td><td data-id="c4" data-type="no" data-pr="1">Kart</td><td data-id="c5" data-type="dr" data-pr="1" data-width="31" data-min="16">Piloto</td><td data-id="c6" data-type="llp" data-pr="2" data-width="22" data-min="7">Última vuelta</td><td data-id="c7" data-type="blp" data-pr="1" data-width="22" data-min="7">Mejor vuelta</td><td data-id="c8" data-type="gap" data-pr="4" data-width="15" data-min="7">Gap</td><td data-id="c9" data-type="tlp" data-pr="5" data-width="8" data-min="4">Vueltas</td></tr><tr data-id="r16" data-pos="1"><td data-id="r16c1" class="in"></td><td data-id="r16c2" class="in"></td><td class="rk"><div><p data-id="r16c3" class=""></p></div></td><td class="no"><div data-id="r16c4" class="no10">12</div></td><td data-id="r16c5" class="dr">KART 12</td><td data-id="r16c6" class=""></td><td data-id="r16c7" class="ib"></td><td data-id="r16c8" class="in"></td><td data-id="r16c9" class="in"></td></tr><tr data-id="r17" data-pos="2"><td data-id="r17c1" class="in"></td><td data-id="r17c2" class="in"></td><td class="rk"><div><p data-id="r17c3" class=""></p></div></td><td class="no"><div data-id="r17c4" class="no8">7</div></td><td data-id="r17c5" class="dr">KART 7</td><td data-id="r17c6" class=""></td><td data-id="r17c7" class="ib"></td><td data-id="r17c8" class="in"></td><td data-id="r17c9" class="in"></td></tr><tr data-id="r18" data-pos="3"><td data-id="r18c1" class="in"></td><td data-id="r18c2" class="in"></td><td class="rk"><div><p data-id="r18c3" class=""></p></div></td><td class="no"><div data-id="r18c4" class="no8">12</div></td><td data-id="r18c5" class="dr">KART 12</td><td data-id="r18c6" class=""></td><td data-id="r18c7" class="ib"></td><td data-id="r18c8" class="in"></td><td data-id="r18c9" class="in"></td></tr></tbody> ⏎ msg|| ⏎ 
+dyn1|countdown|673791 ⏎ 
+init|p| ⏎ best|hide| ⏎ css|no6|border-bottom-color:#000000 !important; color:#FFFFFF !important; ⏎ css|no2|border-bottom-color:#0000FF !important; color:#FFFFFF !important; ⏎ css|no5|border-bottom-color:#FFFF00 !important; color:#000000 !important; ⏎ css|no7|border-bottom-color:#FF0000 !important; color:#FFFFFF !important; ⏎ css|no8|border-bottom-color:#FF8000 !important; color:#FFFFFF !important; ⏎ css|no9|border-bottom-color:#00FF00 !important; color:#000000 !important; ⏎ css|no10|border-bottom-color:#FF00FF !important; color:#FFFFFF !important; ⏎ css|no1|border-bottom-color:#00FFFF !important; color:#000000 !important; ⏎ css|no3|border-bottom-color:#FF8000 !important; color:#FFFFFF !important; ⏎ css|no4|border-bottom-color:#00FF00 !important; color:#000000 !important; ⏎ css|pena1|color:#f00; font-size:11px; font-weight: bold; text-align:center; ⏎ effects||Mostrar Efectos ⏎ comments||Comentarios ⏎ title1|| ⏎ title2||Sesión 7 ⏎ dyn1|countdown|665601 ⏎ light|lg| ⏎ wth1|| ⏎ wth2|| ⏎ wth3|| ⏎ track||Pista Principal (700m) ⏎ com||<p><b>18:04</b><span data-flag="green"></span>Start</p> ⏎ grid||<tbody><tr data-id="r0" class="head" data-pos="0"><td data-id="c1" data-type="grp" data-pr="6"></td><td data-id="c2" data-type="sta" data-pr="1"></td><td data-id="c3" data-type="rk" data-pr="1">Clasif.</td><td data-id="c4" data-type="no" data-pr="1">Kart</td><td data-id="c5" data-type="dr" data-pr="1" data-width="31" data-min="16">Piloto</td><td data-id="c6" data-type="llp" data-pr="2" data-width="22" data-min="7">Última vuelta</td><td data-id="c7" data-type="blp" data-pr="1" data-width="22" data-min="7">Mejor vuelta</td><td data-id="c8" data-type="gap" data-pr="4" data-width="15" data-min="7">Gap</td><td data-id="c9" data-type="tlp" data-pr="5" data-width="8" data-min="4">Vueltas</td></tr><tr data-id="r16" data-pos="1"><td data-id="r16c1" class="in"></td><td data-id="r16c2" class="in"></td><td class="rk"><div><p data-id="r16c3" class=""></p></div></td><td class="no"><div data-id="r16c4" class="no10">12</div></td><td data-id="r16c5" class="dr">KART 12</td><td data-id="r16c6" class=""></td><td data-id="r16c7" class="ib"></td><td data-id="r16c8" class="in"></td><td data-id="r16c9" class="in"></td></tr><tr data-id="r17" data-pos="2"><td data-id="r17c1" class="in"></td><td data-id="r17c2" class="in"></td><td class="rk"><div><p data-id="r17c3" class=""></p></div></td><td class="no"><div data-id="r17c4" class="no8">7</div></td><td data-id="r17c5" class="dr">KART 7</td><td data-id="r17c6" class=""></td><td data-id="r17c7" class="ib"></td><td data-id="r17c8" class="in"></td><td data-id="r17c9" class="in"></td></tr><tr data-id="r18" data-pos="3"><td data-id="r18c1" class="in"></td><td data-id="r18c2" class="in"></td><td class="rk"><div><p data-id="r18c3" class=""></p></div></td><td class="no"><div data-id="r18c4" class="no8">12</div></td><td data-id="r18c5" class="dr">KART 12</td><td data-id="r18c6" class=""></td><td data-id="r18c7" class="ib"></td><td data-id="r18c8" class="in"></td><td data-id="r18c9" class="in"></td></tr><tr data-id="r19" data-pos="4"><td data-id="r19c1" class="in"></td><td data-id="r19c2" class="sr"></td><td class="rk"><div><p data-id="r19c3" class=""></p></div></td><td class="no"><div data-id="r19c4" class="no2">31</div></td><td data-id="r19c5" class="dr">KART 31</td><td data-id="r19c6" class=""></td><td data-id="r19c7" class="ib"></td><td data-id="r19c8" class="in"></td><td data-id="r19c9" class="in"></td></tr></tbody> ⏎ msg|| ⏎ 
+r16c1|gs| ⏎ 
+r16c2|su| ⏎ r16c3||1 ⏎ r16c6|tb|57.113 ⏎ r16c7|ib|57.113 ⏎ r16c9|in|1 ⏎ r16|*|57113| ⏎ 
+r19c2|in| ⏎ 
+r16c2|in| ⏎ 
+dyn1|countdown|635458 ⏎ 
+r18c1|gs| ⏎ r18c2|su| ⏎ r18c3||2 ⏎ r18c6|ti|1:39.832 ⏎ r18c7|ib|1:39.832 ⏎ r18c8|in|42.719 ⏎ r18c9|in|1 ⏎ r17|#|3 ⏎ r18|*|99832| ⏎ r18|#|2 ⏎ 
+r16c2|sr| ⏎ r16c6|tb|56.336 ⏎ r16c7|ib|56.336 ⏎ r16c9|in|2 ⏎ r18c8|in|43.496 ⏎ r16|*|56336| ⏎ 
+r18c2|in| ⏎ 
+dyn1|countdown|605322 ⏎ 
+r16c2|in| ⏎ 
+dyn1|countdown|575284 ⏎ 
+r17c1|gs| ⏎ r17c2|su| ⏎ r17c3||3 ⏎ r17c6|ti|2:39.930 ⏎ r17c7|ib|2:39.930 ⏎ r17c8|in|1:43.594 ⏎ r17c9|in|1 ⏎ r17|*|159930| ⏎ 
+r16c2|sr| ⏎ r16c6|tb|53.535 ⏎ r16c7|ib|53.535 ⏎ r16c9|in|3 ⏎ r18c8|in|46.297 ⏎ r17c8|in|1:46.395 ⏎ r16|*|53535| ⏎ 
+r18c2|sr| ⏎ 
+r18c6|ti|1:04.363 ⏎ r18c7|ib|1:04.363 ⏎ r18c8|in|10.828 ⏎ r18c9|in|2 ⏎ r18|*|64363| ⏎ 
+r17c2|in| ⏎ 
+dyn1|countdown|545194 ⏎ 
+r16c2|in| ⏎ 
+r18c2|in| ⏎ 
+dyn1|countdown|515033 ⏎ 
+r16c2|sr| ⏎ r16c6|tb|51.578 ⏎ r16c7|ib|51.578 ⏎ r16c9|in|4 ⏎ r18c8|in|12.785 ⏎ r17c8|in|1:48.352 ⏎ r16|*|51578| ⏎ 
+r16c2|in| ⏎ 
+r17c2|sr| ⏎ r17c6|ti|1:09.054 ⏎ r17c7|ib|1:09.054 ⏎ r17c8|in|17.476 ⏎ r17c9|in|2 ⏎ r17|*|69054| ⏎ 
+r19c2|ss| ⏎ 
+dyn1|countdown|484980 ⏎ 
+r17c2|in| ⏎ 
+r18c2|sr| ⏎ r18c6|tn|1:13.258 ⏎ r18c9|in|3 ⏎ r18|*|64363| ⏎ 
+r18c2|in| ⏎ 
+dyn1|countdown|454942 ⏎ 
+r16c2|sr| ⏎ 
+r16c6|tb|50.703 ⏎ r16c7|ib|50.703 ⏎ r16c9|in|5 ⏎ r18c8|in|13.660 ⏎ r17c8|in|18.351 ⏎ r16|*|50703| ⏎ 
+r16c2|in| ⏎ 
+dyn1|countdown|424837 ⏎ 
+r17c2|sr| ⏎ r17c6|ti|1:05.832 ⏎ r17c7|ib|1:05.832 ⏎ r17c8|in|15.129 ⏎ r17c9|in|3 ⏎ r17|*|65832| ⏎ 
+r18c2|sr| ⏎ r18c6|ti|59.496 ⏎ r18c7|ib|59.496 ⏎ r18c8|in|8.793 ⏎ r18c9|in|4 ⏎ r18|*|59496| ⏎ 
+r17c2|in| ⏎ 
+r18c2|in| ⏎ 
+dyn1|countdown|394850 ⏎ 
+r16c2|sr| ⏎ 
+r16c6|tn|1:02.035 ⏎ r16c9|in|6 ⏎ r16|*|50703| ⏎ 
+r16c2|in| ⏎ 
+dyn1|countdown|364672 ⏎ 
+r18c2|sr| ⏎ 
+r18c6|tn|1:12.621 ⏎ r18c9|in|5 ⏎ r18|*|59496| ⏎ 
+r18c2|in| ⏎ 
+dyn1|countdown|334576 ⏎ 
+r16c2|sr| ⏎ 
+r16c6|tn|55.985 ⏎ r16c9|in|7 ⏎ r16|*|53365| ⏎ 
+r17c2|ss| ⏎ 
+r16c2|in| ⏎ 
+dyn1|countdown|304627 ⏎ 
+r17c2|sr| ⏎ 
+r17c6|tn|2:18.711 ⏎ r17c9|in|4 ⏎ r17|*|65832| ⏎ 
+r18c2|sr| ⏎ r18c6|tn|1:09.207 ⏎ r18c9|in|6 ⏎ r18|*|64390| ⏎ 
+r16c2|sr| ⏎ r16c6|tn|57.312 ⏎ r16c9|in|8 ⏎ r16|*|54506| ⏎ 
+dyn1|countdown|274530 ⏎ 
+r17c2|in| ⏎ 
+r18c2|in| ⏎ 
+r16c2|in| ⏎ 
+dyn1|countdown|244441 ⏎ 
+r16c2|sr| ⏎ r16c6|tn|54.223 ⏎ r16c9|in|9 ⏎ r16|*|53870| ⏎ 
+dyn1|countdown|214288 ⏎ 
+r16c2|in| ⏎ 
+r18c2|sr| ⏎ 
+r18c6|tn|1:10.453 ⏎ r18c9|in|7 ⏎ r18|*|66487| ⏎ 
+r18c2|in| ⏎ 
+r17c2|ss| ⏎ 
+dyn1|countdown|184260 ⏎ 
+r16c2|sr| ⏎ 
+r16c6|tn|54.137 ⏎ r16c9|in|10 ⏎ r16|*|54137| ⏎ 
+r16c2|in| ⏎ 
+r17c2|sr| ⏎ r17c6|tn|2:06.957 ⏎ r17c9|in|5 ⏎ r17|*|96638| ⏎ 
+dyn1|countdown|154084 ⏎ 
+r17c2|in| ⏎ 
+r18c2|sr| ⏎ 
+r18c6|tn|59.731 ⏎ r18c9|in|8 ⏎ r18|*|59707| ⏎ 
+r18c2|in| ⏎ 
+dyn1|countdown|123969 ⏎ 
+dyn1|countdown|93906 ⏎ 
+r16c2|ss| ⏎ 
+r16c2|in| ⏎ 
+r16c6|tn|55.711 ⏎ r16c9|in|11 ⏎ r17c3||2 ⏎ r17c6|ti|52.758 ⏎ r17c7|ib|52.758 ⏎ r17c8|in|2.055 ⏎ r17c9|in|6 ⏎ r18c3||3 ⏎ r18c6|tn|59.808 ⏎ r18c9|in|9 ⏎ r16|*|54137| ⏎ r17|*|52758| ⏎ r17|#|2 ⏎ r18|*|59731| ⏎ r18|#|3 ⏎ 
+dyn1|countdown|63803 ⏎ 
+r16c2|sr| ⏎ r16c6|tn|58.000 ⏎ r16c9|in|12 ⏎ r16|*|54930| ⏎ 
+r17c2|sr| ⏎ r17c6|ti|51.883 ⏎ r17c7|ib|51.883 ⏎ r17c8|in|1.180 ⏎ r17c9|in|7 ⏎ r17|*|51883| ⏎ 
+r16c2|in| ⏎ 
+r17c2|in| ⏎ 
+dyn1|countdown|33736 ⏎ 
+r18c2|sr| ⏎ 
+r18c6|tn|1:07.625 ⏎ r18c9|in|10 ⏎ r18|*|59769| ⏎ 
+r18c2|in| ⏎ 
+dyn1|countdown|3627 ⏎ 
+light|lf| ⏎ com||<p><b>18:16</b><span data-flag="chequered"></span>Llegada</p><p><b>18:04</b><span data-flag="green"></span>Start</p> ⏎ r19c2|sf| ⏎ 
+dyn1|text| ⏎ 
+r16c2|sf| ⏎ r16c6|tn|56.062 ⏎ r16c9|in|13 ⏎ r16|*|| ⏎ 
+r17c2|sf| ⏎ 
+r18c2|sf| ⏎ 
+r18c6|tn|1:29.520 ⏎ r18c9|in|11 ⏎ r18|*|| ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
