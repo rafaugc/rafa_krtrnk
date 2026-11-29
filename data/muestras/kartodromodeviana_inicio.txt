@@ -333,9 +333,9 @@
  ⏎ 
  ⏎ 
  ⏎ 
- ⏎ 
 init|p| ⏎ best|hide| ⏎ css|no2|border-bottom-color:#FF0000 !important; color:#FFFFFF !important; ⏎ css|no4|border-bottom-color:#FFFFFF !important; color:#000000 !important; ⏎ css|no3|border-bottom-color:#FFFF00 !important; color:#000000 !important; ⏎ css|no5|border-bottom-color:#FF0000 !important; color:#FFFFFF !important; ⏎ css|no1|border-bottom-color:#FF8000 !important; color:#FFFFFF !important; ⏎ css|pena1|color:#f00; font-size:11px; font-weight: bold; text-align:center; ⏎ effects||Efeitos do display ⏎ comments||Comentários ⏎ title1|| ⏎ title2||Sessão 1 ⏎ dyn1|text|00:30:00 ⏎ light|lr| ⏎ wth1|| ⏎ wth2|| ⏎ wth3|| ⏎ track||Racing Track (A) (1117m) ⏎ com|| ⏎ grid||<tbody><tr data-id="r0" class="head" data-pos="0"><td data-id="c1" data-type="grp" data-pr="6"></td><td data-id="c2" data-type="sta" data-pr="1"></td><td data-id="c3" data-type="rk" data-pr="1">Clssf.</td><td data-id="c4" data-type="no" data-pr="1">Kart</td><td data-id="c5" data-type="nat" data-pr="5" data-width="8">Nacionalidade</td><td data-id="c6" data-type="dr" data-pr="1" data-width="18" data-min="16">Piloto</td><td data-id="c7" data-type="llp" data-pr="2" data-width="13" data-min="7">Última V.</td><td data-id="c8" data-type="s1" data-pr="3" data-width="10" data-min="6">S1</td><td data-id="c9" data-type="s2" data-pr="3" data-width="10" data-min="6">S2</td><td data-id="c10" data-type="s3" data-pr="3" data-width="10" data-min="6">S3</td><td data-id="c11" data-type="blp" data-pr="1" data-width="13" data-min="7">Melhor V.</td><td data-id="c12" data-type="gap" data-pr="4" data-width="9" data-min="7">Diferença</td><td data-id="c13" data-type="tlp" data-pr="5" data-width="5" data-min="4">Voltas</td></tr></tbody> ⏎ msg|| ⏎ 
 init|p| ⏎ best|hide| ⏎ css|no2|border-bottom-color:#FF0000 !important; color:#FFFFFF !important; ⏎ css|no4|border-bottom-color:#FFFFFF !important; color:#000000 !important; ⏎ css|no3|border-bottom-color:#FFFF00 !important; color:#000000 !important; ⏎ css|no5|border-bottom-color:#FF0000 !important; color:#FFFFFF !important; ⏎ css|no1|border-bottom-color:#FF8000 !important; color:#FFFFFF !important; ⏎ css|pena1|color:#f00; font-size:11px; font-weight: bold; text-align:center; ⏎ effects||Efeitos do display ⏎ comments||Comentários ⏎ title1|| ⏎ title2||Sessão 1 ⏎ dyn1|text|00:15:00 ⏎ light|lr| ⏎ wth1|| ⏎ wth2|| ⏎ wth3|| ⏎ track||Pista A (1117m) ⏎ com|| ⏎ grid||<tbody><tr data-id="r0" class="head" data-pos="0"><td data-id="c1" data-type="grp" data-pr="6"></td><td data-id="c2" data-type="sta" data-pr="1"></td><td data-id="c3" data-type="rk" data-pr="1">Clssf.</td><td data-id="c4" data-type="no" data-pr="1">Kart</td><td data-id="c5" data-type="nat" data-pr="5" data-width="8">Nacionalidade</td><td data-id="c6" data-type="dr" data-pr="1" data-width="18" data-min="16">Piloto</td><td data-id="c7" data-type="llp" data-pr="2" data-width="13" data-min="7">Última V.</td><td data-id="c8" data-type="s1" data-pr="3" data-width="10" data-min="6">S1</td><td data-id="c9" data-type="s2" data-pr="3" data-width="10" data-min="6">S2</td><td data-id="c10" data-type="s3" data-pr="3" data-width="10" data-min="6">S3</td><td data-id="c11" data-type="blp" data-pr="1" data-width="13" data-min="7">Melhor V.</td><td data-id="c12" data-type="gap" data-pr="4" data-width="9" data-min="7">Diferença</td><td data-id="c13" data-type="tlp" data-pr="5" data-width="5" data-min="4">Voltas</td></tr></tbody> ⏎ msg|| ⏎ 
+ ⏎ 
  ⏎ 
  ⏎ 
  ⏎ 
@@ -454,3 +454,34 @@ dyn1|text|00:05:00 ⏎
  ⏎ 
  ⏎ 
 r23806c4|no5|6 ⏎ 
+ ⏎ 
+light|lg| ⏎ 
+com||<p><b>11:50</b><span data-flag="green"></span>Partida</p> ⏎ r23799c2|sr| ⏎ r23799|*|| ⏎ dyn1|countdown|300416 ⏎ 
+r23800c2|sr| ⏎ 
+r23800|*|| ⏎ r23801c2|sr| ⏎ 
+r23801|*|| ⏎ 
+r23802c2|sr| ⏎ 
+r23803c2|sr| ⏎ r23802|*|| ⏎ r23803|*|| ⏎ 
+r23799c2|in| ⏎ 
+r23804c2|sr| ⏎ 
+r23804|*|| ⏎ 
+r23805c2|sr| ⏎ 
+r23805|*|| ⏎ 
+r23800c2|in| ⏎ 
+r23801c2|in| ⏎ 
+r23807c2|sr| ⏎ 
+r23807|*|| ⏎ 
+r23802c2|in| ⏎ 
+r23803c2|in| ⏎ 
+r23804c2|in| ⏎ 
+r23805c2|in| ⏎ 
+r23808c2|sr| ⏎ r23808|*|| ⏎ 
+r23809c2|sr| ⏎ r23809|*|| ⏎ 
+r23806c2|sr| ⏎ r23806|*|| ⏎ 
+r23807c2|in| ⏎ 
+dyn1|countdown|270346 ⏎ 
+r23808c2|in| ⏎ 
+r23809c2|in| ⏎ 
+r23806c2|in| ⏎ 
+dyn1|countdown|240202 ⏎ 
+r23801c1|gs| ⏎ r23801c2|su| ⏎ r23801c3||1 ⏎ r23801c7|tb|1:20.649 ⏎ r23801c11|ib|1:20.649 ⏎ r23801c13|in|1 ⏎ r23799|#|2 ⏎ r23800|#|3 ⏎ r23801|*|80649| ⏎ r23801|#|1 ⏎ 
