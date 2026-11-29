@@ -990,3 +990,14 @@ r14c2|in| ⏎
 r13c2|in| ⏎ 
 dyn1|countdown|200790 ⏎ 
 dyn1|countdown|170829 ⏎ 
+r14c2|sr| ⏎ r14c6|tb|1:11.273 ⏎ r14c7|ib|1:11.273 ⏎ r14c9|in|7 ⏎ r13c8|in|19.551 ⏎ r14|*|71273| ⏎ 
+r14c2|in| ⏎ 
+dyn1|countdown|140699 ⏎ 
+r13c2|sr| ⏎ r13c6|ti|1:27.254 ⏎ r13c7|ib|1:27.254 ⏎ r13c8|in|15.981 ⏎ r13c9|in|6 ⏎ r13|*|87254| ⏎ 
+r13c2|in| ⏎ 
+dyn1|countdown|110626 ⏎ 
+r14c2|sr| ⏎ 
+r14c6|tn|1:11.746 ⏎ r14c9|in|8 ⏎ r14|*|71273| ⏎ 
+dyn1|countdown|80597 ⏎ 
+r14c2|in| ⏎ 
+dyn1|countdown|50584 ⏎ 
