@@ -1217,3 +1217,13 @@ r4c2|sr| ⏎
 r4c7|tb|1:04.968 ⏎ r4c11|ib|1:04.968 ⏎ r4c13|in|3 ⏎ r3c12|in|11.758 ⏎ r4|*|64968| ⏎ 
 r4c2|in| ⏎ 
 dyn1|countdown|674028 ⏎ 
+r3c2|sr| ⏎ r3c7|ti|1:08.603 ⏎ r3c11|ib|1:08.603 ⏎ r3c12|in|3.635 ⏎ r3c13|in|3 ⏎ r3|*|68603| ⏎ 
+r3c2|in| ⏎ 
+dyn1|countdown|643917 ⏎ 
+r4c2|sr| ⏎ r4c7|tb|1:04.773 ⏎ r4c11|ib|1:04.773 ⏎ r4c13|in|4 ⏎ r3c12|in|3.830 ⏎ r4|*|64773| ⏎ 
+r4c2|in| ⏎ 
+dyn1|countdown|613934 ⏎ 
+r3c2|sr| ⏎ 
+r3c7|ti|1:08.518 ⏎ r3c11|ib|1:08.518 ⏎ r3c12|in|3.745 ⏎ r3c13|in|4 ⏎ r3|*|68518| ⏎ 
+r3c2|in| ⏎ 
+dyn1|countdown|583890 ⏎ 
