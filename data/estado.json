@@ -6,9 +6,9 @@
   "mensajes": 349,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-11-29 12:49 UTC",
+  "ultima_ejecucion": "2026-11-29 15:04 UTC",
   "sesiones_total": 6,
-  "ultima_conexion_ok": "2026-11-29 12:49 UTC",
+  "ultima_conexion_ok": "2026-11-29 15:04 UTC",
   "ultima_sesion": "2026-11-21 16:47 Q JUNIOR CUP"
  },
  "kartodromo-lucas-guerrero": {
@@ -18,23 +18,23 @@
   "mensajes": 349,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-11-29 12:49 UTC",
+  "ultima_ejecucion": "2026-11-29 15:04 UTC",
   "sesiones_total": 9,
-  "ultima_conexion_ok": "2026-11-29 12:49 UTC",
+  "ultima_conexion_ok": "2026-11-29 15:04 UTC",
   "ultima_sesion": "2026-11-26 17:11 Carrera 8"
  },
  "kartodromodeviana": {
   "nombre": "Kartódromo de Viana do Castelo",
   "conectado": true,
   "conexiones": 1,
-  "mensajes": 795,
+  "mensajes": 814,
   "sesiones": 2,
   "errores_lectura": 0,
-  "titulo": "Sessão 1",
+  "titulo": "Sessão 2",
   "ultima_sesion": "2026-11-29 12:01 GP 5+20 - Final",
-  "ultima_ejecucion": "2026-11-29 12:49 UTC",
-  "sesiones_total": 5,
-  "ultima_conexion_ok": "2026-11-29 12:49 UTC"
+  "ultima_ejecucion": "2026-11-29 15:04 UTC",
+  "sesiones_total": 7,
+  "ultima_conexion_ok": "2026-11-29 15:04 UTC"
  },
  "karting-vendrell": {
   "nombre": "Karting Vendrell",
@@ -44,9 +44,9 @@
   "sesiones": 0,
   "errores_lectura": 0,
   "titulo": "CARRERA 1 4T ZUERA",
-  "ultima_ejecucion": "2026-11-29 12:49 UTC",
+  "ultima_ejecucion": "2026-11-29 15:04 UTC",
   "sesiones_total": 28,
-  "ultima_conexion_ok": "2026-11-29 12:49 UTC",
+  "ultima_conexion_ok": "2026-11-29 15:04 UTC",
   "ultima_sesion": "2026-11-28 17:00 CARRERA 1 4T ZUERA"
  },
  "karting-sevilla": {
@@ -56,9 +56,9 @@
   "mensajes": 349,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-11-29 12:49 UTC",
+  "ultima_ejecucion": "2026-11-29 15:04 UTC",
   "sesiones_total": 0,
-  "ultima_conexion_ok": "2026-11-29 12:49 UTC",
+  "ultima_conexion_ok": "2026-11-29 15:04 UTC",
   "ultima_sesion": null
  },
  "karting-rivas": {
@@ -68,9 +68,9 @@
   "mensajes": 349,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-11-29 12:49 UTC",
+  "ultima_ejecucion": "2026-11-29 15:04 UTC",
   "sesiones_total": 0,
-  "ultima_conexion_ok": "2026-11-29 12:49 UTC",
+  "ultima_conexion_ok": "2026-11-29 15:04 UTC",
   "ultima_sesion": null
  },
  "henakart": {
@@ -80,9 +80,9 @@
   "mensajes": 349,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-11-29 12:49 UTC",
+  "ultima_ejecucion": "2026-11-29 15:04 UTC",
   "sesiones_total": 1,
-  "ultima_conexion_ok": "2026-11-29 12:49 UTC",
+  "ultima_conexion_ok": "2026-11-29 15:04 UTC",
   "ultima_sesion": "2026-11-22 12:39 INDIVIDUAL 1H - CARRERA"
  },
  "karting-campillos": {
@@ -92,9 +92,9 @@
   "mensajes": 349,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-11-29 12:49 UTC",
+  "ultima_ejecucion": "2026-11-29 15:04 UTC",
   "sesiones_total": 79,
-  "ultima_conexion_ok": "2026-11-29 12:49 UTC",
+  "ultima_conexion_ok": "2026-11-29 15:04 UTC",
   "ultima_sesion": "2026-11-26 18:08 15´"
  },
  "circuito-dr7": {
@@ -104,9 +104,9 @@
   "mensajes": 350,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-11-29 12:49 UTC",
+  "ultima_ejecucion": "2026-11-29 15:04 UTC",
   "sesiones_total": 77,
-  "ultima_conexion_ok": "2026-11-29 12:49 UTC",
+  "ultima_conexion_ok": "2026-11-29 15:04 UTC",
   "ultima_sesion": "2026-11-28 17:10 85B R2"
  },
  "karting-cabanillas": {
@@ -116,22 +116,22 @@
   "mensajes": 349,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-11-29 12:49 UTC",
+  "ultima_ejecucion": "2026-11-29 15:04 UTC",
   "sesiones_total": 6,
-  "ultima_conexion_ok": "2026-11-29 12:49 UTC",
+  "ultima_conexion_ok": "2026-11-29 15:04 UTC",
   "ultima_sesion": "2026-11-22 17:46 Sesión 35"
  },
  "karting-los-santos": {
   "nombre": "Karting Los Santos",
   "conectado": true,
   "conexiones": 1,
-  "mensajes": 18327,
+  "mensajes": 20157,
   "sesiones": 2,
   "errores_lectura": 0,
   "titulo": "3H KARTING LOS SANTOS - CARRERA",
   "ultima_sesion": "2026-11-29 10:54 3H KARTING LOS SANTOS - CARRERA",
-  "ultima_ejecucion": "2026-11-29 12:49 UTC",
-  "sesiones_total": 4,
-  "ultima_conexion_ok": "2026-11-29 12:49 UTC"
+  "ultima_ejecucion": "2026-11-29 15:04 UTC",
+  "sesiones_total": 6,
+  "ultima_conexion_ok": "2026-11-29 15:04 UTC"
  }
 }
