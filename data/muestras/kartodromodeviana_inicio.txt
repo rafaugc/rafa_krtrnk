@@ -1260,3 +1260,10 @@ r4c2|in| ⏎
 r3c2|sr| ⏎ r3c7|tn|1:16.947 ⏎ r3c13|in|11 ⏎ r3|*|66902| ⏎ 
 r3c2|in| ⏎ 
 dyn1|countdown|83897 ⏎ 
+ ⏎ 
+dyn1|countdown|12348 ⏎ 
+r4c2|in| ⏎ r3c7|tn|1:07.334 ⏎ r3c13|in|12 ⏎ r3|*|67119| ⏎ 
+r4c2|sf| ⏎ 
+r4c7|tn|1:03.611 ⏎ r4c13|in|14 ⏎ r4|*|| ⏎ 
+r3c2|sf| ⏎ 
+r3c7|tn|1:08.753 ⏎ r3c13|in|13 ⏎ r3|*|| ⏎ 
