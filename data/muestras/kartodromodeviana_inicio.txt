@@ -1538,6 +1538,8 @@ init|p| ⏎ best|hide| ⏎ css|no2|border-bottom-color:#FF0000 !important; color
  ⏎ 
  ⏎ 
  ⏎ 
+ ⏎ 
+ ⏎ 
 dyn1|countdown|864425 ⏎ 
 dyn1|countdown|834446 ⏎ 
 r5c1|gs| ⏎ r5c2|su| ⏎ r5c3||1 ⏎ r5c7|tb|1:06.862 ⏎ r5c11|ib|1:06.862 ⏎ r5c13|in|1 ⏎ r5|*|66862| ⏎ 
@@ -1627,3 +1629,6 @@ r5c2|in| ⏎
 r6c2|in| ⏎ 
 light|lf| ⏎ 
 com||<p><b>17:40</b><span data-flag="chequered"></span>Final</p><p><b>17:25</b><span data-flag="green"></span>Partida</p> ⏎ dyn1|text| ⏎ 
+r5c2|sf| ⏎ r5c7|tn|1:02.782 ⏎ r5c13|in|15 ⏎ r5|*|| ⏎ 
+r6c2|sf| ⏎ r6c7|tn|1:02.748 ⏎ r6c13|in|15 ⏎ r6|*|| ⏎ 
+ ⏎ 
