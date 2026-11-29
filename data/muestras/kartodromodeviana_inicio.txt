@@ -1538,6 +1538,8 @@ init|p| ⏎ best|hide| ⏎ css|no2|border-bottom-color:#FF0000 !important; color
  ⏎ 
  ⏎ 
  ⏎ 
+ ⏎ 
+ ⏎ 
 dyn1|countdown|864425 ⏎ 
 dyn1|countdown|834446 ⏎ 
 r5c1|gs| ⏎ r5c2|su| ⏎ r5c3||1 ⏎ r5c7|tb|1:06.862 ⏎ r5c11|ib|1:06.862 ⏎ r5c13|in|1 ⏎ r5|*|66862| ⏎ 
@@ -1566,3 +1568,13 @@ r5c2|in| ⏎
 dyn1|countdown|623959 ⏎ 
 dyn1|countdown|593889 ⏎ 
 r6c1|gs| ⏎ r6c2|sr| ⏎ r6c7|tb|59.746 ⏎ r6c11|ib|59.746 ⏎ r6c13|in|5 ⏎ r5c1|gs| ⏎ r5c12|in|2.105 ⏎ r6|*|59746| ⏎ 
+r5c2|sr| ⏎ 
+r5c7|tn|1:02.478 ⏎ r5c13|in|5 ⏎ r5|*|62107| ⏎ 
+r6c2|in| ⏎ 
+r5c2|in| ⏎ 
+dyn1|countdown|563819 ⏎ 
+dyn1|countdown|533825 ⏎ 
+r6c2|sr| ⏎ 
+r6c7|tn|1:05.592 ⏎ r6c13|in|6 ⏎ r5c2|sr| ⏎ r5c7|ti|1:01.473 ⏎ r5c11|ib|1:01.473 ⏎ r5c12|in|1.727 ⏎ r5c13|in|6 ⏎ r5|*|61473| ⏎ r6|*|59746| ⏎ 
+r6c2|in| ⏎ r5c2|in| ⏎ 
+dyn1|countdown|503683 ⏎ 
