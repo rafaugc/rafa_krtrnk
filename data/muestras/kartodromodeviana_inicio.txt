@@ -1231,3 +1231,14 @@ dyn1|countdown|535146 ⏎
 r4c2|in| ⏎ 
 dyn1|countdown|474999 ⏎ 
  ⏎ 
+dyn1|countdown|414574 ⏎ r4c2|in| ⏎ r3c2|in| ⏎ 
+dyn1|countdown|384516 ⏎ 
+r3c2|sr| ⏎ 
+r3c7|tn|1:07.803 ⏎ r3c13|in|7 ⏎ r3|*|67773| ⏎ 
+r4c2|sr| ⏎ r4c7|tn|1:04.380 ⏎ r4c13|in|8 ⏎ r4|*|63476| ⏎ 
+r3c2|in| ⏎ 
+r4c2|in| ⏎ 
+dyn1|countdown|324296 ⏎ 
+r4c2|sr| ⏎ r4c7|tn|1:05.239 ⏎ r4c13|in|9 ⏎ r3c2|sr| ⏎ r3c7|ti|1:07.646 ⏎ r3c11|ib|1:07.646 ⏎ r3c12|in|4.170 ⏎ r3c13|in|8 ⏎ r3|*|67646| ⏎ r4|*|63931| ⏎ 
+r4c2|in| ⏎ r3c2|in| ⏎ 
+dyn1|countdown|294229 ⏎ 
