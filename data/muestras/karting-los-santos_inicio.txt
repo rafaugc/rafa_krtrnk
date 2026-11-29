@@ -86,6 +86,175 @@
  ⏎ 
  ⏎ 
  ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
 init|p| ⏎ best|hide| ⏎ css|no10|border-bottom-color:#FF8080 !important; color:#000000 !important; ⏎ css|no19|border-bottom-color:#0000FF !important; color:#FFFFFF !important; ⏎ css|no18|border-bottom-color:#CA2DD7 !important; color:#FFFFFF !important; ⏎ css|no15|border-bottom-color:#BDFB04 !important; color:#000000 !important; ⏎ css|no16|border-bottom-color:#808000 !important; color:#FFFFFF !important; ⏎ css|no17|border-bottom-color:#FFFF00 !important; color:#000000 !important; ⏎ css|no20|border-bottom-color:#FF8000 !important; color:#FFFFFF !important; ⏎ css|no5|border-bottom-color:#80FF00 !important; color:#000000 !important; ⏎ css|no6|border-bottom-color:#8080FF !important; color:#FFFFFF !important; ⏎ css|no7|border-bottom-color:#FFFFFF !important; color:#000000 !important; ⏎ css|no9|border-bottom-color:#FF8000 !important; color:#FFFFFF !important; ⏎ css|no8|border-bottom-color:#000000 !important; color:#FFFFFF !important; ⏎ css|no1|border-bottom-color:#00FFFF !important; color:#000000 !important; ⏎ css|no13|border-bottom-color:#FF8040 !important; color:#000000 !important; ⏎ css|no12|border-bottom-color:#C0C0C0 !important; color:#000000 !important; ⏎ css|no11|border-bottom-color:#400040 !important; color:#FFFFFF !important; ⏎ css|notc16776960|border-bottom-color:#00FFFF !important; color:#000000 !important; ⏎ css|pena1|color:#f00; font-size:11px; font-weight: bold; text-align:center; ⏎ effects||Mostrar Efectos ⏎ comments||Comentarios ⏎ title1||3H KARTING LOS SANTOS ⏎ title2||Clasificación ⏎ dyn1|text|00:20:00 ⏎ light|lr| ⏎ wth1|| ⏎ wth2|| ⏎ wth3|| ⏎ track||ADULTO (1100m) ⏎ com|| ⏎ grid||<tbody><tr data-id="r0" class="head" data-pos="0"><td data-id="c1" data-type="grp" data-pr="6"></td><td data-id="c2" data-type="sta" data-pr="1"></td><td data-id="c3" data-type="rk" data-pr="1">Clasif.</td><td data-id="c4" data-type="no" data-pr="1">Kart</td><td data-id="c5" data-type="dr" data-pr="1" data-width="23" data-min="16">Equipo</td><td data-id="c6" data-type="llp" data-pr="2" data-width="14" data-min="7">Última vuelta</td><td data-id="c7" data-type="blp" data-pr="1" data-width="14" data-min="7">Mejor vuelta</td><td data-id="c8" data-type="gap" data-pr="4" data-width="10" data-min="7">Gap</td><td data-id="c9" data-type="int" data-pr="5" data-width="11" data-min="7">Interv.</td><td data-id="c10" data-type="" data-pr="6" data-width="8" data-min="6">Vueltas</td><td data-id="c11" data-type="otr" data-pr="2" data-width="10" data-min="6">Tiempo en PIT</td><td data-id="c12" data-type="pit" data-pr="2" data-width="7" data-min="7">Pits</td></tr><tr data-id="r25278" data-pos="1"><td data-id="r25278c1" class="in"></td><td data-id="r25278c2" class="in"></td><td class="rk"><div><p data-id="r25278c3" class=""></p></div></td><td class="no"><div data-id="r25278c4" class="notc16776960">1</div></td><td data-id="r25278c5" class="dr">R SPARTAN RT</td><td data-id="r25278c6" class=""></td><td data-id="r25278c7" class="ib"></td><td data-id="r25278c8" class="in"></td><td data-id="r25278c9" class="in"></td><td data-id="r25278c10" class="in"></td><td data-id="r25278c11" class="in"></td><td data-id="r25278c12" class="in"></td></tr><tr data-id="r25279" data-pos="2"><td data-id="r25279c1" class="in"></td><td data-id="r25279c2" class="in"></td><td class="rk"><div><p data-id="r25279c3" class=""></p></div></td><td class="no"><div data-id="r25279c4" class="notc16776960">2</div></td><td data-id="r25279c5" class="dr">R CKM FARMACIA ZENITH</td><td data-id="r25279c6" class=""></td><td data-id="r25279c7" class="ib"></td><td data-id="r25279c8" class="in"></td><td data-id="r25279c9" class="in"></td><td data-id="r25279c10" class="in"></td><td data-id="r25279c11" class="in"></td><td data-id="r25279c12" class="in"></td></tr><tr data-id="r25280" data-pos="3"><td data-id="r25280c1" class="in"></td><td data-id="r25280c2" class="in"></td><td class="rk"><div><p data-id="r25280c3" class=""></p></div></td><td class="no"><div data-id="r25280c4" class="notc16776960">3</div></td><td data-id="r25280c5" class="dr">R CKM RESTAURAMOSBOTONES.COM</td><td data-id="r25280c6" class=""></td><td data-id="r25280c7" class="ib"></td><td data-id="r25280c8" class="in"></td><td data-id="r25280c9" class="in"></td><td data-id="r25280c10" class="in"></td><td data-id="r25280c11" class="in"></td><td data-id="r25280c12" class="in"></td></tr><tr data-id="r25281" data-pos="4"><td data-id="r25281c1" class="in"></td><td data-id="r25281c2" class="in"></td><td class="rk"><div><p data-id="r25281c3" class=""></p></div></td><td class="no"><div data-id="r25281c4" class="notc16776960">4</div></td><td data-id="r25281c5" class="dr">MV RACING TEAM</td><td data-id="r25281c6" class=""></td><td data-id="r25281c7" class="ib"></td><td data-id="r25281c8" class="in"></td><td data-id="r25281c9" class="in"></td><td data-id="r25281c10" class="in"></td><td data-id="r25281c11" class="in"></td><td data-id="r25281c12" class="in"></td></tr><tr data-id="r25282" data-pos="5"><td data-id="r25282c1" class="in"></td><td data-id="r25282c2" class="in"></td><td class="rk"><div><p data-id="r25282c3" class=""></p></div></td><td class="no"><div data-id="r25282c4" class="notc16776960">5</div></td><td data-id="r25282c5" class="dr">R MV ENDURANCE</td><td data-id="r25282c6" class=""></td><td data-id="r25282c7" class="ib"></td><td data-id="r25282c8" class="in"></td><td data-id="r25282c9" class="in"></td><td data-id="r25282c10" class="in"></td><td data-id="r25282c11" class="in"></td><td data-id="r25282c12" class="in"></td></tr><tr data-id="r25283" data-pos="6"><td data-id="r25283c1" class="in"></td><td data-id="r25283c2" class="in"></td><td class="rk"><div><p data-id="r25283c3" class=""></p></div></td><td class="no"><div data-id="r25283c4" class="notc16776960">6</div></td><td data-id="r25283c5" class="dr">R MV SPORT</td><td data-id="r25283c6" class=""></td><td data-id="r25283c7" class="ib"></td><td data-id="r25283c8" class="in"></td><td data-id="r25283c9" class="in"></td><td data-id="r25283c10" class="in"></td><td data-id="r25283c11" class="in"></td><td data-id="r25283c12" class="in"></td></tr><tr data-id="r25284" data-pos="7"><td data-id="r25284c1" class="in"></td><td data-id="r25284c2" class="in"></td><td class="rk"><div><p data-id="r25284c3" class=""></p></div></td><td class="no"><div data-id="r25284c4" class="notc16776960">7</div></td><td data-id="r25284c5" class="dr">CREATIA LTDL RACING</td><td data-id="r25284c6" class=""></td><td data-id="r25284c7" class="ib"></td><td data-id="r25284c8" class="in"></td><td data-id="r25284c9" class="in"></td><td data-id="r25284c10" class="in"></td><td data-id="r25284c11" class="in"></td><td data-id="r25284c12" class="in"></td></tr><tr data-id="r25285" data-pos="8"><td data-id="r25285c1" class="in"></td><td data-id="r25285c2" class="in"></td><td class="rk"><div><p data-id="r25285c3" class=""></p></div></td><td class="no"><div data-id="r25285c4" class="notc16776960">8</div></td><td data-id="r25285c5" class="dr">CREATIA LTDL ENDURANCE</td><td data-id="r25285c6" class=""></td><td data-id="r25285c7" class="ib"></td><td data-id="r25285c8" class="in"></td><td data-id="r25285c9" class="in"></td><td data-id="r25285c10" class="in"></td><td data-id="r25285c11" class="in"></td><td data-id="r25285c12" class="in"></td></tr><tr data-id="r25286" data-pos="9"><td data-id="r25286c1" class="in"></td><td data-id="r25286c2" class="in"></td><td class="rk"><div><p data-id="r25286c3" class=""></p></div></td><td class="no"><div data-id="r25286c4" class="notc16776960">9</div></td><td data-id="r25286c5" class="dr">LMKC SCUDERIA</td><td data-id="r25286c6" class=""></td><td data-id="r25286c7" class="ib"></td><td data-id="r25286c8" class="in"></td><td data-id="r25286c9" class="in"></td><td data-id="r25286c10" class="in"></td><td data-id="r25286c11" class="in"></td><td data-id="r25286c12" class="in"></td></tr><tr data-id="r25287" data-pos="10"><td data-id="r25287c1" class="in"></td><td data-id="r25287c2" class="in"></td><td class="rk"><div><p data-id="r25287c3" class=""></p></div></td><td class="no"><div data-id="r25287c4" class="notc16776960">10</div></td><td data-id="r25287c5" class="dr">R LMKC PUERTAS HGV</td><td data-id="r25287c6" class=""></td><td data-id="r25287c7" class="ib"></td><td data-id="r25287c8" class="in"></td><td data-id="r25287c9" class="in"></td><td data-id="r25287c10" class="in"></td><td data-id="r25287c11" class="in"></td><td data-id="r25287c12" class="in"></td></tr><tr data-id="r25288" data-pos="11"><td data-id="r25288c1" class="in"></td><td data-id="r25288c2" class="in"></td><td class="rk"><div><p data-id="r25288c3" class=""></p></div></td><td class="no"><div data-id="r25288c4" class="notc16776960">11</div></td><td data-id="r25288c5" class="dr">CALL 1899 RACING</td><td data-id="r25288c6" class=""></td><td data-id="r25288c7" class="ib"></td><td data-id="r25288c8" class="in"></td><td data-id="r25288c9" class="in"></td><td data-id="r25288c10" class="in"></td><td data-id="r25288c11" class="in"></td><td data-id="r25288c12" class="in"></td></tr><tr data-id="r25289" data-pos="12"><td data-id="r25289c1" class="in"></td><td data-id="r25289c2" class="in"></td><td class="rk"><div><p data-id="r25289c3" class=""></p></div></td><td class="no"><div data-id="r25289c4" class="notc16776960">12</div></td><td data-id="r25289c5" class="dr">NEO LEVELAP</td><td data-id="r25289c6" class=""></td><td data-id="r25289c7" class="ib"></td><td data-id="r25289c8" class="in"></td><td data-id="r25289c9" class="in"></td><td data-id="r25289c10" class="in"></td><td data-id="r25289c11" class="in"></td><td data-id="r25289c12" class="in"></td></tr><tr data-id="r25290" data-pos="13"><td data-id="r25290c1" class="in"></td><td data-id="r25290c2" class="in"></td><td class="rk"><div><p data-id="r25290c3" class=""></p></div></td><td class="no"><div data-id="r25290c4" class="notc16776960">13</div></td><td data-id="r25290c5" class="dr">JARAMAFAN</td><td data-id="r25290c6" class=""></td><td data-id="r25290c7" class="ib"></td><td data-id="r25290c8" class="in"></td><td data-id="r25290c9" class="in"></td><td data-id="r25290c10" class="in"></td><td data-id="r25290c11" class="in"></td><td data-id="r25290c12" class="in"></td></tr><tr data-id="r25291" data-pos="14"><td data-id="r25291c1" class="in"></td><td data-id="r25291c2" class="in"></td><td class="rk"><div><p data-id="r25291c3" class=""></p></div></td><td class="no"><div data-id="r25291c4" class="notc16776960">14</div></td><td data-id="r25291c5" class="dr">LOS EMILIOS </td><td data-id="r25291c6" class=""></td><td data-id="r25291c7" class="ib"></td><td data-id="r25291c8" class="in"></td><td data-id="r25291c9" class="in"></td><td data-id="r25291c10" class="in"></td><td data-id="r25291c11" class="in"></td><td data-id="r25291c12" class="in"></td></tr><tr data-id="r25292" data-pos="15"><td data-id="r25292c1" class="in"></td><td data-id="r25292c2" class="in"></td><td class="rk"><div><p data-id="r25292c3" class=""></p></div></td><td class="no"><div data-id="r25292c4" class="notc16776960">15</div></td><td data-id="r25292c5" class="dr">JDK</td><td data-id="r25292c6" class=""></td><td data-id="r25292c7" class="ib"></td><td data-id="r25292c8" class="in"></td><td data-id="r25292c9" class="in"></td><td data-id="r25292c10" class="in"></td><td data-id="r25292c11" class="in"></td><td data-id="r25292c12" class="in"></td></tr><tr data-id="r25293" data-pos="16"><td data-id="r25293c1" class="in"></td><td data-id="r25293c2" class="in"></td><td class="rk"><div><p data-id="r25293c3" class=""></p></div></td><td class="no"><div data-id="r25293c4" class="notc16776960">16</div></td><td data-id="r25293c5" class="dr">DOUBLE TROUBLE</td><td data-id="r25293c6" class=""></td><td data-id="r25293c7" class="ib"></td><td data-id="r25293c8" class="in"></td><td data-id="r25293c9" class="in"></td><td data-id="r25293c10" class="in"></td><td data-id="r25293c11" class="in"></td><td data-id="r25293c12" class="in"></td></tr><tr data-id="r25294" data-pos="17"><td data-id="r25294c1" class="in"></td><td data-id="r25294c2" class="in"></td><td class="rk"><div><p data-id="r25294c3" class=""></p></div></td><td class="no"><div data-id="r25294c4" class="notc16776960">17</div></td><td data-id="r25294c5" class="dr">R SRT</td><td data-id="r25294c6" class=""></td><td data-id="r25294c7" class="ib"></td><td data-id="r25294c8" class="in"></td><td data-id="r25294c9" class="in"></td><td data-id="r25294c10" class="in"></td><td data-id="r25294c11" class="in"></td><td data-id="r25294c12" class="in"></td></tr><tr data-id="r25295" data-pos="18"><td data-id="r25295c1" class="in"></td><td data-id="r25295c2" class="in"></td><td class="rk"><div><p data-id="r25295c3" class=""></p></div></td><td class="no"><div data-id="r25295c4" class="notc16776960">18</div></td><td data-id="r25295c5" class="dr">KARTING NOW ENDURANCE</td><td data-id="r25295c6" class=""></td><td data-id="r25295c7" class="ib"></td><td data-id="r25295c8" class="in"></td><td data-id="r25295c9" class="in"></td><td data-id="r25295c10" class="in"></td><td data-id="r25295c11" class="in"></td><td data-id="r25295c12" class="in"></td></tr><tr data-id="r25296" data-pos="19"><td data-id="r25296c1" class="in"></td><td data-id="r25296c2" class="in"></td><td class="rk"><div><p data-id="r25296c3" class=""></p></div></td><td class="no"><div data-id="r25296c4" class="notc16776960">19</div></td><td data-id="r25296c5" class="dr">KARTING NOW RACING</td><td data-id="r25296c6" class=""></td><td data-id="r25296c7" class="ib"></td><td data-id="r25296c8" class="in"></td><td data-id="r25296c9" class="in"></td><td data-id="r25296c10" class="in"></td><td data-id="r25296c11" class="in"></td><td data-id="r25296c12" class="in"></td></tr><tr data-id="r25297" data-pos="20"><td data-id="r25297c1" class="in"></td><td data-id="r25297c2" class="in"></td><td class="rk"><div><p data-id="r25297c3" class=""></p></div></td><td class="no"><div data-id="r25297c4" class="notc16776960">20</div></td><td data-id="r25297c5" class="dr">R ASR MOTORSPORT</td><td data-id="r25297c6" class=""></td><td data-id="r25297c7" class="ib"></td><td data-id="r25297c8" class="in"></td><td data-id="r25297c9" class="in"></td><td data-id="r25297c10" class="in"></td><td data-id="r25297c11" class="in"></td><td data-id="r25297c12" class="in"></td></tr><tr data-id="r25298" data-pos="21"><td data-id="r25298c1" class="in"></td><td data-id="r25298c2" class="in"></td><td class="rk"><div><p data-id="r25298c3" class=""></p></div></td><td class="no"><div data-id="r25298c4" class="notc16776960">21</div></td><td data-id="r25298c5" class="dr">R EL BOTE RACING TEAM</td><td data-id="r25298c6" class=""></td><td data-id="r25298c7" class="ib"></td><td data-id="r25298c8" class="in"></td><td data-id="r25298c9" class="in"></td><td data-id="r25298c10" class="in"></td><td data-id="r25298c11" class="in"></td><td data-id="r25298c12" class="in"></td></tr></tbody> ⏎ msg|| ⏎ 
  ⏎ 
  ⏎ 
@@ -211,6 +380,7 @@ r25283c2|in| ⏎
 r25296c2|sr| ⏎ r25296c10|in|1 ⏎ r25296c11|in|0:00 ⏎ r25296|*|| ⏎ 
 r25291c2|in| ⏎ 
 r25293c2|in| ⏎ 
+r25294c2|in| ⏎ 
 r25295c2|in| ⏎ 
 r25284c2|in| ⏎ r25278c5|dr|R SPARTAN RT ⏎ 
 r25279c5|dr|R CKM FARMACIA ZENITH ⏎ r25280c5|dr|R CKM RESTAURAMOSBOTONES.COM ⏎ r25281c5|dr|MV RACING TEAM ⏎ r25282c5|dr|R MV ENDURANCE ⏎ r25283c5|dr|R MV SPORT ⏎ r25284c5|dr|CREATIA LTDL RACING ⏎ r25285c5|dr|CREATIA LTDL ENDURANCE ⏎ r25286c5|dr|LMKC SCUDERIA ⏎ r25287c5|dr|R LMKC PUERTAS HGV ⏎ r25288c5|dr|CALL 1899 RACING ⏎ r25289c5|dr|NEO LEVELAP ⏎ r25290c5|dr|JARAMAFAN ⏎ r25291c5|dr|LOS EMILIOS  ⏎ r25292c5|dr|JDK ⏎ r25293c5|dr|DOUBLE TROUBLE ⏎ r25294c5|dr|R SRT ⏎ r25295c5|dr|KARTING NOW ENDURANCE ⏎ r25296c5|dr|KARTING NOW RACING ⏎ r25298c5|dr|R EL BOTE RACING TEAM ⏎ r25343c5|dr|HART MIONIC ⏎ 
@@ -428,134 +598,6 @@ r25281c5|drteam|ALEJANDRO MARIAN [0:02] ⏎ r25281c11|in|0:02 ⏎
 r25285c5|dr|CREATIA LTDL ENDURANCE ⏎ r25290c5|dr|JARAMAFAN ⏎ r25288c5|dr|CALL 1899 RACING ⏎ r25286c5|dr|LMKC SCUDERIA ⏎ r25291c5|dr|LOS EMILIOS  ⏎ r25292c5|dr|JDK ⏎ r25284c5|dr|CREATIA LTDL RACING ⏎ r25278c5|dr|R SPARTAN RT ⏎ r25287c5|dr|R LMKC PUERTAS HGV ⏎ r25293c5|dr|DOUBLE TROUBLE ⏎ r25282c5|dr|R MV ENDURANCE ⏎ r25289c5|dr|NEO LEVELAP ⏎ r25296c5|dr|KARTING NOW RACING ⏎ r25279c5|dr|R CKM FARMACIA ZENITH ⏎ r25295c5|dr|KARTING NOW ENDURANCE ⏎ r25294c5|dr|R SRT ⏎ r25298c5|dr|R EL BOTE RACING TEAM ⏎ r25343c5|dr|HART MIONIC ⏎ r25280c5|dr|R CKM RESTAURAMOSBOTONES.COM ⏎ r25283c5|dr|R MV SPORT ⏎ r25281c5|dr|MV RACING TEAM ⏎ 
 r25289c2|su| ⏎ r25289c3||3 ⏎ r25289c6|ti|1:14.990 ⏎ r25289c7|ib|1:14.990 ⏎ r25289c8|in|0.462 ⏎ r25289c9|in|0.235 ⏎ r25288c3||4 ⏎ r25288c9|in|0.288 ⏎ r25286c3||5 ⏎ r25291c3||6 ⏎ r25292c3||7 ⏎ r25284c3||8 ⏎ r25278c3||9 ⏎ r25287c3||10 ⏎ r25293c3||11 ⏎ r25282c3||12 ⏎ r25296c9|in|0.043 ⏎ r25278|#|9 ⏎ r25282|#|12 ⏎ r25284|#|8 ⏎ r25286|#|5 ⏎ r25287|#|10 ⏎ r25288|#|4 ⏎ r25289|#|3 ⏎ r25291|#|6 ⏎ r25292|#|7 ⏎ r25293|#|11 ⏎ 
 r25288c1|gf| ⏎ r25288c2|su| ⏎ r25288c3||1 ⏎ r25288c6|tb|1:14.066 ⏎ r25288c7|ib|1:14.066 ⏎ r25288c8|in| ⏎ r25288c9|in| ⏎ r25288c10|in|2 ⏎ r25285c1|gm| ⏎ r25285c3||2 ⏎ r25285c6|ti|1:14.528 ⏎ r25285c8|in|0.462 ⏎ r25285c9|in|0.462 ⏎ r25290c3||3 ⏎ r25290c8|in|0.689 ⏎ r25289c1|gl| ⏎ r25289c2|sr| ⏎ r25289c3||4 ⏎ r25289c8|in|0.924 ⏎ r25286c1|gf| ⏎ r25286c8|in|1.276 ⏎ r25286c9|in|0.352 ⏎ r25291c8|in|1.284 ⏎ r25292c8|in|1.319 ⏎ r25284c8|in|1.423 ⏎ r25278c1|gm| ⏎ r25278c8|in|1.459 ⏎ r25287c1|gm| ⏎ r25287c8|in|1.641 ⏎ r25293c1|gl| ⏎ r25293c8|in|1.721 ⏎ r25282c1|gf| ⏎ r25282c8|in|2.059 ⏎ r25296c8|in|2.102 ⏎ r25279c1|gm| ⏎ r25279c8|in|2.453 ⏎ r25295c1|gl| ⏎ r25295c8|in|2.676 ⏎ r25294c8|in|3.974 ⏎ r25298c8|in|4.716 ⏎ r25343c8|in|5.559 ⏎ r25280c8|in|5.614 ⏎ r25283c8|in|5.667 ⏎ r25281c8|in|8.200 ⏎ r25285|#|2 ⏎ r25288|*|74066| ⏎ r25288|#|1 ⏎ r25289|#|4 ⏎ r25290|#|3 ⏎ 
-r25286c1|gm| ⏎ r25286c2|su| ⏎ r25286c3||3 ⏎ r25286c6|ti|1:14.550 ⏎ r25286c7|ib|1:14.550 ⏎ r25286c8|in|0.484 ⏎ r25286c9|in|0.022 ⏎ r25286c10|in|2 ⏎ r25290c3||4 ⏎ r25290c9|in|0.205 ⏎ r25289c3||5 ⏎ r25291c1|gf| ⏎ r25291c9|in|0.360 ⏎ r25286|*|74550| ⏎ r25286|#|3 ⏎ r25289|#|5 ⏎ r25290|#|4 ⏎ 
-r25278c2|su| ⏎ r25278c3||2 ⏎ r25278c6|ti|1:14.411 ⏎ r25278c7|ib|1:14.411 ⏎ r25278c8|in|0.345 ⏎ r25278c9|in|0.345 ⏎ r25278c10|in|2 ⏎ r25285c3||3 ⏎ r25285c9|in|0.117 ⏎ r25286c2|sr| ⏎ r25286c3||4 ⏎ r25290c3||5 ⏎ r25289c3||6 ⏎ r25291c3||7 ⏎ r25292c3||8 ⏎ r25284c3||9 ⏎ r25287c9|in|0.218 ⏎ r25278|*|74411| ⏎ r25278|#|2 ⏎ r25284|#|9 ⏎ r25285|#|3 ⏎ r25286|#|4 ⏎ r25289|#|6 ⏎ r25290|#|5 ⏎ r25291|#|7 ⏎ r25292|#|8 ⏎ 
-r25293c1|gf| ⏎ 
-r25293c2|su| ⏎ r25293c3||1 ⏎ r25293c6|tb|1:13.911 ⏎ r25293c7|ib|1:13.911 ⏎ r25293c8|in| ⏎ r25293c9|in| ⏎ r25293c10|in|2 ⏎ r25288c1|gm| ⏎ r25288c2|sr| ⏎ r25288c3||2 ⏎ r25288c6|ti|1:14.066 ⏎ r25288c8|in|0.155 ⏎ r25288c9|in|0.155 ⏎ r25278c2|sr| ⏎ r25278c3||3 ⏎ r25278c8|in|0.500 ⏎ r25285c3||4 ⏎ r25285c8|in|0.617 ⏎ r25286c3||5 ⏎ r25286c8|in|0.639 ⏎ r25290c1|gl| ⏎ r25290c3||6 ⏎ r25290c8|in|0.844 ⏎ r25289c1|gf| ⏎ r25289c3||7 ⏎ r25289c8|in|1.079 ⏎ r25291c1|gm| ⏎ r25291c3||8 ⏎ r25291c8|in|1.439 ⏎ r25292c3||9 ⏎ r25292c8|in|1.474 ⏎ r25284c3||10 ⏎ r25284c8|in|1.578 ⏎ r25287c1|gl| ⏎ r25287c3||11 ⏎ r25287c8|in|1.796 ⏎ r25282c8|in|2.214 ⏎ r25282c9|in|0.418 ⏎ r25296c8|in|2.257 ⏎ r25279c8|in|2.608 ⏎ r25295c8|in|2.831 ⏎ r25294c1|gf| ⏎ r25294c8|in|4.129 ⏎ r25298c1|gl| ⏎ r25298c8|in|4.871 ⏎ r25343c8|in|5.714 ⏎ r25280c8|in|5.769 ⏎ r25283c8|in|5.822 ⏎ r25281c8|in|8.355 ⏎ r25278|#|3 ⏎ r25284|#|10 ⏎ r25285|#|4 ⏎ r25286|#|5 ⏎ r25287|#|11 ⏎ r25288|#|2 ⏎ r25289|#|7 ⏎ r25290|#|6 ⏎ r25291|#|8 ⏎ r25292|#|9 ⏎ r25293|*|73911| ⏎ r25293|#|1 ⏎ 
-r25290c1|gf| ⏎ 
-r25290c2|su| ⏎ r25290c3||1 ⏎ r25290c6|tb|1:13.281 ⏎ r25290c7|ib|1:13.281 ⏎ r25290c8|in| ⏎ r25290c9|in| ⏎ r25290c10|in|2 ⏎ r25293c1|gm| ⏎ r25293c2|sr| ⏎ r25293c3||2 ⏎ r25293c6|ti|1:13.911 ⏎ r25293c8|in|0.630 ⏎ r25293c9|in|0.630 ⏎ r25288c1|gl| ⏎ r25288c3||3 ⏎ r25288c8|in|0.785 ⏎ r25278c1|gf| ⏎ r25278c3||4 ⏎ r25278c8|in|1.130 ⏎ r25285c3||5 ⏎ r25285c8|in|1.247 ⏎ r25286c3||6 ⏎ r25286c8|in|1.269 ⏎ r25289c1|gl| ⏎ r25289c8|in|1.709 ⏎ r25289c9|in|0.440 ⏎ r25291c1|gf| ⏎ r25291c8|in|2.069 ⏎ r25292c8|in|2.104 ⏎ r25284c8|in|2.208 ⏎ r25287c1|gm| ⏎ r25287c8|in|2.426 ⏎ r25282c1|gm| ⏎ r25282c8|in|2.844 ⏎ r25296c1|gl| ⏎ r25296c8|in|2.887 ⏎ r25279c1|gf| ⏎ r25279c8|in|3.238 ⏎ r25295c8|in|3.461 ⏎ r25294c1|gs| ⏎ r25294c8|in|4.759 ⏎ r25298c1|gs| ⏎ r25298c8|in|5.501 ⏎ r25343c8|in|6.344 ⏎ r25280c8|in|6.399 ⏎ r25283c8|in|6.452 ⏎ r25281c8|in|8.985 ⏎ r25278|#|4 ⏎ r25285|#|5 ⏎ r25286|#|6 ⏎ r25288|#|3 ⏎ r25290|*|73281| ⏎ r25290|#|1 ⏎ r25293|#|2 ⏎ 
-r25289c2|in| ⏎ 
-r25288c2|in| ⏎ 
-r25294c1|gm| ⏎ 
-r25294c2|su| ⏎ r25294c3||12 ⏎ r25294c6|ti|1:15.903 ⏎ r25294c7|ib|1:15.903 ⏎ r25294c8|in|2.622 ⏎ r25294c9|in|0.196 ⏎ r25294c10|in|2 ⏎ r25282c3||13 ⏎ r25282c9|in|0.222 ⏎ r25296c3||14 ⏎ r25279c3||15 ⏎ r25295c3||16 ⏎ r25298c9|in|2.040 ⏎ r25279|#|15 ⏎ r25282|#|13 ⏎ r25294|*|75903| ⏎ r25294|#|12 ⏎ r25295|#|16 ⏎ r25296|#|14 ⏎ r25292c2|su| ⏎ 
-r25292c3||6 ⏎ r25292c6|ti|1:14.530 ⏎ r25292c7|ib|1:14.530 ⏎ r25292c8|in|1.249 ⏎ r25292c9|in|0.002 ⏎ r25292c10|in|2 ⏎ r25286c3||7 ⏎ r25286c9|in|0.020 ⏎ r25289c3||8 ⏎ r25291c3||9 ⏎ r25284c9|in|0.139 ⏎ r25286|#|7 ⏎ r25289|#|8 ⏎ r25291|#|9 ⏎ r25292|*|74530| ⏎ r25292|#|6 ⏎ 
-r25287c1|gf| ⏎ r25287c2|su| ⏎ r25287c3||9 ⏎ r25287c6|ti|1:15.306 ⏎ r25287c7|ib|1:15.306 ⏎ r25287c8|in|2.025 ⏎ r25287c9|in|0.316 ⏎ r25287c10|in|2 ⏎ r25291c1|gm| ⏎ r25291c3||10 ⏎ r25291c9|in|0.044 ⏎ r25284c3||11 ⏎ r25294c9|in|0.414 ⏎ r25284|#|11 ⏎ r25287|*|75306| ⏎ r25287|#|9 ⏎ r25291|#|10 ⏎ 
-r25286c2|in| ⏎ 
-r25290c5|drteam|GONZALO LOPEZ [0:02] ⏎ 
-r25293c5|drteam|SAMUEL SANCHEZ [0:02] ⏎ r25288c5|drteam|JOSE BURILLO [0:02] ⏎ r25278c5|drteam|JOSE RODRIGUEZ [0:02] ⏎ r25285c5|drteam|DAVID  [0:02] ⏎ r25292c5|drteam|JAIME ESPAÑA [0:02] ⏎ r25286c5|drteam|VALENTIN APARICIO [0:02] ⏎ r25289c5|drteam|ALVARO CARCELES [0:02] ⏎ r25287c5|drteam|MATIAS GARCIA [0:02] ⏎ r25291c5|drteam|SANDRA GOMEZ [0:02] ⏎ r25284c5|drteam|PABLO [0:02] ⏎ r25294c5|drteam|QUIQUE SALCEDO [0:02] ⏎ r25282c5|drteam|DIEGO MARIAN [0:02] ⏎ r25296c5|drteam|ANTONIO ARRANZ [0:02] ⏎ r25279c5|drteam|OSCAR MARTINEZ [0:02] ⏎ r25295c5|drteam|JULIO MEJIA [0:02] ⏎ r25298c5|drteam|YELCO CARREÑO [0:02] ⏎ r25343c5|drteam|HARALD GRUNDNER [0:02] ⏎ r25280c5|drteam|JUANMA ESCALERA [0:02] ⏎ r25283c5|drteam|RAUL MARIAN [0:02] ⏎ r25281c5|drteam|ALEJANDRO MARIAN [0:02] ⏎ 
-r25295c1|gm| ⏎ r25280c1|gl| ⏎ r25280c2|su| ⏎ r25280c3||17 ⏎ r25280c6|ti|1:17.175 ⏎ r25280c7|ib|1:17.175 ⏎ r25280c8|in|3.894 ⏎ r25280c9|in|0.433 ⏎ r25280c10|in|2 ⏎ r25298c3||18 ⏎ r25298c9|in|1.607 ⏎ r25343c3||19 ⏎ r25283c9|in|0.108 ⏎ r25280|*|77175| ⏎ r25280|#|17 ⏎ r25298|#|18 ⏎ r25343|#|19 ⏎ r25278c2|in| ⏎ 
-r25298c1|gf| ⏎ r25343c1|gl| ⏎ r25343c2|sr| ⏎ r25343c6|ti|1:19.021 ⏎ r25343c7|ib|1:19.021 ⏎ r25343c8|in|5.740 ⏎ r25343c9|in|0.239 ⏎ r25343c10|in|2 ⏎ r25283c1|gs| ⏎ r25283c9|in|0.712 ⏎ r25343|*|79021| ⏎ 
-r25282c2|su| ⏎ r25282c3||2 ⏎ r25282c6|ti|1:13.665 ⏎ r25282c7|ib|1:13.665 ⏎ r25282c8|in|0.384 ⏎ r25282c9|in|0.384 ⏎ r25282c10|in|2 ⏎ r25293c3||3 ⏎ r25293c9|in|0.246 ⏎ r25288c3||4 ⏎ r25278c3||5 ⏎ r25285c3||6 ⏎ r25292c2|sr| ⏎ r25292c3||7 ⏎ r25286c3||8 ⏎ r25289c3||9 ⏎ r25287c2|sr| ⏎ r25287c3||10 ⏎ r25291c3||11 ⏎ r25284c3||12 ⏎ r25294c2|sr| ⏎ r25294c3||13 ⏎ r25296c9|in|0.265 ⏎ r25278|#|5 ⏎ r25282|*|73665| ⏎ r25282|#|2 ⏎ r25284|#|12 ⏎ r25285|#|6 ⏎ r25286|#|8 ⏎ r25287|#|10 ⏎ r25288|#|4 ⏎ r25289|#|9 ⏎ r25291|#|11 ⏎ r25292|#|7 ⏎ r25293|#|3 ⏎ r25294|#|13 ⏎ 
-r25285c2|su| ⏎ 
-r25285c3||2 ⏎ r25285c6|ti|1:13.628 ⏎ r25285c7|ib|1:13.628 ⏎ r25285c8|in|0.347 ⏎ r25285c9|in|0.347 ⏎ r25285c10|in|2 ⏎ r25282c2|sr| ⏎ r25282c3||3 ⏎ r25282c9|in|0.037 ⏎ r25293c3||4 ⏎ r25288c3||5 ⏎ r25278c3||6 ⏎ r25292c9|in|0.119 ⏎ r25278|#|6 ⏎ r25282|#|3 ⏎ r25285|*|73628| ⏎ r25285|#|2 ⏎ r25288|#|5 ⏎ r25293|#|4 ⏎ 
-r25293c2|in| ⏎ 
-r25291c2|sr| ⏎ r25291c6|tn|1:15.438 ⏎ r25291c10|in|2 ⏎ r25291|*|75350| ⏎ r25279c1|gm| ⏎ r25279c2|su| ⏎ r25279c3||14 ⏎ r25279c6|ti|1:16.056 ⏎ r25279c7|ib|1:16.056 ⏎ r25279c8|in|2.775 ⏎ r25279c9|in|0.153 ⏎ r25279c10|in|2 ⏎ r25296c3||15 ⏎ r25296c9|in|0.112 ⏎ r25295c1|gf| ⏎ r25295c9|in|0.574 ⏎ r25279|*|76056| ⏎ r25279|#|14 ⏎ r25296|#|15 ⏎ 
-r25284c2|su| ⏎ r25284c3||9 ⏎ r25284c6|ti|1:14.696 ⏎ r25284c7|ib|1:14.696 ⏎ r25284c8|in|1.415 ⏎ r25284c9|in|0.146 ⏎ r25284c10|in|2 ⏎ r25289c3||10 ⏎ r25289c9|in|0.294 ⏎ r25287c3||11 ⏎ r25291c3||12 ⏎ r25294c9|in|0.553 ⏎ r25284|*|74696| ⏎ r25284|#|9 ⏎ r25287|#|11 ⏎ r25289|#|10 ⏎ r25291|#|12 ⏎ 
-r25298c1|gm| ⏎ r25298c2|su| ⏎ r25298c3||14 ⏎ r25298c6|ti|1:15.942 ⏎ r25298c7|ib|1:15.942 ⏎ r25298c8|in|2.661 ⏎ r25298c9|in|0.039 ⏎ r25298c10|in|2 ⏎ r25279c2|sr| ⏎ r25279c3||15 ⏎ r25279c9|in|0.114 ⏎ r25296c3||16 ⏎ r25295c3||17 ⏎ r25280c2|sr| ⏎ r25280c3||18 ⏎ r25343c1|gs| ⏎ r25343c9|in|1.846 ⏎ r25279|#|15 ⏎ r25280|#|18 ⏎ r25295|#|17 ⏎ r25296|#|16 ⏎ r25298|*|75942| ⏎ r25298|#|14 ⏎ 
-r25295c1|gm| ⏎ r25295c2|su| ⏎ r25295c3||10 ⏎ r25295c6|ti|1:14.821 ⏎ r25295c7|ib|1:14.821 ⏎ r25295c8|in|1.540 ⏎ r25295c9|in|0.125 ⏎ r25295c10|in|2 ⏎ r25289c3||11 ⏎ r25289c9|in|0.169 ⏎ r25287c3||12 ⏎ r25291c3||13 ⏎ r25294c3||14 ⏎ r25298c2|sr| ⏎ r25298c3||15 ⏎ r25279c3||16 ⏎ r25296c3||17 ⏎ r25280c1|gs| ⏎ r25280c9|in|1.007 ⏎ r25279|#|16 ⏎ r25287|#|12 ⏎ r25289|#|11 ⏎ r25291|#|13 ⏎ r25294|#|14 ⏎ r25295|*|74821| ⏎ r25295|#|10 ⏎ r25296|#|17 ⏎ r25298|#|15 ⏎ 
-dyn1|countdown|1020411 ⏎ r25290c2|in| ⏎ 
-r25296c1|gm| ⏎ r25296c2|su| ⏎ r25296c3||11 ⏎ r25296c6|ti|1:14.828 ⏎ r25296c7|ib|1:14.828 ⏎ r25296c8|in|1.547 ⏎ r25296c9|in|0.007 ⏎ r25296c10|in|2 ⏎ r25289c3||12 ⏎ r25289c9|in|0.162 ⏎ r25287c3||13 ⏎ r25291c3||14 ⏎ r25294c3||15 ⏎ r25298c3||16 ⏎ r25279c1|gl| ⏎ r25279c3||17 ⏎ r25280c9|in|1.119 ⏎ r25279|#|17 ⏎ r25287|#|13 ⏎ r25289|#|12 ⏎ r25291|#|14 ⏎ r25294|#|15 ⏎ r25296|*|74828| ⏎ r25296|#|11 ⏎ r25298|#|16 ⏎ 
-r25294c2|in| ⏎ 
-r25292c2|in| ⏎ 
-r25287c2|in| ⏎ 
-r25283c1|gm| ⏎ r25283c2|su| ⏎ r25283c3||15 ⏎ r25283c6|ti|1:15.516 ⏎ r25283c7|ib|1:15.516 ⏎ r25283c8|in|2.235 ⏎ r25283c9|in|0.166 ⏎ r25283c10|in|2 ⏎ r25294c3||16 ⏎ r25294c9|in|0.387 ⏎ r25298c3||17 ⏎ r25279c3||18 ⏎ r25280c3||19 ⏎ r25343c3||20 ⏎ r25281c9|in|3.245 ⏎ r25279|#|18 ⏎ r25280|#|19 ⏎ r25283|*|75516| ⏎ r25283|#|15 ⏎ r25294|#|16 ⏎ r25298|#|17 ⏎ r25343|#|20 ⏎ 
-r25280c2|in| ⏎ 
-r25290c5|dr|JARAMAFAN ⏎ 
-r25285c5|dr|CREATIA LTDL ENDURANCE ⏎ r25282c5|dr|R MV ENDURANCE ⏎ r25293c5|dr|DOUBLE TROUBLE ⏎ r25288c5|dr|CALL 1899 RACING ⏎ r25278c5|dr|R SPARTAN RT ⏎ r25292c5|dr|JDK ⏎ r25286c5|dr|LMKC SCUDERIA ⏎ r25284c5|dr|CREATIA LTDL RACING ⏎ r25295c5|dr|KARTING NOW ENDURANCE ⏎ r25296c5|dr|KARTING NOW RACING ⏎ r25289c5|dr|NEO LEVELAP ⏎ r25287c5|dr|R LMKC PUERTAS HGV ⏎ r25291c5|dr|LOS EMILIOS  ⏎ r25283c5|dr|R MV SPORT ⏎ r25294c5|dr|R SRT ⏎ r25298c5|dr|R EL BOTE RACING TEAM ⏎ r25279c5|dr|R CKM FARMACIA ZENITH ⏎ r25280c5|dr|R CKM RESTAURAMOSBOTONES.COM ⏎ r25343c5|dr|HART MIONIC ⏎ r25281c5|dr|MV RACING TEAM ⏎ 
-r25343c2|in| ⏎ 
-r25282c2|in| ⏎ 
-r25285c2|in| ⏎ 
-r25291c2|in| ⏎ r25279c2|in| ⏎ 
-r25284c2|in| ⏎ 
-r25298c2|in| ⏎ 
-r25295c2|in| ⏎ 
-r25296c2|in| ⏎ 
-r25289c11|in|0:03 ⏎ 
-r25281c1|gm| ⏎ 
-r25281c2|su| ⏎ r25281c3||12 ⏎ r25281c6|ti|1:14.959 ⏎ r25281c7|ib|1:14.959 ⏎ r25281c8|in|1.678 ⏎ r25281c9|in|0.131 ⏎ r25281c10|in|2 ⏎ r25289c3||13 ⏎ r25289c9|in|0.031 ⏎ r25287c3||14 ⏎ r25291c3||15 ⏎ r25283c2|sr| ⏎ r25283c3||16 ⏎ r25294c3||17 ⏎ r25298c3||18 ⏎ r25279c3||19 ⏎ r25280c3||20 ⏎ r25343c3||21 ⏎ r25279|#|19 ⏎ r25280|#|20 ⏎ r25281|*|74959| ⏎ r25281|#|12 ⏎ r25283|#|16 ⏎ r25287|#|14 ⏎ r25289|#|13 ⏎ r25291|#|15 ⏎ r25294|#|17 ⏎ r25298|#|18 ⏎ r25343|#|21 ⏎ 
-r25283c2|in| ⏎ 
-r25288c11|in|0:03 ⏎ 
-r25286c11|in|0:03 ⏎ 
-r25278c11|in|0:03 ⏎ 
-r25343c11|in|0:03 ⏎ 
-r25280c11|in|0:03 ⏎ 
-r25293c11|in|0:03 ⏎ 
-r25294c11|in|0:03 ⏎ 
-r25281c2|in| ⏎ 
-r25287c11|in|0:03 ⏎ 
-r25290c11|in|0:03 ⏎ 
-r25292c11|in|0:03 ⏎ 
-r25298c11|in|0:03 ⏎ 
-r25290c5|drteam|GONZALO LOPEZ [0:03] ⏎ r25285c5|drteam|DAVID  [0:02] ⏎ r25282c5|drteam|DIEGO MARIAN [0:02] ⏎ r25293c5|drteam|SAMUEL SANCHEZ [0:03] ⏎ r25288c5|drteam|JOSE BURILLO [0:03] ⏎ r25278c5|drteam|JOSE RODRIGUEZ [0:03] ⏎ r25292c5|drteam|JAIME ESPAÑA [0:03] ⏎ r25286c5|drteam|VALENTIN APARICIO [0:03] ⏎ r25284c5|drteam|PABLO [0:02] ⏎ r25295c5|drteam|JULIO MEJIA [0:02] ⏎ r25296c5|drteam|ANTONIO ARRANZ [0:02] ⏎ r25281c5|drteam|ALEJANDRO MARIAN [0:02] ⏎ r25289c5|drteam|ALVARO CARCELES [0:03] ⏎ r25287c5|drteam|MATIAS GARCIA [0:03] ⏎ r25291c5|drteam|SANDRA GOMEZ [0:02] ⏎ r25283c5|drteam|RAUL MARIAN [0:02] ⏎ r25294c5|drteam|QUIQUE SALCEDO [0:03] ⏎ r25298c5|drteam|YELCO CARREÑO [0:03] ⏎ r25279c5|drteam|OSCAR MARTINEZ [0:03] ⏎ r25279c11|in|0:03 ⏎ r25280c5|drteam|JUANMA ESCALERA [0:03] ⏎ r25343c5|drteam|HARALD GRUNDNER [0:03] ⏎ 
-r25282c5|drteam|DIEGO MARIAN [0:03] ⏎ 
-r25282c11|in|0:03 ⏎ 
-r25291c5|drteam|SANDRA GOMEZ [0:03] ⏎ r25291c11|in|0:03 ⏎ 
-r25283c5|drteam|RAUL MARIAN [0:03] ⏎ r25283c11|in|0:03 ⏎ 
-r25285c5|drteam|DAVID  [0:03] ⏎ 
-r25285c11|in|0:03 ⏎ r25295c5|drteam|JULIO MEJIA [0:03] ⏎ r25295c11|in|0:03 ⏎ r25284c5|drteam|PABLO [0:03] ⏎ 
-r25284c11|in|0:03 ⏎ 
-r25296c5|drteam|ANTONIO ARRANZ [0:03] ⏎ r25296c11|in|0:03 ⏎ 
-dyn1|countdown|990350 ⏎ 
-r25281c5|drteam|ALEJANDRO MARIAN [0:03] ⏎ 
-r25281c11|in|0:03 ⏎ 
-r25290c5|dr|JARAMAFAN ⏎ r25285c5|dr|CREATIA LTDL ENDURANCE ⏎ r25282c5|dr|R MV ENDURANCE ⏎ r25293c5|dr|DOUBLE TROUBLE ⏎ r25288c5|dr|CALL 1899 RACING ⏎ r25278c5|dr|R SPARTAN RT ⏎ r25292c5|dr|JDK ⏎ r25286c5|dr|LMKC SCUDERIA ⏎ r25284c5|dr|CREATIA LTDL RACING ⏎ r25295c5|dr|KARTING NOW ENDURANCE ⏎ r25296c5|dr|KARTING NOW RACING ⏎ r25281c5|dr|MV RACING TEAM ⏎ r25289c5|dr|NEO LEVELAP ⏎ r25287c5|dr|R LMKC PUERTAS HGV ⏎ r25291c5|dr|LOS EMILIOS  ⏎ r25283c5|dr|R MV SPORT ⏎ r25294c5|dr|R SRT ⏎ r25298c5|dr|R EL BOTE RACING TEAM ⏎ r25279c5|dr|R CKM FARMACIA ZENITH ⏎ r25280c5|dr|R CKM RESTAURAMOSBOTONES.COM ⏎ r25343c5|dr|HART MIONIC ⏎ 
-r25290c5|drteam|GONZALO LOPEZ [0:03] ⏎ 
-r25285c5|drteam|DAVID  [0:03] ⏎ r25282c5|drteam|DIEGO MARIAN [0:03] ⏎ r25293c5|drteam|SAMUEL SANCHEZ [0:03] ⏎ r25288c5|drteam|JOSE BURILLO [0:03] ⏎ r25278c5|drteam|JOSE RODRIGUEZ [0:03] ⏎ r25292c5|drteam|JAIME ESPAÑA [0:03] ⏎ r25286c5|drteam|VALENTIN APARICIO [0:03] ⏎ r25284c5|drteam|PABLO [0:03] ⏎ r25295c5|drteam|JULIO MEJIA [0:03] ⏎ r25296c5|drteam|ANTONIO ARRANZ [0:03] ⏎ r25281c5|drteam|ALEJANDRO MARIAN [0:03] ⏎ r25289c5|drteam|ALVARO CARCELES [0:03] ⏎ r25287c5|drteam|MATIAS GARCIA [0:03] ⏎ r25291c5|drteam|SANDRA GOMEZ [0:03] ⏎ r25283c5|drteam|RAUL MARIAN [0:03] ⏎ r25294c5|drteam|QUIQUE SALCEDO [0:03] ⏎ r25298c5|drteam|YELCO CARREÑO [0:03] ⏎ r25279c5|drteam|OSCAR MARTINEZ [0:03] ⏎ r25280c5|drteam|JUANMA ESCALERA [0:03] ⏎ r25343c5|drteam|HARALD GRUNDNER [0:03] ⏎ 
-r25289c1|gm| ⏎ r25289c2|su| ⏎ r25289c3||5 ⏎ r25289c6|ti|1:13.981 ⏎ r25289c7|ib|1:13.981 ⏎ r25289c8|in|0.700 ⏎ r25289c9|in|0.070 ⏎ r25289c10|in|3 ⏎ r25288c3||6 ⏎ r25288c9|in|0.085 ⏎ r25278c3||7 ⏎ r25292c3||8 ⏎ r25286c3||9 ⏎ r25284c3||10 ⏎ r25295c3||11 ⏎ r25296c3||12 ⏎ r25281c1|gl| ⏎ r25281c3||13 ⏎ r25287c9|in|0.347 ⏎ r25278|#|7 ⏎ r25281|#|13 ⏎ r25284|#|10 ⏎ r25286|#|9 ⏎ r25288|#|6 ⏎ r25289|*|73981| ⏎ r25289|#|5 ⏎ r25292|#|8 ⏎ r25295|#|11 ⏎ r25296|#|12 ⏎ 
-r25286c1|gf| ⏎ 
-r25286c2|su| ⏎ r25286c3||1 ⏎ r25286c6|tb|1:12.888 ⏎ r25286c7|ib|1:12.888 ⏎ r25286c8|in| ⏎ r25286c9|in| ⏎ r25286c10|in|3 ⏎ r25290c1|gm| ⏎ r25290c3||2 ⏎ r25290c6|ti|1:13.281 ⏎ r25290c8|in|0.393 ⏎ r25290c9|in|0.393 ⏎ r25285c3||3 ⏎ r25285c8|in|0.740 ⏎ r25282c1|gl| ⏎ r25282c3||4 ⏎ r25282c8|in|0.777 ⏎ r25293c1|gf| ⏎ r25293c3||5 ⏎ r25293c8|in|1.023 ⏎ r25289c2|sr| ⏎ r25289c3||6 ⏎ r25289c8|in|1.093 ⏎ r25288c1|gm| ⏎ r25288c3||7 ⏎ r25288c8|in|1.178 ⏎ r25278c1|gm| ⏎ r25278c3||8 ⏎ r25278c8|in|1.523 ⏎ r25292c3||9 ⏎ r25292c8|in|1.642 ⏎ r25284c8|in|1.808 ⏎ r25284c9|in|0.166 ⏎ r25295c8|in|1.933 ⏎ r25296c1|gl| ⏎ r25296c8|in|1.940 ⏎ r25281c1|gf| ⏎ r25281c8|in|2.071 ⏎ r25287c1|gm| ⏎ r25287c8|in|2.418 ⏎ r25291c8|in|2.462 ⏎ r25283c1|gl| ⏎ r25283c8|in|2.628 ⏎ r25294c1|gf| ⏎ r25294c8|in|3.015 ⏎ r25298c8|in|3.054 ⏎ r25279c8|in|3.168 ⏎ r25280c8|in|4.287 ⏎ r25343c8|in|6.133 ⏎ r25278|#|8 ⏎ r25282|#|4 ⏎ r25285|#|3 ⏎ r25286|*|72888| ⏎ r25286|#|1 ⏎ r25288|#|7 ⏎ r25289|#|6 ⏎ r25290|#|2 ⏎ r25292|#|9 ⏎ r25293|#|5 ⏎ r25282c1|gm| ⏎ r25288c1|gl| ⏎ r25288c2|sr| ⏎ r25288c3||5 ⏎ r25288c6|ti|1:13.678 ⏎ r25288c7|ib|1:13.678 ⏎ r25288c8|in|0.790 ⏎ r25288c9|in|0.013 ⏎ r25288c10|in|3 ⏎ r25293c3||6 ⏎ r25293c9|in|0.233 ⏎ r25289c3||7 ⏎ r25278c9|in|0.430 ⏎ r25288|*|73678| ⏎ r25288|#|5 ⏎ r25289|#|7 ⏎ r25293|#|6 ⏎ 
-r25278c2|su| ⏎ 
-r25278c3||3 ⏎ r25278c6|ti|1:13.330 ⏎ r25278c7|ib|1:13.330 ⏎ r25278c8|in|0.442 ⏎ r25278c9|in|0.049 ⏎ r25278c10|in|3 ⏎ r25285c3||4 ⏎ r25285c9|in|0.298 ⏎ r25282c3||5 ⏎ r25288c3||6 ⏎ r25293c3||7 ⏎ r25289c3||8 ⏎ r25292c9|in|0.549 ⏎ r25278|*|73330| ⏎ r25278|#|3 ⏎ r25282|#|5 ⏎ r25285|#|4 ⏎ r25288|#|6 ⏎ r25289|#|8 ⏎ r25293|#|7 ⏎ 
-r25293c2|su| ⏎ 
-r25293c3||1 ⏎ r25293c6|tb|1:12.750 ⏎ r25293c7|ib|1:12.750 ⏎ r25293c8|in| ⏎ r25293c9|in| ⏎ r25293c10|in|3 ⏎ r25286c1|gm| ⏎ r25286c2|sr| ⏎ r25286c3||2 ⏎ r25286c6|ti|1:12.888 ⏎ r25286c8|in|0.138 ⏎ r25286c9|in|0.138 ⏎ r25290c3||3 ⏎ r25290c8|in|0.531 ⏎ r25278c2|sr| ⏎ r25278c3||4 ⏎ r25278c8|in|0.580 ⏎ r25285c3||5 ⏎ r25285c8|in|0.878 ⏎ r25282c3||6 ⏎ r25282c8|in|0.915 ⏎ r25288c3||7 ⏎ r25288c8|in|0.928 ⏎ r25289c1|gf| ⏎ r25289c8|in|1.231 ⏎ r25289c9|in|0.303 ⏎ r25292c8|in|1.780 ⏎ r25284c1|gl| ⏎ r25284c8|in|1.946 ⏎ r25295c1|gf| ⏎ r25295c8|in|2.071 ⏎ r25296c1|gm| ⏎ r25296c8|in|2.078 ⏎ r25281c1|gm| ⏎ r25281c8|in|2.209 ⏎ r25287c8|in|2.556 ⏎ r25291c8|in|2.600 ⏎ r25283c8|in|2.766 ⏎ r25294c8|in|3.153 ⏎ r25298c8|in|3.192 ⏎ r25279c8|in|3.306 ⏎ r25280c8|in|4.425 ⏎ r25343c8|in|6.271 ⏎ r25278|#|4 ⏎ r25282|#|6 ⏎ r25285|#|5 ⏎ r25286|#|2 ⏎ r25288|#|7 ⏎ r25290|#|3 ⏎ r25293|*|72750| ⏎ r25293|#|1 ⏎ dyn1|countdown|960250 ⏎ 
-r25290c1|gf| ⏎ 
-r25290c2|su| ⏎ r25290c3||1 ⏎ r25290c6|tb|1:11.925 ⏎ r25290c7|ib|1:11.925 ⏎ r25290c8|in| ⏎ r25290c9|in| ⏎ r25290c10|in|3 ⏎ r25293c1|gm| ⏎ r25293c2|sr| ⏎ r25293c3||2 ⏎ r25293c6|ti|1:12.750 ⏎ r25293c8|in|0.825 ⏎ r25293c9|in|0.825 ⏎ r25286c1|gl| ⏎ r25286c3||3 ⏎ r25286c8|in|0.963 ⏎ r25278c1|gf| ⏎ r25278c8|in|1.405 ⏎ r25278c9|in|0.442 ⏎ r25285c8|in|1.703 ⏎ r25282c8|in|1.740 ⏎ r25288c8|in|1.753 ⏎ r25289c8|in|2.056 ⏎ r25292c8|in|2.605 ⏎ r25284c1|gm| ⏎ r25284c8|in|2.771 ⏎ r25295c1|gm| ⏎ r25295c8|in|2.896 ⏎ r25296c1|gl| ⏎ r25296c8|in|2.903 ⏎ r25281c1|gf| ⏎ r25281c8|in|3.034 ⏎ r25287c8|in|3.381 ⏎ r25291c8|in|3.425 ⏎ r25283c1|gm| ⏎ r25283c8|in|3.591 ⏎ r25294c1|gl| ⏎ r25294c8|in|3.978 ⏎ r25298c1|gf| ⏎ r25298c8|in|4.017 ⏎ r25279c8|in|4.131 ⏎ r25280c8|in|5.250 ⏎ r25343c8|in|7.096 ⏎ r25286|#|3 ⏎ r25290|*|71925| ⏎ r25290|#|1 ⏎ r25293|#|2 ⏎ 
-r25290c5|dr|JARAMAFAN ⏎ 
-r25293c5|dr|DOUBLE TROUBLE ⏎ r25286c5|dr|LMKC SCUDERIA ⏎ r25278c5|dr|R SPARTAN RT ⏎ r25285c5|dr|CREATIA LTDL ENDURANCE ⏎ r25282c5|dr|R MV ENDURANCE ⏎ r25288c5|dr|CALL 1899 RACING ⏎ r25289c5|dr|NEO LEVELAP ⏎ r25292c5|dr|JDK ⏎ r25284c5|dr|CREATIA LTDL RACING ⏎ r25295c5|dr|KARTING NOW ENDURANCE ⏎ r25296c5|dr|KARTING NOW RACING ⏎ r25281c5|dr|MV RACING TEAM ⏎ r25287c5|dr|R LMKC PUERTAS HGV ⏎ r25291c5|dr|LOS EMILIOS  ⏎ r25283c5|dr|R MV SPORT ⏎ r25294c5|dr|R SRT ⏎ r25298c5|dr|R EL BOTE RACING TEAM ⏎ r25279c5|dr|R CKM FARMACIA ZENITH ⏎ r25280c5|dr|R CKM RESTAURAMOSBOTONES.COM ⏎ r25343c5|dr|HART MIONIC ⏎ 
-r25292c1|gf| ⏎ r25292c2|su| ⏎ r25292c3||4 ⏎ r25292c6|ti|1:13.123 ⏎ r25292c7|ib|1:13.123 ⏎ r25292c8|in|1.198 ⏎ r25292c9|in|0.235 ⏎ r25292c10|in|3 ⏎ r25278c1|gm| ⏎ r25278c3||5 ⏎ r25278c9|in|0.207 ⏎ r25285c3||6 ⏎ r25282c3||7 ⏎ r25288c3||8 ⏎ r25289c2|in| ⏎ r25289c3||9 ⏎ r25284c9|in|0.715 ⏎ r25278|#|5 ⏎ r25282|#|7 ⏎ r25285|#|6 ⏎ r25288|#|8 ⏎ r25289|#|9 ⏎ r25292|*|73123| ⏎ r25292|#|4 ⏎ 
-r25287c2|su| ⏎ r25287c3||3 ⏎ r25287c6|ti|1:12.872 ⏎ r25287c7|ib|1:12.872 ⏎ r25287c8|in|0.947 ⏎ r25287c9|in|0.122 ⏎ r25287c10|in|3 ⏎ r25286c3||4 ⏎ r25286c9|in|0.016 ⏎ r25292c2|sr| ⏎ r25292c3||5 ⏎ r25278c3||6 ⏎ r25285c3||7 ⏎ r25282c3||8 ⏎ r25288c3||9 ⏎ r25289c3||10 ⏎ r25284c3||11 ⏎ r25295c3||12 ⏎ r25296c3||13 ⏎ r25281c3||14 ⏎ r25291c9|in|0.391 ⏎ r25278|#|6 ⏎ r25281|#|14 ⏎ r25282|#|8 ⏎ r25284|#|11 ⏎ r25285|#|7 ⏎ r25286|#|4 ⏎ r25287|*|72872| ⏎ r25287|#|3 ⏎ r25288|#|9 ⏎ r25289|#|10 ⏎ r25292|#|5 ⏎ r25295|#|12 ⏎ r25296|#|13 ⏎ 
-r25288c2|in| ⏎ 
-r25286c2|in| ⏎ 
-r25294c1|gm| ⏎ r25294c2|su| ⏎ r25294c3||11 ⏎ r25294c6|ti|1:14.236 ⏎ r25294c7|ib|1:14.236 ⏎ r25294c8|in|2.311 ⏎ r25294c9|in|0.255 ⏎ r25294c10|in|3 ⏎ r25284c3||12 ⏎ r25284c9|in|0.460 ⏎ r25295c3||13 ⏎ r25296c3||14 ⏎ r25281c3||15 ⏎ r25291c3||16 ⏎ r25283c1|gl| ⏎ r25283c3||17 ⏎ r25298c9|in|0.426 ⏎ r25281|#|15 ⏎ r25283|#|17 ⏎ r25284|#|12 ⏎ r25291|#|16 ⏎ r25294|*|74236| ⏎ r25294|#|11 ⏎ r25295|#|13 ⏎ r25296|#|14 ⏎ 
-r25278c2|in| ⏎ 
-r25282c1|gf| ⏎ 
-r25282c2|su| ⏎ r25282c3||5 ⏎ r25282c6|ti|1:13.033 ⏎ r25282c7|ib|1:13.033 ⏎ r25282c8|in|1.108 ⏎ r25282c9|in|0.145 ⏎ r25282c10|in|3 ⏎ r25292c1|gm| ⏎ r25292c3||6 ⏎ r25292c9|in|0.090 ⏎ r25278c3||7 ⏎ r25285c3||8 ⏎ r25288c9|in|0.050 ⏎ r25278|#|7 ⏎ r25282|*|73033| ⏎ r25282|#|5 ⏎ r25285|#|8 ⏎ r25292|#|6 ⏎ 
-r25280c1|gm| ⏎ r25280c2|su| ⏎ r25280c3||13 ⏎ r25280c6|ti|1:14.785 ⏎ r25280c7|ib|1:14.785 ⏎ r25280c8|in|2.860 ⏎ r25280c9|in|0.089 ⏎ r25280c10|in|3 ⏎ r25295c3||14 ⏎ r25295c9|in|0.036 ⏎ r25296c3||15 ⏎ r25281c3||16 ⏎ r25291c3||17 ⏎ r25283c3||18 ⏎ r25298c3||19 ⏎ r25279c3||20 ⏎ r25343c9|in|2.965 ⏎ r25279|#|20 ⏎ r25280|*|74785| ⏎ r25280|#|13 ⏎ r25281|#|16 ⏎ r25283|#|18 ⏎ r25291|#|17 ⏎ r25295|#|14 ⏎ r25296|#|15 ⏎ r25298|#|19 ⏎ 
-r25285c2|su| ⏎ r25285c3||3 ⏎ r25285c6|ti|1:12.775 ⏎ r25285c7|ib|1:12.775 ⏎ r25285c8|in|0.850 ⏎ r25285c9|in|0.025 ⏎ r25285c10|in|3 ⏎ r25287c2|sr| ⏎ r25287c3||4 ⏎ r25287c9|in|0.097 ⏎ r25286c3||5 ⏎ r25282c2|sr| ⏎ r25282c3||6 ⏎ r25292c3||7 ⏎ r25278c3||8 ⏎ r25288c9|in|0.348 ⏎ r25278|#|8 ⏎ r25282|#|6 ⏎ r25285|*|72775| ⏎ r25285|#|3 ⏎ r25286|#|5 ⏎ r25287|#|4 ⏎ r25292|#|7 ⏎ 
-r25293c2|in| ⏎ 
-r25291c2|su| ⏎ 
-r25291c3||9 ⏎ r25291c6|ti|1:13.426 ⏎ r25291c7|ib|1:13.426 ⏎ r25291c8|in|1.501 ⏎ r25291c9|in|0.096 ⏎ r25291c10|in|3 ⏎ r25288c3||10 ⏎ r25288c9|in|0.252 ⏎ r25289c3||11 ⏎ r25294c2|sr| ⏎ r25294c3||12 ⏎ r25284c3||13 ⏎ r25280c2|sr| ⏎ r25280c3||14 ⏎ r25295c3||15 ⏎ r25296c3||16 ⏎ r25281c3||17 ⏎ r25283c9|in|0.557 ⏎ r25280|#|14 ⏎ r25281|#|17 ⏎ r25284|#|13 ⏎ r25288|#|10 ⏎ r25289|#|11 ⏎ r25291|*|73426| ⏎ r25291|#|9 ⏎ r25294|#|12 ⏎ r25295|#|15 ⏎ r25296|#|16 ⏎ r25289c11|in|0:04 ⏎ 
-r25288c1|gm| ⏎ r25279c2|su| ⏎ r25279c3||11 ⏎ r25279c6|ti|1:13.798 ⏎ r25279c7|ib|1:13.798 ⏎ r25279c8|in|1.873 ⏎ r25279c9|in|0.120 ⏎ r25279c10|in|3 ⏎ r25289c3||12 ⏎ r25289c9|in|0.183 ⏎ r25294c3||13 ⏎ r25284c3||14 ⏎ r25280c3||15 ⏎ r25295c3||16 ⏎ r25296c3||17 ⏎ r25281c3||18 ⏎ r25283c3||19 ⏎ r25298c1|gs| ⏎ r25298c3||20 ⏎ r25343c9|in|3.079 ⏎ r25279|*|73798| ⏎ r25279|#|11 ⏎ r25280|#|15 ⏎ r25281|#|18 ⏎ r25283|#|19 ⏎ r25284|#|14 ⏎ r25289|#|12 ⏎ r25294|#|13 ⏎ r25295|#|16 ⏎ r25296|#|17 ⏎ r25298|#|20 ⏎ 
-r25284c2|su| ⏎ 
-r25284c3||7 ⏎ r25284c6|ti|1:13.117 ⏎ r25284c7|ib|1:13.117 ⏎ r25284c8|in|1.192 ⏎ r25284c9|in|0.084 ⏎ r25284c10|in|3 ⏎ r25292c3||8 ⏎ r25292c9|in|0.006 ⏎ r25278c3||9 ⏎ r25291c2|sr| ⏎ r25291c3||10 ⏎ r25288c3||11 ⏎ r25279c2|sr| ⏎ r25279c3||12 ⏎ r25289c3||13 ⏎ r25294c3||14 ⏎ r25280c9|in|0.549 ⏎ r25278|#|9 ⏎ r25279|#|12 ⏎ r25284|*|73117| ⏎ r25284|#|7 ⏎ r25288|#|11 ⏎ r25289|#|13 ⏎ r25291|#|10 ⏎ r25292|#|8 ⏎ r25294|#|14 ⏎ r25290c2|in| ⏎ 
-r25343c2|sr| ⏎ r25343c6|ti|1:17.106 ⏎ r25343c7|ib|1:17.106 ⏎ r25343c8|in|5.181 ⏎ r25343c9|in|1.164 ⏎ r25343c10|in|3 ⏎ r25343|*|77106| ⏎ 
-r25288c11|in|0:04 ⏎ 
-r25286c11|in|0:04 ⏎ r25298c1|gm| ⏎ r25298c2|su| ⏎ r25298c3||15 ⏎ r25298c6|ti|1:14.441 ⏎ r25298c7|ib|1:14.441 ⏎ r25298c8|in|2.516 ⏎ r25298c9|in|0.205 ⏎ r25298c10|in|3 ⏎ r25280c3||16 ⏎ r25280c9|in|0.344 ⏎ r25295c3||17 ⏎ r25296c3||18 ⏎ r25281c3||19 ⏎ r25283c3||20 ⏎ r25343c9|in|1.590 ⏎ r25280|#|16 ⏎ r25281|#|19 ⏎ r25283|#|20 ⏎ r25295|#|17 ⏎ r25296|#|18 ⏎ r25298|*|74441| ⏎ r25298|#|15 ⏎ 
-r25295c2|sr| ⏎ 
-r25295c3||14 ⏎ r25295c6|ti|1:14.208 ⏎ r25295c7|ib|1:14.208 ⏎ r25295c8|in|2.283 ⏎ r25295c9|in|0.227 ⏎ r25295c10|in|3 ⏎ r25294c3||15 ⏎ r25294c9|in|0.028 ⏎ r25298c2|sr| ⏎ r25298c3||16 ⏎ r25280c3||17 ⏎ r25296c9|in|0.043 ⏎ r25280|#|17 ⏎ r25294|#|15 ⏎ r25295|*|74208| ⏎ r25295|#|14 ⏎ r25298|#|16 ⏎ 
-r25278c11|in|0:04 ⏎ 
-r25296c1|gf| ⏎ r25296c2|su| ⏎ r25296c3||13 ⏎ r25296c6|ti|1:13.960 ⏎ r25296c7|ib|1:13.960 ⏎ r25296c8|in|2.035 ⏎ r25296c9|in|0.162 ⏎ r25296c10|in|3 ⏎ r25289c1|gm| ⏎ r25289c3||14 ⏎ r25289c9|in|0.021 ⏎ r25295c3||15 ⏎ r25294c3||16 ⏎ r25298c3||17 ⏎ r25280c1|gl| ⏎ r25280c3||18 ⏎ r25281c9|in|0.174 ⏎ r25280|#|18 ⏎ r25289|#|14 ⏎ r25294|#|16 ⏎ r25295|#|15 ⏎ r25296|*|73960| ⏎ r25296|#|13 ⏎ r25298|#|17 ⏎ 
-r25287c2|in| ⏎ 
-r25292c2|in| ⏎ 
-r25343c11|in|0:04 ⏎ 
-r25294c2|in| ⏎ 
-r25280c11|in|0:04 ⏎ 
-r25293c11|in|0:04 ⏎ 
-r25283c1|gm| ⏎ 
-r25283c2|su| ⏎ r25283c3||15 ⏎ r25283c6|ti|1:14.199 ⏎ r25283c7|ib|1:14.199 ⏎ r25283c8|in|2.274 ⏎ r25283c9|in|0.218 ⏎ r25283c10|in|3 ⏎ r25295c3||16 ⏎ r25295c9|in|0.009 ⏎ r25294c3||17 ⏎ r25298c3||18 ⏎ r25280c3||19 ⏎ r25281c1|gs| ⏎ r25281c3||20 ⏎ r25343c9|in|2.147 ⏎ r25280|#|19 ⏎ r25281|#|20 ⏎ r25283|*|74199| ⏎ r25283|#|15 ⏎ r25294|#|17 ⏎ r25295|#|16 ⏎ r25298|#|18 ⏎ 
-r25282c2|in| ⏎ 
-r25294c11|in|0:04 ⏎ 
-r25285c2|in| ⏎ 
-r25280c2|in| ⏎ 
-r25291c2|in| ⏎ 
-r25279c2|in| ⏎ 
-r25284c2|in| ⏎ 
-r25287c11|in|0:04 ⏎ 
-r25343c2|in| ⏎ 
-r25290c11|in|0:04 ⏎ 
-r25292c11|in|0:04 ⏎ 
-r25298c2|in| ⏎ 
-r25295c2|in| ⏎ 
 r25298c11|in|0:04 ⏎ 
 r25281c1|gm| ⏎ r25281c2|su| ⏎ r25281c3||2 ⏎ r25281c6|ti|1:12.532 ⏎ r25281c7|ib|1:12.532 ⏎ r25281c8|in|0.607 ⏎ r25281c9|in|0.607 ⏎ r25281c10|in|3 ⏎ r25293c3||3 ⏎ r25293c9|in|0.218 ⏎ r25285c3||4 ⏎ r25287c3||5 ⏎ r25286c3||6 ⏎ r25282c3||7 ⏎ r25284c3||8 ⏎ r25292c3||9 ⏎ r25278c3||10 ⏎ r25291c3||11 ⏎ r25288c3||12 ⏎ r25279c3||13 ⏎ r25279c11|in|0:04 ⏎ r25296c2|sr| ⏎ r25296c3||14 ⏎ r25289c3||15 ⏎ r25283c2|sr| ⏎ r25283c3||16 ⏎ r25295c3||17 ⏎ r25294c3||18 ⏎ r25298c3||19 ⏎ r25280c3||20 ⏎ r25343c9|in|2.321 ⏎ r25278|#|10 ⏎ r25279|#|13 ⏎ r25280|#|20 ⏎ r25281|*|72532| ⏎ r25281|#|2 ⏎ r25282|#|7 ⏎ r25283|#|16 ⏎ r25284|#|8 ⏎ r25285|#|4 ⏎ r25286|#|6 ⏎ r25287|#|5 ⏎ r25288|#|12 ⏎ r25289|#|15 ⏎ r25291|#|11 ⏎ r25292|#|9 ⏎ r25293|#|3 ⏎ r25294|#|18 ⏎ r25295|#|17 ⏎ r25296|#|14 ⏎ r25298|#|19 ⏎ 
 r25296c2|in| ⏎ r25290c5|drteam|GONZALO LOPEZ [0:04] ⏎ r25281c5|drteam|ALEJANDRO MARIAN [0:03] ⏎ r25293c5|drteam|SAMUEL SANCHEZ [0:04] ⏎ r25285c5|drteam|DAVID  [0:03] ⏎ r25287c5|drteam|MATIAS GARCIA [0:04] ⏎ r25286c5|drteam|VALENTIN APARICIO [0:04] ⏎ r25282c5|drteam|DIEGO MARIAN [0:03] ⏎ r25284c5|drteam|PABLO [0:03] ⏎ r25292c5|drteam|JAIME ESPAÑA [0:04] ⏎ r25278c5|drteam|JOSE RODRIGUEZ [0:04] ⏎ r25291c5|drteam|SANDRA GOMEZ [0:03] ⏎ r25288c5|drteam|JOSE BURILLO [0:04] ⏎ r25279c5|drteam|OSCAR MARTINEZ [0:04] ⏎ r25296c5|drteam|ANTONIO ARRANZ [0:03] ⏎ r25289c5|drteam|ALVARO CARCELES [0:04] ⏎ r25283c5|drteam|RAUL MARIAN [0:03] ⏎ r25295c5|drteam|JULIO MEJIA [0:03] ⏎ r25294c5|drteam|QUIQUE SALCEDO [0:04] ⏎ r25298c5|drteam|YELCO CARREÑO [0:04] ⏎ r25280c5|drteam|JUANMA ESCALERA [0:04] ⏎ r25343c5|drteam|HARALD GRUNDNER [0:04] ⏎ 
@@ -594,3 +636,298 @@ r25293c11|in|0:05 ⏎
 r25292c2|su| ⏎ 
 r25292c3||2 ⏎ r25292c6|ti|1:11.780 ⏎ r25292c7|ib|1:11.780 ⏎ r25292c8|in|0.102 ⏎ r25292c9|in|0.102 ⏎ r25292c10|in|4 ⏎ r25293c3||3 ⏎ r25293c9|in|0.012 ⏎ r25287c2|su| ⏎ r25287c3||4 ⏎ r25287c6|ti|1:11.845 ⏎ r25287c7|ib|1:11.845 ⏎ r25287c8|in|0.167 ⏎ r25287c9|in|0.053 ⏎ r25287c10|in|4 ⏎ r25281c3||5 ⏎ r25281c9|in|0.687 ⏎ r25285c3||6 ⏎ r25286c3||7 ⏎ r25286c9|in|0.113 ⏎ r25282c3||8 ⏎ r25284c3||9 ⏎ r25288c9|in|0.184 ⏎ r25281|#|5 ⏎ r25282|#|8 ⏎ r25284|#|9 ⏎ r25285|#|6 ⏎ r25286|#|7 ⏎ r25287|*|71845| ⏎ r25287|#|4 ⏎ r25292|*|71780| ⏎ r25292|#|2 ⏎ r25293|#|3 ⏎ 
 r25294c11|in|0:05 ⏎ 
+r25288c2|in| ⏎ 
+r25294c1|gf| ⏎ 
+r25294c2|su| ⏎ r25294c3||13 ⏎ r25294c6|ti|1:13.769 ⏎ r25294c7|ib|1:13.769 ⏎ r25294c8|in|2.091 ⏎ r25294c9|in|0.343 ⏎ r25294c10|in|4 ⏎ r25279c1|gm| ⏎ r25279c3||14 ⏎ r25279c9|in|0.029 ⏎ r25296c3||15 ⏎ r25289c2|in| ⏎ r25289c3||16 ⏎ r25283c3||17 ⏎ r25295c3||18 ⏎ r25298c9|in|0.233 ⏎ r25279|#|14 ⏎ r25283|#|17 ⏎ r25289|#|16 ⏎ r25294|*|73769| ⏎ r25294|#|13 ⏎ r25295|#|18 ⏎ r25296|#|15 ⏎ 
+r25281c1|gm| ⏎ r25282c1|gl| ⏎ r25282c2|su| ⏎ r25282c3||6 ⏎ r25282c6|ti|1:12.609 ⏎ r25282c7|ib|1:12.609 ⏎ r25282c8|in|0.931 ⏎ r25282c9|in|0.077 ⏎ r25282c10|in|4 ⏎ r25285c3||7 ⏎ r25285c9|in|0.166 ⏎ r25286c3||8 ⏎ r25284c9|in|0.229 ⏎ r25282|*|72609| ⏎ r25282|#|6 ⏎ r25285|#|7 ⏎ r25286|#|8 ⏎ r25293c2|in| ⏎ r25285c1|gm| ⏎ r25285c2|su| ⏎ r25285c3||5 ⏎ r25285c6|ti|1:12.112 ⏎ r25285c7|ib|1:12.112 ⏎ r25285c8|in|0.434 ⏎ r25285c9|in|0.267 ⏎ r25285c10|in|4 ⏎ r25281c3||6 ⏎ r25281c9|in|0.420 ⏎ r25282c2|sr| ⏎ r25282c3||7 ⏎ r25286c1|gf| ⏎ r25286c9|in|0.279 ⏎ r25281|#|6 ⏎ r25282|#|7 ⏎ r25285|*|72112| ⏎ r25285|#|5 ⏎ 
+r25287c11|in|0:05 ⏎ 
+r25290c11|in|0:05 ⏎ 
+r25278c2|in| ⏎ 
+r25292c11|in|0:05 ⏎ 
+r25291c1|gm| ⏎ r25291c2|su| ⏎ r25291c3||5 ⏎ r25291c6|ti|1:11.910 ⏎ r25291c7|ib|1:11.910 ⏎ r25291c8|in|0.232 ⏎ r25291c9|in|0.065 ⏎ r25291c10|in|4 ⏎ r25285c2|sr| ⏎ r25285c3||6 ⏎ r25285c9|in|0.202 ⏎ r25281c3||7 ⏎ r25282c3||8 ⏎ r25286c3||9 ⏎ r25284c3||10 ⏎ r25288c3||11 ⏎ r25278c1|gl| ⏎ r25278c3||12 ⏎ r25294c9|in|0.439 ⏎ r25278|#|12 ⏎ r25281|#|7 ⏎ r25282|#|8 ⏎ r25284|#|10 ⏎ r25285|#|6 ⏎ r25286|#|9 ⏎ r25288|#|11 ⏎ r25291|*|71910| ⏎ r25291|#|5 ⏎ 
+r25280c1|gm| ⏎ 
+r25280c2|su| ⏎ r25280c3||18 ⏎ r25280c6|ti|1:14.202 ⏎ r25280c7|ib|1:14.202 ⏎ r25280c8|in|2.524 ⏎ r25280c9|in|0.003 ⏎ r25280c10|in|4 ⏎ r25295c3||19 ⏎ r25295c9|in|0.006 ⏎ r25298c3||20 ⏎ r25343c9|in|2.665 ⏎ r25280|*|74202| ⏎ r25280|#|18 ⏎ r25295|#|19 ⏎ r25298|#|20 ⏎ r25290c2|in| ⏎ 
+r25286c2|in| ⏎ r25279c2|su| ⏎ r25279c3||7 ⏎ r25279c6|ti|1:12.411 ⏎ r25279c7|ib|1:12.411 ⏎ r25279c8|in|0.733 ⏎ r25279c9|in|0.299 ⏎ r25279c10|in|4 ⏎ r25281c3||8 ⏎ r25281c9|in|0.121 ⏎ r25282c3||9 ⏎ r25286c3||10 ⏎ r25284c3||11 ⏎ r25288c3||12 ⏎ r25278c3||13 ⏎ r25294c2|sr| ⏎ r25294c3||14 ⏎ r25296c9|in|0.191 ⏎ r25278|#|13 ⏎ r25279|*|72411| ⏎ r25279|#|7 ⏎ r25281|#|8 ⏎ r25282|#|9 ⏎ r25284|#|11 ⏎ r25286|#|10 ⏎ r25288|#|12 ⏎ r25294|#|14 ⏎ 
+r25298c11|in|0:05 ⏎ 
+r25284c2|su| ⏎ r25284c3||7 ⏎ r25284c6|ti|1:12.394 ⏎ r25284c7|ib|1:12.394 ⏎ r25284c8|in|0.716 ⏎ r25284c9|in|0.282 ⏎ r25284c10|in|4 ⏎ r25279c2|sr| ⏎ r25279c3||8 ⏎ r25279c9|in|0.017 ⏎ r25281c3||9 ⏎ r25282c3||10 ⏎ r25286c3||11 ⏎ r25288c9|in|0.413 ⏎ r25279|#|8 ⏎ r25281|#|9 ⏎ r25282|#|10 ⏎ r25284|*|72394| ⏎ r25284|#|7 ⏎ r25286|#|11 ⏎ 
+r25279c11|in|0:05 ⏎ 
+r25290c5|drteam|GONZALO LOPEZ [0:05] ⏎ 
+r25292c5|drteam|JAIME ESPAÑA [0:05] ⏎ r25293c5|drteam|SAMUEL SANCHEZ [0:05] ⏎ r25287c5|drteam|MATIAS GARCIA [0:05] ⏎ r25291c5|drteam|SANDRA GOMEZ [0:04] ⏎ r25285c5|drteam|DAVID  [0:04] ⏎ r25284c5|drteam|PABLO [0:04] ⏎ r25279c5|drteam|OSCAR MARTINEZ [0:05] ⏎ r25281c5|drteam|ALEJANDRO MARIAN [0:04] ⏎ r25282c5|drteam|DIEGO MARIAN [0:04] ⏎ r25286c5|drteam|VALENTIN APARICIO [0:05] ⏎ r25288c5|drteam|JOSE BURILLO [0:05] ⏎ r25278c5|drteam|JOSE RODRIGUEZ [0:05] ⏎ r25294c5|drteam|QUIQUE SALCEDO [0:05] ⏎ r25296c5|drteam|ANTONIO ARRANZ [0:04] ⏎ r25289c5|drteam|ALVARO CARCELES [0:05] ⏎ r25283c5|drteam|RAUL MARIAN [0:04] ⏎ r25280c5|drteam|JUANMA ESCALERA [0:05] ⏎ r25295c5|drteam|JULIO MEJIA [0:04] ⏎ r25298c5|drteam|YELCO CARREÑO [0:05] ⏎ r25343c5|drteam|HARALD GRUNDNER [0:05] ⏎ 
+r25282c5|drteam|DIEGO MARIAN [0:05] ⏎ r25282c11|in|0:05 ⏎ 
+r25291c5|drteam|SANDRA GOMEZ [0:05] ⏎ r25291c11|in|0:05 ⏎ 
+r25292c2|in| ⏎ 
+r25287c2|in| ⏎ r25283c5|drteam|RAUL MARIAN [0:05] ⏎ r25283c11|in|0:05 ⏎ r25343c2|sr| ⏎ r25343c6|ti|1:14.976 ⏎ r25343c7|ib|1:14.976 ⏎ r25343c8|in|3.298 ⏎ r25343c9|in|0.535 ⏎ r25343c10|in|4 ⏎ r25343|*|74976| ⏎ 
+r25278c1|gm| ⏎ r25295c1|gl| ⏎ r25295c2|su| ⏎ r25295c3||14 ⏎ r25295c6|ti|1:13.425 ⏎ r25295c7|ib|1:13.425 ⏎ r25295c8|in|1.747 ⏎ r25295c9|in|0.095 ⏎ r25295c10|in|4 ⏎ r25294c3||15 ⏎ r25294c9|in|0.344 ⏎ r25296c3||16 ⏎ r25289c3||17 ⏎ r25283c3||18 ⏎ r25280c2|sr| ⏎ r25280c3||19 ⏎ r25298c9|in|0.239 ⏎ r25280|#|19 ⏎ r25283|#|18 ⏎ r25289|#|17 ⏎ r25294|#|15 ⏎ r25295|*|73425| ⏎ r25295|#|14 ⏎ r25296|#|16 ⏎ r25285c5|drteam|DAVID  [0:05] ⏎ 
+r25285c11|in|0:05 ⏎ r25295c5|drteam|JULIO MEJIA [0:05] ⏎ r25295c11|in|0:05 ⏎ 
+r25284c5|drteam|PABLO [0:05] ⏎ r25284c11|in|0:05 ⏎ 
+r25296c2|su| ⏎ r25296c3||12 ⏎ r25296c6|ti|1:13.219 ⏎ r25296c7|ib|1:13.219 ⏎ r25296c8|in|1.541 ⏎ r25296c9|in|0.331 ⏎ r25296c10|in|4 ⏎ r25288c3||13 ⏎ r25288c9|in|0.082 ⏎ r25278c3||14 ⏎ r25295c2|sr| ⏎ r25295c3||15 ⏎ r25294c3||16 ⏎ r25289c9|in|0.212 ⏎ r25278|#|14 ⏎ r25288|#|13 ⏎ r25294|#|16 ⏎ r25295|#|15 ⏎ r25296|*|73219| ⏎ r25296|#|12 ⏎ 
+r25298c2|sr| ⏎ r25298c6|tn|1:14.740 ⏎ r25298c10|in|4 ⏎ r25298|*|74441| ⏎ 
+r25296c5|drteam|ANTONIO ARRANZ [0:05] ⏎ r25296c11|in|0:05 ⏎ 
+r25283c2|su| ⏎ r25283c3||12 ⏎ r25283c6|ti|1:12.994 ⏎ r25283c7|ib|1:12.994 ⏎ r25283c8|in|1.316 ⏎ r25283c9|in|0.106 ⏎ r25283c10|in|4 ⏎ r25296c2|sr| ⏎ r25296c3||13 ⏎ r25296c9|in|0.225 ⏎ r25288c3||14 ⏎ r25278c3||15 ⏎ r25295c3||16 ⏎ r25294c2|in| ⏎ r25294c3||17 ⏎ r25289c3||18 ⏎ r25280c9|in|0.221 ⏎ r25278|#|15 ⏎ r25283|*|72994| ⏎ r25283|#|12 ⏎ r25288|#|14 ⏎ r25289|#|18 ⏎ r25294|#|17 ⏎ r25295|#|16 ⏎ r25296|#|13 ⏎ 
+dyn1|countdown|870155 ⏎ 
+r25282c2|in| ⏎ 
+r25285c2|in| ⏎ 
+r25291c2|in| ⏎ 
+r25280c2|in| ⏎ 
+r25279c2|in| ⏎ 
+r25284c2|in| ⏎ 
+r25281c5|drteam|ALEJANDRO MARIAN [0:05] ⏎ r25281c11|in|0:05 ⏎ 
+r25290c5|dr|JARAMAFAN ⏎ r25292c5|dr|JDK ⏎ r25293c5|dr|DOUBLE TROUBLE ⏎ r25287c5|dr|R LMKC PUERTAS HGV ⏎ r25291c5|dr|LOS EMILIOS  ⏎ r25285c5|dr|CREATIA LTDL ENDURANCE ⏎ r25284c5|dr|CREATIA LTDL RACING ⏎ r25279c5|dr|R CKM FARMACIA ZENITH ⏎ r25281c5|dr|MV RACING TEAM ⏎ r25282c5|dr|R MV ENDURANCE ⏎ r25286c5|dr|LMKC SCUDERIA ⏎ r25283c5|dr|R MV SPORT ⏎ r25296c5|dr|KARTING NOW RACING ⏎ r25288c5|dr|CALL 1899 RACING ⏎ r25278c5|dr|R SPARTAN RT ⏎ r25295c5|dr|KARTING NOW ENDURANCE ⏎ r25294c5|dr|R SRT ⏎ r25289c5|dr|NEO LEVELAP ⏎ r25280c5|dr|R CKM RESTAURAMOSBOTONES.COM ⏎ r25298c5|dr|R EL BOTE RACING TEAM ⏎ r25343c5|dr|HART MIONIC ⏎ 
+r25343c2|in| ⏎ 
+r25281c2|sr| ⏎ r25281c6|tn|1:12.797 ⏎ r25281c10|in|4 ⏎ r25295c2|in| ⏎ r25281|*|72532| ⏎ 
+r25296c2|in| ⏎ 
+r25298c2|in| ⏎ 
+r25283c2|in| ⏎ 
+r25281c2|in| ⏎ 
+r25290c5|drteam|GONZALO LOPEZ [0:05] ⏎ r25292c5|drteam|JAIME ESPAÑA [0:05] ⏎ r25293c5|drteam|SAMUEL SANCHEZ [0:05] ⏎ r25287c5|drteam|MATIAS GARCIA [0:05] ⏎ r25291c5|drteam|SANDRA GOMEZ [0:05] ⏎ r25285c5|drteam|DAVID  [0:05] ⏎ r25284c5|drteam|PABLO [0:05] ⏎ r25279c5|drteam|OSCAR MARTINEZ [0:05] ⏎ r25281c5|drteam|ALEJANDRO MARIAN [0:05] ⏎ r25282c5|drteam|DIEGO MARIAN [0:05] ⏎ r25286c5|drteam|VALENTIN APARICIO [0:05] ⏎ r25283c5|drteam|RAUL MARIAN [0:05] ⏎ r25296c5|drteam|ANTONIO ARRANZ [0:05] ⏎ r25288c5|drteam|JOSE BURILLO [0:05] ⏎ r25278c5|drteam|JOSE RODRIGUEZ [0:05] ⏎ r25295c5|drteam|JULIO MEJIA [0:05] ⏎ r25294c5|drteam|QUIQUE SALCEDO [0:05] ⏎ r25289c5|drteam|ALVARO CARCELES [0:05] ⏎ r25280c5|drteam|JUANMA ESCALERA [0:05] ⏎ r25298c5|drteam|YELCO CARREÑO [0:05] ⏎ r25343c5|drteam|HARALD GRUNDNER [0:05] ⏎ 
+dyn1|countdown|840043 ⏎ 
+r25290c5|dr|JARAMAFAN ⏎ r25292c5|dr|JDK ⏎ r25293c5|dr|DOUBLE TROUBLE ⏎ r25287c5|dr|R LMKC PUERTAS HGV ⏎ r25291c5|dr|LOS EMILIOS  ⏎ r25285c5|dr|CREATIA LTDL ENDURANCE ⏎ r25284c5|dr|CREATIA LTDL RACING ⏎ r25279c5|dr|R CKM FARMACIA ZENITH ⏎ r25281c5|dr|MV RACING TEAM ⏎ r25282c5|dr|R MV ENDURANCE ⏎ r25286c5|dr|LMKC SCUDERIA ⏎ r25283c5|dr|R MV SPORT ⏎ r25296c5|dr|KARTING NOW RACING ⏎ r25288c5|dr|CALL 1899 RACING ⏎ r25278c5|dr|R SPARTAN RT ⏎ r25295c5|dr|KARTING NOW ENDURANCE ⏎ r25294c5|dr|R SRT ⏎ r25289c5|dr|NEO LEVELAP ⏎ r25280c5|dr|R CKM RESTAURAMOSBOTONES.COM ⏎ r25298c5|dr|R EL BOTE RACING TEAM ⏎ r25343c5|dr|HART MIONIC ⏎ 
+r25289c2|si| ⏎ r25289c11|to|00. ⏎ r25289c12|in|1 ⏎ r25289|*in|0 ⏎ 
+r25289c11|to|01. ⏎ 
+r25289c11|to|02. ⏎ 
+r25289c11|to|03. ⏎ 
+r25288c11|in|0:06 ⏎ 
+r25286c11|in|0:06 ⏎ r25289c11|to|04. ⏎ 
+r25278c11|in|0:06 ⏎ 
+r25289c11|to|05. ⏎ 
+r25289c11|to|06. ⏎ 
+r25343c11|in|0:06 ⏎ 
+r25289c11|to|07. ⏎ 
+r25280c11|in|0:06 ⏎ 
+r25293c11|in|0:06 ⏎ 
+r25289c11|to|08. ⏎ 
+r25294c11|in|0:06 ⏎ 
+r25289c11|to|09. ⏎ 
+r25289c11|to|10. ⏎ 
+r25289c11|to|11. ⏎ 
+r25287c11|in|0:06 ⏎ 
+r25288c1|gf| ⏎ r25288c2|su| ⏎ r25288c3||1 ⏎ r25288c6|tb|1:11.592 ⏎ r25288c7|ib|1:11.592 ⏎ r25288c8|in| ⏎ r25288c9|in| ⏎ r25288c10|in|5 ⏎ r25290c1|gm| ⏎ r25290c3||2 ⏎ r25290c6|ti|1:11.678 ⏎ r25290c8|in|0.086 ⏎ r25290c9|in|0.086 ⏎ r25292c3||3 ⏎ r25292c8|in|0.188 ⏎ r25293c3||4 ⏎ r25293c8|in|0.200 ⏎ r25287c3||5 ⏎ r25287c8|in|0.253 ⏎ r25291c3||6 ⏎ r25291c8|in|0.318 ⏎ r25285c3||7 ⏎ r25285c8|in|0.520 ⏎ r25284c3||8 ⏎ r25284c8|in|0.802 ⏎ r25279c3||9 ⏎ r25279c8|in|0.819 ⏎ r25281c1|gl| ⏎ r25281c3||10 ⏎ r25281c8|in|0.940 ⏎ r25282c1|gf| ⏎ r25282c3||11 ⏎ r25282c8|in|1.017 ⏎ r25286c1|gm| ⏎ r25286c3||12 ⏎ r25286c8|in|1.296 ⏎ r25283c3||13 ⏎ r25283c8|in|1.402 ⏎ r25296c3||14 ⏎ r25296c8|in|1.627 ⏎ r25278c8|in|1.738 ⏎ r25278c9|in|0.111 ⏎ r25295c8|in|1.833 ⏎ r25294c8|in|2.177 ⏎ r25289c8|in|2.389 ⏎ r25289c11|to|12. ⏎ r25280c8|in|2.610 ⏎ r25298c8|in|2.849 ⏎ r25343c8|in|3.384 ⏎ r25279|#|9 ⏎ r25281|#|10 ⏎ r25282|#|11 ⏎ r25283|#|13 ⏎ r25284|#|8 ⏎ r25285|#|7 ⏎ r25286|#|12 ⏎ r25287|#|5 ⏎ r25288|*|71592| ⏎ r25288|#|1 ⏎ r25290|#|2 ⏎ r25291|#|6 ⏎ r25292|#|3 ⏎ r25293|#|4 ⏎ r25296|#|14 ⏎ 
+r25290c11|in|0:06 ⏎ 
+r25292c11|in|0:06 ⏎ 
+r25289c11|to|13. ⏎ 
+r25293c2|sr| ⏎ r25293c6|tn|1:11.854 ⏎ r25293c10|in|5 ⏎ r25293|*|71792| ⏎ 
+r25298c11|in|0:06 ⏎ 
+r25279c11|in|0:06 ⏎ 
+r25290c1|gs| ⏎ r25290c2|su| ⏎ r25290c3||1 ⏎ r25290c6|tb|1:10.377 ⏎ r25290c7|ib|1:10.377 ⏎ r25290c8|in| ⏎ r25290c9|in| ⏎ r25290c10|in|5 ⏎ r25288c2|sr| ⏎ r25288c3||2 ⏎ r25288c6|ti|1:11.592 ⏎ r25288c8|in|1.215 ⏎ r25288c9|in|1.215 ⏎ r25292c8|in|1.403 ⏎ r25292c9|in|0.188 ⏎ r25293c8|in|1.415 ⏎ r25287c8|in|1.468 ⏎ r25291c8|in|1.533 ⏎ r25285c1|gl| ⏎ r25285c8|in|1.735 ⏎ r25284c1|gf| ⏎ r25284c8|in|2.017 ⏎ r25279c8|in|2.034 ⏎ r25281c1|gm| ⏎ r25281c8|in|2.155 ⏎ r25282c1|gm| ⏎ r25282c8|in|2.232 ⏎ r25286c8|in|2.511 ⏎ r25283c8|in|2.617 ⏎ r25296c8|in|2.842 ⏎ r25278c1|gl| ⏎ r25278c8|in|2.953 ⏎ r25295c1|gf| ⏎ r25295c8|in|3.048 ⏎ r25294c1|gm| ⏎ r25294c8|in|3.392 ⏎ r25289c8|in|3.604 ⏎ r25280c1|gl| ⏎ r25280c8|in|3.825 ⏎ r25298c1|gf| ⏎ r25298c8|in|4.064 ⏎ r25343c1|gl| ⏎ r25343c8|in|4.599 ⏎ r25288|#|2 ⏎ r25290|*|70377| ⏎ r25290|#|1 ⏎ 
+r25289c11|to|15. ⏎ 
+r25290c5|drteam|GONZALO LOPEZ [0:06] ⏎ r25288c5|drteam|JOSE BURILLO [0:06] ⏎ r25292c5|drteam|JAIME ESPAÑA [0:06] ⏎ r25293c5|drteam|SAMUEL SANCHEZ [0:06] ⏎ r25287c5|drteam|MATIAS GARCIA [0:06] ⏎ r25291c5|drteam|SANDRA GOMEZ [0:05] ⏎ r25285c5|drteam|DAVID  [0:05] ⏎ r25284c5|drteam|PABLO [0:05] ⏎ r25279c5|drteam|OSCAR MARTINEZ [0:06] ⏎ r25281c5|drteam|ALEJANDRO MARIAN [0:05] ⏎ r25282c5|drteam|DIEGO MARIAN [0:05] ⏎ r25286c5|drteam|VALENTIN APARICIO [0:06] ⏎ r25283c5|drteam|RAUL MARIAN [0:05] ⏎ r25296c5|drteam|ANTONIO ARRANZ [0:05] ⏎ r25278c5|drteam|JOSE RODRIGUEZ [0:06] ⏎ r25295c5|drteam|JULIO MEJIA [0:05] ⏎ r25294c5|drteam|QUIQUE SALCEDO [0:06] ⏎ r25289c5|drteam|ALVARO CARCELES [0:06] ⏎ r25280c5|drteam|JUANMA ESCALERA [0:06] ⏎ r25298c5|drteam|YELCO CARREÑO [0:06] ⏎ r25343c5|drteam|HARALD GRUNDNER [0:06] ⏎ 
+r25282c5|drteam|DIEGO MARIAN [0:06] ⏎ r25282c11|in|0:06 ⏎ 
+r25290c1|gf| ⏎ r25286c1|gl| ⏎ r25286c2|su| ⏎ r25286c3||2 ⏎ r25286c6|ti|1:11.326 ⏎ r25286c7|ib|1:11.326 ⏎ r25286c8|in|0.949 ⏎ r25286c9|in|0.949 ⏎ r25286c10|in|5 ⏎ r25288c3||3 ⏎ r25288c9|in|0.266 ⏎ r25292c3||4 ⏎ r25293c3||5 ⏎ r25287c3||6 ⏎ r25291c3||7 ⏎ r25285c3||8 ⏎ r25284c3||9 ⏎ r25279c3||10 ⏎ r25281c3||11 ⏎ r25282c3||12 ⏎ r25283c9|in|0.385 ⏎ r25279|#|10 ⏎ r25281|#|11 ⏎ r25282|#|12 ⏎ r25284|#|9 ⏎ r25285|#|8 ⏎ r25286|*|71326| ⏎ r25286|#|2 ⏎ r25287|#|6 ⏎ r25288|#|3 ⏎ r25291|#|7 ⏎ r25292|#|4 ⏎ r25293|#|5 ⏎ r25289c11|to|16. ⏎ 
+r25291c5|drteam|SANDRA GOMEZ [0:06] ⏎ r25291c11|in|0:06 ⏎ 
+r25278c2|sr| ⏎ r25278c6|ti|1:13.261 ⏎ r25278c7|ib|1:13.261 ⏎ r25278c8|in|2.884 ⏎ r25278c9|in|0.042 ⏎ r25278c10|in|5 ⏎ r25295c9|in|0.164 ⏎ r25278|*|73261| ⏎ 
+r25289c11|to|17. ⏎ 
+r25283c5|drteam|RAUL MARIAN [0:06] ⏎ r25283c11|in|0:06 ⏎ 
+r25285c5|drteam|DAVID  [0:06] ⏎ 
+r25285c11|in|0:06 ⏎ r25295c5|drteam|JULIO MEJIA [0:06] ⏎ r25295c11|in|0:06 ⏎ r25289c11|to|18. ⏎ 
+r25284c5|drteam|PABLO [0:06] ⏎ r25284c11|in|0:06 ⏎ 
+r25292c2|su| ⏎ r25292c3||2 ⏎ r25292c6|ti|1:10.678 ⏎ r25292c7|ib|1:10.678 ⏎ r25292c8|in|0.301 ⏎ r25292c9|in|0.301 ⏎ r25292c10|in|5 ⏎ r25286c2|sr| ⏎ r25286c3||3 ⏎ r25286c9|in|0.648 ⏎ r25288c3||4 ⏎ r25293c9|in|0.200 ⏎ r25286|#|3 ⏎ r25288|#|4 ⏎ r25292|*|70678| ⏎ r25292|#|2 ⏎ 
+r25289c11|to|19. ⏎ 
+r25296c5|drteam|ANTONIO ARRANZ [0:06] ⏎ r25296c11|in|0:06 ⏎ r25287c2|su| ⏎ r25287c3||5 ⏎ r25287c6|ti|1:11.727 ⏎ r25287c7|ib|1:11.727 ⏎ r25287c8|in|1.350 ⏎ r25287c9|in|0.135 ⏎ r25287c10|in|5 ⏎ r25293c3||6 ⏎ r25293c9|in|0.065 ⏎ r25291c9|in|0.118 ⏎ r25287|*|71727| ⏎ r25287|#|5 ⏎ r25293|#|6 ⏎ 
+r25289c11|to|20. ⏎ 
+dyn1|countdown|810046 ⏎ 
+r25289c11|to|21. ⏎ 
+r25288c2|in| ⏎ 
+r25289c11|to|22. ⏎ 
+r25285c1|gm| ⏎ r25285c2|su| ⏎ r25285c3||3 ⏎ r25285c6|ti|1:10.935 ⏎ r25285c7|ib|1:10.935 ⏎ r25285c8|in|0.558 ⏎ r25285c9|in|0.257 ⏎ r25285c10|in|5 ⏎ r25286c3||4 ⏎ r25286c9|in|0.391 ⏎ r25288c3||5 ⏎ r25287c2|sr| ⏎ r25287c3||6 ⏎ r25293c3||7 ⏎ r25291c1|gl| ⏎ r25291c3||8 ⏎ r25284c9|in|0.484 ⏎ r25285|*|70935| ⏎ r25285|#|3 ⏎ r25286|#|4 ⏎ r25287|#|6 ⏎ r25288|#|5 ⏎ r25291|#|8 ⏎ r25293|#|7 ⏎ 
+r25286c1|gm| ⏎ 
+r25282c1|gl| ⏎ r25282c2|su| ⏎ r25282c3||5 ⏎ r25282c6|ti|1:11.373 ⏎ r25282c7|ib|1:11.373 ⏎ r25282c8|in|0.996 ⏎ r25282c9|in|0.047 ⏎ r25282c10|in|5 ⏎ r25288c3||6 ⏎ r25288c9|in|0.219 ⏎ r25287c3||7 ⏎ r25293c3||8 ⏎ r25291c3||9 ⏎ r25284c3||10 ⏎ r25279c3||11 ⏎ r25281c3||12 ⏎ r25283c9|in|0.462 ⏎ r25279|#|11 ⏎ r25281|#|12 ⏎ r25282|*|71373| ⏎ r25282|#|5 ⏎ r25284|#|10 ⏎ r25287|#|7 ⏎ r25288|#|6 ⏎ r25291|#|9 ⏎ r25293|#|8 ⏎ r25289c11|to|23. ⏎ 
+r25293c2|in| ⏎ 
+r25289c11|to|24. ⏎ 
+r25281c5|drteam|ALEJANDRO MARIAN [0:06] ⏎ r25281c11|in|0:06 ⏎ r25290c2|in| ⏎ 
+r25294c2|sr| ⏎ r25294c6|ti|1:13.465 ⏎ r25294c7|ib|1:13.465 ⏎ r25294c8|in|3.088 ⏎ r25294c9|in|0.040 ⏎ r25294c10|in|5 ⏎ r25289c9|in|0.516 ⏎ r25294|*|73465| ⏎ 
+r25289c11|to|25. ⏎ r25291c2|sr| ⏎ r25291c6|tn|1:12.189 ⏎ r25291c10|in|5 ⏎ r25291|*|71910| ⏎ 
+r25286c2|in| ⏎ 
+r25290c5|dr|JARAMAFAN ⏎ r25292c5|dr|JDK ⏎ r25285c5|dr|CREATIA LTDL ENDURANCE ⏎ r25286c5|dr|LMKC SCUDERIA ⏎ r25282c5|dr|R MV ENDURANCE ⏎ r25288c5|dr|CALL 1899 RACING ⏎ r25287c5|dr|R LMKC PUERTAS HGV ⏎ r25293c5|dr|DOUBLE TROUBLE ⏎ r25291c5|dr|LOS EMILIOS  ⏎ r25284c5|dr|CREATIA LTDL RACING ⏎ r25279c5|dr|R CKM FARMACIA ZENITH ⏎ r25281c5|dr|MV RACING TEAM ⏎ r25283c5|dr|R MV SPORT ⏎ r25296c5|dr|KARTING NOW RACING ⏎ r25278c5|dr|R SPARTAN RT ⏎ r25295c5|dr|KARTING NOW ENDURANCE ⏎ r25294c5|dr|R SRT ⏎ r25289c5|dr|NEO LEVELAP ⏎ r25280c5|dr|R CKM RESTAURAMOSBOTONES.COM ⏎ r25298c5|dr|R EL BOTE RACING TEAM ⏎ r25343c5|dr|HART MIONIC ⏎ 
+r25278c2|in| ⏎ r25289c11|to|26. ⏎ 
+r25291c1|gm| ⏎ r25284c1|gl| ⏎ r25284c2|sr| ⏎ r25284c6|ti|1:12.107 ⏎ r25284c7|ib|1:12.107 ⏎ r25284c8|in|1.730 ⏎ r25284c9|in|0.197 ⏎ r25284c10|in|5 ⏎ r25279c1|gf| ⏎ r25279c9|in|0.304 ⏎ r25284|*|72107| ⏎ 
+r25279c2|sr| ⏎ r25279c6|tn|1:12.697 ⏎ r25279c10|in|5 ⏎ r25279|*|72411| ⏎ 
+r25289c11|to|27. ⏎ 
+r25280c1|gm| ⏎ r25280c2|su| ⏎ r25280c3||18 ⏎ r25280c6|ti|1:13.832 ⏎ r25280c7|ib|1:13.832 ⏎ r25280c8|in|3.455 ⏎ r25280c9|in|0.367 ⏎ r25280c10|in|5 ⏎ r25289c1|gl| ⏎ r25289c3||19 ⏎ r25289c9|in|0.149 ⏎ r25298c9|in|0.460 ⏎ r25280|*|73832| ⏎ r25280|#|18 ⏎ r25289|#|19 ⏎ 
+r25289c11|to|28. ⏎ 
+r25292c2|in| ⏎ 
+r25289c11|to|29. ⏎ 
+r25287c2|in| ⏎ 
+r25289c11|to|30. ⏎ 
+r25295c1|gm| ⏎ r25295c2|su| ⏎ r25295c3||14 ⏎ r25295c6|ti|1:13.219 ⏎ r25295c7|ib|1:13.219 ⏎ r25295c8|in|2.842 ⏎ r25295c9|in|0.225 ⏎ r25295c10|in|5 ⏎ r25296c3||15 ⏎ r25296c9|in|0.000 ⏎ r25278c3||16 ⏎ r25294c1|gf| ⏎ r25294c9|in|0.204 ⏎ r25278|#|16 ⏎ r25295|*|73219| ⏎ r25295|#|14 ⏎ r25296|#|15 ⏎ r25289c11|to|31. ⏎ 
+r25285c2|in| ⏎ r25296c2|sr| ⏎ r25296c3||14 ⏎ r25296c6|tn|1:13.343 ⏎ r25296c9|in|0.225 ⏎ r25296c10|in|5 ⏎ r25295c2|sr| ⏎ r25295c3||15 ⏎ r25295c9|in|0.000 ⏎ r25295|#|15 ⏎ r25296|*|73219| ⏎ r25296|#|14 ⏎ r25289c11|to|32. ⏎ 
+r25282c2|in| ⏎ 
+r25343c2|sr| ⏎ r25343c6|ti|1:14.735 ⏎ r25343c7|ib|1:14.735 ⏎ r25343c8|in|4.358 ⏎ r25343c9|in|0.294 ⏎ r25343c10|in|5 ⏎ r25343|*|74735| ⏎ 
+r25284c1|gm| ⏎ 
+r25283c1|gl| ⏎ r25283c2|su| ⏎ r25283c3||11 ⏎ r25283c6|ti|1:12.310 ⏎ r25283c7|ib|1:12.310 ⏎ r25283c8|in|1.933 ⏎ r25283c9|in|0.203 ⏎ r25283c10|in|5 ⏎ r25279c3||12 ⏎ r25279c9|in|0.101 ⏎ r25281c3||13 ⏎ r25296c9|in|0.687 ⏎ r25298c1|gm| ⏎ r25298c2|su| ⏎ r25298c3||19 ⏎ r25298c6|ti|1:13.956 ⏎ r25298c7|ib|1:13.956 ⏎ r25298c8|in|3.579 ⏎ r25298c9|in|0.124 ⏎ r25298c10|in|5 ⏎ r25289c3||20 ⏎ r25289c9|in|0.025 ⏎ r25343c1|gs| ⏎ r25343c9|in|0.754 ⏎ r25279|#|12 ⏎ r25281|#|13 ⏎ r25283|*|72310| ⏎ r25283|#|11 ⏎ r25289|#|20 ⏎ r25298|*|73956| ⏎ r25298|#|19 ⏎ 
+r25289c11|to|33. ⏎ 
+r25294c2|in| ⏎ r25289c11|to|34. ⏎ 
+r25291c2|in| ⏎ 
+r25289c11|to|35. ⏎ 
+r25284c2|in| ⏎ r25289c11|to|36. ⏎ 
+r25279c2|in| ⏎ 
+r25280c2|in| ⏎ 
+r25289c11|to|37. ⏎ 
+r25289c11|to|38. ⏎ 
+r25281c1|gf| ⏎ r25281c2|su| ⏎ r25281c3||6 ⏎ r25281c6|ti|1:11.406 ⏎ r25281c7|ib|1:11.406 ⏎ r25281c8|in|1.029 ⏎ r25281c9|in|0.033 ⏎ r25281c10|in|5 ⏎ r25288c1|gm| ⏎ r25288c3||7 ⏎ r25288c9|in|0.186 ⏎ r25287c3||8 ⏎ r25293c3||9 ⏎ r25291c3||10 ⏎ r25284c3||11 ⏎ r25283c2|sr| ⏎ r25283c3||12 ⏎ r25279c3||13 ⏎ r25296c9|in|0.808 ⏎ r25279|#|13 ⏎ r25281|*|71406| ⏎ r25281|#|6 ⏎ r25283|#|12 ⏎ r25284|#|11 ⏎ r25287|#|8 ⏎ r25288|#|7 ⏎ r25291|#|10 ⏎ r25293|#|9 ⏎ 
+r25289c11|to|39. ⏎ 
+r25289c11|to|40. ⏎ 
+r25295c2|in| ⏎ 
+r25289c11|to|41. ⏎ 
+r25296c2|in| ⏎ 
+r25343c2|in| ⏎ 
+r25289c11|to|42. ⏎ 
+r25298c2|in| ⏎ 
+r25283c2|in| ⏎ 
+r25289c11|to|43. ⏎ 
+r25289c11|to|44. ⏎ 
+r25289c11|to|45. ⏎ 
+r25290c5|drteam|GONZALO LOPEZ [0:06] ⏎ r25292c5|drteam|JAIME ESPAÑA [0:06] ⏎ r25285c5|drteam|DAVID  [0:06] ⏎ r25286c5|drteam|VALENTIN APARICIO [0:06] ⏎ r25282c5|drteam|DIEGO MARIAN [0:06] ⏎ r25281c5|drteam|ALEJANDRO MARIAN [0:06] ⏎ r25288c5|drteam|JOSE BURILLO [0:06] ⏎ r25287c5|drteam|MATIAS GARCIA [0:06] ⏎ r25293c5|drteam|SAMUEL SANCHEZ [0:06] ⏎ r25291c5|drteam|SANDRA GOMEZ [0:06] ⏎ r25284c5|drteam|PABLO [0:06] ⏎ r25283c5|drteam|RAUL MARIAN [0:06] ⏎ r25279c5|drteam|OSCAR MARTINEZ [0:06] ⏎ r25296c5|drteam|ANTONIO ARRANZ [0:06] ⏎ r25295c5|drteam|JULIO MEJIA [0:06] ⏎ r25278c5|drteam|JOSE RODRIGUEZ [0:06] ⏎ r25294c5|drteam|QUIQUE SALCEDO [0:06] ⏎ r25280c5|drteam|JUANMA ESCALERA [0:06] ⏎ r25298c5|drteam|YELCO CARREÑO [0:06] ⏎ r25289c5|drteam|ALVARO CARCELES [0:06] ⏎ r25343c5|drteam|HARALD GRUNDNER [0:06] ⏎ 
+r25289c11|to|46. ⏎ 
+r25289c11|to|47. ⏎ 
+r25289c11|to|48. ⏎ r25281c2|in| ⏎ 
+r25289c11|to|49. ⏎ 
+r25289c11|to|50. ⏎ 
+dyn1|countdown|779983 ⏎ 
+r25289c11|to|51. ⏎ 
+r25289c11|to|52. ⏎ 
+r25289c11|to|53. ⏎ 
+r25289c11|to|54. ⏎ 
+r25289c11|to|55. ⏎ 
+r25290c5|dr|JARAMAFAN ⏎ 
+r25292c5|dr|JDK ⏎ r25285c5|dr|CREATIA LTDL ENDURANCE ⏎ r25286c5|dr|LMKC SCUDERIA ⏎ r25282c5|dr|R MV ENDURANCE ⏎ r25281c5|dr|MV RACING TEAM ⏎ r25288c5|dr|CALL 1899 RACING ⏎ r25287c5|dr|R LMKC PUERTAS HGV ⏎ r25293c5|dr|DOUBLE TROUBLE ⏎ r25291c5|dr|LOS EMILIOS  ⏎ r25284c5|dr|CREATIA LTDL RACING ⏎ r25283c5|dr|R MV SPORT ⏎ r25279c5|dr|R CKM FARMACIA ZENITH ⏎ r25296c5|dr|KARTING NOW RACING ⏎ r25295c5|dr|KARTING NOW ENDURANCE ⏎ r25278c5|dr|R SPARTAN RT ⏎ r25294c5|dr|R SRT ⏎ r25280c5|dr|R CKM RESTAURAMOSBOTONES.COM ⏎ r25298c5|dr|R EL BOTE RACING TEAM ⏎ r25289c5|dr|NEO LEVELAP ⏎ r25343c5|dr|HART MIONIC ⏎ 
+r25289c11|to|56. ⏎ 
+r25289c11|to|57. ⏎ 
+r25289c11|to|58. ⏎ 
+r25289c11|to|59. ⏎ 
+r25289c11|to|1:00. ⏎ 
+r25289c11|to|1:01. ⏎ 
+r25289c11|to|1:02. ⏎ 
+r25289c11|to|1:03. ⏎ 
+r25288c11|in|0:07 ⏎ 
+r25286c11|in|0:07 ⏎ r25289c11|to|1:04. ⏎ 
+r25278c11|in|0:07 ⏎ r25289c11|to|1:05. ⏎ 
+r25289c11|to|1:06. ⏎ 
+r25343c11|in|0:07 ⏎ 
+r25289c11|to|1:07. ⏎ 
+r25280c11|in|0:07 ⏎ 
+r25293c11|in|0:07 ⏎ 
+r25289c11|to|1:08. ⏎ 
+r25294c11|in|0:07 ⏎ 
+r25289c11|to|1:09. ⏎ 
+r25289c11|to|1:10. ⏎ 
+r25289c11|to|1:11. ⏎ 
+r25287c11|in|0:07 ⏎ 
+r25289c11|to|1:12. ⏎ 
+r25290c11|in|0:07 ⏎ 
+r25292c11|in|0:07 ⏎ 
+r25289c11|to|1:13. ⏎ 
+r25289c11|to|1:14. ⏎ 
+r25298c11|in|0:07 ⏎ 
+r25279c11|in|0:07 ⏎ 
+r25289c11|to|1:15. ⏎ 
+r25282c11|in|0:07 ⏎ r25290c5|drteam|GONZALO LOPEZ [0:07] ⏎ r25292c5|drteam|JAIME ESPAÑA [0:07] ⏎ r25285c5|drteam|DAVID  [0:06] ⏎ r25286c5|drteam|VALENTIN APARICIO [0:07] ⏎ r25282c5|drteam|DIEGO MARIAN [0:07] ⏎ r25281c5|drteam|ALEJANDRO MARIAN [0:06] ⏎ r25288c5|drteam|JOSE BURILLO [0:07] ⏎ r25287c5|drteam|MATIAS GARCIA [0:07] ⏎ r25293c5|drteam|SAMUEL SANCHEZ [0:07] ⏎ r25291c5|drteam|SANDRA GOMEZ [0:06] ⏎ r25284c5|drteam|PABLO [0:06] ⏎ r25283c5|drteam|RAUL MARIAN [0:06] ⏎ r25279c5|drteam|OSCAR MARTINEZ [0:07] ⏎ r25296c5|drteam|ANTONIO ARRANZ [0:06] ⏎ r25295c5|drteam|JULIO MEJIA [0:06] ⏎ r25278c5|drteam|JOSE RODRIGUEZ [0:07] ⏎ r25294c5|drteam|QUIQUE SALCEDO [0:07] ⏎ r25280c5|drteam|JUANMA ESCALERA [0:07] ⏎ r25298c5|drteam|YELCO CARREÑO [0:07] ⏎ r25289c5|drteam|JON DEL VALLE [0:00] ⏎ r25343c5|drteam|HARALD GRUNDNER [0:07] ⏎ 
+r25289c11|to|1:16. ⏎ 
+r25291c5|drteam|SANDRA GOMEZ [0:07] ⏎ 
+r25291c11|in|0:07 ⏎ 
+r25289c11|to|1:17. ⏎ 
+r25283c5|drteam|RAUL MARIAN [0:07] ⏎ r25283c11|in|0:07 ⏎ 
+r25285c5|drteam|DAVID  [0:07] ⏎ 
+r25285c11|in|0:07 ⏎ r25295c5|drteam|JULIO MEJIA [0:07] ⏎ r25295c11|in|0:07 ⏎ r25289c11|to|1:18. ⏎ 
+r25284c5|drteam|PABLO [0:07] ⏎ r25284c11|in|0:07 ⏎ 
+r25289c11|to|1:19. ⏎ 
+r25296c5|drteam|ANTONIO ARRANZ [0:07] ⏎ r25296c11|in|0:07 ⏎ 
+r25289c11|to|1:20. ⏎ 
+dyn1|countdown|749827 ⏎ r25289c11|to|1:21. ⏎ 
+r25289c11|to|1:22. ⏎ 
+r25288c2|su| ⏎ r25288c3||4 ⏎ r25288c6|ti|1:11.015 ⏎ r25288c7|ib|1:11.015 ⏎ r25288c8|in|0.638 ⏎ r25288c9|in|0.080 ⏎ r25288c10|in|6 ⏎ r25286c3||5 ⏎ r25286c9|in|0.311 ⏎ r25282c3||6 ⏎ r25281c3||7 ⏎ r25287c9|in|0.321 ⏎ r25281|#|7 ⏎ r25282|#|6 ⏎ r25286|#|5 ⏎ r25288|*|71015| ⏎ r25288|#|4 ⏎ 
+r25289c11|to|1:23. ⏎ 
+r25289c11|to|1:24. ⏎ 
+r25281c5|drteam|ALEJANDRO MARIAN [0:07] ⏎ r25281c11|in|0:07 ⏎ 
+r25289c11|to|1:25. ⏎ 
+r25290c2|sr| ⏎ r25290c6|tn|1:10.503 ⏎ r25290c10|in|6 ⏎ r25293c2|su| ⏎ r25293c3||6 ⏎ r25293c6|ti|1:11.350 ⏎ r25293c7|ib|1:11.350 ⏎ r25293c8|in|0.973 ⏎ r25293c9|in|0.024 ⏎ r25293c10|in|6 ⏎ r25282c3||7 ⏎ r25282c9|in|0.023 ⏎ r25281c3||8 ⏎ r25287c3||9 ⏎ r25291c9|in|0.183 ⏎ r25281|#|8 ⏎ r25282|#|7 ⏎ r25287|#|9 ⏎ r25290|*|70377| ⏎ r25293|*|71350| ⏎ r25293|#|6 ⏎ 
+r25290c5|dr|JARAMAFAN ⏎ r25292c5|dr|JDK ⏎ r25285c5|dr|CREATIA LTDL ENDURANCE ⏎ r25288c5|dr|CALL 1899 RACING ⏎ r25286c5|dr|LMKC SCUDERIA ⏎ r25293c5|dr|DOUBLE TROUBLE ⏎ r25282c5|dr|R MV ENDURANCE ⏎ r25281c5|dr|MV RACING TEAM ⏎ r25287c5|dr|R LMKC PUERTAS HGV ⏎ r25291c5|dr|LOS EMILIOS  ⏎ r25284c5|dr|CREATIA LTDL RACING ⏎ r25283c5|dr|R MV SPORT ⏎ r25279c5|dr|R CKM FARMACIA ZENITH ⏎ r25296c5|dr|KARTING NOW RACING ⏎ r25295c5|dr|KARTING NOW ENDURANCE ⏎ r25278c5|dr|R SPARTAN RT ⏎ r25294c5|dr|R SRT ⏎ r25280c5|dr|R CKM RESTAURAMOSBOTONES.COM ⏎ r25298c5|dr|R EL BOTE RACING TEAM ⏎ r25289c5|dr|NEO LEVELAP ⏎ r25343c5|dr|HART MIONIC ⏎ 
+r25286c1|gf| ⏎ r25286c2|su| ⏎ r25286c3||1 ⏎ r25286c6|tb|1:10.042 ⏎ r25286c7|ib|1:10.042 ⏎ r25286c8|in| ⏎ r25286c9|in| ⏎ r25286c10|in|6 ⏎ r25290c1|gm| ⏎ r25290c3||2 ⏎ r25290c8|in|0.335 ⏎ r25290c9|in|0.335 ⏎ r25292c3||3 ⏎ r25292c8|in|0.636 ⏎ r25285c3||4 ⏎ r25285c8|in|0.893 ⏎ r25288c1|gl| ⏎ r25288c2|sr| ⏎ r25288c3||5 ⏎ r25288c8|in|0.973 ⏎ r25293c1|gf| ⏎ r25293c8|in|1.308 ⏎ r25293c9|in|0.335 ⏎ r25282c1|gm| ⏎ r25282c8|in|1.331 ⏎ r25281c1|gm| ⏎ r25281c8|in|1.364 ⏎ r25287c8|in|1.685 ⏎ r25291c1|gl| ⏎ r25291c8|in|1.868 ⏎ r25284c1|gf| ⏎ r25284c8|in|2.065 ⏎ r25283c1|gm| ⏎ r25283c8|in|2.268 ⏎ r25279c1|gl| ⏎ r25279c8|in|2.369 ⏎ r25296c1|gf| ⏎ r25296c8|in|3.177 ⏎ r25295c8|in|3.177 ⏎ r25278c1|gm| ⏎ r25278c8|in|3.219 ⏎ r25294c1|gm| ⏎ r25294c8|in|3.423 ⏎ r25280c8|in|3.790 ⏎ r25298c8|in|3.914 ⏎ r25289c8|in|3.939 ⏎ r25343c8|in|4.693 ⏎ r25285|#|4 ⏎ r25286|*|70042| ⏎ r25286|#|1 ⏎ r25288|#|5 ⏎ r25290|#|2 ⏎ r25292|#|3 ⏎ 
+r25289c11|to|1:26. ⏎ 
+r25289c11|to|1:27. ⏎ 
+r25278c2|su| ⏎ r25278c3||8 ⏎ r25278c6|ti|1:11.377 ⏎ r25278c7|ib|1:11.377 ⏎ r25278c8|in|1.335 ⏎ r25278c9|in|0.004 ⏎ r25278c10|in|6 ⏎ r25281c3||9 ⏎ r25281c9|in|0.029 ⏎ r25287c3||10 ⏎ r25291c3||11 ⏎ r25284c3||12 ⏎ r25283c3||13 ⏎ r25279c3||14 ⏎ r25296c3||15 ⏎ r25295c3||16 ⏎ r25294c9|in|0.246 ⏎ r25278|*|71377| ⏎ r25278|#|8 ⏎ r25279|#|14 ⏎ r25281|#|9 ⏎ r25283|#|13 ⏎ r25284|#|12 ⏎ r25287|#|10 ⏎ r25291|#|11 ⏎ r25295|#|16 ⏎ r25296|#|15 ⏎ 
+r25289c11|to|1:28. ⏎ 
+r25292c1|gf| ⏎ r25292c2|su| ⏎ r25292c3||1 ⏎ r25292c6|tb|1:09.984 ⏎ r25292c7|ib|1:09.984 ⏎ r25292c8|in| ⏎ r25292c9|in| ⏎ r25292c10|in|6 ⏎ r25286c1|gm| ⏎ r25286c2|sr| ⏎ r25286c3||2 ⏎ r25286c6|ti|1:10.042 ⏎ r25286c8|in|0.058 ⏎ r25286c9|in|0.058 ⏎ r25290c3||3 ⏎ r25290c8|in|0.393 ⏎ r25285c1|gl| ⏎ r25285c8|in|0.951 ⏎ r25285c9|in|0.558 ⏎ r25288c1|gf| ⏎ r25288c8|in|1.031 ⏎ r25293c1|gm| ⏎ r25293c8|in|1.366 ⏎ r25282c8|in|1.389 ⏎ r25278c8|in|1.393 ⏎ r25281c8|in|1.422 ⏎ r25287c8|in|1.743 ⏎ r25291c8|in|1.926 ⏎ r25284c8|in|2.123 ⏎ r25283c8|in|2.326 ⏎ r25279c8|in|2.427 ⏎ r25296c8|in|3.235 ⏎ r25295c8|in|3.235 ⏎ r25294c8|in|3.481 ⏎ r25280c8|in|3.848 ⏎ r25298c8|in|3.972 ⏎ r25289c8|in|3.997 ⏎ r25343c8|in|4.751 ⏎ r25286|#|2 ⏎ r25290|#|3 ⏎ r25292|*|69984| ⏎ r25292|#|1 ⏎ 
+r25289c11|to|1:29. ⏎ 
+r25289c11|to|1:30. ⏎ 
+r25289c11|to|1:31. ⏎ 
+r25287c2|su| ⏎ r25287c3||6 ⏎ r25287c6|ti|1:11.248 ⏎ r25287c7|ib|1:11.248 ⏎ r25287c8|in|1.264 ⏎ r25287c9|in|0.233 ⏎ r25287c10|in|6 ⏎ r25293c2|sr| ⏎ r25293c3||7 ⏎ r25293c9|in|0.102 ⏎ r25282c3||8 ⏎ r25278c2|sr| ⏎ r25278c3||9 ⏎ r25281c3||10 ⏎ r25291c9|in|0.504 ⏎ r25278|#|9 ⏎ r25281|#|10 ⏎ r25282|#|8 ⏎ r25287|*|71248| ⏎ r25287|#|6 ⏎ r25293|#|7 ⏎ 
+r25289c11|to|1:32. ⏎ 
+r25288c2|in| ⏎ 
+r25285c2|sr| ⏎ r25285c6|ti|1:10.488 ⏎ r25285c7|ib|1:10.488 ⏎ r25285c8|in|0.504 ⏎ r25285c9|in|0.111 ⏎ r25285c10|in|6 ⏎ r25288c9|in|0.527 ⏎ r25285|*|70488| ⏎ r25289c11|to|1:33. ⏎ 
+r25289c11|to|1:34. ⏎ 
+r25282c2|sr| ⏎ 
+r25282c6|ti|1:11.357 ⏎ r25282c7|ib|1:11.357 ⏎ r25282c8|in|1.373 ⏎ r25282c9|in|0.007 ⏎ r25282c10|in|6 ⏎ r25278c9|in|0.020 ⏎ r25282|*|71357| ⏎ 
+r25290c2|in| ⏎ 
+r25293c2|in| ⏎ r25289c11|to|1:35. ⏎ 
+r25286c2|in| ⏎ 
+r25289c11|to|1:36. ⏎ 
+r25279c1|gm| ⏎ r25294c1|gl| ⏎ r25294c2|su| ⏎ r25294c3||15 ⏎ r25294c6|ti|1:12.475 ⏎ r25294c7|ib|1:12.475 ⏎ r25294c8|in|2.491 ⏎ r25294c9|in|0.064 ⏎ r25294c10|in|6 ⏎ r25296c3||16 ⏎ r25296c9|in|0.744 ⏎ r25295c3||17 ⏎ r25280c9|in|0.613 ⏎ r25289c11|to|1:37. ⏎ r25294|*|72475| ⏎ r25294|#|15 ⏎ r25295|#|17 ⏎ r25296|#|16 ⏎ 
+r25285c1|gm| ⏎ r25279c1|gl| ⏎ r25279c2|su| ⏎ r25279c3||5 ⏎ r25279c6|ti|1:10.706 ⏎ r25279c7|ib|1:10.706 ⏎ r25279c8|in|0.722 ⏎ r25279c9|in|0.218 ⏎ r25279c10|in|6 ⏎ r25288c3||6 ⏎ r25288c9|in|0.309 ⏎ r25287c2|sr| ⏎ r25287c3||7 ⏎ r25293c3||8 ⏎ r25282c3||9 ⏎ r25278c2|in| ⏎ r25278c3||10 ⏎ r25281c3||11 ⏎ r25291c3||12 ⏎ r25284c3||13 ⏎ r25283c3||14 ⏎ r25294c9|in|0.165 ⏎ r25278|#|10 ⏎ r25279|*|70706| ⏎ r25279|#|5 ⏎ r25281|#|11 ⏎ r25282|#|9 ⏎ r25283|#|14 ⏎ r25284|#|13 ⏎ r25287|#|7 ⏎ r25288|#|6 ⏎ r25291|#|12 ⏎ r25293|#|8 ⏎ 
+r25279c1|gm| ⏎ r25284c1|gl| ⏎ r25284c2|su| ⏎ r25284c3||6 ⏎ r25284c6|ti|1:10.829 ⏎ r25284c7|ib|1:10.829 ⏎ r25284c8|in|0.845 ⏎ r25284c9|in|0.123 ⏎ r25284c10|in|6 ⏎ r25288c3||7 ⏎ r25288c9|in|0.186 ⏎ r25287c3||8 ⏎ r25293c3||9 ⏎ r25282c3||10 ⏎ r25278c3||11 ⏎ r25281c3||12 ⏎ r25291c3||13 ⏎ r25283c1|gf| ⏎ r25283c9|in|0.400 ⏎ r25278|#|11 ⏎ r25281|#|12 ⏎ r25282|#|10 ⏎ r25284|*|70829| ⏎ r25284|#|6 ⏎ r25287|#|8 ⏎ r25288|#|7 ⏎ r25291|#|13 ⏎ r25293|#|9 ⏎ 
+r25291c2|sr| ⏎ r25291c6|tn|1:12.426 ⏎ r25291c10|in|6 ⏎ r25291|*|72050| ⏎ 
+r25289c11|to|1:38. ⏎ r25292c2|in| ⏎ 
+r25289c11|to|1:39. ⏎ 
+r25294c1|gm| ⏎ 
+r25280c1|gl| ⏎ r25280c2|su| ⏎ r25280c3||16 ⏎ r25280c6|ti|1:12.498 ⏎ r25280c7|ib|1:12.498 ⏎ r25280c8|in|2.514 ⏎ r25280c9|in|0.023 ⏎ r25280c10|in|6 ⏎ r25296c3||17 ⏎ r25296c9|in|0.721 ⏎ r25295c3||18 ⏎ r25298c9|in|0.737 ⏎ r25289c11|to|1:40. ⏎ r25280|*|72498| ⏎ r25280|#|16 ⏎ r25295|#|18 ⏎ r25296|#|17 ⏎ 
+r25287c2|in| ⏎ 
+r25289c11|to|1:41. ⏎ 
+r25289c11|to|1:42. ⏎ 
+r25285c2|in| ⏎ 
+r25295c1|gf| ⏎ 
+r25295c2|su| ⏎ r25295c3||14 ⏎ r25295c6|ti|1:12.041 ⏎ r25295c7|ib|1:12.041 ⏎ r25295c8|in|2.057 ⏎ r25295c9|in|0.131 ⏎ r25295c10|in|6 ⏎ r25283c1|gm| ⏎ r25283c3||15 ⏎ r25283c9|in|0.269 ⏎ r25294c2|sr| ⏎ r25294c3||16 ⏎ r25280c2|sr| ⏎ r25280c3||17 ⏎ r25296c3||18 ⏎ r25289c11|to|1:43. ⏎ r25280|#|17 ⏎ r25283|#|15 ⏎ r25294|#|16 ⏎ r25295|*|72041| ⏎ r25295|#|14 ⏎ r25296|#|18 ⏎ 
+r25296c1|gm| ⏎ r25296c2|su| ⏎ r25296c3||12 ⏎ r25296c6|ti|1:11.401 ⏎ r25296c7|ib|1:11.401 ⏎ r25296c8|in|1.417 ⏎ r25296c9|in|0.024 ⏎ r25296c10|in|6 ⏎ r25281c3||13 ⏎ r25281c9|in|0.005 ⏎ r25291c3||14 ⏎ r25295c2|sr| ⏎ r25295c3||15 ⏎ r25283c3||16 ⏎ r25294c3||17 ⏎ r25280c3||18 ⏎ r25298c1|gf| ⏎ r25298c9|in|1.458 ⏎ r25280|#|18 ⏎ r25281|#|13 ⏎ r25283|#|16 ⏎ r25291|#|14 ⏎ r25294|#|17 ⏎ r25295|#|15 ⏎ r25296|*|71401| ⏎ r25296|#|12 ⏎ 
+r25282c2|in| ⏎ 
+r25289c11|to|1:44. ⏎ 
+r25289c11|to|1:45. ⏎ 
+r25280c1|gm| ⏎ 
+r25343c1|gl| ⏎ r25343c2|su| ⏎ r25343c3||19 ⏎ r25343c6|ti|1:12.908 ⏎ r25343c7|ib|1:12.908 ⏎ r25343c8|in|2.924 ⏎ r25343c9|in|0.410 ⏎ r25343c10|in|6 ⏎ r25298c3||20 ⏎ r25298c9|in|1.048 ⏎ r25289c3||21 ⏎ r25289|#|21 ⏎ r25298|#|20 ⏎ r25343|*|72908| ⏎ r25343|#|19 ⏎ 
+r25292c5|drteam|JAIME ESPAÑA [0:07] ⏎ r25286c5|drteam|VALENTIN APARICIO [0:07] ⏎ r25290c5|drteam|GONZALO LOPEZ [0:07] ⏎ r25285c5|drteam|DAVID  [0:07] ⏎ r25279c5|drteam|OSCAR MARTINEZ [0:07] ⏎ r25284c5|drteam|PABLO [0:07] ⏎ r25288c5|drteam|JOSE BURILLO [0:07] ⏎ r25287c5|drteam|MATIAS GARCIA [0:07] ⏎ r25293c5|drteam|SAMUEL SANCHEZ [0:07] ⏎ r25282c5|drteam|DIEGO MARIAN [0:07] ⏎ r25278c5|drteam|JOSE RODRIGUEZ [0:07] ⏎ r25296c5|drteam|ANTONIO ARRANZ [0:07] ⏎ r25281c5|drteam|ALEJANDRO MARIAN [0:07] ⏎ r25291c5|drteam|SANDRA GOMEZ [0:07] ⏎ r25295c5|drteam|JULIO MEJIA [0:07] ⏎ r25283c5|drteam|RAUL MARIAN [0:07] ⏎ r25294c5|drteam|QUIQUE SALCEDO [0:07] ⏎ r25280c5|drteam|JUANMA ESCALERA [0:07] ⏎ r25343c5|drteam|HARALD GRUNDNER [0:07] ⏎ r25298c5|drteam|YELCO CARREÑO [0:07] ⏎ r25289c5|drteam|JON DEL VALLE [0:00] ⏎ 
+r25298c2|sr| ⏎ r25298c6|ti|1:13.199 ⏎ r25298c7|ib|1:13.199 ⏎ r25298c8|in|3.215 ⏎ r25298c9|in|0.291 ⏎ r25298c10|in|6 ⏎ r25289c9|in|0.782 ⏎ r25298|*|73199| ⏎ r25289c11|to|1:46. ⏎ 
+r25294c2|in| ⏎ 
+r25279c2|in| ⏎ r25284c2|in| ⏎ 
+r25289c11|to|1:47. ⏎ 
+r25291c2|in| ⏎ 
+r25283c2|sr| ⏎ r25283c6|tn|1:15.390 ⏎ r25283c10|in|6 ⏎ r25289c11|to|1:48. ⏎ r25283|*|72310| ⏎ 
+r25289c11|to|1:49. ⏎ 
+r25280c2|in| ⏎ 
+r25281c2|su| ⏎ r25281c3||11 ⏎ r25281c6|ti|1:11.362 ⏎ r25281c7|ib|1:11.362 ⏎ r25281c8|in|1.378 ⏎ r25281c10|in|6 ⏎ r25278c3||12 ⏎ r25278c9|in|0.015 ⏎ r25296c2|sr| ⏎ r25296c3||13 ⏎ r25291c9|in|0.509 ⏎ r25278|#|12 ⏎ r25281|*|71362| ⏎ r25281|#|11 ⏎ r25296|#|13 ⏎ 
+r25289c11|to|1:50. ⏎ 
+dyn1|countdown|719817 ⏎ r25289c11|to|1:51. ⏎ 
+r25289c11|to|1:52. ⏎ 
+r25295c2|in| ⏎ 
+r25296c2|in| ⏎ 
+r25289c11|to|1:53. ⏎ 
+r25289c11|to|1:54. ⏎ 
+r25343c2|in| ⏎ 
+r25289c11|to|1:55. ⏎ 
+r25298c2|in| ⏎ 
+r25292c5|dr|JDK ⏎ r25286c5|dr|LMKC SCUDERIA ⏎ r25290c5|dr|JARAMAFAN ⏎ r25285c5|dr|CREATIA LTDL ENDURANCE ⏎ r25279c5|dr|R CKM FARMACIA ZENITH ⏎ r25284c5|dr|CREATIA LTDL RACING ⏎ r25288c5|dr|CALL 1899 RACING ⏎ r25287c5|dr|R LMKC PUERTAS HGV ⏎ r25293c5|dr|DOUBLE TROUBLE ⏎ r25282c5|dr|R MV ENDURANCE ⏎ r25281c5|dr|MV RACING TEAM ⏎ r25278c5|dr|R SPARTAN RT ⏎ r25296c5|dr|KARTING NOW RACING ⏎ r25291c5|dr|LOS EMILIOS  ⏎ r25295c5|dr|KARTING NOW ENDURANCE ⏎ r25283c5|dr|R MV SPORT ⏎ r25294c5|dr|R SRT ⏎ r25280c5|dr|R CKM RESTAURAMOSBOTONES.COM ⏎ r25343c5|dr|HART MIONIC ⏎ r25298c5|dr|R EL BOTE RACING TEAM ⏎ r25289c5|dr|NEO LEVELAP ⏎ 
+r25289c11|to|1:56. ⏎ 
+r25289c11|to|1:57. ⏎ 
+r25283c2|in| ⏎ 
+r25289c11|to|1:58. ⏎ 
+r25289c11|to|1:59. ⏎ 
+r25281c2|in| ⏎ 
+r25289c11|to|2:00. ⏎ 
+r25289c11|to|2:01. ⏎ 
+r25289c11|to|2:02. ⏎ 
+r25289c11|to|2:03. ⏎ 
+r25288c11|in|0:08 ⏎ 
+r25286c11|in|0:08 ⏎ r25289c11|to|2:04. ⏎ 
+r25278c11|in|0:08 ⏎ r25289c11|to|2:05. ⏎ 
+r25289c11|to|2:06. ⏎ 
+r25343c11|in|0:08 ⏎ 
+r25289c11|to|2:07. ⏎ 
+r25280c11|in|0:08 ⏎ 
+r25293c11|in|0:08 ⏎ 
+r25289c11|to|2:08. ⏎ 
+r25294c11|in|0:08 ⏎ 
+r25289c11|to|2:09. ⏎ 
+r25289c11|to|2:10. ⏎ 
+r25289c11|to|2:11. ⏎ 
+r25287c11|in|0:08 ⏎ 
+r25289c11|to|2:12. ⏎ 
+r25290c11|in|0:08 ⏎ 
+r25292c11|in|0:08 ⏎ 
+r25289c11|to|2:13. ⏎ 
+r25289c11|to|2:14. ⏎ 
