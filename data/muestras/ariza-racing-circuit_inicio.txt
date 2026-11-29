@@ -666,3 +666,21 @@ r17c2|in| ⏎
 r18c2|in| ⏎ 
 r16c2|in| ⏎ 
 dyn1|countdown|244441 ⏎ 
+r16c2|sr| ⏎ r16c6|tn|54.223 ⏎ r16c9|in|9 ⏎ r16|*|53870| ⏎ 
+dyn1|countdown|214288 ⏎ 
+r16c2|in| ⏎ 
+r18c2|sr| ⏎ 
+r18c6|tn|1:10.453 ⏎ r18c9|in|7 ⏎ r18|*|66487| ⏎ 
+r18c2|in| ⏎ 
+r17c2|ss| ⏎ 
+dyn1|countdown|184260 ⏎ 
+r16c2|sr| ⏎ 
+r16c6|tn|54.137 ⏎ r16c9|in|10 ⏎ r16|*|54137| ⏎ 
+r16c2|in| ⏎ 
+r17c2|sr| ⏎ r17c6|tn|2:06.957 ⏎ r17c9|in|5 ⏎ r17|*|96638| ⏎ 
+dyn1|countdown|154084 ⏎ 
+r17c2|in| ⏎ 
+r18c2|sr| ⏎ 
+r18c6|tn|59.731 ⏎ r18c9|in|8 ⏎ r18|*|59707| ⏎ 
+r18c2|in| ⏎ 
+dyn1|countdown|123969 ⏎ 
