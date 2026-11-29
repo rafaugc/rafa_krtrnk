@@ -1001,3 +1001,13 @@ r14c6|tn|1:11.746 ⏎ r14c9|in|8 ⏎ r14|*|71273| ⏎
 dyn1|countdown|80597 ⏎ 
 r14c2|in| ⏎ 
 dyn1|countdown|50584 ⏎ 
+r13c2|sr| ⏎ r13c6|ti|1:26.856 ⏎ r13c7|ib|1:26.856 ⏎ r13c8|in|15.583 ⏎ r13c9|in|7 ⏎ r13|*|86856| ⏎ 
+r13c2|in| ⏎ 
+dyn1|countdown|20567 ⏎ 
+r14c2|sr| ⏎ 
+r14c6|tn|1:11.715 ⏎ r14c9|in|9 ⏎ r14|*|71495| ⏎ 
+r14c2|in| ⏎ 
+light|lf| ⏎ 
+com||<p><b>17:42</b><span data-flag="chequered"></span>Llegada</p> ⏎ dyn1|text| ⏎ 
+ ⏎ 
+r13c2|sf| ⏎ 
