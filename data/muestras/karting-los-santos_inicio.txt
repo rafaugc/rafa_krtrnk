@@ -904,3 +904,9 @@ dyn1|countdown|46168 ⏎
 r10c2|in| ⏎ 
 r9c2|sr| ⏎ r9c6|ti|1:15.566 ⏎ r9c7|ib|1:15.566 ⏎ r9c8|in|2.339 ⏎ r9c9|in|8 ⏎ r9|*|75566| ⏎ 
 r9c2|in| ⏎ 
+dyn1|countdown|16181 ⏎ 
+light|lf| ⏎ com||<p><b>16:49</b><span data-flag="chequered"></span>Llegada</p> ⏎ dyn1|text| ⏎ 
+r12c2|sf| ⏎ 
+r11c2|sf| ⏎ 
+r10c2|sf| ⏎ 
+r9c2|sf| ⏎ 
