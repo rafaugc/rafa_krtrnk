@@ -684,3 +684,20 @@ r18c2|sr| ⏎
 r18c6|tn|59.731 ⏎ r18c9|in|8 ⏎ r18|*|59707| ⏎ 
 r18c2|in| ⏎ 
 dyn1|countdown|123969 ⏎ 
+dyn1|countdown|93906 ⏎ 
+r16c2|ss| ⏎ 
+r16c2|in| ⏎ 
+r16c6|tn|55.711 ⏎ r16c9|in|11 ⏎ r17c3||2 ⏎ r17c6|ti|52.758 ⏎ r17c7|ib|52.758 ⏎ r17c8|in|2.055 ⏎ r17c9|in|6 ⏎ r18c3||3 ⏎ r18c6|tn|59.808 ⏎ r18c9|in|9 ⏎ r16|*|54137| ⏎ r17|*|52758| ⏎ r17|#|2 ⏎ r18|*|59731| ⏎ r18|#|3 ⏎ 
+dyn1|countdown|63803 ⏎ 
+r16c2|sr| ⏎ r16c6|tn|58.000 ⏎ r16c9|in|12 ⏎ r16|*|54930| ⏎ 
+r17c2|sr| ⏎ r17c6|ti|51.883 ⏎ r17c7|ib|51.883 ⏎ r17c8|in|1.180 ⏎ r17c9|in|7 ⏎ r17|*|51883| ⏎ 
+r16c2|in| ⏎ 
+r17c2|in| ⏎ 
+dyn1|countdown|33736 ⏎ 
+r18c2|sr| ⏎ 
+r18c6|tn|1:07.625 ⏎ r18c9|in|10 ⏎ r18|*|59769| ⏎ 
+r18c2|in| ⏎ 
+dyn1|countdown|3627 ⏎ 
+light|lf| ⏎ com||<p><b>18:16</b><span data-flag="chequered"></span>Llegada</p><p><b>18:04</b><span data-flag="green"></span>Start</p> ⏎ r19c2|sf| ⏎ 
+dyn1|text| ⏎ 
+r16c2|sf| ⏎ r16c6|tn|56.062 ⏎ r16c9|in|13 ⏎ r16|*|| ⏎ 
