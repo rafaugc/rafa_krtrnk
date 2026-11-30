@@ -75,3 +75,5 @@ light|lf| ⏎ com||<p><b>14:19</b><span data-flag="chequered"></span>Llegada</p>
 dyn1|text| ⏎ 
  ⏎ 
 r16c2|sf| ⏎ r16c6|ib|26.955 ⏎ r16c7|ib|35.367 ⏎ r16c8|ib|22.167 ⏎ 
+ ⏎ 
+ ⏎ 
