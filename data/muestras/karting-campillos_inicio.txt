@@ -286,11 +286,6 @@ r16c2|sf| ⏎ r16c6|ib|26.955 ⏎ r16c7|ib|35.367 ⏎ r16c8|ib|22.167 ⏎
  ⏎ 
  ⏎ 
  ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
 dyn1|count|31379 ⏎ 
 dyn1|count|61567 ⏎ 
 dyn1|count|91506 ⏎ 
@@ -506,6 +501,8 @@ com||<p><b>18:16</b><span data-flag="chequered"></span>Llegada</p> ⏎ r24c2|sf|
 r25c2|sf| ⏎ r25c6|ib|32.369 ⏎ r25c7|ib|41.565 ⏎ r25c8|ib|25.454 ⏎ 
 r23c2|sf| ⏎ r23c6|ib|35.335 ⏎ r23c7|ib|46.069 ⏎ r23c8|ib|27.373 ⏎ 
 r22c2|sf| ⏎ r22c6|ib|49.498 ⏎ r22c7|ib|58.911 ⏎ r22c8|ib|34.438 ⏎ 
+ ⏎ 
+ ⏎ 
  ⏎ 
  ⏎ 
  ⏎ 
