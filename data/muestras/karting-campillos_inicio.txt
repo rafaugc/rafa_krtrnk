@@ -69,3 +69,9 @@ dyn1|count|872891 ⏎
 r16c6|tn|27.278 ⏎ 
 r16c7|| ⏎ r16c8|| ⏎ r16|*i1|35369 ⏎ 
 dyn1|count|902996 ⏎ 
+r16c7|tn|35.403 ⏎ r16|*i2|22387 ⏎ 
+dyn1|count|933011 ⏎ 
+light|lf| ⏎ com||<p><b>14:19</b><span data-flag="chequered"></span>Llegada</p> ⏎ 
+dyn1|text| ⏎ 
+ ⏎ 
+r16c2|sf| ⏎ r16c6|ib|26.955 ⏎ r16c7|ib|35.367 ⏎ r16c8|ib|22.167 ⏎ 
