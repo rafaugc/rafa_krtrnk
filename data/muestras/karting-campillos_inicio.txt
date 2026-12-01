@@ -1643,3 +1643,6 @@ light|lf| ⏎
 com||<p><b>18:36</b><span data-flag="chequered"></span>Llegada</p> ⏎ dyn1|text| ⏎ 
  ⏎ 
  ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
