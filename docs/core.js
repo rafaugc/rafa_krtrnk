@@ -735,7 +735,7 @@
       let clamped = false;
       for (let q = 0; q < S; q++) if (!lock[q] && Math.abs(v[C + q]) > cap) { off[q] = Math.sign(v[C + q]) * cap; lock[q] = 1; clamped = true; }
       if (clamped) continue;
-      let sse = 0, nn = 0; for (const o of obs) { if (o.d < 0) continue; const e = o.y - off[o.s] - v[o.c] - v[C + o.s] - ud[o.d]; sse += o.w * e * e; nn++; }
+      let sse = 0, nn = 0; for (const o of obs) { if (o.d < 0) continue; let e = o.y - off[o.s] - v[o.c] - v[C + o.s] - ud[o.d]; const lim = 2.5 * Math.sqrt(s2); if (e > lim) e = lim; else if (e < -lim) e = -lim; sse += o.w * e * e; nn++; }   // una tanda muy rara no dispara el ruido
       const NU = 3, td2 = D ? (sd2 + s2 * trD + NU * v0.td ** 2) / (D + NU) : td, rep = nn - D;
       const sN = rep > 5 ? Math.max(1e-8, (sse / Math.max(1, nn) * nn / Math.max(1, rep) * 0.5 + s2 * 0.5)) : s2;
       const ch = Math.abs(Math.log(td2 / td)) + Math.abs(Math.log(sN / s2)); td = td2; s2 = sN;
@@ -751,7 +751,7 @@
     const clean = d => String(d || '').replace(/^\d{1,3}\s*-\s*/, '').replace(/\s*\[\d{1,2}:\d{2}(?::\d{2})?\]\s*$/, '').trim().toUpperCase().replace(/[ÁÀÂÄ]/g, 'A').replace(/[ÉÈÊË]/g, 'E').replace(/[ÍÌÎÏ]/g, 'I').replace(/[ÓÒÔÖ]/g, 'O').replace(/[ÚÙÛÜ]/g, 'U').replace(/\s+/g, ' ');
     sessions.forEach(s => { s.stints.forEach(t => { t.driver = clean(t.driver); dedupe(t); }); dropImpossible(s); });
     const nm = nameMap(sessions.flatMap(s => s.stints.map(t => t.driver)));
-    const stints = [];
+    const stints = [], qx = [];
     for (const s of sessions) {
       const cv = opts.evo === false ? null : trackCurve(s);
       s._evo = cv; // para mostrarlo
@@ -765,10 +765,17 @@
         const corr = ts ? t.laps.map((x, i) => x / cv.at(ts[i])) : t.laps;
         let laps = corr.slice(start);
         if (opts.noTraffic && t.gaps) laps = laps.filter((x, i) => { const g = t.gaps[i + start]; return g == null || g >= opts.trafficGap; });
-        if (!laps.length) continue;
+        // Clasificaciones con pocas vueltas (1–3): no sirven para valorar el kart (hacen falta 4 vueltas limpias), pero SÍ para el piloto,
+        // donde solo cuentan su vuelta rápida y la segunda. Basta una vuelta. Aquí no se quita la primera vuelta: el corte del 3 % ya descarta
+        // la de salida si fue lenta.
+        const soloPiloto = () => { if (!sQ || opts.driverModel === 'sesion') return; const all = corr.filter(x => x > 0); if (!all.length) return;
+          const cb = Math.min(...all), cl = all.filter(x => x <= cb * (1 + opts.cutPct / 100)).sort((a, b) => a - b), v2 = mean(cl.slice(0, 2));
+          qx.push({ session: s.id, sessionLabel: `${s.date.slice(8, 10)}/${s.date.slice(5, 7)} ${s.time} ${s.group} ${s.type}`, date: s.date, kart: t.kart, driver: nm[t.driver], pace: v2, best: Math.min(...t.laps.filter(x => x > 0)),
+            top5: v2, top3: v2, clean: cl.length, total: t.laps.length, pos: t.pos, b3: null, b5: null, rit: v2, kg: sKg, tier: sTier, q: true, vr: cl[0], vr2: v2, soloPiloto: true, delta: null }); };
+        if (!laps.length) { soloPiloto(); continue; }
         const best = Math.min(...t.laps), cbest = Math.min(...corr);
         const clean = laps.filter(x => x <= cbest * (1 + opts.cutPct / 100));
-        if (clean.length < opts.minLaps) continue;
+        if (clean.length < opts.minLaps) { soloPiloto(); continue; }
         const sorted = [...clean].sort((a, b) => a - b);
         const pace = opts.pace === 'best' ? sorted[0] : opts.pace === 'median' ? median(sorted) : mean(sorted.slice(0, opts.pace === 'top5' ? 5 : 3));
         // ritmo del piloto = su vuelta típica limpia; en carrera, sin las vueltas pegado al de delante (si quedan 3 o más)
@@ -850,6 +857,12 @@
     // (el kart se sigue midiendo arriba, dentro de su sesión; esto solo cambia cómo se mide al piloto)
     let pil = null; const dSpd = {}, dRit = {}, dIsla = {}, dDebil = {}, dOld = Object.assign({}, dEff);
     if (stints.length && opts.driverModel !== 'sesion') {
+      // las clasificaciones cortas entran ahora, ya con los karts valorados
+      // (una clasificación a una vuelta no tiene "vueltas limpias" con las que filtrar: si esa vuelta está más de un 3 % por encima de los 6
+      //  mejores de su sesión, es un error o tráfico y no cuenta, igual que se descarta una vuelta suelta en una tanda larga)
+      { const bs = {}; stints.concat(qx).forEach(t => (bs[t.session] = bs[t.session] || []).push(t.q ? t.vr2 : t.vr));
+        const top = {}; for (const id in bs) top[id] = median(bs[id].sort((a, b) => a - b).slice(0, 6));
+        qx.filter(t => t.vr2 <= top[t.session] * (1 + opts.cutPct / 100)).forEach(t => { stints.push(t); (D[t.driver] = D[t.driver] || []).push(t); if (!(t.driver in dEff)) { dEff[t.driver] = 0; dOld[t.driver] = 0; } }); }
       const sesBy = {}; sessions.forEach(q => { sesBy[q.id] = q; });
       const w10 = opts.w10 != null && isFinite(opts.w10) ? +opts.w10 : 0.006 * refLap;   // segundos por cada 10 kg en este circuito
       const kgc = {}; stints.forEach(t => { if (t.kg != null) kgc[t.kg] = (kgc[t.kg] || 0) + 1; });
@@ -902,10 +915,17 @@
       for (const key of ['zs', 'zr']) { const g = {}; stints.forEach(t => { if (t._d < 0) return; const k = t._d + '|' + t.block, o = g[k] || (g[k] = { a: [], b: [] }); (t.q ? o.a : o.b).push(t[key]); });
         const df = Object.values(g).filter(o => o.a.length && o.b.length).map(o => mean(o.a) - mean(o.b)); if (df.length >= 5) fmtB[key] = median(df); }
       stints.forEach(t => { if (t.q) { t.zs -= fmtB.zs; t.zr -= fmtB.zr; } });
+      // Sesiones en las que TODOS van más lentos o más rápidos de lo que hacen ellos mismos en sus otras tandas del tramo (una clasificación a
+      // una sola vuelta con gomas frías, pista algo húmeda…): esa parte común se quita. No cambia la media de nadie ni la comparación entre
+      // categorías (lo que se quita en una sesión se devuelve en las otras); solo evita que esas diferencias cuenten como irregularidad.
+      for (const key of ['zs', 'zr']) for (let pass = 0; pass < 2; pass++) { const g = {}; stints.forEach(t => { if (t._d < 0) return; const k = t._d + '|' + t.cell; (g[k] = g[k] || []).push(t); });
+        const dev = {}; Object.values(g).forEach(v => { if (v.length < 2) return; const m = mean(v.map(t => t[key])); v.forEach(t => (dev[t.session] = dev[t.session] || []).push(t[key] - m)); });
+        const c = {}; for (const id in dev) if (dev[id].length >= 4) c[id] = median(dev[id]);
+        stints.forEach(t => { if (c[t.session]) t[key] -= c[t.session]; }); }
       // El piloto frente a SU sesión (idea del usuario): la referencia de cada sesión es la mediana de sus 6 mejores, para que los lentos no
-      // la desvíen. Lo que una sesión es más lenta o más rápida que las otras del mismo tipo y tramo cuenta solo en parte (20 %): el resto
+      // la desvíen. Lo que una sesión es más lenta o más rápida que las otras del mismo tipo y tramo cuenta solo en parte (10 %): el resto
       // es mérito de sus pilotos. Si contara más, se daría ventaja a quien corre carreras poco competitivas.
-      const sesShare = opts.sesMix != null ? opts.sesMix : 0.2, sesCap = (opts.sesCap != null ? opts.sesCap : 0.5) / refLap, sesOff = {};
+      const sesShare = opts.sesMix != null ? opts.sesMix : 0.1, sesCap = (opts.sesCap != null ? opts.sesCap : 0.5) / refLap, sesOff = {};
       for (const key of ['zs', 'zr']) { const bs = {}; stints.forEach(t => (bs[t.session] = bs[t.session] || []).push(t[key]));
         const top = {}, grp = {}; for (const id in bs) { const v = bs[id].sort((a, b) => a - b); top[id] = median(v.slice(0, 6)); }
         stints.forEach(t => { const k = t.cell + '|' + (t.q ? 'q' : 'r'); (grp[k] = grp[k] || new Set()).add(t.session); });
@@ -916,7 +936,7 @@
       // Cuánto cuenta la sesión (la "mediana de la sesión"): mitad y mitad. Si todos los de una sesión van más lentos de lo que les
       // corresponde por sus otras tandas (pista húmeda, fría…), eso se descuenta; si no hay más referencia, la diferencia entre dos
       // sesiones se reparte a medias entre "la pista" y "el nivel de sus pilotos". Tope: 0,5 s.
-      const cap = 1, sdS = 1e-7;   // la parte de sesión ya se ha descontado arriba (20 % con los 6 mejores): aquí no se vuelve a estimar
+      const cap = 1, sdS = 1e-7;   // la parte de sesión ya se ha descontado arriba (10 % con los 6 mejores): aquí no se vuelve a estimar
       // El piloto se mide kart a kart: primero la media de lo que hizo con cada kart y después la media entre sus karts distintos.
       // Así dos pilotos que llevaron los mismos karts reciben exactamente el mismo descuento de kart (igual que su "suerte con el kart"),
       // hayan hecho una o dos tandas con cada uno, y se ordenan solo por sus tiempos.

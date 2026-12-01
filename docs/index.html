@@ -17,9 +17,9 @@
 <script>/* tema guardado: se aplica antes de pintar para que no parpadee */
 if(/[?&]vista=piloto/.test(location.search))document.documentElement.classList.add('dashboot');
 try{const t=JSON.parse(localStorage.getItem('blr_tema')||'null')||{},h=document.documentElement;h.dataset.fondo=t.f||'azul';h.dataset.resalte=t.r||'amarillof';}catch(e){}</script>
-<script src="core.js?v=20261201f"></script>
-<script src="ingeniero.js?v=20261201f"></script>
-<script src="ingeniero-ui.js?v=20261201f"></script>
+<script src="core.js?v=20261201g"></script>
+<script src="ingeniero.js?v=20261201g"></script>
+<script src="ingeniero-ui.js?v=20261201g"></script>
 <script src="racebox.js?v=20261128a"></script>
 <link rel="stylesheet" href="tema.css?v=1">
 <style>
@@ -171,6 +171,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--hover)}
       <label class="mini" title="Si la pista se va ralentizando (lluvia) o acelerando (se seca, coge goma) durante una sesión, se descuenta de cada vuelta"><input type="checkbox" id="evo" checked> Corregir cambios de pista</label>
       <label class="mini" title="Usa el nivel de cada piloto sacado de todo lo grabado (pestaña Score pilotos) para separar mejor piloto y kart. Solo con el método Modelo."><input type="checkbox" id="useScore"> Usar score general de pilotos</label>
       <label class="mini">Descartar vueltas &gt; <input type="text" id="cut" value="3" style="width:46px;padding:3px 6px">% de la mejor</label>
+      <button class="back" id="algoBtn" title="Explicación paso a paso de cómo se valoran los karts y los pilotos">ℹ️ Cómo se calcula</button>
     </div>
     <div id="selOut"></div>
   </div>
@@ -243,6 +244,37 @@ $('traffic').onchange = e => { opts.noTraffic = e.target.checked; render(); if (
 $('useScore').checked = !!store.get('useScore', false);
 document.querySelectorAll('#cond button').forEach(x => x.classList.toggle('on', x.dataset.v === opts.cond));
 $('cond').onclick = e => { const b = e.target.closest('button'); if (!b) return; opts.cond = b.dataset.v; store.set('cond', opts.cond); document.querySelectorAll('#cond button').forEach(x => x.classList.toggle('on', x === b)); render(); };
+// ---- "Cómo se calcula": el algoritmo de karts y de pilotos, explicado paso a paso (versión del 01/12/2026) ----
+function openAlgo() {
+  const f2 = x => x.toFixed(2).replace('.', ','), las = C ? lastreOf(C.slug) : null, vr = C ? vrefOf(C.slug) : null, cn = C ? esc(C.nombre) : 'este circuito';
+  const li = a => '<ol class="steps" style="line-height:1.55">' + a.map(x => '<li>' + x + '</li>').join('') + '</ol>';
+  $('kmbox').innerHTML = `<div class="mhead"><div><div class="mtitle">Cómo se calcula</div><div class="mini">Dos pasos, siempre en este orden: primero se valoran los karts y después, con eso, los pilotos.</div></div><button class="mclose" data-close>✕</button></div>
+  <div class="scroll" style="max-height:72vh;overflow:auto;font-size:14px">
+  <h3 style="margin:10px 0 2px">A · Rendimiento del kart</h3>
+  <div class="mini">Pregunta que responde: ¿cuánto corre este kart frente a los demás, lo lleve quien lo lleve?</div>
+  ${li([
+    '<b>Qué vueltas cuentan.</b> Solo las sesiones que marques. De cada tanda se quitan: la primera vuelta (salida), las repetidas por el cronometraje, las imposibles (menos del 60 % de una vuelta normal) y las que son más de un 3 % más lentas que la mejor de esa tanda (trompos, tráfico, errores). Si la pista cambia durante la sesión (se seca, llueve), se corrige. Hacen falta 4 vueltas limpias para que la tanda cuente.',
+    '<b>Ritmo de la tanda.</b> La media de sus 3 mejores vueltas limpias.',
+    '<b>Se compara dentro de su sesión.</b> Cada ritmo se mide contra los demás karts que rodaban en esa misma sesión: misma pista, mismo momento y mismo peso. Por eso al kart no le afectan la lluvia, la categoría ni el lastre.',
+    '<b>Se separa el piloto del kart</b> (modo “Modelo”). Cada ritmo se explica como sesión + piloto + kart. Se resuelve cruzando datos: el mismo piloto con otros karts y el mismo kart con otros pilotos. Un kart que va rápido con varios pilotos distintos es bueno; uno que solo va rápido con un piloto rápido, no necesariamente.',
+    '<b>Prudencia con pocos datos.</b> Cuánto se diferencian de verdad los karts y los pilotos se aprende de las sesiones elegidas. Con pocas tandas, la ventaja de un kart se acerca a cero y sale con más margen de error (±), menos fiabilidad y menos probabilidad de “Top 5”.',
+    '<b>Resultado.</b> “Ventaja” = segundos por vuelta frente a un kart medio (negativo = más rápido). “Pide” y “Evita” eligen por probabilidad de estar entre los 5 mejores o peores. Los otros dos modos son más simples: “Sin nivelar” no descuenta al piloto y “Vs. su media” compara a cada piloto con lo que hace él mismo en otros karts.'])}
+  <h3 style="margin:16px 0 2px">B · Rendimiento del piloto</h3>
+  <div class="mini">Pregunta que responde: ¿qué hizo este piloto respecto al nivel de los karts que llevó? Se calcula después de los karts. La posición en carrera no cuenta.</div>
+  ${li([
+    '<b>Qué se mira en cada tanda.</b> En <b>clasificación</b>: su vuelta rápida y su segunda vuelta rápida (el ritmo no cuenta; basta una vuelta). En <b>carrera</b>: su vuelta rápida y su ritmo (su vuelta típica limpia, sin las vueltas pegado al de delante), a medias.',
+    '<b>Se descuenta el kart.</b> A cada tiempo se le quita lo bueno o malo que era el kart (paso A). Se hace kart a kart: primero la media de lo que hizo con cada kart y luego la media entre sus karts. Así, dos pilotos que llevaron los mismos karts tienen el mismo descuento y la misma “suerte con el kart”, y se ordenan solo por sus tiempos.',
+    `<b>Se iguala el peso a 85 kg.</b> La categoría de peso se lee del nombre de la sesión (“85G R1”, “+75 Carrera 1”) y se aplica el lastre del circuito${las != null ? `: en ${cn}, ${f2(las)} s por cada 10 kg` : ''}. Se cambia en la pestaña Circuitos.`,
+    '<b>Clasificación y carrera pesan igual.</b> La diferencia normal entre ambas medidas (sacada de los mismos pilotos) se descuenta.',
+    `<b>La pista.</b> Los tiempos se comparan directamente entre sesiones seguidas con la misma pista, sean de la categoría que sean. Se valoran aparte las sesiones en mojado, las que cambian de pista y las que van más de un 4 % más lentas que la vuelta normal del circuito${vr ? ` (${cn}: ${vr.map(fmtT).join(' / ')})` : ''}. Entre días o tramos distintos se enlaza con los pilotos que repiten.`,
+    '<b>Su propia sesión cuenta un 10 %.</b> Cada sesión se compara con las de su mismo tipo por la mediana de sus 6 mejores (para que los lentos no desvíen la muestra). El 90 % de la diferencia es mérito de sus pilotos: rodar en una sesión rápida se premia, y dominar una carrera poco competitiva no da ventaja.',
+    '<b>Las categorías no dan ventaja.</b> Gold, Silver, Bronze, Pro, Amateur, Alfa y Beta solo sirven para saber que una sesión es más lenta por nivel y no por la pista. Uno de categoría inferior que rueda más rápido queda por delante.',
+    '<b>Resultado.</b> “Nivel” = segundos por vuelta frente al piloto medio (negativo = más rápido); “Veloc.” y “Ritmo” son sus dos mitades. Con pocas tandas el nivel se acerca a la media de su categoría y el margen (±) es mayor: diferencias de menos de 5 centésimas entre dos pilotos son un empate. “grupo 2, 3…” = no comparable con el resto; “≈ orientativo” = enlazado con el resto por menos de 4 pilotos.',
+    '<b>Comprobación automática.</b> Tras cada cálculo se buscan parejas en las que uno es claramente más rápido en todo lo comparable y aun así queda por detrás. Debe dar siempre 0.'])}
+  </div>`;
+  $('kmodal').hidden = false;
+}
+$('algoBtn').onclick = openAlgo;
 $('evo').checked = opts.evo;
 $('evo').onchange = e => { opts.evo = e.target.checked; store.set('evo', opts.evo); SC.res = null; render(); };
 $('useScore').onchange = e => { store.set('useScore', e.target.checked); if (e.target.checked) ensureScore().then(render); else render(); };
@@ -1214,7 +1246,7 @@ function pilNote() {
   const p = A && A.pil; if (!p) return '';
   const f2 = x => x.toFixed(2).replace('.', ','), out = [];
   if (p.kgs.length && (p.kgs.length > 1 || p.kgs[0] !== p.kgRef)) out.push(`Peso: categorías de ${p.kgs.join(', ')} kg igualadas a ${p.kgRef} kg (${f2(p.w10)} s por cada 10 kg; se cambia en Circuitos)`);
-  out.push(`Sesión: cada una se compara con las de su mismo tipo por la mediana de sus 6 mejores, y esa diferencia cuenta un ${Math.round((p.sesShare ?? 0.2) * 100)} % (máx. descontado aquí: ${f2(p.sesMax || 0)} s); el resto es mérito de sus pilotos`);
+  out.push(`Sesión: cada una se compara con las de su mismo tipo por la mediana de sus 6 mejores, y esa diferencia cuenta un ${Math.round((p.sesShare ?? 0.1) * 100)} % (máx. descontado aquí: ${f2(p.sesMax || 0)} s); el resto es mérito de sus pilotos`);
   if (p.ref) out.push(`Vuelta normal del circuito ${p.ref.laps.map(fmtT).join(' / ')}: ${p.ref.lentas ? `<b>${p.ref.lentas} de ${p.ref.n} sesiones más lentas de lo normal</b> (más de un 4 %: pista en peores condiciones o grupo muy lento), cada una se valora aparte` : 'todas las sesiones en condiciones normales'}${p.ref.otro ? ` · ${p.ref.otro} sesiones mucho más rápidas (otro trazado o kart): ahí no se usa` : ''}`);
   if (p.cats && p.cats.length > 1) out.push(`Categorías por el nombre de la sesión (solo sirven para saber que una sesión es más lenta por nivel y no por la pista), nivel medio: ${p.cats.map(c => ({ m3: 'Gold', m2: 'Silver', m1: 'Bronze', p2: 'Pro', p1: 'Amateur', a2: 'Alfa', a1: 'Beta' })[c.f + c.t] + (c.kg ? ' ' + c.kg : '') + ' ' + fmt(c.nivel) + ' s').join(' · ')}`);
   if (p.blocks > 1) out.push(`${p.blocks} tramos de pista distintos (cambios de pista, lluvia u otro día): entre tramos se compara con los pilotos que repiten`);
@@ -1238,7 +1270,7 @@ function renderPilotos(ses) {
       <button class="back" id="pilMgr">👥 Juntar / quitar pilotos${newDupCount() ? ` · <b style="color:var(--acc-txt)">${newDupCount()} posibles duplicados nuevos</b>` : ''}${PADM.quitar.length || Object.keys(PADM.unir).length ? ` (${Object.keys(PADM.unir).length} juntados · ${PADM.quitar.length} quitados)` : ''}</button>
       <span class="mini" data-ajst>${ajStatusTxt()}</span>
     </div>
-    <div class="card scroll"><div class="mini" style="margin-bottom:6px">Nivel = segundos por vuelta frente al piloto medio (negativo = más rápido), en dos pasos: primero se valoran los karts con las sesiones elegidas y después se mide al piloto por <b>lo que hizo respecto al nivel de los karts que llevó</b>${opts.method === 'raw' ? ' (en “Sin nivelar”, sin descontar el kart)' : ''}, con sus tiempos reales igualados a 85 kg. La categoría no da ventaja a nadie: uno de categoría inferior que rueda más rápido queda por delante. En <b>clasificación</b> cuentan la vuelta rápida y la segunda vuelta rápida (el ritmo no); en <b>carrera</b>, la vuelta rápida (columna Veloc.) y el ritmo (su vuelta típica limpia, sin tráfico), a medias. Clasificaciones y carreras pesan igual. Su sesión también cuenta, pero poco (20 %) y medida con los 6 mejores, para no dar ventaja a quien corre carreras poco competitivas. Pulsa un piloto para ver sus tandas.${pilNote()}${A.priorUsed ? ` <b>Usando el score general</b> para ${A.priorUsed} pilotos.` : ''}</div>
+    <div class="card scroll"><div class="mini" style="margin-bottom:6px">Nivel = segundos por vuelta frente al piloto medio (negativo = más rápido), en dos pasos: primero se valoran los karts con las sesiones elegidas y después se mide al piloto por <b>lo que hizo respecto al nivel de los karts que llevó</b>${opts.method === 'raw' ? ' (en “Sin nivelar”, sin descontar el kart)' : ''}, con sus tiempos reales igualados a 85 kg. La categoría no da ventaja a nadie: uno de categoría inferior que rueda más rápido queda por delante. En <b>clasificación</b> cuentan la vuelta rápida y la segunda vuelta rápida (el ritmo no; basta una vuelta); en <b>carrera</b>, la vuelta rápida (columna Veloc.) y el ritmo (su vuelta típica limpia, sin tráfico), a medias. Clasificaciones y carreras pesan igual. Su sesión también cuenta, pero poco (10 %) y medida con los 6 mejores, para no dar ventaja a quien corre carreras poco competitivas. Pulsa un piloto para ver sus tandas, o <a href="#" id="pilAlgo" style="color:var(--acc-txt)">ℹ️ cómo se calcula</a>.${pilNote()}${A.priorUsed ? ` <b>Usando el score general</b> para ${A.priorUsed} pilotos.` : ''}</div>
     <table><thead><tr><th class="l">#</th><th class="l">Piloto</th><th class="l">Clase</th><th>Nivel</th><th title="Velocidad: vuelta rápida de cada carrera (en clasificación, vuelta rápida y segunda vuelta rápida)">Veloc.</th><th title="Ritmo: su vuelta típica limpia de cada carrera, sin las vueltas pegado al de delante (en clasificación no hay ritmo: cuentan sus dos mejores vueltas)">Ritmo</th><th class="hm">±</th><th>Fiabilidad</th>${G ? '<th title="Score general (pestaña Score pilotos)">Score</th>' : ''}<th title="Media de lo buenos que fueron sus karts (negativo = le tocaron buenos)">Suerte con el kart</th><th title="Posición final media en las sesiones elegidas">Pos. media</th><th class="hm">Tandas</th><th class="l hm">Karts</th><th>Mejor vuelta</th><th title="Mejor media de 3 vueltas seguidas">Mejor ritmo 3v</th><th title="Mejor media de 5 vueltas seguidas">Mejor ritmo 5v</th></tr></thead><tbody>
     ${all.map((d, i) => { const [cn, cc] = DCLS[Math.min(4, Math.floor((all.length > 1 ? i / (all.length - 1) : 0.5) * 5))]; const [rc, rl] = rel(d);
       const lc = d.kartLuck <= -0.08 ? 't-fast' : d.kartLuck >= 0.08 ? 't-slow' : '';
@@ -1252,6 +1284,7 @@ function renderPilotos(ses) {
   $('pilAll').onclick = () => { DAYS = new Set(ALLDAYS); loadDays(); refreshRecorded(); };
   $('pilToday').onclick = () => { DAYS = new Set([today()]); loadDays(); refreshRecorded(); };
   $('pilMgr').onclick = () => openMgr();
+  if ($('pilAlgo')) $('pilAlgo').onclick = e => { e.preventDefault(); openAlgo(); };
   el.querySelectorAll('#pilMin button').forEach(b => b.onclick = () => { pilMin = +b.dataset.n; render(); });
   makeSortable(el.querySelector('table'), 'pilotos');
   el.querySelectorAll('tr[data-d]').forEach(tr => tr.onclick = () => {
