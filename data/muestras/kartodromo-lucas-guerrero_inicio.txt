@@ -638,3 +638,15 @@ r27c5|dr|DARRAUGH ⏎
 r14c2|in| ⏎ 
 r27c5|dr|DARI ⏎ 
 dyn1|countdown|312384 ⏎ 
+r25c2|su| ⏎ 
+r25c3||2 ⏎ r25c6|ti|1:24.327 ⏎ r25c7|ib|1:24.327 ⏎ r25c8|in|2.829 ⏎ r25c9|in|2.829 ⏎ r25c10|in|4 ⏎ r27c3||3 ⏎ r27c9|in|5.011 ⏎ r25|*|84327| ⏎ r25|#|2 ⏎ r27|#|3 ⏎ 
+r27c2|sr| ⏎ r27c6|ti|1:25.784 ⏎ r27c7|ib|1:25.784 ⏎ r27c8|in|4.286 ⏎ r27c9|in|1.457 ⏎ r27c10|in|3 ⏎ r27|*|85784| ⏎ 
+dyn1|countdown|282341 ⏎ 
+r25c2|in| ⏎ 
+r27c2|in| ⏎ 
+r14c2|sr| ⏎ 
+r14c6|tb|1:19.575 ⏎ r14c7|ib|1:19.575 ⏎ r14c10|in|3 ⏎ r25c8|in|4.752 ⏎ r25c9|in|4.752 ⏎ r27c8|in|6.209 ⏎ r14|*|79575| ⏎ 
+r14c2|in| ⏎ 
+dyn1|countdown|252167 ⏎ 
+dyn1|countdown|222218 ⏎ 
+dyn1|countdown|192151 ⏎ 
