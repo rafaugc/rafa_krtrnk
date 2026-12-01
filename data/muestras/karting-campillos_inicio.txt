@@ -936,6 +936,15 @@ r4c2|sf| ⏎ r4c6|ib|28.760 ⏎ r4c7|ib|37.766 ⏎ r4c8|ib|22.647 ⏎
  ⏎ 
  ⏎ 
  ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
 dyn1|count|31673 ⏎ 
 dyn1|count|61712 ⏎ 
 dyn1|count|91783 ⏎ 
@@ -1086,6 +1095,7 @@ dyn1|count|632816 ⏎
 light|lf| ⏎ 
 com||<p><b>15:49</b><span data-flag="chequered"></span>Llegada</p> ⏎ dyn1|text| ⏎ 
 r7c6|tn|30.586 ⏎ r7c7|| ⏎ r7c8|| ⏎ r7|*i1|39236 ⏎ 
+ ⏎ 
 r8c2|sf| ⏎ r8c6|ib|26.834 ⏎ r8c7|ib|35.125 ⏎ r8c8|ib|21.531 ⏎ 
 r5c2|sf| ⏎ r5c6|ib|28.753 ⏎ r5c7|ib|36.705 ⏎ r5c8|ib|23.895 ⏎ 
 r6c2|sf| ⏎ r6c6|ib|30.547 ⏎ r6c7|ib|38.916 ⏎ r6c8|ib|24.176 ⏎ 
@@ -1095,27 +1105,58 @@ r7c6|ib|29.050 ⏎ r7c7|ib|39.236 ⏎ r7c8|ib|23.010 ⏎
 init|p| ⏎ best|hide| ⏎ css|no1|border-bottom-color:#0000FF !important; color:#FFFFFF !important; ⏎ css|no2|border-bottom-color:#FF0000 !important; color:#FFFFFF !important; ⏎ css|no3|border-bottom-color:#FFFF00 !important; color:#000000 !important; ⏎ css|no4|border-bottom-color:#FFFF00 !important; color:#000000 !important; ⏎ css|no5|border-bottom-color:#E67300 !important; color:#FFFFFF !important; ⏎ css|no8|border-bottom-color:#FFB062 !important; color:#000000 !important; ⏎ css|no9|border-bottom-color:#FFFF00 !important; color:#000000 !important; ⏎ css|no10|border-bottom-color:#59FF83 !important; color:#000000 !important; ⏎ css|no6|border-bottom-color:#00FF00 !important; color:#000000 !important; ⏎ css|no7|border-bottom-color:#000000 !important; color:#FFFFFF !important; ⏎ css|pena1|color:#f00; font-size:11px; font-weight: bold; text-align:center; ⏎ effects||Mostrar Efectos ⏎ comments||Comentarios ⏎ title1|| ⏎ title2||Sesión 26 ⏎ dyn1|count|1154 ⏎ light|lg| ⏎ wth1|| ⏎ wth2|| ⏎ wth3|| ⏎ track||Karting Campillos ⏎ com|| ⏎ grid||<tbody><tr data-id="r0" class="head" data-pos="0"><td data-id="c1" data-type="grp" data-pr="6"></td><td data-id="c2" data-type="sta" data-pr="1"></td><td data-id="c3" data-type="rk" data-pr="1">Clasif.</td><td data-id="c4" data-type="no" data-pr="1">Kart</td><td data-id="c5" data-type="dr" data-pr="1" data-width="18" data-min="16">Piloto</td><td data-id="c6" data-type="s1" data-pr="3" data-width="10" data-min="6">S1</td><td data-id="c7" data-type="s2" data-pr="3" data-width="10" data-min="6">S2</td><td data-id="c8" data-type="s3" data-pr="3" data-width="12" data-min="6">S3</td><td data-id="c9" data-type="llp" data-pr="2" data-width="10" data-min="7">Última vuelta</td><td data-id="c10" data-type="blp" data-pr="1" data-width="10" data-min="7">Mejor vuelta</td><td data-id="c11" data-type="gap" data-pr="4" data-width="10" data-min="7">Gap</td><td data-id="c12" data-type="int" data-pr="5" data-width="10" data-min="7">Interv.</td><td data-id="c13" data-type="tlp" data-pr="5" data-width="6" data-min="4">Vueltas</td></tr></tbody> ⏎ msg|| ⏎ 
 dyn1|count|31300 ⏎ 
 dyn1|count|61455 ⏎ 
+dyn1|count|91440 ⏎ 
 dyn1|count|121539 ⏎ 
 dyn1|count|151514 ⏎ 
 dyn1|count|181620 ⏎ 
+dyn1|count|211692 ⏎ 
 dyn1|count|241728 ⏎ 
 dyn1|count|271852 ⏎ 
 dyn1|count|301949 ⏎ 
+dyn1|count|332079 ⏎ 
 dyn1|count|362143 ⏎ 
 dyn1|count|392143 ⏎ 
 dyn1|count|422209 ⏎ 
 dyn1|count|452274 ⏎ 
 dyn1|count|482351 ⏎ 
+dyn1|count|512355 ⏎ 
 dyn1|count|542373 ⏎ 
 dyn1|count|572467 ⏎ 
 dyn1|count|602415 ⏎ 
+dyn1|count|632562 ⏎ 
 dyn1|count|662613 ⏎ 
 dyn1|count|692630 ⏎ 
 dyn1|count|722679 ⏎ 
 dyn1|count|752722 ⏎ 
 dyn1|count|782778 ⏎ 
+dyn1|count|812900 ⏎ 
 dyn1|count|842950 ⏎ 
 dyn1|count|873025 ⏎ 
 light|lf| ⏎ 
 com||<p><b>16:08</b><span data-flag="chequered"></span>Llegada</p> ⏎ dyn1|text| ⏎ 
 init|p| ⏎ best|hide| ⏎ css|no1|border-bottom-color:#0000FF !important; color:#FFFFFF !important; ⏎ css|no2|border-bottom-color:#FF0000 !important; color:#FFFFFF !important; ⏎ css|no3|border-bottom-color:#FFFF00 !important; color:#000000 !important; ⏎ css|no4|border-bottom-color:#FFFF00 !important; color:#000000 !important; ⏎ css|no5|border-bottom-color:#E67300 !important; color:#FFFFFF !important; ⏎ css|no8|border-bottom-color:#FFB062 !important; color:#000000 !important; ⏎ css|no9|border-bottom-color:#FFFF00 !important; color:#000000 !important; ⏎ css|no10|border-bottom-color:#59FF83 !important; color:#000000 !important; ⏎ css|no6|border-bottom-color:#00FF00 !important; color:#000000 !important; ⏎ css|no7|border-bottom-color:#000000 !important; color:#FFFFFF !important; ⏎ css|pena1|color:#f00; font-size:11px; font-weight: bold; text-align:center; ⏎ effects||Mostrar Efectos ⏎ comments||Comentarios ⏎ title1|| ⏎ title2||Sesión 27 ⏎ dyn1|count|1264 ⏎ light|lg| ⏎ wth1|| ⏎ wth2|| ⏎ wth3|| ⏎ track||Karting Campillos ⏎ com|| ⏎ grid||<tbody><tr data-id="r0" class="head" data-pos="0"><td data-id="c1" data-type="grp" data-pr="6"></td><td data-id="c2" data-type="sta" data-pr="1"></td><td data-id="c3" data-type="rk" data-pr="1">Clasif.</td><td data-id="c4" data-type="no" data-pr="1">Kart</td><td data-id="c5" data-type="dr" data-pr="1" data-width="18" data-min="16">Piloto</td><td data-id="c6" data-type="s1" data-pr="3" data-width="10" data-min="6">S1</td><td data-id="c7" data-type="s2" data-pr="3" data-width="10" data-min="6">S2</td><td data-id="c8" data-type="s3" data-pr="3" data-width="12" data-min="6">S3</td><td data-id="c9" data-type="llp" data-pr="2" data-width="10" data-min="7">Última vuelta</td><td data-id="c10" data-type="blp" data-pr="1" data-width="10" data-min="7">Mejor vuelta</td><td data-id="c11" data-type="gap" data-pr="4" data-width="10" data-min="7">Gap</td><td data-id="c12" data-type="int" data-pr="5" data-width="10" data-min="7">Interv.</td><td data-id="c13" data-type="tlp" data-pr="5" data-width="6" data-min="4">Vueltas</td></tr><tr data-id="r5" data-pos="1"><td data-id="r5c1" class="in"></td><td data-id="r5c2" class="in"></td><td class="rk"><div><p data-id="r5c3" class=""></p></div></td><td class="no"><div data-id="r5c4" class="no3">83</div></td><td data-id="r5c5" class="dr">BLACKSWANHUNTER</td><td data-id="r5c6" class=""></td><td data-id="r5c7" class=""></td><td data-id="r5c8" class=""></td><td data-id="r5c9" class=""></td><td data-id="r5c10" class="ib"></td><td data-id="r5c11" class="in"></td><td data-id="r5c12" class="in"></td><td data-id="r5c13" class="in"></td></tr><tr data-id="r6" data-pos="2"><td data-id="r6c1" class="in"></td><td data-id="r6c2" class="in"></td><td class="rk"><div><p data-id="r6c3" class=""></p></div></td><td class="no"><div data-id="r6c4" class="no3">75</div></td><td data-id="r6c5" class="dr">JONM</td><td data-id="r6c6" class=""></td><td data-id="r6c7" class=""></td><td data-id="r6c8" class=""></td><td data-id="r6c9" class=""></td><td data-id="r6c10" class="ib"></td><td data-id="r6c11" class="in"></td><td data-id="r6c12" class="in"></td><td data-id="r6c13" class="in"></td></tr><tr data-id="r7" data-pos="3"><td data-id="r7c1" class="in"></td><td data-id="r7c2" class="in"></td><td class="rk"><div><p data-id="r7c3" class=""></p></div></td><td class="no"><div data-id="r7c4" class="no3">91</div></td><td data-id="r7c5" class="dr">UTA</td><td data-id="r7c6" class=""></td><td data-id="r7c7" class=""></td><td data-id="r7c8" class=""></td><td data-id="r7c9" class=""></td><td data-id="r7c10" class="ib"></td><td data-id="r7c11" class="in"></td><td data-id="r7c12" class="in"></td><td data-id="r7c13" class="in"></td></tr><tr data-id="r8" data-pos="4"><td data-id="r8c1" class="in"></td><td data-id="r8c2" class="in"></td><td class="rk"><div><p data-id="r8c3" class=""></p></div></td><td class="no"><div data-id="r8c4" class="no3">93</div></td><td data-id="r8c5" class="dr">SPANNER</td><td data-id="r8c6" class=""></td><td data-id="r8c7" class=""></td><td data-id="r8c8" class=""></td><td data-id="r8c9" class=""></td><td data-id="r8c10" class="ib"></td><td data-id="r8c11" class="in"></td><td data-id="r8c12" class="in"></td><td data-id="r8c13" class="in"></td></tr></tbody> ⏎ msg|| ⏎ 
+dyn1|count|31492 ⏎ 
+dyn1|count|61417 ⏎ 
+r5c2|sr| ⏎ r5|*|| ⏎ 
+r8c2|sr| ⏎ 
+r8|*|| ⏎ 
+r5c2|in| ⏎ 
+r8c2|in| ⏎ 
+r7c2|sr| ⏎ r7|*|| ⏎ 
+dyn1|count|91596 ⏎ 
+r6c2|sr| ⏎ r6|*|| ⏎ 
+r7c2|in| ⏎ 
+r5c6|tb|28.727 ⏎ 
+r5|*i1| ⏎ 
+r5c6|ti|28.727 ⏎ r8c6|tb|27.378 ⏎ r8|*i1| ⏎ 
+r6c2|in| ⏎ 
+r7c6|ti|29.138 ⏎ r7|*i1| ⏎ 
+dyn1|count|121655 ⏎ 
+r6c6|ti|29.058 ⏎ r6|*i1| ⏎ 
+r5c7|tb|34.878 ⏎ r5|*i2| ⏎ 
+r5c7|ti|34.878 ⏎ 
+r8c7|tb|34.025 ⏎ r8|*i2| ⏎ 
+dyn1|count|151636 ⏎ 
+r7c7|ti|36.138 ⏎ r7|*i2| ⏎ 
+r5c1|gs| ⏎ 
+r5c2|su| ⏎ r5c3||1 ⏎ r5c8|tb|21.153 ⏎ r5c9|tb|1:24.758 ⏎ r5c10|ib|1:24.758 ⏎ r5c13|in|1 ⏎ r5|*|84758|28727 ⏎ 
