@@ -788,3 +788,13 @@ init|p| ⏎ best|hide| ⏎ css|no1|border-bottom-color:#0000FF !important; color
 dyn1|count|31412 ⏎ 
 dyn1|count|61440 ⏎ 
 dyn1|count|91425 ⏎ 
+r4c2|sr| ⏎ r4|*|| ⏎ 
+r4c2|in| ⏎ 
+dyn1|count|121573 ⏎ 
+r4c6|tb|30.043 ⏎ 
+r4|*i1| ⏎ 
+dyn1|count|151572 ⏎ 
+r4c7|tb|38.979 ⏎ r4|*i2| ⏎ 
+dyn1|count|181637 ⏎ 
+r4c1|gs| ⏎ 
+r4c2|su| ⏎ r4c3||1 ⏎ r4c8|tb|23.963 ⏎ r4c9|tb|1:32.985 ⏎ r4c10|ib|1:32.985 ⏎ r4c13|in|1 ⏎ r4|*|92985|30043 ⏎ 
