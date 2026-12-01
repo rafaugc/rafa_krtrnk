@@ -1246,3 +1246,24 @@ r7c1|gf| ⏎ r7c2|su| ⏎ r7c3||1 ⏎ r7c8|tn|21.112 ⏎ r7c9|tb|1:21.667 ⏎ r7
 r5c2|in| ⏎ 
 r7c2|in| ⏎ 
 r8c6|tn|35.676 ⏎ r8c7|| ⏎ r8c8|| ⏎ r8|*i1|34055 ⏎ 
+r6c7|ti|36.615 ⏎ 
+r6|*i2|22241 ⏎ 
+r5c6|tn|28.869 ⏎ 
+r5c7|| ⏎ r5c8|| ⏎ r5|*i1|34634 ⏎ 
+dyn1|count|542301 ⏎ 
+r7c6|tn|27.441 ⏎ r7c7|| ⏎ r7c8|| ⏎ r7|*i1|33701 ⏎ 
+r6c2|sr| ⏎ r6c8|tn|22.329 ⏎ r6c9|ti|1:27.796 ⏎ r6c10|ib|1:27.796 ⏎ r6c11|in|6.129 ⏎ r6c12|in|3.612 ⏎ r6c13|in|5 ⏎ r6|*|87796|28852 ⏎ 
+r6c2|in| ⏎ 
+r8c7|tn|41.886 ⏎ r8|*i2|21164 ⏎ 
+dyn1|count|572304 ⏎ 
+r5c7|ti|34.503 ⏎ 
+r5|*i2|21528 ⏎ 
+r7c7|tn|34.395 ⏎ 
+r7|*i2|20686 ⏎ 
+r6c6|tn|29.706 ⏎ 
+r6c7|| ⏎ r6c8|| ⏎ r6|*i1|36615 ⏎ 
+dyn1|count|602347 ⏎ 
+r6c7|tn|36.781 ⏎ r6|*i2|22285 ⏎ 
+dyn1|count|632452 ⏎ 
+light|lf| ⏎ 
+com||<p><b>16:18</b><span data-flag="chequered"></span>Llegada</p> ⏎ dyn1|text| ⏎ 
