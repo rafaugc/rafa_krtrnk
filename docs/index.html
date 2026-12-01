@@ -17,9 +17,9 @@
 <script>/* tema guardado: se aplica antes de pintar para que no parpadee */
 if(/[?&]vista=piloto/.test(location.search))document.documentElement.classList.add('dashboot');
 try{const t=JSON.parse(localStorage.getItem('blr_tema')||'null')||{},h=document.documentElement;h.dataset.fondo=t.f||'azul';h.dataset.resalte=t.r||'amarillof';}catch(e){}</script>
-<script src="core.js?v=20261127a"></script>
-<script src="ingeniero.js?v=20261127a"></script>
-<script src="ingeniero-ui.js?v=20261127a"></script>
+<script src="core.js?v=20261201a"></script>
+<script src="ingeniero.js?v=20261201a"></script>
+<script src="ingeniero-ui.js?v=20261201a"></script>
 <script src="racebox.js?v=20261128a"></script>
 <link rel="stylesheet" href="tema.css?v=1">
 <style>
@@ -500,6 +500,10 @@ let A = null;
 const isLibre = x => { const t = (x.title || x.group || '').trim(); return /libre|entren|pract|warm|essai/i.test(t) || /^(sesi[oó]n|session)\s*\d+$/i.test(t) || /^\d+\s*['′’]?$/.test(t); };
 // categoría de peso de una sesión, leída del título ("+85 Carrera 1", "Clasi +70 +90"): cada 10 kg son unas 3–4 décimas por vuelta
 const catOf = x => ((x.title || x.group || '').match(/\+\s?\d{2,3}\b/g) || []).map(t => t.replace(/\s/g, '')).join(' ');
+// Lastre: segundos por vuelta que cuestan 10 kg en cada circuito. Manda lo que se ponga en Circuitos; si no, estos valores
+// (dados por el usuario el 01/12/2026); si no hay ninguno, el cálculo usa un 0,6 % de la vuelta.
+const LASTRE_DEF = [[/santos/i, 0.35], [/dr7/i, 0.3], [/henakart/i, 0.2], [/ariza/i, 0.2], [/burgue/i, 0.35], [/cabanillas/i, 0.35]];
+const lastreOf = slug => { const u = (PADM.lastre || {})[slug]; if (u != null && isFinite(u)) return +u; const c = CIRCS.find(x => x.slug === slug), d = LASTRE_DEF.find(([r]) => r.test(slug + ' ' + (c ? c.nombre : ''))); return d ? d[1] : null; };
 const compOn = () => !!(C && store.get('comp_' + C.slug, false));
 const selOff = x => excluded.has(sid(x)) || (compOn() && isLibre(x));
 function render() {
@@ -508,7 +512,7 @@ function render() {
   wxEnsureFor(all);
   const ses = prepSes(filterCond(all.filter(x => !selOff(x)), opts.cond));
   const prior = $('useScore').checked && opts.method === 'model' && SC.res ? SC.res.priorPct : null;
-  A = ses.length ? KartCore.analyze(ses, { method: opts.method, noTraffic: opts.noTraffic, cutPct: opts.cutPct, dropFirst: true, priorPct: prior, evo: opts.evo }) : null;
+  A = ses.length ? KartCore.analyze(ses, { method: opts.method, noTraffic: opts.noTraffic, cutPct: opts.cutPct, dropFirst: true, priorPct: prior, evo: opts.evo, w10: lastreOf(C.slug) ?? undefined }) : null;
   renderSel(all); renderRanking(ses); renderPilotos(ses); renderPista(); renderSes(all); renderIng();
 }
 function renderSel(all) {
@@ -527,7 +531,7 @@ function renderSel(all) {
     ${(() => { const cats = [...new Set(order.map(catOf).filter(Boolean))].sort(), onC = [...new Set(on.map(catOf).filter(Boolean))];
       if (cats.length < 2) return '';
       return `<div class="row" style="margin-top:6px"><b style="font-size:13px">Peso:</b>${cats.map(c => `<span class="chipd ${onC.length === 1 && onC[0] === c ? 'on' : ''}" data-cat="${esc(c)}">Solo ${esc(c)}</span>`).join('')}
-        ${onC.length > 1 ? `<span class="mini" style="white-space:normal">Mezclas categorías de peso (${onC.map(esc).join(', ')}). La <b>Ventaja</b> y el <b>Nivel</b> ya lo descuentan: cada sesión tiene su propio nivel y cada kart o piloto se mide contra los de su misma sesión. <b>Mejor vuelta</b> y <b>Mejor ritmo</b> son tiempos reales: compáralos solo dentro de una misma categoría.</span>` : ''}</div>`; })()}
+        ${onC.length > 1 ? `<span class="mini" style="white-space:normal">Mezclas categorías de peso (${onC.map(esc).join(', ')}). La <b>Ventaja</b> del kart no se ve afectada (cada kart se mide contra los de su misma sesión) y el <b>Nivel</b> del piloto descuenta el lastre de este circuito (${(lastreOf(C.slug) ?? 0).toFixed(2).replace('.', ',')} s por 10 kg; se cambia en Circuitos). <b>Mejor vuelta</b> y <b>Mejor ritmo</b> son tiempos reales: compáralos solo dentro de una misma categoría.</span>` : ''}</div>`; })()}
     <div class="row" style="margin-top:6px">${(() => { const nw = on.filter(x => condOf(x).wet).length, nd = on.length - nw, used = filterCond(on, opts.cond).length;
       return `<span class="mini">☀️ ${nd} en seco · 💧 ${nw} en mojado${on.some(x => condOf(x).mixed) ? ' · ⛅/🌦 = la pista cambió durante la sesión (corregido)' : ''} · cuentan <b>${used}</b> (${{ auto: nw && nd ? 'Auto: solo las secas' : 'Auto', dry: 'solo seco', wet: 'solo mojado', all: 'todas' }[opts.cond]}) · el detalle de cada una está en la pestaña Sesiones</span>`; })()}
     </div>
@@ -605,7 +609,7 @@ temaApply(TEMA);
 // El grabador (siempre en marcha) lo lee cada minuto y lo guarda en data/pilotos.json en GitHub. Los demás dispositivos
 // lo ven al momento (leen el canal además del archivo). Nada que configurar.
 const AJ_TOPIC = 'krk-ajustes-7f3c9a51e2d84b06';
-let PADM = { unir: {}, quitar: [], mojado: {}, distintos: [], borrar: [] }, PADM_REMOTE = null;
+let PADM = { unir: {}, quitar: [], mojado: {}, distintos: [], borrar: [], lastre: {} }, PADM_REMOTE = null;
 let AJ_Q = store.get('ajQ', []); // cambios aún sin enviar (sin conexión)
 const admKey = a => JSON.stringify({ u: Object.entries(a.unir || {}).sort(), q: [...(a.quitar || [])].sort(), m: Object.entries(a.mojado || {}).sort(), d: [...(a.distintos || [])].sort() });
 function ajApply(P, o) {
@@ -617,13 +621,14 @@ function ajApply(P, o) {
   else if (o.o === 'd') { if (!P.distintos.includes(o.p)) P.distintos.push(o.p); }
   else if (o.o === 'm') { if (o.v == null) delete P.mojado[o.k]; else P.mojado[o.k] = o.v; }
   else if (o.o === 'b') { if (!P.borrar.includes(o.p)) P.borrar.push(o.p); }
+  else if (o.o === 'l') { P.lastre = P.lastre || {}; if (o.v == null || !isFinite(o.v)) delete P.lastre[o.c]; else P.lastre[o.c] = +o.v; }
   else if (o.o === 't') { if (TEMA_F[o.f] && TEMA_R[o.r]) P.tema = { f: o.f, r: o.r }; }
 }
 async function loadPilAdmin() {
   let R = null;
   try { const r = await fetch(RAW + 'data/pilotos.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) R = await r.json(); } catch {}
   PADM_REMOTE = Object.assign({ unir: {}, quitar: [], mojado: {}, distintos: [] }, R || {});
-  const P = { unir: Object.assign({}, PADM_REMOTE.unir), quitar: PADM_REMOTE.quitar.slice(), mojado: Object.assign({}, PADM_REMOTE.mojado), distintos: PADM_REMOTE.distintos.slice(), borrar: [], tema: PADM_REMOTE.tema || null };
+  const P = { unir: Object.assign({}, PADM_REMOTE.unir), quitar: PADM_REMOTE.quitar.slice(), mojado: Object.assign({}, PADM_REMOTE.mojado), distintos: PADM_REMOTE.distintos.slice(), borrar: [], tema: PADM_REMOTE.tema || null, lastre: Object.assign({}, PADM_REMOTE.lastre || {}) };
   // lo enviado desde cualquier dispositivo que el grabador aún no ha guardado en el archivo
   try {
     const t = await (await fetch(`https://ntfy.sh/${AJ_TOPIC}/json?poll=1&since=${PADM_REMOTE._ultimo || '12h'}`, { cache: 'no-store' })).text();
@@ -684,7 +689,7 @@ const isOut = n => PADM.quitar.includes(n);
 const junkName = n => !n || /^KART\s*\d+$/.test(n);
 // copia de las sesiones con los nombres ya unidos y sin los pilotos quitados
 function prepSes(list) {
-  return list.map(s => Object.assign({}, s, { id: s.id || s.title + s.time,
+  return list.map(s => Object.assign({}, s, { id: s.id || s.title + s.time, wet: (() => { try { return condOf(s).wet ? 1 : 0; } catch { return 0; } })(),
     stints: s.stints.map(t => Object.assign({}, t, { driver: canon(t.driver) })).filter(t => !isOut(t.driver)) }));
 }
 function admMerge(keep, others) { keep = canon(keep); ajDo(others.map(canon).filter(o => o !== keep).map(a => ({ o: 'u', a, k: keep }))); }
@@ -1105,7 +1110,7 @@ async function ensureScore() {
   Object.entries(ALLD.sessions).forEach(([slug, list]) => {
     const ses = prepSes(list.filter(s => !isDel(s) && !offS.has(sesKey(slug, s)) && (SC.cond === 'all' || condOf(s).wet === (SC.cond === 'wet')))).map(s => Object.assign(s, { stints: s.stints.filter(t => !offP.has(t.driver)) })).filter(s => s.stints.length);
     if (!ses.length) return;
-    const R = KartCore.analyze(ses, { method: 'model', noTraffic: opts.noTraffic, cutPct: opts.cutPct, dropFirst: true, maxDeltaPct: 6, evo: opts.evo });
+    const R = KartCore.analyze(ses, { method: 'model', noTraffic: opts.noTraffic, cutPct: opts.cutPct, dropFirst: true, maxDeltaPct: 6, evo: opts.evo, w10: lastreOf(slug) ?? undefined });
     if (!R.stints.length) return;
     per[slug] = { refLap: R.refLap, drivers: R.drivers.filter(d => !junkName(d.driver)).map(d => ({ driver: d.driver, pct: d.skill / R.refLap * 100, sec: d.skill, n: d.n, best: d.best, b3: d.b3, b5: d.b5, karts: d.karts })) };
     if (SC_OFF().has(slug)) return;
@@ -1197,6 +1202,17 @@ function scoreFicha(name) {
 // ---------- ranking de pilotos ----------
 const DCLS = [['Élite', '#b38cff'], ['Muy rápido', '#3ddc84'], ['Medio', '#c9cdd6'], ['Lento', '#ffa24c'], ['Principiante', '#ff5f5f']];
 let pilMin = 1;
+// línea de contexto del nivel de pilotos: peso, tramos de pista, grupos no comparables y comprobación automática
+function pilNote() {
+  const p = A && A.pil; if (!p) return '';
+  const f2 = x => x.toFixed(2).replace('.', ','), out = [];
+  if (p.kgs.length > 1) out.push(`Peso: categorías de ${p.kgs.join(', ')} kg igualadas a ${p.kgRef} kg (${f2(p.w10)} s por cada 10 kg; se cambia en Circuitos)`);
+  if (p.blocks > 1) out.push(`${p.blocks} tramos de pista distintos (cambios de pista, lluvia u otro día): entre tramos se compara con los pilotos que repiten`);
+  if (p.islas.length > 1) out.push(`<b>${p.islas.slice(1).reduce((a, b) => a + b, 0)} pilotos no comparables</b> con el grupo principal (marcados “grupo 2, 3…”)`);
+  if (p.debiles) out.push(`<b>${p.debiles} pilotos “≈ orientativo”</b>: rodaron con otra pista y se enlazan con el resto por menos de 4 pilotos que repiten`);
+  out.push(p.check.bad ? `<b style="color:var(--bad,#f87171)">Comprobación: ${p.check.bad} de ${p.check.pairs} parejas contradicen sus tiempos</b> (${p.check.list.map(x => esc(x[0]) + ' / ' + esc(x[1])).join(' · ')})` : `Comprobación automática: ${p.check.pairs} parejas con uno claramente más rápido, 0 contradicciones`);
+  return `<br><span style="opacity:.85">${out.join(' · ')}.</span>`;
+}
 function renderPilotos(ses) {
   const el = $('pilOut');
   if (!A || !A.drivers.length) { el.innerHTML = `<div class="card empty">No hay vueltas en la selección (${daysLabel()}). <button class="back" id="pilMgr0">👥 Juntar / quitar pilotos</button></div>`; $('pilMgr0').onclick = () => openMgr(); return; }
@@ -1212,17 +1228,17 @@ function renderPilotos(ses) {
       <button class="back" id="pilMgr">👥 Juntar / quitar pilotos${newDupCount() ? ` · <b style="color:var(--acc-txt)">${newDupCount()} posibles duplicados nuevos</b>` : ''}${PADM.quitar.length || Object.keys(PADM.unir).length ? ` (${Object.keys(PADM.unir).length} juntados · ${PADM.quitar.length} quitados)` : ''}</button>
       <span class="mini" data-ajst>${ajStatusTxt()}</span>
     </div>
-    <div class="card scroll"><div class="mini" style="margin-bottom:6px">Nivel = segundos por vuelta frente al piloto medio <b>con el kart ya descontado</b> (negativo = más rápido). Mismo modelo que el ranking de karts: separa lo que es mérito del piloto, del kart y de las condiciones de cada sesión. Pulsa un piloto para ver sus tandas.${A.priorUsed ? ` <b>Usando el score general</b> para ${A.priorUsed} pilotos.` : ''}</div>
-    <table><thead><tr><th class="l">#</th><th class="l">Piloto</th><th class="l">Clase</th><th>Nivel</th><th class="hm">±</th><th>Fiabilidad</th>${G ? '<th title="Score general (pestaña Score pilotos)">Score</th>' : ''}<th title="Media de lo buenos que fueron sus karts (negativo = le tocaron buenos)">Suerte con el kart</th><th title="Posición final media en las sesiones elegidas">Pos. media</th><th class="hm">Tandas</th><th class="l hm">Karts</th><th>Mejor vuelta</th><th title="Mejor media de 3 vueltas seguidas">Mejor ritmo 3v</th><th title="Mejor media de 5 vueltas seguidas">Mejor ritmo 5v</th></tr></thead><tbody>
+    <div class="card scroll"><div class="mini" style="margin-bottom:6px">Nivel = segundos por vuelta frente al piloto medio (negativo = más rápido), con sus <b>tiempos reales</b> y descontando ${opts.method === 'raw' ? '' : 'el kart, '}el peso de la categoría y el estado de la pista. Todas las categorías que ruedan con la misma pista se comparan entre sí: el más rápido es el mejor. Nivel = mitad <b>Velocidad</b> (sus 3 mejores vueltas) y mitad <b>Ritmo</b> (su vuelta típica limpia, sin tráfico). Pulsa un piloto para ver sus tandas.${pilNote()}${A.priorUsed ? ` <b>Usando el score general</b> para ${A.priorUsed} pilotos.` : ''}</div>
+    <table><thead><tr><th class="l">#</th><th class="l">Piloto</th><th class="l">Clase</th><th>Nivel</th><th title="Velocidad: sus 3 mejores vueltas de cada tanda">Veloc.</th><th title="Ritmo: su vuelta típica limpia de cada tanda, sin las vueltas pegado al de delante">Ritmo</th><th class="hm">±</th><th>Fiabilidad</th>${G ? '<th title="Score general (pestaña Score pilotos)">Score</th>' : ''}<th title="Media de lo buenos que fueron sus karts (negativo = le tocaron buenos)">Suerte con el kart</th><th title="Posición final media en las sesiones elegidas">Pos. media</th><th class="hm">Tandas</th><th class="l hm">Karts</th><th>Mejor vuelta</th><th title="Mejor media de 3 vueltas seguidas">Mejor ritmo 3v</th><th title="Mejor media de 5 vueltas seguidas">Mejor ritmo 5v</th></tr></thead><tbody>
     ${all.map((d, i) => { const [cn, cc] = DCLS[Math.min(4, Math.floor((all.length > 1 ? i / (all.length - 1) : 0.5) * 5))]; const [rc, rl] = rel(d);
       const lc = d.kartLuck <= -0.08 ? 't-fast' : d.kartLuck >= 0.08 ? 't-slow' : '';
-      return `<tr class="click" data-d="${esc(d.driver)}"><td class="l mini">${i + 1}</td><td class="l"><b>${esc(d.driver)}</b></td><td class="l" data-v="${-d.skill}"><span class="kcls" style="color:${cc};border-color:${cc}55;background:${cc}14">${cn}</span></td>
-        <td class="num ${d.skill < -0.15 ? 't-fast' : d.skill > 0.15 ? 't-slow' : ''}">${fmt(d.skill)} s</td><td class="num hm mini">${d.se.toFixed(2).replace('.', ',')}</td><td data-v="${d.n}"><span class="badge ${rc}">${rl}</span></td>
+      return `<tr class="click" data-d="${esc(d.driver)}"><td class="l mini">${i + 1}</td><td class="l"><b>${esc(d.driver)}</b>${d.isla ? ` <span class="badge baja" title="Sin pista ni pilotos en común con el grupo principal: su nivel solo vale dentro de su grupo">grupo ${d.isla + 1}</span>` : d.debil ? ` <span class="badge media" title="Rodó con otra pista (otro tramo del día u otro día) y se compara con el resto a través de menos de 4 pilotos que repiten: orientativo">≈ orientativo</span>` : ''}</td><td class="l" data-v="${-d.skill}"><span class="kcls" style="color:${cc};border-color:${cc}55;background:${cc}14">${cn}</span></td>
+        <td class="num ${d.skill < -0.15 ? 't-fast' : d.skill > 0.15 ? 't-slow' : ''}">${fmt(d.skill)} s</td><td class="num mini">${d.spd == null ? '–' : fmt(d.spd)}</td><td class="num mini">${d.rit == null ? '–' : fmt(d.rit)}</td><td class="num hm mini">${d.se.toFixed(2).replace('.', ',')}</td><td data-v="${d.n}"><span class="badge ${rc}">${rl}</span></td>
         ${G ? `<td class="num">${G[d.driver] ? scoreOf(G[d.driver].pct) : '–'}</td>` : ''}
-        <td class="num ${lc}">${opts.method === 'raw' ? '–' : fmt(d.kartLuck)}</td><td class="num" data-v="${d.avgPos ?? 999}">${d.avgPos != null ? d.avgPos.toFixed(1).replace('.', ',') : '–'}</td><td class="num hm">${d.n}</td><td class="l hm" data-v="${d.kartLuck}">${d.karts.slice().sort((x, y) => (keff[x] ?? 9) - (keff[y] ?? 9)).map(k => `<b class="${keff[k] != null ? tier(keff[k])[0] : ''}" style="font:700 16px 'Barlow Condensed';margin-right:7px" title="Kart ${esc(k)}: ${keff[k] != null ? fmt(keff[k]) + ' s' : 'sin datos'}">${esc(k)}</b>`).join('')}</td>
+        <td class="num ${lc}">${opts.method === 'raw' ? '–' : fmt(d.kartLuck)}</td><td class="num" data-v="${d.avgPos ?? 999}">${d.avgPos != null ? d.avgPos.toFixed(1).replace('.', ',') : '–'}</td><td class="num hm">${d.n}</td><td class="l hm" data-v="${d.kartLuck}">${d.karts.slice().sort((x, y) => (keff[x] ?? 9) - (keff[y] ?? 9)).map(k => `<b class="${keff[k] != null ? tier(keff[k])[0] : ''}" style="font:700 16px 'Barlow Condensed';margin-right:7px" title="Kart ${esc(k)}: ${keff[k] != null ? fmt(keff[k]) + ' s' : 'sin datos'} · ${(d.kartsN || {})[k] || 1} tanda(s)">${esc(k)}${(d.kartsN || {})[k] > 1 ? `<small style="font:600 11px Inter,sans-serif;opacity:.75">×${d.kartsN[k]}</small>` : ''}</b>`).join('')}</td>
         <td class="num ${d.best === dayBest ? 'purple' : ''}">${fmtT(d.best)}</td><td class="num ${d.b3 === b3 ? 'purple' : ''}">${fmtT(d.b3)}</td><td class="num ${d.b5 === b5 ? 'purple' : ''}">${fmtT(d.b5)}</td></tr>`; }).join('')}
     </tbody></table>
-    <div class="mini" style="margin-top:6px">Clase por quintiles: Élite (20% más rápido), Muy rápido, Medio, Lento, Principiante · Karts: con el mismo color que tienen en “Karts del día” para estas mismas sesiones (verde = rápido, rojo = lento), ordenados del mejor al peor · Fiabilidad: alta con 4+ tandas · ± = margen de error · Mejor ritmo 3v / 5v = su mejor media de 3 / 5 vueltas seguidas en una misma tanda, sin la vuelta de salida (en morado, el mejor de la lista) · En carreras por equipos sin nombres de piloto, el “piloto” es el equipo.</div></div>`;
+    <div class="mini" style="margin-top:6px">Clase por quintiles: Élite (20% más rápido), Muy rápido, Medio, Lento, Principiante · Karts: con el mismo color que tienen en “Karts del día” para estas mismas sesiones (verde = rápido, rojo = lento), ordenados del mejor al peor · ×2 = tandas con ese kart (la “suerte con el kart” es la media de todas sus tandas) · Fiabilidad: alta con 4+ tandas · ± = margen de error · Mejor ritmo 3v / 5v = su mejor media de 3 / 5 vueltas seguidas en una misma tanda, sin la vuelta de salida (en morado, el mejor de la lista) · En carreras por equipos sin nombres de piloto, el “piloto” es el equipo.</div></div>`;
   $('pilAll').onclick = () => { DAYS = new Set(ALLDAYS); loadDays(); refreshRecorded(); };
   $('pilToday').onclick = () => { DAYS = new Set([today()]); loadDays(); refreshRecorded(); };
   $('pilMgr').onclick = () => openMgr();
@@ -1233,12 +1249,12 @@ function renderPilotos(ses) {
     const rows = d.stints.slice().sort((a, b) => String(a.session).localeCompare(String(b.session)));
     const sl = id => { const s = ses.find(x => (x.id || x.title + x.time) === id); return s ? (DAYS.size > 1 ? fmtD(s.date) + ' ' : '') + s.time + ' · ' + (s.title || s.type) : id; };
     const al = Object.entries(PADM.unir).filter(([, k]) => k === d.driver).map(([a]) => a);
-    $('kmbox').innerHTML = `<div class="mhead"><div><div class="mtitle">${esc(d.driver)}</div><div class="mini">Nivel ${fmt(d.skill)} s/vuelta (kart descontado) · ${d.n} tandas · suerte con el kart ${fmt(d.kartLuck)} s${G && G[d.driver] ? ' · score general ' + scoreOf(G[d.driver].pct) : ''}</div>${al.length ? `<div class="mini">También aparece como: ${al.map(esc).join(', ')}</div>` : ''}
+    $('kmbox').innerHTML = `<div class="mhead"><div><div class="mtitle">${esc(d.driver)}</div><div class="mini">Nivel ${fmt(d.skill)} s/vuelta${d.spd != null ? ` (velocidad ${fmt(d.spd)} · ritmo ${fmt(d.rit)})` : ''} · ${d.n} tandas · suerte con el kart ${fmt(d.kartLuck)} s${G && G[d.driver] ? ' · score general ' + scoreOf(G[d.driver].pct) : ''}</div>${al.length ? `<div class="mini">También aparece como: ${al.map(esc).join(', ')}</div>` : ''}
         <div class="row" style="margin-top:6px"><button class="back" id="fJoin">🔗 Juntar con otro nombre…</button><button class="back" id="fOut">🚫 Quitar de la comparativa</button></div></div><button class="mclose" data-close>✕</button></div>
       <div class="mstats"><div><span>Mejor vuelta</span><b class="num purple">${fmtT(d.best)}</b></div><div><span>Mejor ritmo 3v</span><b class="num">${fmtT(d.b3)}</b></div><div><span>Mejor ritmo 5v</span><b class="num">${fmtT(d.b5)}</b></div></div>
-      <div class="scroll"><table><thead><tr><th class="l">Sesión</th><th style="text-align:center">Kart</th><th>Calidad del kart</th><th>Ritmo</th><th>Ritmo 3v</th><th>Ritmo 5v</th><th>Vs. media sesión</th><th>Mejor vuelta</th><th>Pos.</th></tr></thead><tbody>
-      ${rows.map(t => { const ke = keff[t.kart]; const [c] = tier(ke ?? 0); return `<tr><td class="l">${esc(sl(t.session))}</td><td class="k ${c}">${esc(t.kart)}</td><td class="num ${c}">${ke == null ? '–' : fmt(ke)}</td><td class="num">${fmtT(t.pace)}</td><td class="num">${fmtT(t.b3)}</td><td class="num">${fmtT(t.b5)}</td><td class="num">${fmt(t.delta)}</td><td class="num purple">${fmtT(t.best)}</td><td class="num">${t.pos ?? ''}</td></tr>`; }).join('')}
-      </tbody></table></div><div class="mini" style="margin-top:6px">“Ritmo” = media de sus 3 mejores vueltas limpias de la tanda (la que usa el modelo). “Ritmo 3v / 5v” = mejor media de 3 / 5 vueltas seguidas. “Vs. media sesión” = lo que fue más rápido (−) o lento (+) que la media de esa sesión, sin descontar el kart.</div>`;
+      <div class="scroll"><table><thead><tr><th class="l">Sesión</th><th style="text-align:center">Kart</th><th>Calidad del kart</th><th>Ritmo</th><th>Ritmo 3v</th><th>Ritmo 5v</th><th>Peso</th><th>Vs. pista</th><th>Mejor vuelta</th><th>Pos.</th></tr></thead><tbody>
+      ${rows.map(t => { const ke = keff[t.kart]; const [c] = tier(ke ?? 0); return `<tr><td class="l">${esc(sl(t.session))}</td><td class="k ${c}">${esc(t.kart)}</td><td class="num ${c}">${ke == null ? '–' : fmt(ke)}</td><td class="num">${fmtT(t.pace)}</td><td class="num">${fmtT(t.b3)}</td><td class="num">${fmtT(t.b5)}</td><td class="num mini">${t.kg != null ? t.kg + ' kg' : '–'}</td><td class="num">${t.lvl != null ? fmt(t.lvl) : fmt(t.delta)}</td><td class="num purple">${fmtT(t.best)}</td><td class="num">${t.pos ?? ''}</td></tr>`; }).join('')}
+      </tbody></table></div><div class="mini" style="margin-top:6px">“Ritmo” = media de sus 3 mejores vueltas limpias de la tanda (la que usa el modelo). “Ritmo 3v / 5v” = mejor media de 3 / 5 vueltas seguidas. “Vs. pista” = lo que fue más rápido (−) o lento (+) en esa tanda que un piloto medio con esa misma pista, con el kart y el peso ya descontados (es lo que cuenta para su nivel).</div>`;
     $('kmodal').hidden = false;
     $('fJoin').onclick = () => openMgr(d.driver);
     $('fOut').onclick = () => { if (!confirm(`¿Quitar ${d.driver} de la comparativa? Sus vueltas dejan de contar en los rankings (puedes recuperarlo luego en “Juntar / quitar pilotos”).`)) return; admRemove([d.driver]); $('kmodal').hidden = true; };
@@ -2076,11 +2092,12 @@ async function renderCircs(reload) {
   };
   const list = CIRCS.slice().sort((a, b) => (F.has(b.slug) - F.has(a.slug)) || a.nombre.localeCompare(b.nombre));
   el.innerHTML = `<div class="card scroll"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b>Tus circuitos</b><span class="row" style="gap:8px"><button class="btn ghost" id="cConn">${ghTok() ? '✓ Conectado con GitHub' : '🔑 Conectar con GitHub (opcional)'}</button><button class="btn ghost" id="cReload">Actualizar lista</button></span></div>
-  <div class="mini" style="margin-bottom:8px">Pulsa la estrella para marcarlo como favorito: los favoritos salen primero en el selector de arriba. <b>Pausar</b> deja de grabar ese circuito en directo pero conserva lo grabado (puedes reanudarlo cuando quieras); <b>Quitar</b> lo saca de la lista. Para borrar sesiones sueltas, ve a la pestaña Sesiones y pulsa 🗑.</div>
-  <table><thead><tr><th></th><th class="l">Circuito</th><th class="l">Estado</th><th class="l">Última sesión vista</th><th>Sesiones guardadas</th><th class="l">Grabación en directo</th><th></th></tr></thead><tbody>
+  <div class="mini" style="margin-bottom:8px">Pulsa la estrella para marcarlo como favorito: los favoritos salen primero en el selector de arriba. <b>Lastre</b>: lo que cuestan 10 kg por vuelta en ese circuito (se guarda solo; vacío = automático). <b>Pausar</b> deja de grabar ese circuito en directo pero conserva lo grabado (puedes reanudarlo cuando quieras); <b>Quitar</b> lo saca de la lista. Para borrar sesiones sueltas, ve a la pestaña Sesiones y pulsa 🗑.</div>
+  <table><thead><tr><th></th><th class="l">Circuito</th><th class="l">Estado</th><th class="l">Última sesión vista</th><th>Sesiones guardadas</th><th title="Segundos por vuelta que cuestan 10 kg de lastre en este circuito. Se usa para comparar pilotos de categorías de peso distintas.">Lastre (s por 10 kg)</th><th class="l">Grabación en directo</th><th></th></tr></thead><tbody>
   ${list.map(c => `<tr><td><span class="star ${F.has(c.slug) ? 'on' : ''}" data-fav="${esc(c.slug)}">★</span></td>
     <td class="l"><b>${esc(c.nombre)}</b>${c.tz === 'Europe/Lisbon' ? ' <span class="mini">· Portugal</span>' : ''}</td><td class="l">${st(c)}</td>
     <td class="l mini">${esc((ESTADO[c.slug] || {}).ultima_sesion || '–')}</td><td class="num">${nSes(c.slug) || '–'}</td>
+    <td class="num"><input type="number" step="0.05" min="0" max="2" data-las="${esc(c.slug)}" value="${lastreOf(c.slug) ?? ''}" placeholder="auto" style="width:74px;text-align:right"></td>
     <td class="l">${c.soloPdf ? '' : c.grabar === false ? `<button class="btn ghost" data-rec="${esc(c.slug)}|1">▶ Grabar</button>` : `<button class="btn ghost" data-rec="${esc(c.slug)}|0">⏸ Pausar</button>`}</td>
     <td class="l">${c.soloPdf ? '' : quitar === c.slug ? `<button class="btn" data-del="${esc(c.slug)}">Sí, quitar</button> <button class="btn ghost" data-nodel>No</button>` : `<button class="btn ghost" data-ask="${esc(c.slug)}">Quitar</button>`}</td></tr>`).join('')}
   </tbody></table></div>
@@ -2092,6 +2109,7 @@ async function renderCircs(reload) {
       <span class="seg" id="cPais"><button data-v="España" class="on">España</button><button data-v="Portugal">Portugal</button></span>
       <button class="btn" id="cAdd">Añadir</button>
     </div><div class="mini" id="cMsg" style="margin-top:8px"></div></div>`;
+  el.querySelectorAll('[data-las]').forEach(x => x.onchange = () => { const v = x.value.trim() === '' ? null : Math.max(0, Math.min(2, parseFloat(x.value.replace(',', '.')))); ajDo([{ o: 'l', c: x.dataset.las, v: v != null && isFinite(v) ? v : null }]); });
   el.querySelectorAll('[data-fav]').forEach(x => x.onclick = () => { const f = favs(), k = x.dataset.fav; f.has(k) ? f.delete(k) : f.add(k); store.set('favs', [...f]); fillCircSelect(); renderCircs(); });
   el.querySelectorAll('[data-rec]').forEach(x => x.onclick = () => {
     const [slug, on] = x.dataset.rec.split('|'), c = CIRCS.find(y => y.slug === slug);

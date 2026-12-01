@@ -658,18 +658,88 @@
       td: Math.sqrt(td), tk: Math.sqrt(tk), s: Math.sqrt(s), pTop, pBot, topN, it };
   }
 
+  // Peso de la categoría (kg) leído del nombre de la sesión: "85G R1", "Entrenos 70 gold", "+85 Carrera 1". Si hay dos pesos
+  // distintos en el nombre ("Clasi +70 +90") o ninguno, no se sabe: null. No confunde "Sesión 70", "Carrera 85", "1075m" ni "10'".
+  function kgOf(s) {
+    const t = String(s.title || '') + ' | ' + String(s.group || ''), out = new Set(), re = /(?<![\d.,:])(\+?)\s?(\d{2,3})(?![\d.,:]\d|\d)/g; let m;
+    while ((m = re.exec(t))) {
+      const n = +m[2]; if (n < 60 || n > 120) continue;
+      if (/^\s?(m|min|cc|v|vueltas|laps|h|km|['′’])(\b|$)/i.test(t.slice(m.index + m[0].length))) continue;
+      const pre = (t.slice(0, m.index).trim().split(/\s+/).pop() || '');
+      if (!m[1] && /^(sesi[oó]n|session|carrera|race|tanda|manga|grupo|group|heat|final|n[ºo°]?\.?|kart|#)$/i.test(pre)) continue;
+      out.add(n);
+    }
+    return out.size === 1 ? [...out][0] : null;
+  }
+  // Vueltas imposibles (el transpondedor cuenta dos veces, cortes de pista…): menos del 60 % de la vuelta normal de la sesión.
+  function dropImpossible(s) {
+    const all = []; (s.stints || []).forEach(t => (t.laps || []).forEach(x => { if (x > 0) all.push(x); }));
+    if (all.length < 5) return; const lim = 0.6 * median(all);
+    for (const t of s.stints) {
+      const L = t.laps || []; if (!L.some(x => !(x >= lim))) continue;
+      const keep = []; L.forEach((x, i) => { if (x >= lim) keep.push(i); });
+      ['ts', 'gaps', 'posv', 'lider', 'pitsv', 'laps'].forEach(k => { if (Array.isArray(t[k]) && t[k].length === L.length) t[k] = keep.map(i => t[k][i]); });
+      t.imposibles = L.length - keep.length;
+    }
+  }
+  /* Nivel de piloto (2ª etapa). Cada dato es un ritmo en log con el kart y el peso YA descontados:
+       y = pista[tramo, formato] + sesión (muy pequeño, con tope) + piloto + ruido
+     "pista" es libre por tramo estable y formato de sesión, y la COMPARTEN todas las categorías que ruedan en ese tramo: así, si un
+     grupo es más rápido que otro, la diferencia va a sus pilotos. Los pilotos se eliminan algebraicamente (como en mixedFit).
+     obs: [{y, c, s, d (-1 sin nombre)}] · prior: por piloto {m, w} · v0: {td, s} de partida · sdS: cuánto puede variar una sesión · cap: tope */
+  function driverFit(obs, C, S, D, v0, sdS, cap, prior) {
+    const m = C + S, n = obs.length; let td = v0.td ** 2, s2 = v0.s ** 2;
+    const pm = new Float64Array(D), pw = new Float64Array(D); if (prior) for (let d = 0; d < D; d++) if (prior[d]) { pm[d] = prior[d].m; pw[d] = prior[d].w; }
+    const bd = Array.from({ length: D }, () => new Map()), nd = new Float64Array(D);
+    obs.forEach(o => { if (o.d < 0) return; const b = bd[o.d]; b.set(o.c, (b.get(o.c) || 0) + 1); b.set(C + o.s, (b.get(C + o.s) || 0) + 1); nd[o.d]++; });
+    const bdl = bd.map(b => [...b.entries()]), off = new Float64Array(S), lock = new Uint8Array(S);
+    let v = new Float64Array(m), ud = new Float64Array(D), Cdd = new Float64Array(D), Ri = null;
+    for (let it = 0; it < 12; it++) {
+      const lamD = s2 / td, wa = s2 / (s2 + td), lamS = s2 / (sdS * sdS);
+      const G = Array.from({ length: m }, () => new Float64Array(m)), r = new Float64Array(m), ty = new Float64Array(D), cd = new Float64Array(D);
+      for (const o of obs) { const w = o.d < 0 ? wa : 1, a = o.c, b = C + o.s, y = o.y - off[o.s]; G[a][a] += w; G[b][b] += w; G[a][b] += w; G[b][a] += w; r[a] += w * y; r[b] += w * y; if (o.d >= 0) ty[o.d] += y; }
+      for (let q = 0; q < S; q++) G[C + q][C + q] += lock[q] ? 1e12 : lamS;
+      for (let c = 0; c < C; c++) G[c][c] += 1e-9;
+      for (let d = 0; d < D; d++) {
+        const lam = lamD + pw[d]; cd[d] = nd[d] + lam; ty[d] += lam * pm[d];
+        const b = bdl[d], f = 1 / cd[d];
+        for (const [i, vi] of b) { r[i] -= vi * ty[d] * f; const Gi = G[i]; for (const [j, vj] of b) Gi[j] -= vi * vj * f; }
+      }
+      Ri = invert(G, m);
+      v = new Float64Array(m); for (let i = 0; i < m; i++) { let a = 0; const Rr = Ri[i]; for (let j = 0; j < m; j++) a += Rr[j] * r[j]; v[i] = a; }
+      let sd2 = 0, trD = 0;
+      for (let d = 0; d < D; d++) {
+        const b = bdl[d]; let bv = 0, q = 0;
+        for (const [i, vi] of b) { bv += vi * v[i]; const Rr = Ri[i]; for (const [j, vj] of b) q += vi * vj * Rr[j]; }
+        ud[d] = (ty[d] - bv) / cd[d]; Cdd[d] = 1 / cd[d] + q / (cd[d] * cd[d]); sd2 += (ud[d] - pm[d]) ** 2; trD += Cdd[d];
+      }
+      // tope a lo que puede influir una sesión
+      let clamped = false;
+      for (let q = 0; q < S; q++) if (!lock[q] && Math.abs(v[C + q]) > cap) { off[q] = Math.sign(v[C + q]) * cap; lock[q] = 1; clamped = true; }
+      if (clamped) continue;
+      let sse = 0, nn = 0; for (const o of obs) { if (o.d < 0) continue; const e = o.y - off[o.s] - v[o.c] - v[C + o.s] - ud[o.d]; sse += e * e; nn++; }
+      const NU = 3, td2 = D ? (sd2 + s2 * trD + NU * v0.td ** 2) / (D + NU) : td, rep = nn - D;
+      const sN = rep > 5 ? Math.max(1e-8, (sse / Math.max(1, nn) * nn / Math.max(1, rep) * 0.5 + s2 * 0.5)) : s2;
+      const ch = Math.abs(Math.log(td2 / td)) + Math.abs(Math.log(sN / s2)); td = td2; s2 = sN;
+      if (ch < 1e-3) break;
+    }
+    return { cell: v.slice(0, C), ses: Array.from({ length: S }, (_, q) => v[C + q] + off[q]), ud, dSd: Cdd.map(c => Math.sqrt(Math.max(0, s2 * c))), td: Math.sqrt(td), s: Math.sqrt(s2) };
+  }
+
   /* opts: {dropFirst:bool, cutPct:number(ej 3), pace:'top3'|'top5'|'median'|'best', method:'raw'|'driver'|'model', minLaps}
      Devuelve {karts, drivers, stints, sessions} */
   function analyze(sessions, opts) {
     opts = Object.assign({ dropFirst: true, cutPct: 3, pace: 'top3', method: 'model', minLaps: 4, noTraffic: false, trafficGap: 0.5 }, opts || {});
     const clean = d => String(d || '').replace(/^\d{1,3}\s*-\s*/, '').replace(/\s*\[\d{1,2}:\d{2}(?::\d{2})?\]\s*$/, '').trim().toUpperCase().replace(/[ÁÀÂÄ]/g, 'A').replace(/[ÉÈÊË]/g, 'E').replace(/[ÍÌÎÏ]/g, 'I').replace(/[ÓÒÔÖ]/g, 'O').replace(/[ÚÙÛÜ]/g, 'U').replace(/\s+/g, ' ');
-    sessions.forEach(s => s.stints.forEach(t => { t.driver = clean(t.driver); dedupe(t); }));
+    sessions.forEach(s => { s.stints.forEach(t => { t.driver = clean(t.driver); dedupe(t); }); dropImpossible(s); });
     const nm = nameMap(sessions.flatMap(s => s.stints.map(t => t.driver)));
     const stints = [];
     for (const s of sessions) {
       const cv = opts.evo === false ? null : trackCurve(s);
       s._evo = cv; // para mostrarlo
+      const sKg = opts.kgOf ? opts.kgOf(s) : kgOf(s);
       for (const t of s.stints) {
+        if (!t.laps || !t.laps.length) continue;
         // sin número de kart (Apex lo mostraba en blanco) no se sabe qué kart era: fuera, para no inventar un "kart 0"
         if (!String(t.kart ?? '').trim() || !(+t.kart > 0)) continue;
         const start = opts.dropFirst ? 1 : 0;
@@ -683,9 +753,13 @@
         if (clean.length < opts.minLaps) continue;
         const sorted = [...clean].sort((a, b) => a - b);
         const pace = opts.pace === 'best' ? sorted[0] : opts.pace === 'median' ? median(sorted) : mean(sorted.slice(0, opts.pace === 'top5' ? 5 : 3));
+        // ritmo del piloto = su vuelta típica limpia; en carrera, sin las vueltas pegado al de delante (si quedan 3 o más)
+        let rl = clean;
+        if (t.gaps && t.gaps.length === t.laps.length) { const lim = cbest * (1 + opts.cutPct / 100), f = corr.filter((x, i) => i >= start && x <= lim && (t.gaps[i] == null || !(t.gaps[i] < opts.trafficGap))); if (f.length >= 3) rl = f; }
+        const rit = median(rl);
         stints.push({ session: s.id, sessionLabel: `${s.date.slice(8, 10)}/${s.date.slice(5, 7)} ${s.time} ${s.group} ${s.type}`,
           date: s.date, kart: t.kart, driver: nm[t.driver], pace, best, top5: mean(sorted.slice(0, 5)), top3: mean(sorted.slice(0, 3)),
-          clean: clean.length, total: t.laps.length + 1, pos: t.pos, b3: bestN(t.laps, 3), b5: bestN(t.laps, 5) });
+          clean: clean.length, total: t.laps.length + 1, pos: t.pos, b3: bestN(t.laps, 3), b5: bestN(t.laps, 5), rit, kg: sKg });
       }
     }
     // referencia por sesión = mediana de ritmos de esa sesión
@@ -750,6 +824,73 @@
       sigma = Math.sqrt(mean(all.map(x => x * x))) || 0.3;
     }
 
+    // ===== NIVEL DE PILOTO: tiempo real del día con kart, peso y estado de la pista descontados =====
+    // (el kart se sigue midiendo arriba, dentro de su sesión; esto solo cambia cómo se mide al piloto)
+    let pil = null; const dSpd = {}, dRit = {}, dIsla = {}, dDebil = {}, dOld = Object.assign({}, dEff);
+    if (stints.length && opts.driverModel !== 'sesion') {
+      const sesBy = {}; sessions.forEach(q => { sesBy[q.id] = q; });
+      const w10 = opts.w10 != null && isFinite(opts.w10) ? +opts.w10 : 0.006 * refLap;   // segundos por cada 10 kg en este circuito
+      const kgc = {}; stints.forEach(t => { if (t.kg != null) kgc[t.kg] = (kgc[t.kg] || 0) + 1; });
+      const kgRef = Object.keys(kgc).length ? +Object.keys(kgc).sort((a, b) => kgc[b] - kgc[a] || a - b)[0] : null;
+      const uk = k => { const e = opts.method === 'raw' ? 0 : kEff[k]; return isFinite(e) ? e / refLap : 0; };
+      stints.forEach(t => { const wc = t.kg != null && kgRef != null ? w10 * (t.kg - kgRef) / 10 / refLap : 0, u = uk(t.kart); t.wkg = wc * refLap; t.zs = Math.log(t.pace) - u - wc; t.zr = Math.log(t.rit) - u - wc; });
+      // sesiones: nivel, formato (nº de vueltas limpias), hora, seco/mojado y si la pista cambió dentro
+      const SI = {}; const toMin = h => { const p = String(h || '').split(':'); return p.length > 1 ? +p[0] * 60 + +p[1] : 0; };
+      stints.forEach(t => { const o = SI[t.session] || (SI[t.session] = { id: t.session, z: [], n: [], date: t.date, kgK: t.kg != null }); o.z.push((t.zs + t.zr) / 2); o.n.push(t.clean); });
+      const SL = Object.values(SI); SL.forEach(o => { const q = sesBy[o.id] || {}; o.L = median(o.z); o.f = median(o.n); o.min = toMin(q.time); o.wet = q.wet ? 1 : 0; o.chg = !!(q._evo && q._evo.apply && Math.abs(q._evo.trend) >= 0.01); });
+      // tramos estables: dentro de un día, las sesiones seguidas (sin lluvia de por medio, sin que la pista cambie y a un nivel parecido)
+      const byDate = {}; SL.forEach(o => (byDate[o.date] = byDate[o.date] || []).push(o));
+      const blocks = []; const simF = (a, b) => Math.abs(a - b) <= 0.25 * Math.max(a, b);
+      for (const d in byDate) {
+        let win = [], prev = null;
+        for (const o of byDate[d].sort((a, b) => a.min - b.min)) {
+          if (o.chg) { const B = { id: blocks.length, wet: o.wet, chg: true, ses: [o] }; blocks.push(B); o.b = B.id; win = []; prev = o; continue; }
+          if (prev && o.min - prev.min > 240) win = [];
+          let best = null, bd = 1e9;
+          for (const B of win) { if (B.wet !== o.wet) continue; const same = B.ses.filter(q => simF(q.f, o.f)), dd = Math.abs(o.L - median((same.length ? same : B.ses).map(q => q.L))); if (dd <= (same.length ? 0.03 : 0.05) && dd < bd) { bd = dd; best = B; } }
+          if (!best) { best = { id: blocks.length, wet: o.wet, ses: [] }; blocks.push(best); win.push(best); }
+          best.ses.push(o); o.b = best.id; prev = o;
+        }
+      }
+      const cIdx = {}, cN = [], sIdx2 = {}, sN2 = [], dIdx2 = {}, dN2 = [];
+      const ix = (m, l, v) => { if (!(v in m)) { m[v] = l.length; l.push(v); } return m[v]; };
+      for (const B of blocks) { const fs = []; for (const o of B.ses) { let i = fs.findIndex(f => simF(f, o.f)); if (i < 0) { i = fs.length; fs.push(o.f); } o.cell = ix(cIdx, cN, B.id + '|' + i + '|' + (o.kgK ? 'k' : 'u')); } }
+      stints.forEach(t => { const o = SI[t.session]; t.cell = o.cell; t.block = o.b; t._s = ix(sIdx2, sN2, t.session); t._d = anon(t.driver) ? -1 : ix(dIdx2, dN2, t.driver); });
+      let pr2 = null; if (opts.priorPct) dN2.forEach((d, i) => { const g = opts.priorPct[d]; if (!g) return; const w = 0.5 * Math.min(10, Math.max(0, g.n - D[d].length)); if (w > 0) { (pr2 = pr2 || {})[i] = { m: g.pct / 100, w }; result_prior[d] = { s: g.pct / 100 * refLap, w }; } });
+      const v0 = { td: model ? Math.max(model.pct.driver / 100, 0.004) : 0.012, s: model ? Math.max(model.pct.noise / 100, 0.002) : 0.004 };
+      const cap = (opts.sesCap != null ? opts.sesCap : 0.2) / refLap, sdS = 0.0005;
+      const FS = driverFit(stints.map(t => ({ y: t.zs, c: t.cell, s: t._s, d: t._d })), cN.length, sN2.length, dN2.length, v0, sdS, cap, pr2);
+      const FR = driverFit(stints.map(t => ({ y: t.zr, c: t.cell, s: t._s, d: t._d })), cN.length, sN2.length, dN2.length, v0, sdS, cap, pr2);
+      for (const d in D) { dEff[d] = 0; dSe[d] = FS.td * refLap; }
+      dN2.forEach((d, i) => { dSpd[d] = FS.ud[i] * refLap; dRit[d] = FR.ud[i] * refLap; dEff[d] = (dSpd[d] + dRit[d]) / 2; dSe[d] = Math.sqrt((FS.dSd[i] ** 2 + FR.dSd[i] ** 2) / 2) * refLap; });
+      // ritmo de cada tanda frente a la pista de su tramo (para fichas y gráficos)
+      stints.forEach(t => { t.lvl = ((t.zs - FS.cell[t.cell] - FS.ses[t._s]) + (t.zr - FR.cell[t.cell] - FR.ses[t._s])) / 2 * refLap; });
+      // islas: grupos de pilotos sin nada en común con el resto (ni tramo de pista ni pilotos que repitan) → no comparables entre sí
+      const par = {}; const find = a => { while (par[a] !== a) { par[a] = par[par[a]]; a = par[a]; } return a; }, uni = (a, b) => { a = find(a); b = find(b); if (a !== b) par[a] = b; };
+      stints.forEach(t => { if (t._d < 0) return; const a = 'c' + t.cell, b = 'd' + t._d; if (!(a in par)) par[a] = a; if (!(b in par)) par[b] = b; uni(a, b); });
+      const comp = {}; dN2.forEach((d, i) => { const r = find('d' + i); (comp[r] = comp[r] || []).push(d); });
+      const comps = Object.values(comp).sort((a, b) => b.length - a.length); comps.forEach((l, i) => l.forEach(d => { dIsla[d] = i; }));
+      // enlace débil: tramos unidos al tramo principal por menos de 4 pilotos que repiten (p. ej. mañana mojada y tarde seca con
+      // solo 2 pilotos en las dos): la comparación con el resto es orientativa
+      const bDr = {}; stints.forEach(t => { if (t._d >= 0) (bDr[t.block] = bDr[t.block] || new Set()).add(t._d); });
+      const bIds = Object.keys(bDr).sort((a, b) => bDr[b].size - bDr[a].size), strong = new Set(bIds.slice(0, 1));
+      const shared = (a, b) => { let n = 0; for (const x of bDr[a]) if (bDr[b].has(x)) n++; return n; };
+      for (let grew = true; grew;) { grew = false; for (const b of bIds) if (!strong.has(b)) for (const a of strong) if (shared(a, b) >= 4) { strong.add(b); grew = true; break; } }
+      dN2.forEach(d => { dDebil[d] = !dIsla[d] && !D[d].some(t => strong.has(String(t.block))); });
+      // comprobación de sentido común: quien es claramente más rápido en todo lo comparable no puede quedar por detrás
+      const prof = dN2.map(d => { const m = {}; D[d].forEach(t => { (m[t.cell] = m[t.cell] || []).push((t.zs + t.zr) / 2); }); const o = {}; let n = 0; for (const c in m) { o[c] = mean(m[c]); n++; } return { d, o, n, k: dEff[d] }; });
+      let pairs = 0, bad = 0; const badL = [], mg = 0.15 / refLap;
+      if (prof.length <= 700) for (let i = 0; i < prof.length; i++) for (let j = 0; j < prof.length; j++) {
+        if (i === j) continue; const a = prof[i], b = prof[j]; let sh = 0, ok = true;
+        for (const c in a.o) if (c in b.o) { sh++; if (!(a.o[c] < b.o[c] - mg)) { ok = false; break; } }
+        if (!ok || sh < 2 || sh < a.n || sh < b.n) continue;
+        pairs++; if (a.k > b.k + 0.05) { bad++; if (badL.length < 5) badL.push([a.d, b.d]); }
+      }
+      pil = { w10, kgRef, kgs: Object.keys(kgc).map(Number).sort((a, b) => a - b), blocks: blocks.length, cells: cN.length, islas: comps.map(l => l.length), debiles: dN2.filter(d => dDebil[d]).length, check: { pairs, bad, list: badL },
+        sd: FS.td * refLap, noise: FS.s * refLap, sesMax: Math.max(0, ...FS.ses.map(Math.abs)) * refLap,
+        tramos: blocks.map(B => ({ id: B.id, wet: B.wet, chg: !!B.chg, ses: B.ses.map(o => o.id) })) };
+    }
+
     const karts = Object.keys(K).map(k => {
       const v = K[k], n = opts.method === 'driver' ? (v.relN || 0) : v.length;
       const se = opts.method === 'model' ? kSe[k] : 1.15 * sigma / Math.sqrt(Math.max(n, 0.5));
@@ -763,11 +904,12 @@
     const drivers = Object.keys(D).map(d => {
       const v = D[d];
       const kartLuck = mean(v.map(t => kEff[t.kart] || 0));
-      return { driver: d, skill: dEff[d], n: v.length, karts: [...new Set(v.map(t => t.kart))],
-        best: Math.min(...v.map(t => t.best)), b3: minN(v.map(t => t.b3)), b5: minN(v.map(t => t.b5)), kartLuck, avgPos: (p => p.length ? mean(p) : null)(v.map(t => t.pos).filter(q => q != null && q > 0)), se: opts.method === 'model' && dSe[d] != null ? dSe[d] : sigma / Math.sqrt(v.length), usedPrior: !!result_prior[d], stints: v };
+      const kn = {}; v.forEach(t => { kn[t.kart] = (kn[t.kart] || 0) + 1; });
+      return { driver: d, skill: dEff[d], spd: dSpd[d] ?? null, rit: dRit[d] ?? null, isla: dIsla[d] ?? 0, debil: !!dDebil[d], skillSes: dOld[d], kartsN: kn, kgs: [...new Set(v.map(t => t.kg).filter(x => x != null))], n: v.length, karts: [...new Set(v.map(t => t.kart))],
+        best: Math.min(...v.map(t => t.best)), b3: minN(v.map(t => t.b3)), b5: minN(v.map(t => t.b5)), kartLuck, avgPos: (p => p.length ? mean(p) : null)(v.map(t => t.pos).filter(q => q != null && q > 0)), se: dSe[d] != null ? dSe[d] : sigma / Math.sqrt(v.length), usedPrior: !!result_prior[d], stints: v };
     }).sort((a, b) => a.skill - b.skill);
-    return { karts, drivers, stints, sigma, opts, refLap, model, priorUsed: Object.keys(result_prior).length };
+    return { karts, drivers, stints, sigma, opts, refLap, model, pil, priorUsed: Object.keys(result_prior).length };
   }
 
-  root.KartCore = { linesFromItems, parseResumen, parsePdf, mergePdfSessions, detectCircuit, cleanScan, ocrToItems, analyze, dedupe, mixedFit, tsec, median, mean, bestN, trackCurve, tsOf, normName: d => String(d || '').replace(/^\d{1,3}\s*-\s*/, '').replace(/\s*\[\d{1,2}:\d{2}(?::\d{2})?\]\s*$/, '').trim().toUpperCase().replace(/[ÁÀÂÄ]/g, 'A').replace(/[ÉÈÊË]/g, 'E').replace(/[ÍÌÎÏ]/g, 'I').replace(/[ÓÒÔÖ]/g, 'O').replace(/[ÚÙÛÜ]/g, 'U').replace(/\s+/g, ' ') };
+  root.KartCore = { kgOf, driverFit, linesFromItems, parseResumen, parsePdf, mergePdfSessions, detectCircuit, cleanScan, ocrToItems, analyze, dedupe, mixedFit, tsec, median, mean, bestN, trackCurve, tsOf, normName: d => String(d || '').replace(/^\d{1,3}\s*-\s*/, '').replace(/\s*\[\d{1,2}:\d{2}(?::\d{2})?\]\s*$/, '').trim().toUpperCase().replace(/[ÁÀÂÄ]/g, 'A').replace(/[ÉÈÊË]/g, 'E').replace(/[ÍÌÎÏ]/g, 'I').replace(/[ÓÒÔÖ]/g, 'O').replace(/[ÚÙÛÜ]/g, 'U').replace(/\s+/g, ' ') };
 })(typeof window !== 'undefined' ? window : globalThis);
