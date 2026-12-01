@@ -671,6 +671,17 @@
     }
     return out.size === 1 ? [...out][0] : null;
   }
+  // Nivel de la categoría leído del nombre de la sesión. Regla fija del usuario: Gold > Silver > Bronze y Pro > Amateur.
+  // Devuelve {f: familia, t: escalón (más alto = más rápidos)} o null. Vale "85G R1", "Entrenos 85 silver", "70 Oro", "Pro", "Amateur".
+  function tierOf(s) {
+    const t = ' ' + String(s.title || '') + ' ' + String(s.group || '') + ' ';
+    if (/\b(gold|oro)\b/i.test(t) || /\d{2,3}\s?G\b/.test(t)) return { f: 'm', t: 3 };
+    if (/\b(silver|plata)\b/i.test(t) || /\d{2,3}\s?S\b/.test(t)) return { f: 'm', t: 2 };
+    if (/\b(bronze|bronce)\b/i.test(t) || /\d{2,3}\s?B\b/.test(t)) return { f: 'm', t: 1 };
+    if (/\b(pro|profesional(es)?|expert[os]*)\b/i.test(t)) return { f: 'p', t: 2 };
+    if (/\b(amateurs?|am|novatos?|rookies?)\b/i.test(t)) return { f: 'p', t: 1 };
+    return null;
+  }
   // Vueltas imposibles (el transpondedor cuenta dos veces, cortes de pista…): menos del 60 % de la vuelta normal de la sesión.
   function dropImpossible(s) {
     const all = []; (s.stints || []).forEach(t => (t.laps || []).forEach(x => { if (x > 0) all.push(x); }));
@@ -691,13 +702,13 @@
     const m = C + S, n = obs.length; let td = v0.td ** 2, s2 = v0.s ** 2;
     const pm = new Float64Array(D), pw = new Float64Array(D); if (prior) for (let d = 0; d < D; d++) if (prior[d]) { pm[d] = prior[d].m; pw[d] = prior[d].w; }
     const bd = Array.from({ length: D }, () => new Map()), nd = new Float64Array(D);
-    obs.forEach(o => { if (o.d < 0) return; const b = bd[o.d]; b.set(o.c, (b.get(o.c) || 0) + 1); b.set(C + o.s, (b.get(C + o.s) || 0) + 1); nd[o.d]++; });
+    obs.forEach(o => { if (o.w == null) o.w = 1; if (o.d < 0) return; const b = bd[o.d]; b.set(o.c, (b.get(o.c) || 0) + o.w); b.set(C + o.s, (b.get(C + o.s) || 0) + o.w); nd[o.d] += o.w; });
     const bdl = bd.map(b => [...b.entries()]), off = new Float64Array(S), lock = new Uint8Array(S);
     let v = new Float64Array(m), ud = new Float64Array(D), Cdd = new Float64Array(D), Ri = null;
     for (let it = 0; it < 12; it++) {
       const lamD = s2 / td, wa = s2 / (s2 + td), lamS = s2 / (sdS * sdS);
       const G = Array.from({ length: m }, () => new Float64Array(m)), r = new Float64Array(m), ty = new Float64Array(D), cd = new Float64Array(D);
-      for (const o of obs) { const w = o.d < 0 ? wa : 1, a = o.c, b = C + o.s, y = o.y - off[o.s]; G[a][a] += w; G[b][b] += w; G[a][b] += w; G[b][a] += w; r[a] += w * y; r[b] += w * y; if (o.d >= 0) ty[o.d] += y; }
+      for (const o of obs) { const w = o.w * (o.d < 0 ? wa : 1), a = o.c, b = C + o.s, y = o.y - off[o.s]; G[a][a] += w; G[b][b] += w; G[a][b] += w; G[b][a] += w; r[a] += w * y; r[b] += w * y; if (o.d >= 0) ty[o.d] += o.w * y; }
       for (let q = 0; q < S; q++) G[C + q][C + q] += lock[q] ? 1e12 : lamS;
       for (let c = 0; c < C; c++) G[c][c] += 1e-9;
       for (let d = 0; d < D; d++) {
@@ -717,7 +728,7 @@
       let clamped = false;
       for (let q = 0; q < S; q++) if (!lock[q] && Math.abs(v[C + q]) > cap) { off[q] = Math.sign(v[C + q]) * cap; lock[q] = 1; clamped = true; }
       if (clamped) continue;
-      let sse = 0, nn = 0; for (const o of obs) { if (o.d < 0) continue; const e = o.y - off[o.s] - v[o.c] - v[C + o.s] - ud[o.d]; sse += e * e; nn++; }
+      let sse = 0, nn = 0; for (const o of obs) { if (o.d < 0) continue; const e = o.y - off[o.s] - v[o.c] - v[C + o.s] - ud[o.d]; sse += o.w * e * e; nn++; }
       const NU = 3, td2 = D ? (sd2 + s2 * trD + NU * v0.td ** 2) / (D + NU) : td, rep = nn - D;
       const sN = rep > 5 ? Math.max(1e-8, (sse / Math.max(1, nn) * nn / Math.max(1, rep) * 0.5 + s2 * 0.5)) : s2;
       const ch = Math.abs(Math.log(td2 / td)) + Math.abs(Math.log(sN / s2)); td = td2; s2 = sN;
@@ -737,7 +748,7 @@
     for (const s of sessions) {
       const cv = opts.evo === false ? null : trackCurve(s);
       s._evo = cv; // para mostrarlo
-      const sKg = opts.kgOf ? opts.kgOf(s) : kgOf(s);
+      const sKg = opts.kgOf ? opts.kgOf(s) : kgOf(s), sTier = tierOf(s);
       for (const t of s.stints) {
         if (!t.laps || !t.laps.length) continue;
         // sin número de kart (Apex lo mostraba en blanco) no se sabe qué kart era: fuera, para no inventar un "kart 0"
@@ -759,7 +770,7 @@
         const rit = median(rl);
         stints.push({ session: s.id, sessionLabel: `${s.date.slice(8, 10)}/${s.date.slice(5, 7)} ${s.time} ${s.group} ${s.type}`,
           date: s.date, kart: t.kart, driver: nm[t.driver], pace, best, top5: mean(sorted.slice(0, 5)), top3: mean(sorted.slice(0, 3)),
-          clean: clean.length, total: t.laps.length + 1, pos: t.pos, b3: bestN(t.laps, 3), b5: bestN(t.laps, 5), rit, kg: sKg });
+          clean: clean.length, total: t.laps.length + 1, pos: t.pos, b3: bestN(t.laps, 3), b5: bestN(t.laps, 5), rit, kg: sKg, tier: sTier });
       }
     }
     // referencia por sesión = mediana de ritmos de esa sesión
@@ -859,8 +870,22 @@
       let pr2 = null; if (opts.priorPct) dN2.forEach((d, i) => { const g = opts.priorPct[d]; if (!g) return; const w = 0.5 * Math.min(10, Math.max(0, g.n - D[d].length)); if (w > 0) { (pr2 = pr2 || {})[i] = { m: g.pct / 100, w }; result_prior[d] = { s: g.pct / 100 * refLap, w }; } });
       const v0 = { td: model ? Math.max(model.pct.driver / 100, 0.004) : 0.012, s: model ? Math.max(model.pct.noise / 100, 0.002) : 0.004 };
       const cap = (opts.sesCap != null ? opts.sesCap : 0.2) / refLap, sdS = 0.0005;
-      const FS = driverFit(stints.map(t => ({ y: t.zs, c: t.cell, s: t._s, d: t._d })), cN.length, sN2.length, dN2.length, v0, sdS, cap, pr2);
-      const FR = driverFit(stints.map(t => ({ y: t.zr, c: t.cell, s: t._s, d: t._d })), cN.length, sN2.length, dN2.length, v0, sdS, cap, pr2);
+      // cada tanda pesa según sus vueltas limpias: una clasificación de 4 vueltas dice menos de un piloto que una carrera de 12
+      const medN = median(stints.map(t => Math.min(t.clean, 15))) || 1; stints.forEach(t => { t._w = Math.min(t.clean, 15) / medN; });
+      const mk = key => stints.map(t => ({ y: t[key], c: t.cell, s: t._s, d: t._d, w: t._w }));
+      // categoría de cada piloto por el nombre de sus sesiones (la más repetida) → punto de partida de su nivel:
+      // un piloto con pocas tandas se acerca a la media de SU categoría, no a la de todos, y siempre Gold ≤ Silver ≤ Bronze en tiempo
+      const dTier = dN2.map(d => { const c = {}; D[d].forEach(t => { if (t.tier) { const k = t.tier.f + t.tier.t + '|' + (t.kg ?? ''); c[k] = (c[k] || 0) + 1; } }); const k = Object.keys(c).sort((a, b) => c[b] - c[a])[0]; return k ? { f: k[0], t: +k[1], kg: k.slice(3), k } : null; });
+      const tierPrior = F => { if (!dTier.some(Boolean)) return null;
+        const g = {}; dN2.forEach((d, i) => { const q = dTier[i]; if (!q) return; const o = g[q.k] || (g[q.k] = { f: q.f, t: q.t, kg: q.kg, s: 0, n: 0 }); o.s += F.ud[i]; o.n++; });
+        const all = dN2.length ? mean(Array.from(F.ud)) : 0;
+        for (const f of [...new Set(Object.values(g).map(o => o.f + '|' + o.kg))]) { const L = Object.values(g).filter(o => o.f + '|' + o.kg === f).sort((a, b) => b.t - a.t); L.forEach(o => { o.m = o.s / o.n; });
+          // orden obligado (el escalón más alto no puede ser más lento): si los datos lo contradicen, se igualan
+          for (let ch = true; ch;) { ch = false; for (let i = 0; i + 1 < L.length; i++) if (L[i].m > L[i + 1].m) { const m = (L[i].m * L[i].n + L[i + 1].m * L[i + 1].n) / (L[i].n + L[i + 1].n); L[i].m = L[i + 1].m = m; ch = true; } } }
+        const pr = {}; dN2.forEach((d, i) => { const q = dTier[i]; pr[i] = pr2 && pr2[i] ? pr2[i] : { m: q ? g[q.k].m : all, w: 0 }; }); pr._g = g; return pr; };
+      let FS = driverFit(mk('zs'), cN.length, sN2.length, dN2.length, v0, sdS, cap, pr2), FR = driverFit(mk('zr'), cN.length, sN2.length, dN2.length, v0, sdS, cap, pr2), tiers = null;
+      for (let pass = 0; pass < 2; pass++) { const pS = tierPrior(FS), pR = tierPrior(FR); if (!pS) break; tiers = pS._g;
+        FS = driverFit(mk('zs'), cN.length, sN2.length, dN2.length, v0, sdS, cap, pS); FR = driverFit(mk('zr'), cN.length, sN2.length, dN2.length, v0, sdS, cap, pR); }
       for (const d in D) { dEff[d] = 0; dSe[d] = FS.td * refLap; }
       dN2.forEach((d, i) => { dSpd[d] = FS.ud[i] * refLap; dRit[d] = FR.ud[i] * refLap; dEff[d] = (dSpd[d] + dRit[d]) / 2; dSe[d] = Math.sqrt((FS.dSd[i] ** 2 + FR.dSd[i] ** 2) / 2) * refLap; });
       // ritmo de cada tanda frente a la pista de su tramo (para fichas y gráficos)
@@ -886,7 +911,7 @@
         if (!ok || sh < 2 || sh < a.n || sh < b.n) continue;
         pairs++; if (a.k > b.k + 0.05) { bad++; if (badL.length < 5) badL.push([a.d, b.d]); }
       }
-      pil = { w10, kgRef, kgs: Object.keys(kgc).map(Number).sort((a, b) => a - b), blocks: blocks.length, cells: cN.length, islas: comps.map(l => l.length), debiles: dN2.filter(d => dDebil[d]).length, check: { pairs, bad, list: badL },
+      pil = { w10, kgRef, kgs: Object.keys(kgc).map(Number).sort((a, b) => a - b), blocks: blocks.length, cells: cN.length, cats: tiers ? Object.values(tiers).sort((a, b) => String(a.kg).localeCompare(String(b.kg)) || a.f.localeCompare(b.f) || b.t - a.t).map(o => ({ f: o.f, t: o.t, kg: o.kg, n: o.n, nivel: o.m * refLap })) : null, islas: comps.map(l => l.length), debiles: dN2.filter(d => dDebil[d]).length, check: { pairs, bad, list: badL },
         sd: FS.td * refLap, noise: FS.s * refLap, sesMax: Math.max(0, ...FS.ses.map(Math.abs)) * refLap,
         tramos: blocks.map(B => ({ id: B.id, wet: B.wet, chg: !!B.chg, ses: B.ses.map(o => o.id) })) };
     }
@@ -905,11 +930,11 @@
       const v = D[d];
       const kartLuck = mean(v.map(t => kEff[t.kart] || 0));
       const kn = {}; v.forEach(t => { kn[t.kart] = (kn[t.kart] || 0) + 1; });
-      return { driver: d, skill: dEff[d], spd: dSpd[d] ?? null, rit: dRit[d] ?? null, isla: dIsla[d] ?? 0, debil: !!dDebil[d], skillSes: dOld[d], kartsN: kn, kgs: [...new Set(v.map(t => t.kg).filter(x => x != null))], n: v.length, karts: [...new Set(v.map(t => t.kart))],
+      return { driver: d, skill: dEff[d], spd: dSpd[d] ?? null, rit: dRit[d] ?? null, isla: dIsla[d] ?? 0, debil: !!dDebil[d], cat: (q => q ? ({ m3: 'Gold', m2: 'Silver', m1: 'Bronze', p2: 'Pro', p1: 'Amateur' })[q.f + q.t] : null)(v.map(t => t.tier).filter(Boolean).sort((a, b) => v.filter(x => x.tier && x.tier.f + x.tier.t === b.f + b.t).length - v.filter(x => x.tier && x.tier.f + x.tier.t === a.f + a.t).length)[0]), skillSes: dOld[d], kartsN: kn, kgs: [...new Set(v.map(t => t.kg).filter(x => x != null))], n: v.length, karts: [...new Set(v.map(t => t.kart))],
         best: Math.min(...v.map(t => t.best)), b3: minN(v.map(t => t.b3)), b5: minN(v.map(t => t.b5)), kartLuck, avgPos: (p => p.length ? mean(p) : null)(v.map(t => t.pos).filter(q => q != null && q > 0)), se: dSe[d] != null ? dSe[d] : sigma / Math.sqrt(v.length), usedPrior: !!result_prior[d], stints: v };
     }).sort((a, b) => a.skill - b.skill);
     return { karts, drivers, stints, sigma, opts, refLap, model, pil, priorUsed: Object.keys(result_prior).length };
   }
 
-  root.KartCore = { kgOf, driverFit, linesFromItems, parseResumen, parsePdf, mergePdfSessions, detectCircuit, cleanScan, ocrToItems, analyze, dedupe, mixedFit, tsec, median, mean, bestN, trackCurve, tsOf, normName: d => String(d || '').replace(/^\d{1,3}\s*-\s*/, '').replace(/\s*\[\d{1,2}:\d{2}(?::\d{2})?\]\s*$/, '').trim().toUpperCase().replace(/[ÁÀÂÄ]/g, 'A').replace(/[ÉÈÊË]/g, 'E').replace(/[ÍÌÎÏ]/g, 'I').replace(/[ÓÒÔÖ]/g, 'O').replace(/[ÚÙÛÜ]/g, 'U').replace(/\s+/g, ' ') };
+  root.KartCore = { kgOf, tierOf, driverFit, linesFromItems, parseResumen, parsePdf, mergePdfSessions, detectCircuit, cleanScan, ocrToItems, analyze, dedupe, mixedFit, tsec, median, mean, bestN, trackCurve, tsOf, normName: d => String(d || '').replace(/^\d{1,3}\s*-\s*/, '').replace(/\s*\[\d{1,2}:\d{2}(?::\d{2})?\]\s*$/, '').trim().toUpperCase().replace(/[ÁÀÂÄ]/g, 'A').replace(/[ÉÈÊË]/g, 'E').replace(/[ÍÌÎÏ]/g, 'I').replace(/[ÓÒÔÖ]/g, 'O').replace(/[ÚÙÛÜ]/g, 'U').replace(/\s+/g, ' ') };
 })(typeof window !== 'undefined' ? window : globalThis);
