@@ -828,3 +828,14 @@ dyn1|count|512494 ⏎
 r4c7|tn|38.783 ⏎ r4|*i2|22647 ⏎ 
 dyn1|count|542609 ⏎ 
 r4c2|sr| ⏎ 
+r4c8|tn|23.212 ⏎ r4c9|tn|1:31.151 ⏎ r4c13|in|5 ⏎ r4|*|89948|28959 ⏎ 
+r4c2|in| ⏎ 
+dyn1|count|572551 ⏎ 
+r4c6|tn|28.995 ⏎ r4c7|| ⏎ r4c8|| ⏎ r4|*i1|37338 ⏎ 
+dyn1|count|602656 ⏎ 
+r4c7|tn|37.447 ⏎ r4|*i2|22931 ⏎ 
+dyn1|count|632726 ⏎ 
+light|lf| ⏎ 
+com||<p><b>13:49</b><span data-flag="chequered"></span>Llegada</p> ⏎ dyn1|text| ⏎ 
+ ⏎ 
+r4c2|sf| ⏎ r4c6|ib|28.760 ⏎ r4c7|ib|37.766 ⏎ r4c8|ib|22.647 ⏎ 
