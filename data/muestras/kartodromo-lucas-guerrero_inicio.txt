@@ -621,3 +621,18 @@ r27c2|sr| ⏎ r27c6|tn|2:16.205 ⏎ r27|*|| ⏎
 r25c2|in| ⏎ 
 r27c2|in| ⏎ 
 dyn1|countdown|432688 ⏎ 
+r14c2|in| ⏎ 
+dyn1|countdown|402636 ⏎ 
+dyn1|countdown|372557 ⏎ 
+r27c1|gs| ⏎ 
+r27c2|su| ⏎ r27c3||2 ⏎ r27c6|ti|1:29.338 ⏎ r27c7|ib|1:29.338 ⏎ r27c8|in|1.073 ⏎ r27c9|in|1.073 ⏎ r27c10|in|2 ⏎ r16|#|3 ⏎ r18|#|4 ⏎ r25|#|5 ⏎ r27|*|89338| ⏎ r27|#|2 ⏎ r25c1|gs| ⏎ r25c2|su| ⏎ r25c3||3 ⏎ r25c6|ti|1:31.865 ⏎ r25c7|ib|1:31.865 ⏎ r25c8|in|3.600 ⏎ r25c9|in|2.527 ⏎ r25c10|in|3 ⏎ r16|#|4 ⏎ r18|#|5 ⏎ r25|*|91865| ⏎ r25|#|3 ⏎ 
+r27c2|in| ⏎ 
+r25c2|in| ⏎ 
+r25c5|dr|NICO GARRIDO ⏎ 
+r14c2|sr| ⏎ 
+r14c6|tb|1:21.498 ⏎ r14c7|ib|1:21.498 ⏎ r14c10|in|2 ⏎ r27c8|in|7.840 ⏎ r27c9|in|7.840 ⏎ r25c8|in|10.367 ⏎ r14|*|81498| ⏎ 
+dyn1|countdown|342511 ⏎ 
+r27c5|dr|DARRAUGH ⏎ 
+r14c2|in| ⏎ 
+r27c5|dr|DARI ⏎ 
+dyn1|countdown|312384 ⏎ 
