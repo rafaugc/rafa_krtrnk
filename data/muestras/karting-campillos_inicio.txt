@@ -773,3 +773,13 @@ dyn1|count|541971 ⏎
 r3c2|sr| ⏎ r3c8|tn|23.170 ⏎ r3c9|tb|1:27.606 ⏎ r3c10|ib|1:27.606 ⏎ r3c13|in|5 ⏎ r3|*|87606|27930 ⏎ 
 r3c2|in| ⏎ 
 dyn1|count|572038 ⏎ 
+r3c6|tn|28.100 ⏎ 
+r3c7|| ⏎ r3c8|| ⏎ r3|*i1|36506 ⏎ 
+dyn1|count|602158 ⏎ 
+r3c7|tn|36.515 ⏎ r3|*i2|23163 ⏎ 
+dyn1|count|632188 ⏎ 
+light|lf| ⏎ com||<p><b>13:36</b><span data-flag="chequered"></span>Llegada</p> ⏎ 
+dyn1|text| ⏎ 
+ ⏎ 
+r3c2|sf| ⏎ 
+r3c6|ib|27.930 ⏎ r3c7|ib|36.506 ⏎ r3c8|ib|23.170 ⏎ 
