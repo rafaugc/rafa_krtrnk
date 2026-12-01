@@ -17,9 +17,9 @@
 <script>/* tema guardado: se aplica antes de pintar para que no parpadee */
 if(/[?&]vista=piloto/.test(location.search))document.documentElement.classList.add('dashboot');
 try{const t=JSON.parse(localStorage.getItem('blr_tema')||'null')||{},h=document.documentElement;h.dataset.fondo=t.f||'azul';h.dataset.resalte=t.r||'amarillof';}catch(e){}</script>
-<script src="core.js?v=20261201b"></script>
-<script src="ingeniero.js?v=20261201b"></script>
-<script src="ingeniero-ui.js?v=20261201b"></script>
+<script src="core.js?v=20261201c"></script>
+<script src="ingeniero.js?v=20261201c"></script>
+<script src="ingeniero-ui.js?v=20261201c"></script>
 <script src="racebox.js?v=20261128a"></script>
 <link rel="stylesheet" href="tema.css?v=1">
 <style>
@@ -1206,8 +1206,9 @@ let pilMin = 1;
 function pilNote() {
   const p = A && A.pil; if (!p) return '';
   const f2 = x => x.toFixed(2).replace('.', ','), out = [];
-  if (p.kgs.length > 1) out.push(`Peso: categorías de ${p.kgs.join(', ')} kg igualadas a ${p.kgRef} kg (${f2(p.w10)} s por cada 10 kg; se cambia en Circuitos)`);
-  if (p.cats && p.cats.length > 1) out.push(`Categorías por el nombre de la sesión (Gold > Silver > Bronze, Pro > Amateur), nivel medio: ${p.cats.map(c => ({ m3: 'Gold', m2: 'Silver', m1: 'Bronze', p2: 'Pro', p1: 'Amateur' })[c.f + c.t] + (c.kg ? ' ' + c.kg : '') + ' ' + fmt(c.nivel) + ' s').join(' · ')}`);
+  if (p.kgs.length && (p.kgs.length > 1 || p.kgs[0] !== p.kgRef)) out.push(`Peso: categorías de ${p.kgs.join(', ')} kg igualadas a ${p.kgRef} kg (${f2(p.w10)} s por cada 10 kg; se cambia en Circuitos)`);
+  if (p.corta > 0.02) out.push(`Tandas cortas (5 vueltas limpias o menos): se les descuentan ${f2(p.corta)} s, lo que pierden de media los mismos pilotos frente a sus carreras`);
+  if (p.cats && p.cats.length > 1) out.push(`Categorías por el nombre de la sesión (por norma Gold > Silver > Bronze, Pro > Amateur, Alfa > Beta; a igualdad de tiempos va delante el de la categoría superior), nivel medio: ${p.cats.map(c => ({ m3: 'Gold', m2: 'Silver', m1: 'Bronze', p2: 'Pro', p1: 'Amateur', a2: 'Alfa', a1: 'Beta' })[c.f + c.t] + (c.kg ? ' ' + c.kg : '') + ' ' + fmt(c.nivel) + ' s').join(' · ')}`);
   if (p.blocks > 1) out.push(`${p.blocks} tramos de pista distintos (cambios de pista, lluvia u otro día): entre tramos se compara con los pilotos que repiten`);
   if (p.islas.length > 1) out.push(`<b>${p.islas.slice(1).reduce((a, b) => a + b, 0)} pilotos no comparables</b> con el grupo principal (marcados “grupo 2, 3…”)`);
   if (p.debiles) out.push(`<b>${p.debiles} pilotos “≈ orientativo”</b>: rodaron con otra pista y se enlazan con el resto por menos de 4 pilotos que repiten`);
@@ -1229,7 +1230,7 @@ function renderPilotos(ses) {
       <button class="back" id="pilMgr">👥 Juntar / quitar pilotos${newDupCount() ? ` · <b style="color:var(--acc-txt)">${newDupCount()} posibles duplicados nuevos</b>` : ''}${PADM.quitar.length || Object.keys(PADM.unir).length ? ` (${Object.keys(PADM.unir).length} juntados · ${PADM.quitar.length} quitados)` : ''}</button>
       <span class="mini" data-ajst>${ajStatusTxt()}</span>
     </div>
-    <div class="card scroll"><div class="mini" style="margin-bottom:6px">Nivel = segundos por vuelta frente al piloto medio (negativo = más rápido), con sus <b>tiempos reales</b> y descontando ${opts.method === 'raw' ? '' : 'el kart, '}el peso de la categoría y el estado de la pista. Todas las categorías que ruedan con la misma pista se comparan entre sí: el más rápido es el mejor. Nivel = mitad <b>Velocidad</b> (sus 3 mejores vueltas) y mitad <b>Ritmo</b> (su vuelta típica limpia, sin tráfico); una carrera de 12 vueltas cuenta más que una clasificación de 4. Pulsa un piloto para ver sus tandas.${pilNote()}${A.priorUsed ? ` <b>Usando el score general</b> para ${A.priorUsed} pilotos.` : ''}</div>
+    <div class="card scroll"><div class="mini" style="margin-bottom:6px">Nivel = segundos por vuelta frente al piloto medio (negativo = más rápido), en dos pasos: primero se valoran los karts con las sesiones elegidas y después, con el kart ya descontado${opts.method === 'raw' ? ' (en “Sin nivelar”, sin descontarlo)' : ''}, se mide al piloto por sus <b>tiempos reales igualados a 85 kg</b>. La sesión cuenta a medias: si en una sesión todos van más lentos de lo que les toca (pista húmeda, fría…), se descuenta. Clasificaciones y carreras cuentan igual. Nivel = mitad <b>Velocidad</b> (sus 3 mejores vueltas) y mitad <b>Ritmo</b> (su vuelta típica limpia, sin tráfico). Pulsa un piloto para ver sus tandas.${pilNote()}${A.priorUsed ? ` <b>Usando el score general</b> para ${A.priorUsed} pilotos.` : ''}</div>
     <table><thead><tr><th class="l">#</th><th class="l">Piloto</th><th class="l">Clase</th><th>Nivel</th><th title="Velocidad: sus 3 mejores vueltas de cada tanda">Veloc.</th><th title="Ritmo: su vuelta típica limpia de cada tanda, sin las vueltas pegado al de delante">Ritmo</th><th class="hm">±</th><th>Fiabilidad</th>${G ? '<th title="Score general (pestaña Score pilotos)">Score</th>' : ''}<th title="Media de lo buenos que fueron sus karts (negativo = le tocaron buenos)">Suerte con el kart</th><th title="Posición final media en las sesiones elegidas">Pos. media</th><th class="hm">Tandas</th><th class="l hm">Karts</th><th>Mejor vuelta</th><th title="Mejor media de 3 vueltas seguidas">Mejor ritmo 3v</th><th title="Mejor media de 5 vueltas seguidas">Mejor ritmo 5v</th></tr></thead><tbody>
     ${all.map((d, i) => { const [cn, cc] = DCLS[Math.min(4, Math.floor((all.length > 1 ? i / (all.length - 1) : 0.5) * 5))]; const [rc, rl] = rel(d);
       const lc = d.kartLuck <= -0.08 ? 't-fast' : d.kartLuck >= 0.08 ? 't-slow' : '';
@@ -1239,7 +1240,7 @@ function renderPilotos(ses) {
         <td class="num ${lc}">${opts.method === 'raw' ? '–' : fmt(d.kartLuck)}</td><td class="num" data-v="${d.avgPos ?? 999}">${d.avgPos != null ? d.avgPos.toFixed(1).replace('.', ',') : '–'}</td><td class="num hm">${d.n}</td><td class="l hm" data-v="${d.kartLuck}">${d.karts.slice().sort((x, y) => (keff[x] ?? 9) - (keff[y] ?? 9)).map(k => `<b class="${keff[k] != null ? tier(keff[k])[0] : ''}" style="font:700 16px 'Barlow Condensed';margin-right:7px" title="Kart ${esc(k)}: ${keff[k] != null ? fmt(keff[k]) + ' s' : 'sin datos'} · ${(d.kartsN || {})[k] || 1} tanda(s)">${esc(k)}${(d.kartsN || {})[k] > 1 ? `<small style="font:600 11px Inter,sans-serif;opacity:.75">×${d.kartsN[k]}</small>` : ''}</b>`).join('')}</td>
         <td class="num ${d.best === dayBest ? 'purple' : ''}">${fmtT(d.best)}</td><td class="num ${d.b3 === b3 ? 'purple' : ''}">${fmtT(d.b3)}</td><td class="num ${d.b5 === b5 ? 'purple' : ''}">${fmtT(d.b5)}</td></tr>`; }).join('')}
     </tbody></table>
-    <div class="mini" style="margin-top:6px">Clase por quintiles: Élite (20% más rápido), Muy rápido, Medio, Lento, Principiante · Karts: con el mismo color que tienen en “Karts del día” para estas mismas sesiones (verde = rápido, rojo = lento), ordenados del mejor al peor · ×2 = tandas con ese kart (la “suerte con el kart” es la media de todas sus tandas) · Fiabilidad: alta con 4+ tandas · ± = margen de error · Mejor ritmo 3v / 5v = su mejor media de 3 / 5 vueltas seguidas en una misma tanda, sin la vuelta de salida (en morado, el mejor de la lista) · En carreras por equipos sin nombres de piloto, el “piloto” es el equipo.</div></div>`;
+    <div class="mini" style="margin-top:6px">Clase por quintiles: Élite (20% más rápido), Muy rápido, Medio, Lento, Principiante · Karts: con el mismo color que tienen en “Karts del día” para estas mismas sesiones (verde = rápido, rojo = lento), ordenados del mejor al peor · ×2 = tandas con ese kart · Suerte con el kart = media de los karts distintos que ha llevado (mismos karts, misma suerte) · Fiabilidad: alta con 4+ tandas · ± = margen de error · Mejor ritmo 3v / 5v = su mejor media de 3 / 5 vueltas seguidas en una misma tanda, sin la vuelta de salida (en morado, el mejor de la lista) · En carreras por equipos sin nombres de piloto, el “piloto” es el equipo.</div></div>`;
   $('pilAll').onclick = () => { DAYS = new Set(ALLDAYS); loadDays(); refreshRecorded(); };
   $('pilToday').onclick = () => { DAYS = new Set([today()]); loadDays(); refreshRecorded(); };
   $('pilMgr').onclick = () => openMgr();
