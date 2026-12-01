@@ -912,3 +912,13 @@ r23c6|ti|1:31.256 ⏎ r23c7|ib|41.034 ⏎ r23c8|in|2.191 ⏎ r23c9|in|1:31.256 �
 dyn1|text|Vuelta 9/10 ⏎ r21c6|tn|1:25.783 ⏎ r21c7|in|Vuelta 9 ⏎ r21c10|in|9 ⏎ r26c2|in| ⏎ r22c2|in| ⏎ r23c2|in| ⏎ r24c2|in| ⏎ r28c7|ib|5 Vueltas ⏎ r21|*|85733| ⏎ 
 r24c2|sr| ⏎ 
 r24c6|tn|1:33.317 ⏎ r24c8|in|53.681 ⏎ r24c10|in|8 ⏎ r28c8|in|4 Vueltas ⏎ r24|*|92820| ⏎ 
+r26c2|sr| ⏎ 
+r26c6|tn|1:28.999 ⏎ r26c7|ib|25.568 ⏎ r26c8|in|25.568 ⏎ r26c10|in|9 ⏎ r26|*|88596| ⏎ 
+r22c2|sr| ⏎ 
+r22c6|tn|1:31.781 ⏎ r22c7|ib|44.841 ⏎ r22c8|in|19.273 ⏎ r22c10|in|9 ⏎ r22|*|91086| ⏎ 
+r23c2|sr| ⏎ r23c6|tn|1:32.164 ⏎ r23c7|ib|47.415 ⏎ r23c8|in|2.574 ⏎ r23c10|in|9 ⏎ r23|*|91256| ⏎ 
+dyn1|text|Vuelta 10/10 ⏎ r21c6|tn|1:25.715 ⏎ r21c7|in|Vuelta 10 ⏎ r21c10|in|10 ⏎ r26c2|in| ⏎ r22c2|in| ⏎ r23c2|in| ⏎ r24c2|in| ⏎ r28c7|ib|6 Vueltas ⏎ r21|*|85706| ⏎ 
+r24c2|sr| ⏎ r24c6|tn|1:32.881 ⏎ r24c8|in|54.398 ⏎ r24c10|in|9 ⏎ r28c8|in|5 Vueltas ⏎ r24|*|92722| ⏎ 
+r26c2|sr| ⏎ 
+r26c6|tn|1:28.360 ⏎ r26c7|ib|28.213 ⏎ r26c8|in|28.213 ⏎ r26c10|in|10 ⏎ r26|*|88360| ⏎ 
+r22c2|sr| ⏎ r22c6|tn|1:31.184 ⏎ r22c7|ib|50.310 ⏎ r22c8|in|22.097 ⏎ r22c10|in|10 ⏎ r22|*|91157| ⏎ 
