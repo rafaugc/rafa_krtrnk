@@ -14,6 +14,7 @@ Cambios ("ops"), los mismos que entiende la página:
   {"o":"m","k":"circuito|día|hora","v":1|0|null}   sesión mojada / seca / automático
   {"o":"b","p":"data/sesiones/<circuito>/<día>/<archivo>.json"}   borrar sesión
   {"o":"t","f":FONDO,"r":RESALTE}  colores de la app (igual en todos los dispositivos)
+  {"o":"v","c":CIRCUITO,"v":SEGUNDOS|null}   vuelta normal del circuito (en seco, a 85 kg)
   {"o":"l","c":CIRCUITO,"v":SEGUNDOS|null}   lastre del circuito: segundos por vuelta que cuestan 10 kg
 """
 from __future__ import annotations
@@ -45,7 +46,7 @@ def load() -> dict:
         d = json.loads(PIL.read_text())
     except Exception:
         d = {}
-    for k, v in (('unir', {}), ('quitar', []), ('mojado', {}), ('distintos', []), ('lastre', {})):
+    for k, v in (('unir', {}), ('quitar', []), ('mojado', {}), ('distintos', []), ('lastre', {}), ('vref', {})):
         d.setdefault(k, v)
     return d
 
@@ -88,6 +89,15 @@ def apply_op(d: dict, o: dict) -> None:
                 d['mojado'][k] = o['v']
             else:
                 d['mojado'].pop(k, None)
+    elif t == 'v':
+        # vuelta normal de un circuito en segundos (en seco, a 85 kg); None = volver a la de por defecto
+        c = str(o.get('c') or '')
+        if re.fullmatch(r'[a-z0-9-]{2,60}', c):
+            v = o.get('v')
+            if isinstance(v, (int, float)) and not isinstance(v, bool) and 15 <= v <= 300:
+                d['vref'][c] = round(float(v), 3)
+            else:
+                d['vref'].pop(c, None)
     elif t == 'l':
         # lastre de un circuito: segundos por vuelta que cuestan 10 kg (None = volver al automático)
         c = str(o.get('c') or '')
@@ -115,6 +125,8 @@ def apply_op(d: dict, o: dict) -> None:
 def dump(d: dict) -> str:
     out = {'unir': dict(sorted(d['unir'].items())), 'quitar': sorted(set(d['quitar'])),
            'mojado': dict(sorted(d['mojado'].items())), 'distintos': sorted(set(d['distintos']))}
+    if d.get('vref'):
+        out['vref'] = dict(sorted(d['vref'].items()))
     if d.get('lastre'):
         out['lastre'] = dict(sorted(d['lastre'].items()))
     if d.get('tema'):

@@ -853,6 +853,13 @@
       const SI = {}; const toMin = h => { const p = String(h || '').split(':'); return p.length > 1 ? +p[0] * 60 + +p[1] : 0; };
       stints.forEach(t => { const o = SI[t.session] || (SI[t.session] = { id: t.session, z: [], n: [], date: t.date, kgK: t.kg != null, tier: t.tier }); o.z.push((t.zs + t.zr) / 2); o.n.push(t.clean); });
       const SL = Object.values(SI); SL.forEach(o => { const q = sesBy[o.id] || {}; o.L = median(o.z); o.f = median(o.n); o.min = toMin(q.time); o.wet = q.wet ? 1 : 0; o.chg = !!(q._evo && q._evo.apply && Math.abs(q._evo.trend) >= 0.01); });
+      // Vuelta orientativa del circuito (la da el usuario: vuelta normal en seco a 85 kg). El ritmo rápido de cada sesión (el del 15 % mejor,
+      // ya igualado a 85 kg) se compara con ella: más de un 4 % por encima = sesión más lenta de lo normal (pista en peores condiciones o
+      // grupo muy lento) → va en su propio tramo y no comparte referencia de pista con las normales. Más de un 4 % por debajo = otro trazado
+      // u otro tipo de kart: la vuelta orientativa no vale para esa sesión.
+      const refN = opts.refNormal > 0 ? +opts.refNormal : null;
+      if (refN) { const byS = {}; stints.forEach(t => (byS[t.session] = byS[t.session] || []).push(t.pace - (t.wkg || 0)));
+        SL.forEach(o => { const v = byS[o.id].sort((a, b) => a - b), p = v[Math.min(v.length - 1, Math.round(v.length * 0.15))]; o.vsRef = p / refN - 1; o.slow = o.vsRef > 0.04; o.otro = o.vsRef < -0.04; }); }
       // tramos estables: dentro de un día, las sesiones seguidas (sin lluvia de por medio, sin que la pista cambie y a un nivel parecido)
       const byDate = {}; SL.forEach(o => (byDate[o.date] = byDate[o.date] || []).push(o));
       const blocks = []; const simF = (a, b) => Math.abs(a - b) <= 0.25 * Math.max(a, b);
@@ -860,6 +867,7 @@
         let win = [], prev = null;
         for (const o of byDate[d].sort((a, b) => a.min - b.min)) {
           if (o.chg) { const B = { id: blocks.length, wet: o.wet, chg: true, ses: [o] }; blocks.push(B); o.b = B.id; win = []; prev = o; continue; }
+          if (o.slow) { const B = { id: blocks.length, wet: o.wet, slow: true, ses: [o] }; blocks.push(B); o.b = B.id; continue; }
           if (prev && o.min - prev.min > 240) win = [];
           let best = null, bd = 1e9;
           for (const B of win) { if (B.wet !== o.wet) continue;
@@ -935,8 +943,9 @@
         pairs++; if (a.k > b.k + 0.05) { bad++; if (badL.length < 5) badL.push([a.d, b.d]); }
       }
       pil = { w10, kgRef, kgs: Object.keys(kgc).map(Number).sort((a, b) => a - b), blocks: blocks.length, cells: cN.length, cats: tiers ? Object.values(tiers).sort((a, b) => String(a.kg).localeCompare(String(b.kg)) || a.f.localeCompare(b.f) || b.t - a.t).map(o => ({ f: o.f, t: o.t, kg: o.kg, n: o.n, nivel: o.m * refLap })) : null, islas: comps.map(l => l.length), debiles: dN2.filter(d => dDebil[d]).length, check: { pairs, bad, list: badL },
-        sd: FS.td * refLap, noise: FS.s * refLap, sesMax: Math.max(0, ...FS.ses.map(Math.abs)) * refLap, corta: (fmtB.zs + fmtB.zr) / 2 * refLap, ses: sN2.map((id, i) => ({ id, pista: (FS.ses[i] + FR.ses[i]) / 2 * refLap })),
-        tramos: blocks.map(B => ({ id: B.id, wet: B.wet, chg: !!B.chg, ses: B.ses.map(o => o.id) })) };
+        sd: FS.td * refLap, noise: FS.s * refLap, sesMax: Math.max(0, ...FS.ses.map(Math.abs)) * refLap, corta: (fmtB.zs + fmtB.zr) / 2 * refLap, ses: sN2.map((id, i) => ({ id, pista: (FS.ses[i] + FR.ses[i]) / 2 * refLap, vsRef: SI[id].vsRef ?? null, lenta: !!SI[id].slow, otro: !!SI[id].otro })),
+        ref: refN ? { lap: refN, lentas: SL.filter(o => o.slow).length, otro: SL.filter(o => o.otro).length, n: SL.length } : null,
+        tramos: blocks.map(B => ({ id: B.id, wet: B.wet, chg: !!B.chg, lenta: !!B.slow, ses: B.ses.map(o => o.id) })) };
     }
 
     const karts = Object.keys(K).map(k => {
