@@ -14,7 +14,7 @@ Cambios ("ops"), los mismos que entiende la página:
   {"o":"m","k":"circuito|día|hora","v":1|0|null}   sesión mojada / seca / automático
   {"o":"b","p":"data/sesiones/<circuito>/<día>/<archivo>.json"}   borrar sesión
   {"o":"t","f":FONDO,"r":RESALTE}  colores de la app (igual en todos los dispositivos)
-  {"o":"v","c":CIRCUITO,"v":SEGUNDOS|null}   vuelta normal del circuito (en seco, a 85 kg)
+  {"o":"v","c":CIRCUITO,"v":[SEGUNDOS,…]|null}   vueltas normales del circuito (en seco, a 85 kg; una por trazado)
   {"o":"l","c":CIRCUITO,"v":SEGUNDOS|null}   lastre del circuito: segundos por vuelta que cuestan 10 kg
 """
 from __future__ import annotations
@@ -94,8 +94,10 @@ def apply_op(d: dict, o: dict) -> None:
         c = str(o.get('c') or '')
         if re.fullmatch(r'[a-z0-9-]{2,60}', c):
             v = o.get('v')
-            if isinstance(v, (int, float)) and not isinstance(v, bool) and 15 <= v <= 300:
-                d['vref'][c] = round(float(v), 3)
+            vals = v if isinstance(v, list) else [v]
+            vals = [round(float(q), 3) for q in vals[:6] if isinstance(q, (int, float)) and not isinstance(q, bool) and 15 <= q <= 300]
+            if vals:
+                d['vref'][c] = vals   # lista: un circuito puede tener varios trazados
             else:
                 d['vref'].pop(c, None)
     elif t == 'l':

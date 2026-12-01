@@ -17,9 +17,9 @@
 <script>/* tema guardado: se aplica antes de pintar para que no parpadee */
 if(/[?&]vista=piloto/.test(location.search))document.documentElement.classList.add('dashboot');
 try{const t=JSON.parse(localStorage.getItem('blr_tema')||'null')||{},h=document.documentElement;h.dataset.fondo=t.f||'azul';h.dataset.resalte=t.r||'amarillof';}catch(e){}</script>
-<script src="core.js?v=20261201d"></script>
-<script src="ingeniero.js?v=20261201d"></script>
-<script src="ingeniero-ui.js?v=20261201d"></script>
+<script src="core.js?v=20261201e"></script>
+<script src="ingeniero.js?v=20261201e"></script>
+<script src="ingeniero-ui.js?v=20261201e"></script>
 <script src="racebox.js?v=20261128a"></script>
 <link rel="stylesheet" href="tema.css?v=1">
 <style>
@@ -506,8 +506,9 @@ const LASTRE_DEF = [[/santos/i, 0.35], [/dr7/i, 0.3], [/henakart/i, 0.2], [/ariz
 const lastreOf = slug => { const u = (PADM.lastre || {})[slug]; if (u != null && isFinite(u)) return +u; const c = CIRCS.find(x => x.slug === slug), d = LASTRE_DEF.find(([r]) => r.test(slug + ' ' + (c ? c.nombre : ''))); return d ? d[1] : null; };
 // Vuelta orientativa: vuelta normal en seco a 85 kg de cada circuito (dadas por el usuario el 01/12/2026). Sirve para ver cuándo una
 // sesión está más lenta de lo normal. Manda lo que se ponga en Circuitos.
-const VREF_DEF = [[/santos/i, 65.0], [/henakart/i, 36.2], [/ariza/i, 43.6], [/dr7/i, 66.8], [/burgue/i, 72.5], [/cabanillas/i, 48.9]];
-const vrefOf = slug => { const u = (PADM.vref || {})[slug]; if (u != null && isFinite(u)) return +u || null; const c = CIRCS.find(x => x.slug === slug), d = VREF_DEF.find(([r]) => r.test(slug + ' ' + (c ? c.nombre : ''))); return d ? d[1] : null; };
+const VREF_DEF = [[/santos/i, [65.0, 54.9]], [/henakart/i, 36.2], [/ariza/i, 43.6], [/dr7/i, 66.8], [/burgue/i, 72.5], [/cabanillas/i, 48.9]];
+// devuelve una lista: un circuito puede tener varios trazados (Los Santos: 1:05,000 el normal y 54,900 la variante)
+const vrefOf = slug => { const u = (PADM.vref || {})[slug]; if (u != null) { const l = [].concat(u).map(Number).filter(v => v > 0); if (l.length) return l; } const c = CIRCS.find(x => x.slug === slug), d = VREF_DEF.find(([r]) => r.test(slug + ' ' + (c ? c.nombre : ''))); return d ? [].concat(d[1]) : null; };
 const parseLap = v => { v = String(v || '').trim().replace(',', '.'); if (!v) return null; const p = v.split(':'); let x = p.length >= 3 ? +p[0] * 60 + +p[1] + +('0.' + p[2]) : p.length === 2 ? (/^\d{3}$/.test(p[1]) ? +p[0] + +('0.' + p[1]) : +p[0] * 60 + +p[1]) : +v; return isFinite(x) && x >= 15 && x <= 300 ? Math.round(x * 1000) / 1000 : null; };
 const compOn = () => !!(C && store.get('comp_' + C.slug, false));
 const selOff = x => excluded.has(sid(x)) || (compOn() && isLibre(x));
@@ -626,7 +627,7 @@ function ajApply(P, o) {
   else if (o.o === 'd') { if (!P.distintos.includes(o.p)) P.distintos.push(o.p); }
   else if (o.o === 'm') { if (o.v == null) delete P.mojado[o.k]; else P.mojado[o.k] = o.v; }
   else if (o.o === 'b') { if (!P.borrar.includes(o.p)) P.borrar.push(o.p); }
-  else if (o.o === 'v') { P.vref = P.vref || {}; if (o.v == null || !isFinite(o.v)) delete P.vref[o.c]; else P.vref[o.c] = +o.v; }
+  else if (o.o === 'v') { P.vref = P.vref || {}; const l = o.v == null ? [] : [].concat(o.v).map(Number).filter(v => v >= 15 && v <= 300); if (!l.length) delete P.vref[o.c]; else P.vref[o.c] = l; }
   else if (o.o === 'l') { P.lastre = P.lastre || {}; if (o.v == null || !isFinite(o.v)) delete P.lastre[o.c]; else P.lastre[o.c] = +o.v; }
   else if (o.o === 't') { if (TEMA_F[o.f] && TEMA_R[o.r]) P.tema = { f: o.f, r: o.r }; }
 }
@@ -1213,9 +1214,9 @@ function pilNote() {
   const p = A && A.pil; if (!p) return '';
   const f2 = x => x.toFixed(2).replace('.', ','), out = [];
   if (p.kgs.length && (p.kgs.length > 1 || p.kgs[0] !== p.kgRef)) out.push(`Peso: categorías de ${p.kgs.join(', ')} kg igualadas a ${p.kgRef} kg (${f2(p.w10)} s por cada 10 kg; se cambia en Circuitos)`);
-  if (p.corta > 0.02) out.push(`Tandas cortas (5 vueltas limpias o menos): se les descuentan ${f2(p.corta)} s, lo que pierden de media los mismos pilotos frente a sus carreras`);
-  if (p.ref) out.push(`Vuelta normal del circuito ${fmtT(p.ref.lap)}: ${p.ref.lentas ? `<b>${p.ref.lentas} de ${p.ref.n} sesiones más lentas de lo normal</b> (más de un 4 %: pista en peores condiciones o grupo muy lento), cada una se valora aparte` : 'todas las sesiones en condiciones normales'}${p.ref.otro ? ` · ${p.ref.otro} sesiones mucho más rápidas (otro trazado o kart): ahí no se usa` : ''}`);
-  if (p.cats && p.cats.length > 1) out.push(`Categorías por el nombre de la sesión (por norma Gold > Silver > Bronze, Pro > Amateur, Alfa > Beta; a igualdad de tiempos va delante el de la categoría superior), nivel medio: ${p.cats.map(c => ({ m3: 'Gold', m2: 'Silver', m1: 'Bronze', p2: 'Pro', p1: 'Amateur', a2: 'Alfa', a1: 'Beta' })[c.f + c.t] + (c.kg ? ' ' + c.kg : '') + ' ' + fmt(c.nivel) + ' s').join(' · ')}`);
+  if (p.corta > 0.02) out.push(`Tandas de pocas vueltas: descuento gradual (${f2(p.corta)} s a una de 4 vueltas frente a una de 12), lo que pierden de media los mismos pilotos`);
+  if (p.ref) out.push(`Vuelta normal del circuito ${p.ref.laps.map(fmtT).join(' / ')}: ${p.ref.lentas ? `<b>${p.ref.lentas} de ${p.ref.n} sesiones más lentas de lo normal</b> (más de un 4 %: pista en peores condiciones o grupo muy lento), cada una se valora aparte` : 'todas las sesiones en condiciones normales'}${p.ref.otro ? ` · ${p.ref.otro} sesiones mucho más rápidas (otro trazado o kart): ahí no se usa` : ''}`);
+  if (p.cats && p.cats.length > 1) out.push(`Categorías por el nombre de la sesión (solo sirven para saber que una sesión es más lenta por nivel y no por la pista), nivel medio: ${p.cats.map(c => ({ m3: 'Gold', m2: 'Silver', m1: 'Bronze', p2: 'Pro', p1: 'Amateur', a2: 'Alfa', a1: 'Beta' })[c.f + c.t] + (c.kg ? ' ' + c.kg : '') + ' ' + fmt(c.nivel) + ' s').join(' · ')}`);
   if (p.blocks > 1) out.push(`${p.blocks} tramos de pista distintos (cambios de pista, lluvia u otro día): entre tramos se compara con los pilotos que repiten`);
   if (p.islas.length > 1) out.push(`<b>${p.islas.slice(1).reduce((a, b) => a + b, 0)} pilotos no comparables</b> con el grupo principal (marcados “grupo 2, 3…”)`);
   if (p.debiles) out.push(`<b>${p.debiles} pilotos “≈ orientativo”</b>: rodaron con otra pista y se enlazan con el resto por menos de 4 pilotos que repiten`);
@@ -1237,7 +1238,7 @@ function renderPilotos(ses) {
       <button class="back" id="pilMgr">👥 Juntar / quitar pilotos${newDupCount() ? ` · <b style="color:var(--acc-txt)">${newDupCount()} posibles duplicados nuevos</b>` : ''}${PADM.quitar.length || Object.keys(PADM.unir).length ? ` (${Object.keys(PADM.unir).length} juntados · ${PADM.quitar.length} quitados)` : ''}</button>
       <span class="mini" data-ajst>${ajStatusTxt()}</span>
     </div>
-    <div class="card scroll"><div class="mini" style="margin-bottom:6px">Nivel = segundos por vuelta frente al piloto medio (negativo = más rápido), en dos pasos: primero se valoran los karts con las sesiones elegidas y después, con el kart ya descontado${opts.method === 'raw' ? ' (en “Sin nivelar”, sin descontarlo)' : ''}, se mide al piloto por sus <b>tiempos reales igualados a 85 kg</b>. La sesión cuenta a medias: si en una sesión todos van más lentos de lo que les toca (pista húmeda, fría…), se descuenta. Clasificaciones y carreras cuentan igual. Nivel = mitad <b>Velocidad</b> (sus 3 mejores vueltas) y mitad <b>Ritmo</b> (su vuelta típica limpia, sin tráfico). Pulsa un piloto para ver sus tandas.${pilNote()}${A.priorUsed ? ` <b>Usando el score general</b> para ${A.priorUsed} pilotos.` : ''}</div>
+    <div class="card scroll"><div class="mini" style="margin-bottom:6px">Nivel = segundos por vuelta frente al piloto medio (negativo = más rápido), en dos pasos: primero se valoran los karts con las sesiones elegidas y después se mide al piloto por <b>lo que hizo respecto al nivel de los karts que llevó</b>${opts.method === 'raw' ? ' (en “Sin nivelar”, sin descontar el kart)' : ''}, con sus tiempos reales igualados a 85 kg. La categoría no da ventaja a nadie: uno de categoría inferior que rueda más rápido queda por delante. La sesión cuenta a medias: si en una sesión todos van más lentos de lo que les toca (pista húmeda, fría…), se descuenta. Clasificaciones y carreras cuentan igual. Nivel = mitad <b>Velocidad</b> (sus 3 mejores vueltas) y mitad <b>Ritmo</b> (su vuelta típica limpia, sin tráfico). Pulsa un piloto para ver sus tandas.${pilNote()}${A.priorUsed ? ` <b>Usando el score general</b> para ${A.priorUsed} pilotos.` : ''}</div>
     <table><thead><tr><th class="l">#</th><th class="l">Piloto</th><th class="l">Clase</th><th>Nivel</th><th title="Velocidad: sus 3 mejores vueltas de cada tanda">Veloc.</th><th title="Ritmo: su vuelta típica limpia de cada tanda, sin las vueltas pegado al de delante">Ritmo</th><th class="hm">±</th><th>Fiabilidad</th>${G ? '<th title="Score general (pestaña Score pilotos)">Score</th>' : ''}<th title="Media de lo buenos que fueron sus karts (negativo = le tocaron buenos)">Suerte con el kart</th><th title="Posición final media en las sesiones elegidas">Pos. media</th><th class="hm">Tandas</th><th class="l hm">Karts</th><th>Mejor vuelta</th><th title="Mejor media de 3 vueltas seguidas">Mejor ritmo 3v</th><th title="Mejor media de 5 vueltas seguidas">Mejor ritmo 5v</th></tr></thead><tbody>
     ${all.map((d, i) => { const [cn, cc] = DCLS[Math.min(4, Math.floor((all.length > 1 ? i / (all.length - 1) : 0.5) * 5))]; const [rc, rl] = rel(d);
       const lc = d.kartLuck <= -0.08 ? 't-fast' : d.kartLuck >= 0.08 ? 't-slow' : '';
@@ -2101,12 +2102,12 @@ async function renderCircs(reload) {
   };
   const list = CIRCS.slice().sort((a, b) => (F.has(b.slug) - F.has(a.slug)) || a.nombre.localeCompare(b.nombre));
   el.innerHTML = `<div class="card scroll"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b>Tus circuitos</b><span class="row" style="gap:8px"><button class="btn ghost" id="cConn">${ghTok() ? '✓ Conectado con GitHub' : '🔑 Conectar con GitHub (opcional)'}</button><button class="btn ghost" id="cReload">Actualizar lista</button></span></div>
-  <div class="mini" style="margin-bottom:8px">Pulsa la estrella para marcarlo como favorito: los favoritos salen primero en el selector de arriba. <b>Vuelta normal</b>: una vuelta normal en seco a 85 kg (p. ej. 1:06,800); las sesiones más de un 4 % más lentas se tratan como “peores condiciones de lo normal”. <b>Lastre</b>: lo que cuestan 10 kg por vuelta en ese circuito. Los dos se guardan solos (vacío = automático). <b>Pausar</b> deja de grabar ese circuito en directo pero conserva lo grabado (puedes reanudarlo cuando quieras); <b>Quitar</b> lo saca de la lista. Para borrar sesiones sueltas, ve a la pestaña Sesiones y pulsa 🗑.</div>
+  <div class="mini" style="margin-bottom:8px">Pulsa la estrella para marcarlo como favorito: los favoritos salen primero en el selector de arriba. <b>Vuelta normal</b>: una vuelta normal en seco a 85 kg (p. ej. 1:06,800; si el circuito tiene varios trazados, sepáralas con “/”: 1:05,000 / 54,900); las sesiones más de un 4 % más lentas se tratan como “peores condiciones de lo normal”. <b>Lastre</b>: lo que cuestan 10 kg por vuelta en ese circuito. Los dos se guardan solos (vacío = automático). <b>Pausar</b> deja de grabar ese circuito en directo pero conserva lo grabado (puedes reanudarlo cuando quieras); <b>Quitar</b> lo saca de la lista. Para borrar sesiones sueltas, ve a la pestaña Sesiones y pulsa 🗑.</div>
   <table><thead><tr><th></th><th class="l">Circuito</th><th class="l">Estado</th><th class="l">Última sesión vista</th><th>Sesiones guardadas</th><th title="Vuelta normal en seco a 85 kg. Sirve para ver cuándo una sesión está más lenta de lo normal.">Vuelta normal</th><th title="Segundos por vuelta que cuestan 10 kg de lastre en este circuito. Se usa para comparar pilotos de categorías de peso distintas.">Lastre (s por 10 kg)</th><th class="l">Grabación en directo</th><th></th></tr></thead><tbody>
   ${list.map(c => `<tr><td><span class="star ${F.has(c.slug) ? 'on' : ''}" data-fav="${esc(c.slug)}">★</span></td>
     <td class="l"><b>${esc(c.nombre)}</b>${c.tz === 'Europe/Lisbon' ? ' <span class="mini">· Portugal</span>' : ''}</td><td class="l">${st(c)}</td>
     <td class="l mini">${esc((ESTADO[c.slug] || {}).ultima_sesion || '–')}</td><td class="num">${nSes(c.slug) || '–'}</td>
-    <td class="num"><input type="text" inputmode="decimal" data-vref="${esc(c.slug)}" value="${vrefOf(c.slug) ? fmtT(vrefOf(c.slug)) : ''}" placeholder="1:06,800" style="width:92px;text-align:right"></td>
+    <td class="num"><input type="text" inputmode="decimal" data-vref="${esc(c.slug)}" value="${vrefOf(c.slug) ? vrefOf(c.slug).map(fmtT).join(' / ') : ''}" placeholder="1:06,800" style="width:150px;text-align:right"></td>
     <td class="num"><input type="number" step="0.05" min="0" max="2" data-las="${esc(c.slug)}" value="${lastreOf(c.slug) ?? ''}" placeholder="auto" style="width:74px;text-align:right"></td>
     <td class="l">${c.soloPdf ? '' : c.grabar === false ? `<button class="btn ghost" data-rec="${esc(c.slug)}|1">▶ Grabar</button>` : `<button class="btn ghost" data-rec="${esc(c.slug)}|0">⏸ Pausar</button>`}</td>
     <td class="l">${c.soloPdf ? '' : quitar === c.slug ? `<button class="btn" data-del="${esc(c.slug)}">Sí, quitar</button> <button class="btn ghost" data-nodel>No</button>` : `<button class="btn ghost" data-ask="${esc(c.slug)}">Quitar</button>`}</td></tr>`).join('')}
@@ -2119,7 +2120,7 @@ async function renderCircs(reload) {
       <span class="seg" id="cPais"><button data-v="España" class="on">España</button><button data-v="Portugal">Portugal</button></span>
       <button class="btn" id="cAdd">Añadir</button>
     </div><div class="mini" id="cMsg" style="margin-top:8px"></div></div>`;
-  el.querySelectorAll('[data-vref]').forEach(x => x.onchange = () => { const v = parseLap(x.value); if (x.value.trim() && v == null) { x.style.outline = '2px solid #f87171'; return; } x.style.outline = ''; ajDo([{ o: 'v', c: x.dataset.vref, v }]); if (v != null) x.value = fmtT(v); });
+  el.querySelectorAll('[data-vref]').forEach(x => x.onchange = () => { const parts = x.value.split(/[\/;|]+|\s+y\s+/).map(q => q.trim()).filter(Boolean), l = parts.map(parseLap); if (l.some(v => v == null)) { x.style.outline = '2px solid #f87171'; return; } x.style.outline = ''; ajDo([{ o: 'v', c: x.dataset.vref, v: l.length ? l : null }]); x.value = l.map(fmtT).join(' / '); });
   el.querySelectorAll('[data-las]').forEach(x => x.onchange = () => { const v = x.value.trim() === '' ? null : Math.max(0, Math.min(2, parseFloat(x.value.replace(',', '.')))); ajDo([{ o: 'l', c: x.dataset.las, v: v != null && isFinite(v) ? v : null }]); });
   el.querySelectorAll('[data-fav]').forEach(x => x.onclick = () => { const f = favs(), k = x.dataset.fav; f.has(k) ? f.delete(k) : f.add(k); store.set('favs', [...f]); fillCircSelect(); renderCircs(); });
   el.querySelectorAll('[data-rec]').forEach(x => x.onclick = () => {

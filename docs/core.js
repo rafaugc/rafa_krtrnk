@@ -795,7 +795,7 @@
     // sin nombre de piloto (vacío o "KART 12") no se sabe quién conducía: se supone un piloto medio y la diferencia es del kart
     const anon = d => !d || /^KART\s*\d+$/i.test(d);
     stints.forEach(t => { (K[t.kart] = K[t.kart] || []).push(t); (D[t.driver] = D[t.driver] || []).push(t); });
-    let kEff = {}, dEff = {}, sEff = {}, sigma = 0.3, result_prior = {}, model = null; const kSe = {}, dSe = {}, kP = {};
+    let kEff = {}, dEff = {}, sEff = {}, sigma = 0.3, result_prior = {}, model = null; const kFull = {}; const kSe = {}, dSe = {}, kP = {};
     for (const k in K) kEff[k] = 0; for (const d in D) dEff[d] = 0; for (const s in bySes) sEff[s] = 0;
 
     if (opts.method === 'raw') {
@@ -826,6 +826,10 @@
       const fixed = (opts.tauDriver || opts.tauKart) ? { td: opts.tauDriver ? opts.tauDriver / refLap : 0, tk: opts.tauKart ? opts.tauKart / refLap : 0 } : null;
       const F = mixedFit(x, sN.length, dN.length, kN.length, fixed, pr);
       const mk = mean(Array.from(F.uk));
+      // Para medir al PILOTO el kart se descuenta con menos freno que en el ranking de karts (allí se es prudente para no señalar un kart
+      // con pocos datos; aquí lo importante es qué hizo el piloto respecto al nivel del kart que llevaba, criterio del usuario 01/12/2026)
+      const KF = opts.kartFull != null ? opts.kartFull : 2.5;
+      if (KF !== 1 && kN.length > 1) { const F2 = mixedFit(x, sN.length, dN.length, kN.length, { td: F.td, tk: F.tk * KF }, pr), m2 = mean(Array.from(F2.uk)); kN.forEach((k, i) => { kFull[k] = (F2.uk[i] - m2) * refLap; }); }
       kN.forEach((k, i) => { kEff[k] = (F.uk[i] - mk) * refLap; kSe[k] = F.kSd[i] * refLap; kP[k] = [F.pTop[i], F.pBot[i]]; });
       for (const d in D) { dEff[d] = 0; dSe[d] = F.td * refLap; }
       dN.forEach((d, i) => { dEff[d] = F.ud[i] * refLap; dSe[d] = F.dSd[i] * refLap; });
@@ -847,7 +851,7 @@
       const w10 = opts.w10 != null && isFinite(opts.w10) ? +opts.w10 : 0.006 * refLap;   // segundos por cada 10 kg en este circuito
       const kgc = {}; stints.forEach(t => { if (t.kg != null) kgc[t.kg] = (kgc[t.kg] || 0) + 1; });
       const kgRef = Object.keys(kgc).length ? (opts.kgBase || 85) : null;   // 85 kg = estándar de competición: todo se iguala a ese peso
-      const uk = k => { const e = opts.method === 'raw' ? 0 : kEff[k]; return isFinite(e) ? e / refLap : 0; };
+      const uk = k => { const e = opts.method === 'raw' ? 0 : (kFull[k] != null ? kFull[k] : kEff[k]); return isFinite(e) ? e / refLap : 0; };
       stints.forEach(t => { const wc = t.kg != null && kgRef != null ? w10 * (t.kg - kgRef) / 10 / refLap : 0, u = uk(t.kart); t.wkg = wc * refLap; t.zs = Math.log(t.pace) - u - wc; t.zr = Math.log(t.rit) - u - wc; });
       // sesiones: nivel, formato (nº de vueltas limpias), hora, seco/mojado y si la pista cambió dentro
       const SI = {}; const toMin = h => { const p = String(h || '').split(':'); return p.length > 1 ? +p[0] * 60 + +p[1] : 0; };
@@ -857,9 +861,11 @@
       // ya igualado a 85 kg) se compara con ella: más de un 4 % por encima = sesión más lenta de lo normal (pista en peores condiciones o
       // grupo muy lento) → va en su propio tramo y no comparte referencia de pista con las normales. Más de un 4 % por debajo = otro trazado
       // u otro tipo de kart: la vuelta orientativa no vale para esa sesión.
-      const refN = opts.refNormal > 0 ? +opts.refNormal : null;
+      const refL = (Array.isArray(opts.refNormal) ? opts.refNormal : [opts.refNormal]).map(Number).filter(v => v > 0).sort((a, b) => b - a), refN = refL.length ? refL[0] : null;
+      // varios trazados: a cada sesión le toca la vuelta normal más larga que no deje la sesión más de un 4 % por debajo
+      const refFor = p => refL.find(v => p / v - 1 >= -0.04) || refL[refL.length - 1];
       if (refN) { const byS = {}; stints.forEach(t => (byS[t.session] = byS[t.session] || []).push(t.pace - (t.wkg || 0)));
-        SL.forEach(o => { const v = byS[o.id].sort((a, b) => a - b), p = v[Math.min(v.length - 1, Math.round(v.length * 0.15))]; o.vsRef = p / refN - 1; o.slow = o.vsRef > 0.04; o.otro = o.vsRef < -0.04; }); }
+        SL.forEach(o => { const v = byS[o.id].sort((a, b) => a - b), p = v[Math.min(v.length - 1, Math.round(v.length * 0.15))]; o.ref = refFor(p); o.vsRef = p / o.ref - 1; o.slow = o.vsRef > 0.04; o.otro = o.vsRef < -0.04; }); }
       // tramos estables: dentro de un día, las sesiones seguidas (sin lluvia de por medio, sin que la pista cambie y a un nivel parecido)
       const byDate = {}; SL.forEach(o => (byDate[o.date] = byDate[o.date] || []).push(o));
       const blocks = []; const simF = (a, b) => Math.abs(a - b) <= 0.25 * Math.max(a, b);
@@ -885,12 +891,14 @@
       const ix = (m, l, v) => { if (!(v in m)) { m[v] = l.length; l.push(v); } return m[v]; };
       for (const B of blocks) for (const o of B.ses) o.cell = ix(cIdx, cN, B.id + '|' + (o.kgK ? 'k' : 'u'));
       stints.forEach(t => { const o = SI[t.session]; t.cell = o.cell; t.block = o.b; t._s = ix(sIdx2, sN2, t.session); t._d = anon(t.driver) ? -1 : ix(dIdx2, dN2, t.driver); });
-      // tandas cortas (clasificaciones de pocas vueltas): se rueda algo más lento que en tanda larga. Lo que pierden de media los MISMOS
-      // pilotos en el mismo tramo se descuenta, para que clasificación y carrera cuenten igual
-      const fmtB = { zs: 0, zr: 0 }, isShort = t => t.clean <= 5;
-      for (const key of ['zs', 'zr']) { const g = {}; stints.forEach(t => { if (t._d < 0) return; const k = t._d + '|' + t.block, o = g[k] || (g[k] = { a: [], b: [] }); (isShort(t) ? o.a : o.b).push(t[key]); });
-        const df = Object.values(g).filter(o => o.a.length && o.b.length).map(o => mean(o.a) - mean(o.b)); if (df.length >= 5) fmtB[key] = Math.max(0, median(df)); }
-      stints.forEach(t => { if (isShort(t)) { t.zs -= fmtB.zs; t.zr -= fmtB.zr; } });
+      // Tandas de pocas vueltas (clasificaciones): se rueda algo más lento que en una tanda larga. Se descuenta de forma gradual según el
+      // nº de vueltas limpias (sin escalón: 4 y 6 vueltas se tratan casi igual), con lo que pierden de media los MISMOS pilotos entre sus
+      // tandas cortas y largas del mismo tramo. Así clasificación y carrera cuentan igual.
+      const fmtB = { zs: 0, zr: 0 }, gN = t => 1 / Math.min(Math.max(t.clean, 3), 20);
+      for (const key of ['zs', 'zr']) { const g = {}; stints.forEach(t => { if (t._d < 0) return; const k = t._d + '|' + t.block; (g[k] = g[k] || []).push(t); });
+        let sxy = 0, sxx = 0, n = 0; Object.values(g).forEach(v => { if (v.length < 2) return; const mx = mean(v.map(gN)), my = mean(v.map(t => t[key])); v.forEach(t => { sxy += (gN(t) - mx) * (t[key] - my); sxx += (gN(t) - mx) ** 2; n++; }); });
+        if (n >= 12 && sxx > 1e-6) fmtB[key] = Math.max(0, Math.min(0.08, sxy / sxx)); }
+      stints.forEach(t => { const g0 = gN(t) - 1 / 12; t.zs -= fmtB.zs * g0; t.zr -= fmtB.zr * g0; });
       let pr2 = null; if (opts.priorPct) dN2.forEach((d, i) => { const g = opts.priorPct[d]; if (!g) return; const w = 0.5 * Math.min(10, Math.max(0, g.n - D[d].length)); if (w > 0) { (pr2 = pr2 || {})[i] = { m: g.pct / 100, w }; result_prior[d] = { s: g.pct / 100 * refLap, w }; } });
       const v0 = { td: model ? Math.max(model.pct.driver / 100, 0.004) : 0.012, s: model ? Math.max(model.pct.noise / 100, 0.002) : 0.004 };
       // Cuánto cuenta la sesión (la "mediana de la sesión"): mitad y mitad. Si todos los de una sesión van más lentos de lo que les
@@ -898,20 +906,24 @@
       // sesiones se reparte a medias entre "la pista" y "el nivel de sus pilotos". Tope: 0,5 s.
       const nPer = median(Object.values(SI).map(o => o.z.length)) || 10;
       const cap = (opts.sesCap != null ? opts.sesCap : 0.5) / refLap, sdS = (opts.sesMix != null ? opts.sesMix : 1) * v0.td / Math.sqrt(nPer) || 1e-6;
-      // clasificaciones y carreras cuentan igual (criterio del usuario): todas las tandas pesan lo mismo
-      stints.forEach(t => { t._w = 1; });
+      // El piloto se mide kart a kart: primero la media de lo que hizo con cada kart y después la media entre sus karts distintos.
+      // Así dos pilotos que llevaron los mismos karts reciben exactamente el mismo descuento de kart (igual que su "suerte con el kart"),
+      // hayan hecho una o dos tandas con cada uno, y se ordenan solo por sus tiempos.
+      { const cnt = {}; stints.forEach(t => { const k = t.driver + '|' + t.kart; cnt[k] = (cnt[k] || 0) + 1; });
+        for (const d in D) { const v = D[d], nk = new Set(v.map(t => t.kart)).size; v.forEach(t => { t._w = anon(d) ? 1 : (v.length / nk) / cnt[d + '|' + t.kart]; }); } }
       const mk = key => stints.map(t => ({ y: t[key], c: t.cell, s: t._s, d: t._d, w: t._w }));
       // categoría de cada piloto por el nombre de sus sesiones (la más repetida) → punto de partida de su nivel:
       // un piloto con pocas tandas se acerca a la media de SU categoría, no a la de todos, y siempre Gold ≤ Silver ≤ Bronze en tiempo
       const dTier = dN2.map(d => { const c = {}; D[d].forEach(t => { if (t.tier) { const k = t.tier.f + t.tier.t + '|' + (t.kg ?? ''); c[k] = (c[k] || 0) + 1; } }); const k = Object.keys(c).sort((a, b) => c[b] - c[a])[0]; return k ? { f: k[0], t: +k[1], kg: k.slice(3), k } : null; });
-      // la categoría cuenta como 0,3 tandas: lo máximo que no contradice los tiempos (con 0,5 ya salen Silver claramente más rápidos por detrás de Gold)
+      // La categoría NO da ventaja al piloto (criterio del usuario): solo sirve para saber que una sesión es más lenta por nivel y no por la
+      // pista. Por eso cada piloto parte de la media de su categoría con el freno normal, sin peso extra (catW = 0).
       const tierPrior = F => { if (!dTier.some(Boolean)) return null;
         const g = {}; dN2.forEach((d, i) => { const q = dTier[i]; if (!q) return; const o = g[q.k] || (g[q.k] = { f: q.f, t: q.t, kg: q.kg, s: 0, n: 0 }); o.s += F.ud[i]; o.n++; });
         const all = dN2.length ? mean(Array.from(F.ud)) : 0;
         for (const f of [...new Set(Object.values(g).map(o => o.f + '|' + o.kg))]) { const L = Object.values(g).filter(o => o.f + '|' + o.kg === f).sort((a, b) => b.t - a.t); L.forEach(o => { o.m = o.s / o.n; });
           // orden obligado (el escalón más alto no puede ser más lento): si los datos lo contradicen, se igualan
           for (let ch = true; ch;) { ch = false; for (let i = 0; i + 1 < L.length; i++) if (L[i].m > L[i + 1].m) { const m = (L[i].m * L[i].n + L[i + 1].m * L[i + 1].n) / (L[i].n + L[i + 1].n); L[i].m = L[i + 1].m = m; ch = true; } } }
-        const pr = {}; dN2.forEach((d, i) => { const q = dTier[i]; pr[i] = pr2 && pr2[i] ? pr2[i] : { m: q ? g[q.k].m : all, w: q ? (opts.catW != null ? opts.catW : 0.3) : 0 }; }); pr._g = g; return pr; };
+        const pr = {}; dN2.forEach((d, i) => { const q = dTier[i]; pr[i] = pr2 && pr2[i] ? pr2[i] : { m: q ? g[q.k].m : all, w: q ? (opts.catW != null ? opts.catW : 0) : 0 }; }); pr._g = g; return pr; };
       let FS = driverFit(mk('zs'), cN.length, sN2.length, dN2.length, v0, sdS, cap, pr2), FR = driverFit(mk('zr'), cN.length, sN2.length, dN2.length, v0, sdS, cap, pr2), tiers = null;
       for (let pass = 0; pass < 2; pass++) { const pS = tierPrior(FS), pR = tierPrior(FR); if (!pS) break; tiers = pS._g;
         FS = driverFit(mk('zs'), cN.length, sN2.length, dN2.length, v0, sdS, cap, pS); FR = driverFit(mk('zr'), cN.length, sN2.length, dN2.length, v0, sdS, cap, pR); }
@@ -943,8 +955,8 @@
         pairs++; if (a.k > b.k + 0.05) { bad++; if (badL.length < 5) badL.push([a.d, b.d]); }
       }
       pil = { w10, kgRef, kgs: Object.keys(kgc).map(Number).sort((a, b) => a - b), blocks: blocks.length, cells: cN.length, cats: tiers ? Object.values(tiers).sort((a, b) => String(a.kg).localeCompare(String(b.kg)) || a.f.localeCompare(b.f) || b.t - a.t).map(o => ({ f: o.f, t: o.t, kg: o.kg, n: o.n, nivel: o.m * refLap })) : null, islas: comps.map(l => l.length), debiles: dN2.filter(d => dDebil[d]).length, check: { pairs, bad, list: badL },
-        sd: FS.td * refLap, noise: FS.s * refLap, sesMax: Math.max(0, ...FS.ses.map(Math.abs)) * refLap, corta: (fmtB.zs + fmtB.zr) / 2 * refLap, ses: sN2.map((id, i) => ({ id, pista: (FS.ses[i] + FR.ses[i]) / 2 * refLap, vsRef: SI[id].vsRef ?? null, lenta: !!SI[id].slow, otro: !!SI[id].otro })),
-        ref: refN ? { lap: refN, lentas: SL.filter(o => o.slow).length, otro: SL.filter(o => o.otro).length, n: SL.length } : null,
+        sd: FS.td * refLap, noise: FS.s * refLap, sesMax: Math.max(0, ...FS.ses.map(Math.abs)) * refLap, corta: (fmtB.zs + fmtB.zr) / 2 * (1 / 4 - 1 / 12) * refLap, ses: sN2.map((id, i) => ({ id, pista: (FS.ses[i] + FR.ses[i]) / 2 * refLap, vsRef: SI[id].vsRef ?? null, lenta: !!SI[id].slow, otro: !!SI[id].otro })),
+        ref: refN ? { lap: refN, laps: refL, lentas: SL.filter(o => o.slow).length, otro: SL.filter(o => o.otro).length, n: SL.length } : null,
         tramos: blocks.map(B => ({ id: B.id, wet: B.wet, chg: !!B.chg, lenta: !!B.slow, ses: B.ses.map(o => o.id) })) };
     }
 
