@@ -960,20 +960,43 @@
           // orden obligado (el escalón más alto no puede ser más lento): si los datos lo contradicen, se igualan
           for (let ch = true; ch;) { ch = false; for (let i = 0; i + 1 < L.length; i++) if (L[i].m > L[i + 1].m) { const m = (L[i].m * L[i].n + L[i + 1].m * L[i + 1].n) / (L[i].n + L[i + 1].n); L[i].m = L[i + 1].m = m; ch = true; } } }
         const pr = {}; dN2.forEach((d, i) => { const q = dTier[i]; pr[i] = pr2 && pr2[i] ? pr2[i] : { m: q ? g[q.k].m : all, w: q ? (opts.catW != null ? opts.catW : 0) : 0 }; }); pr._g = g; return pr; };
-      let FS = fit(oS, pr2), FR = fit(oR, pr2), tiers = null;
-      for (let pass = 0; pass < 2; pass++) { const pS = tierPrior(FS), pR = tierPrior(FR); if (!pS) break; tiers = pS._g; FS = fit(oS, pS); FR = fit(oR, pR); }
-      for (const d in D) { dEff[d] = 0; dSe[d] = FS.td * refLap; }
-      dN2.forEach((d, i) => { dSpd[d] = FS.ud[i] * refLap; dRit[d] = hasR[i] ? FR.ud[i] * refLap : null; dEff[d] = hasR[i] ? (dSpd[d] + dRit[d]) / 2 : dSpd[d]; dSe[d] = (hasR[i] ? Math.sqrt((FS.dSd[i] ** 2 + FR.dSd[i] ** 2) / 2) : FS.dSd[i]) * refLap; });
-      // nota de cada piloto con cada kart: lo que hizo con él frente a lo que se espera de un piloto medio con ese kart y esa pista
-      const porKart = {}; const pk = (d, kart) => { const a = porKart[d] || (porKart[d] = {}); return a[kart] || (a[kart] = { kart, vr: null, rit: null, b3: null, b5: null, nVr: [], nRit: [], otros: 0 }); };
-      oS.forEach(o => { if (o.d < 0) return; const q = pk(dN2[o.d], o.kart); q.nVr.push((o.y - FS.cell[o.c] - FS.ses[o.s]) * refLap); const v = o.t.q ? o.t.vr2 : o.t.vr; if (q.vr == null || v < q.vr) q.vr = v; });
-      oR.forEach(o => { if (o.d < 0) return; const q = pk(dN2[o.d], o.kart); q.nRit.push((o.y - FR.cell[o.c] - FR.ses[o.s]) * refLap); if (q.rit == null || o.t.rv < q.rit) { q.rit = o.t.rv; q.b3 = o.t.b3; q.b5 = o.t.b5; } });
-      const nDrvKart = {}; stints.forEach(t => { if (t._d >= 0) (nDrvKart[t.kart] = nDrvKart[t.kart] || new Set()).add(t._d); });
-      for (const d in porKart) for (const k in porKart[d]) { const q = porKart[d][k]; q.otros = Math.max(0, (nDrvKart[k] ? nDrvKart[k].size : 1) - 1); q.nVr = q.nVr.length ? mean(q.nVr) : null; q.nRit = q.nRit.length ? mean(q.nRit) : null; q.nota = q.nRit != null ? (q.nVr + q.nRit) / 2 : q.nVr; }
+      /* NOTA DEL PILOTO CON CADA KART (criterio del usuario 02/12/2026, 10:00): "nosotros basamos los cálculos en karts".
+         Con cada kart, la nota del piloto tiene dos partes:
+           1) DIRECTA (60 %): su tiempo con ese kart frente a los demás que llevaron ESE MISMO kart en el mismo tramo de pista, tal cual,
+              sin mirar si esos pilotos eran rápidos o lentos (no se parte de un ranking de pilotos);
+           2) CALIDAD DEL KART (40 %): su tiempo frente a la media del tramo, descontando lo bueno o malo que es el kart según el ranking
+              de karts (paso A). Quien va rápido con un kart mal rankeado se lleva premio.
+         Si nadie más llevó ese kart, solo cuenta la parte 2. La nota del piloto es la media de sus notas con cada kart. */
+      // La referencia de pista de cada tramo sale del ajuste conjunto (así los tramos y los días quedan enlazados por los pilotos que repiten;
+      // con la media simple de cada tramo, un día de pilotos lentos parecería igual de bueno que uno de rápidos).
+      let FS = fit(oS, pr2), FR = fit(oR, pr2);
+      for (let pass = 0; pass < 2; pass++) { const pS = tierPrior(FS), pR = tierPrior(FR); if (!pS) break; FS = fit(oS, pS); FR = fit(oR, pR); }
+      const WD = opts.dirW != null ? opts.dirW : 0.6;
+      const KA = k => { const e = opts.method === 'raw' ? 0 : kEff[k]; return isFinite(e) ? e / refLap : 0; };
+      const notas = (obs, F) => { const byKC = {}, kc = {}, kn = {};
+        // el nivel del kart del ranking (paso A) va centrado en los karts que de verdad se usaron en cada tramo
+        obs.forEach(o => { o.kq = KA(kN3[o.s]); kc[o.c] = (kc[o.c] || 0) + o.kq; kn[o.c] = (kn[o.c] || 0) + 1; (byKC[o.s + '|' + o.c] = byKC[o.s + '|' + o.c] || []).push(o); });
+        obs.forEach(o => { if (o.d < 0) return; const oth = byKC[o.s + '|' + o.c].filter(x => x !== o).map(x => x.y);
+          o.d2 = o.y - F.cell[o.c] - (o.kq - kc[o.c] / kn[o.c]); o.d1 = oth.length ? o.y - median(oth) : null; o.nOth = oth.length; o.nota = o.d1 != null ? WD * o.d1 + (1 - WD) * o.d2 : o.d2; });
+        const acc = {}; obs.forEach(o => { if (o.d < 0) return; const a = acc[o.d] || (acc[o.d] = { s: 0, w: 0, n: 0, v: [] }); a.s += o.w * o.nota; a.w += o.w; a.n++; a.v.push(o.nota); });
+        return { acc, ref: c => F.cell[c] - kc[c] / kn[c] }; };
+      const NS = notas(oS, FS), NR = notas(oR, FR);
+      // margen de error: lo que varía la nota de un mismo piloto de un kart a otro
+      const dv = []; [NS, NR].forEach(N => Object.values(N.acc).forEach(a => { if (a.v.length > 1) { const m = mean(a.v); a.v.forEach(x => dv.push(x - m)); } }));
+      const noiseN = dv.length > 5 ? Math.sqrt(dv.reduce((a, x) => a + x * x, 0) / Math.max(1, dv.length * 0.5)) : v0.s * 2;
+      for (const d in D) { dEff[d] = 0; dSe[d] = noiseN * refLap; }
+      dN2.forEach((d, i) => { const a = NS.acc[i], b = NR.acc[i]; if (!a) return; dSpd[d] = a.s / a.w * refLap; dRit[d] = b ? b.s / b.w * refLap : null; dEff[d] = b ? (dSpd[d] + dRit[d]) / 2 : dSpd[d]; dSe[d] = noiseN / Math.sqrt(a.n + (b ? b.n : 0)) * Math.SQRT2 * refLap; });
+      // categorías: solo para mostrar su nivel medio
+      let tiers = null; dN2.forEach((d, i) => { const q = dTier[i]; if (!q) return; tiers = tiers || {}; const o = tiers[q.k] || (tiers[q.k] = { f: q.f, t: q.t, kg: q.kg, n: 0, m: 0 }); o.m += dEff[d] / refLap; o.n++; }); if (tiers) Object.values(tiers).forEach(o => { o.m /= o.n; });
+      // nota de cada piloto con cada kart, con sus dos partes, para la ficha
+      const porKart = {}; const pk = (d, kart) => { const a = porKart[d] || (porKart[d] = {}); return a[kart] || (a[kart] = { kart, vr: null, rit: null, b3: null, b5: null, nVr: [], nRit: [], dir: [], cal: [], otros: 0 }); };
+      oS.forEach(o => { if (o.d < 0) return; const q = pk(dN2[o.d], o.kart); q.nVr.push(o.nota * refLap); if (o.d1 != null) q.dir.push(o.d1 * refLap); q.cal.push(o.d2 * refLap); q.otros = Math.max(q.otros, o.nOth); const v = o.t.q ? o.t.vr2 : o.t.vr; if (q.vr == null || v < q.vr) q.vr = v; });
+      oR.forEach(o => { if (o.d < 0) return; const q = pk(dN2[o.d], o.kart); q.nRit.push(o.nota * refLap); if (o.d1 != null) q.dir.push(o.d1 * refLap); q.cal.push(o.d2 * refLap); if (q.rit == null || o.t.rv < q.rit) { q.rit = o.t.rv; q.b3 = o.t.b3; q.b5 = o.t.b5; } });
+      for (const d in porKart) for (const k in porKart[d]) { const q = porKart[d][k]; q.nVr = q.nVr.length ? mean(q.nVr) : null; q.nRit = q.nRit.length ? mean(q.nRit) : null; q.nota = q.nRit != null ? (q.nVr + q.nRit) / 2 : q.nVr; q.dir = q.dir.length ? mean(q.dir) : null; q.cal = mean(q.cal); q.kartQ = isFinite(kEff[k]) ? kEff[k] : null; }
       for (const d in porKart) dPorKart[d] = Object.values(porKart[d]).sort((a, b) => a.nota - b.nota);
-      kN3.forEach((k, i) => { kPil[k] = (FS.ses[i] + FR.ses[i]) / 2 * refLap; });
-      // cada tanda frente a la pista y al kart (para fichas y para la comprobación)
-      stints.forEach(t => { const a = t.zs - FS.cell[t.cell] - FS.ses[t._k], b = t.zr - FR.cell[t.cell] - FR.ses[t._k]; t.za = t.q ? a : (a + b) / 2; t.lvl = t.za * refLap; });
+      kN3.forEach(k => { kPil[k] = isFinite(kEff[k]) ? kEff[k] : 0; });
+      // cada tanda frente a la media de su tramo con la calidad del kart descontada (para fichas y para la comprobación)
+      stints.forEach(t => { const kq = KA(String(t.kart)), a = t.zs - NS.ref(t.cell) - kq, b = t.q ? a : t.zr - NR.ref(t.cell) - kq; t.za = t.q ? a : (a + b) / 2; t.lvl = t.za * refLap; });
       // islas: grupos de pilotos sin nada en común con el resto (ni tramo de pista ni pilotos que repitan) → no comparables entre sí
       const par = {}; const find = a => { while (par[a] !== a) { par[a] = par[par[a]]; a = par[a]; } return a; }, uni = (a, b) => { a = find(a); b = find(b); if (a !== b) par[a] = b; };
       stints.forEach(t => { if (t._d < 0) return; const a = 'c' + t.cell, b = 'd' + t._d; if (!(a in par)) par[a] = a; if (!(b in par)) par[b] = b; uni(a, b); });
@@ -998,7 +1021,7 @@
         pairs++; if (a.k > b.k + 0.05) { bad++; if (badL.length < 5) badL.push([a.d, b.d]); }
       }
       pil = { kartNivel: kPil, w10, kgRef, kgs: Object.keys(kgc).map(Number).sort((a, b) => a - b), blocks: blocks.length, cells: cN.length, cats: tiers ? Object.values(tiers).sort((a, b) => String(a.kg).localeCompare(String(b.kg)) || a.f.localeCompare(b.f) || b.t - a.t).map(o => ({ f: o.f, t: o.t, kg: o.kg, n: o.n, nivel: o.m * refLap })) : null, islas: comps.map(l => l.length), debiles: dN2.filter(d => dDebil[d]).length, check: { pairs, bad, list: badL },
-        sd: FS.td * refLap, noise: FS.s * refLap, sesMax: Math.max(0, ...Object.values(sesOff).map(o => Math.abs(o.zs + o.zr) / 2)) * refLap, quali: (fmtB.zs + fmtB.zr) / 2 * refLap, sesShare,
+        sd: Math.sqrt(mean(dN2.map(d => dEff[d] ** 2)) || 0), noise: noiseN * refLap, dirW: WD, sesMax: Math.max(0, ...Object.values(sesOff).map(o => Math.abs(o.zs + o.zr) / 2)) * refLap, quali: (fmtB.zs + fmtB.zr) / 2 * refLap, sesShare,
         ses: sN2.map((id, i) => ({ id, q: !!(stints.find(t => t.session === id) || {}).q, pista: (sesOff[id].zs + sesOff[id].zr) / 2 * refLap, vsRef: SI[id].vsRef ?? null, lenta: !!SI[id].slow, otro: !!SI[id].otro })),
         ref: refN ? { lap: refN, laps: refL, lentas: SL.filter(o => o.slow).length, otro: SL.filter(o => o.otro).length, n: SL.length } : null,
         tramos: blocks.map(B => ({ id: B.id, wet: B.wet, chg: !!B.chg, lenta: !!B.slow, ses: B.ses.map(o => o.id) })) };
