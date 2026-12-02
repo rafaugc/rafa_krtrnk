@@ -971,7 +971,7 @@
       // con la media simple de cada tramo, un día de pilotos lentos parecería igual de bueno que uno de rápidos).
       let FS = fit(oS, pr2), FR = fit(oR, pr2);
       for (let pass = 0; pass < 2; pass++) { const pS = tierPrior(FS), pR = tierPrior(FR); if (!pS) break; FS = fit(oS, pS); FR = fit(oR, pR); }
-      const WD = opts.dirW != null ? opts.dirW : 0.3;   // 30 %: mismo resultado en los casos revisados y muchas menos contradicciones que con 60 %
+      const WD = opts.dirW != null ? opts.dirW : (opts.method === 'model' ? 0.2 : 0.3);   // parte directa (cara a cara con los que llevaron el mismo kart): 20 % en Modelo (usuario, 02/12/2026), 30 % en los otros modos
       const KA = k => { const e = opts.method === 'raw' ? 0 : kEff[k]; return isFinite(e) ? e / refLap : 0; };
       const notas = (obs, F) => { const byKC = {}, kc = {}, kn = {};
         // el nivel del kart del ranking (paso A) va centrado en los karts que de verdad se usaron en cada tramo
