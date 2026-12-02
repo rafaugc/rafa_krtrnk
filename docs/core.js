@@ -940,8 +940,10 @@
       // El piloto se mide kart a kart: primero la media de lo que hizo con cada kart y después la media entre sus karts distintos.
       // Así dos pilotos que llevaron los mismos karts reciben exactamente el mismo descuento de kart (igual que su "suerte con el kart"),
       // hayan hecho una o dos tandas con cada uno, y se ordenan solo por sus tiempos.
-      { const cnt = {}; stints.forEach(t => { const k = t.driver + '|' + t.kart; cnt[k] = (cnt[k] || 0) + 1; });
-        for (const d in D) { const v = D[d], nk = new Set(v.map(t => t.kart)).size; v.forEach(t => { t._w = anon(d) ? 1 : (v.length / nk) / cnt[d + '|' + t.kart]; }); } }
+      // Las carreras puntúan un 50 % más que las clasificaciones (criterio del usuario 02/12/2026): peso 1,5 frente a 1.
+      { const RW = opts.raceW != null ? opts.raceW : 1.5, base = t => (t.q ? 1 : RW), sum = {};
+        stints.forEach(t => { const k = t.driver + '|' + t.kart; sum[k] = (sum[k] || 0) + base(t); });
+        for (const d in D) { const v = D[d], nk = new Set(v.map(t => t.kart)).size, tot = v.reduce((a, t) => a + base(t), 0); v.forEach(t => { t._w = anon(d) ? base(t) : (tot / nk) * base(t) / sum[d + '|' + t.kart]; }); } }
       const mk = key => stints.map(t => ({ y: t[key], c: t.cell, s: t._s, d: t._d, w: t._w }));
       // categoría de cada piloto por el nombre de sus sesiones (la más repetida) → punto de partida de su nivel:
       // un piloto con pocas tandas se acerca a la media de SU categoría, no a la de todos, y siempre Gold ≤ Silver ≤ Bronze en tiempo
