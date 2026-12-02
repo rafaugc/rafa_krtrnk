@@ -17,9 +17,9 @@
 <script>/* tema guardado: se aplica antes de pintar para que no parpadee */
 if(/[?&]vista=piloto/.test(location.search))document.documentElement.classList.add('dashboot');
 try{const t=JSON.parse(localStorage.getItem('blr_tema')||'null')||{},h=document.documentElement;h.dataset.fondo=t.f||'azul';h.dataset.resalte=t.r||'amarillof';}catch(e){}</script>
-<script src="core.js?v=20261202d"></script>
-<script src="ingeniero.js?v=20261202d"></script>
-<script src="ingeniero-ui.js?v=20261202d"></script>
+<script src="core.js?v=20261202e"></script>
+<script src="ingeniero.js?v=20261202e"></script>
+<script src="ingeniero-ui.js?v=20261202e"></script>
 <script src="racebox.js?v=20261128a"></script>
 <link rel="stylesheet" href="tema.css?v=1">
 <style>
@@ -258,7 +258,15 @@ function openAlgo() {
     '<b>Se compara dentro de su sesión.</b> Cada ritmo se mide contra los demás karts que rodaban en esa misma sesión: misma pista, mismo momento y mismo peso. Por eso al kart no le afectan la lluvia, la categoría ni el lastre.',
     '<b>Se separa el piloto del kart</b> (modo “Modelo”). Cada ritmo se explica como sesión + piloto + kart. Se resuelve cruzando datos: el mismo piloto con otros karts y el mismo kart con otros pilotos. Un kart que va rápido con varios pilotos distintos es bueno; uno que solo va rápido con un piloto rápido, no necesariamente.',
     '<b>Prudencia con pocos datos.</b> Cuánto se diferencian de verdad los karts y los pilotos se aprende de las sesiones elegidas. Con pocas tandas, la ventaja de un kart se acerca a cero y sale con más margen de error (±), menos fiabilidad y menos probabilidad de “Top 5”.',
-    '<b>Resultado.</b> “Ventaja” = segundos por vuelta frente a un kart medio (negativo = más rápido). “Pide” y “Evita” eligen por probabilidad de estar entre los 5 mejores o peores. Los otros dos modos son más simples: “Sin nivelar” no descuenta al piloto y “Vs. su media” compara a cada piloto con lo que hace él mismo en otros karts.'])}
+    '<b>Resultado.</b> “Ventaja” = segundos por vuelta frente a un kart medio (negativo = más rápido). “Pide” y “Evita” eligen por probabilidad de estar entre los 5 mejores o peores. Esto es el modo “Modelo”; los otros dos se explican justo debajo.'])}
+  <h3 style="margin:16px 0 2px">Los tres modos de “Nivelar pilotos”</h3>
+  <div class="mini">Los tres parten de lo mismo: el ritmo de cada tanda (media de sus 3 mejores vueltas limpias) frente a la mediana de su sesión. Cambia cómo se quita el efecto del piloto para quedarse con el del kart.</div>
+  ${li([
+    '<b>Sin nivelar.</b> No se quita nada. La ventaja del kart es la media de lo que sus tandas fueron más rápidas o más lentas que la mediana de su sesión. Si a un kart le tocaron pilotos rápidos, parecerá rápido.',
+    '<b>Vs. su media.</b> Cada piloto se compara <b>consigo mismo</b>. Paso 1: para cada tanda se calcula cuánto fue el piloto más rápido o más lento que la mediana de su sesión. Paso 2: a esa cifra se le resta la media de las <b>otras tandas de ese mismo piloto</b>; lo que queda es lo que ese piloto ganó o perdió con ese kart respecto a lo que él hace normalmente. Paso 3: la ventaja del kart es la media de ese resultado entre todos los pilotos que lo llevaron. <i>Ejemplo:</i> un piloto suele ir 0,40 s más rápido que la mediana; con el kart 12 va 0,70 s más rápido → al kart 12 se le apuntan −0,30 s. Otro piloto que suele ir 0,50 s más lento va con el 12 solo 0,10 s más lento → −0,40 s. Ventaja del kart 12: la media, −0,35 s.',
+    '<b>Lo bueno y lo malo de “Vs. su media”.</b> Es fácil de entender y no depende de ningún cálculo complicado. Pero solo cuentan los pilotos con 2 o más tandas en la selección (las tandas de pilotos sin nombre o con una sola tanda no entran, aunque la columna Tandas las muestre), no hay freno con pocos datos (un kart con una sola tanda válida puede salir muy arriba o muy abajo) y, si un piloto solo llevó dos karts, lo que se le apunta a uno se le quita al otro. Si nadie repite, no se puede calcular.',
+    '<b>Modelo</b> (recomendado). Hace lo mismo que “Vs. su media” pero cruzando a todos los pilotos y todos los karts a la vez, con prudencia cuando hay pocos datos y con margen de error. Es el que se explica en el apartado A.',
+    '<b>Para los pilotos</b>, el modo elegido decide qué “calidad del kart” se usa al dar su nota (apartado B): la de ese modo. En “Sin nivelar” no se descuenta el kart.'])}
   <h3 style="margin:16px 0 2px">B · Rendimiento del piloto</h3>
   <div class="mini">Pregunta que responde: ¿qué hizo este piloto con cada kart que llevó, frente a los demás que llevaron ese mismo kart? La posición en carrera no cuenta.</div>
   ${li([
