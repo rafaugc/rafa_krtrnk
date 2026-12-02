@@ -962,16 +962,16 @@
         const pr = {}; dN2.forEach((d, i) => { const q = dTier[i]; pr[i] = pr2 && pr2[i] ? pr2[i] : { m: q ? g[q.k].m : all, w: q ? (opts.catW != null ? opts.catW : 0) : 0 }; }); pr._g = g; return pr; };
       /* NOTA DEL PILOTO CON CADA KART (criterio del usuario 02/12/2026, 10:00): "nosotros basamos los cálculos en karts".
          Con cada kart, la nota del piloto tiene dos partes:
-           1) DIRECTA (60 %): su tiempo con ese kart frente a los demás que llevaron ESE MISMO kart en el mismo tramo de pista, tal cual,
+           1) DIRECTA (30 %): su tiempo con ese kart frente a los demás que llevaron ESE MISMO kart en el mismo tramo de pista, tal cual,
               sin mirar si esos pilotos eran rápidos o lentos (no se parte de un ranking de pilotos);
-           2) CALIDAD DEL KART (40 %): su tiempo frente a la media del tramo, descontando lo bueno o malo que es el kart según el ranking
+           2) CALIDAD DEL KART (70 %): su tiempo frente a la media del tramo, descontando lo bueno o malo que es el kart según el ranking
               de karts (paso A). Quien va rápido con un kart mal rankeado se lleva premio.
          Si nadie más llevó ese kart, solo cuenta la parte 2. La nota del piloto es la media de sus notas con cada kart. */
       // La referencia de pista de cada tramo sale del ajuste conjunto (así los tramos y los días quedan enlazados por los pilotos que repiten;
       // con la media simple de cada tramo, un día de pilotos lentos parecería igual de bueno que uno de rápidos).
       let FS = fit(oS, pr2), FR = fit(oR, pr2);
       for (let pass = 0; pass < 2; pass++) { const pS = tierPrior(FS), pR = tierPrior(FR); if (!pS) break; FS = fit(oS, pS); FR = fit(oR, pR); }
-      const WD = opts.dirW != null ? opts.dirW : 0.6;
+      const WD = opts.dirW != null ? opts.dirW : 0.3;   // 30 %: mismo resultado en los casos revisados y muchas menos contradicciones que con 60 %
       const KA = k => { const e = opts.method === 'raw' ? 0 : kEff[k]; return isFinite(e) ? e / refLap : 0; };
       const notas = (obs, F) => { const byKC = {}, kc = {}, kn = {};
         // el nivel del kart del ranking (paso A) va centrado en los karts que de verdad se usaron en cada tramo
