@@ -6,9 +6,9 @@
   "mensajes": 348,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-12-03 02:11 UTC",
+  "ultima_ejecucion": "2026-12-03 06:06 UTC",
   "sesiones_total": 17,
-  "ultima_conexion_ok": "2026-12-03 02:11 UTC",
+  "ultima_conexion_ok": "2026-12-03 06:06 UTC",
   "ultima_sesion": "2026-11-29 18:04 Sesión 7"
  },
  "kartodromo-lucas-guerrero": {
@@ -19,9 +19,9 @@
   "sesiones": 0,
   "errores_lectura": 0,
   "titulo": "Carrera 18",
-  "ultima_ejecucion": "2026-12-03 02:11 UTC",
+  "ultima_ejecucion": "2026-12-03 06:06 UTC",
   "sesiones_total": 22,
-  "ultima_conexion_ok": "2026-12-03 02:11 UTC",
+  "ultima_conexion_ok": "2026-12-03 06:06 UTC",
   "ultima_sesion": "2026-12-01 18:02 Carrera 18"
  },
  "kartodromodeviana": {
@@ -31,9 +31,9 @@
   "mensajes": 348,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-12-03 02:11 UTC",
+  "ultima_ejecucion": "2026-12-03 06:06 UTC",
   "sesiones_total": 17,
-  "ultima_conexion_ok": "2026-12-03 02:11 UTC",
+  "ultima_conexion_ok": "2026-12-03 06:06 UTC",
   "ultima_sesion": "2026-11-29 17:26 Sessão 4"
  },
  "karting-vendrell": {
@@ -43,9 +43,9 @@
   "mensajes": 348,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-12-03 02:11 UTC",
+  "ultima_ejecucion": "2026-12-03 06:06 UTC",
   "sesiones_total": 28,
-  "ultima_conexion_ok": "2026-12-03 02:11 UTC",
+  "ultima_conexion_ok": "2026-12-03 06:06 UTC",
   "ultima_sesion": "2026-11-28 17:00 CARRERA 1 4T ZUERA"
  },
  "karting-sevilla": {
@@ -55,9 +55,9 @@
   "mensajes": 348,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-12-03 02:11 UTC",
+  "ultima_ejecucion": "2026-12-03 06:06 UTC",
   "sesiones_total": 0,
-  "ultima_conexion_ok": "2026-12-03 02:11 UTC",
+  "ultima_conexion_ok": "2026-12-03 06:06 UTC",
   "ultima_sesion": null
  },
  "karting-rivas": {
@@ -67,9 +67,9 @@
   "mensajes": 348,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-12-03 02:11 UTC",
+  "ultima_ejecucion": "2026-12-03 06:06 UTC",
   "sesiones_total": 0,
-  "ultima_conexion_ok": "2026-12-03 02:11 UTC",
+  "ultima_conexion_ok": "2026-12-03 06:06 UTC",
   "ultima_sesion": null
  },
  "henakart": {
@@ -79,9 +79,9 @@
   "mensajes": 349,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-12-03 02:11 UTC",
+  "ultima_ejecucion": "2026-12-03 06:06 UTC",
   "sesiones_total": 1,
-  "ultima_conexion_ok": "2026-12-03 02:11 UTC",
+  "ultima_conexion_ok": "2026-12-03 06:06 UTC",
   "ultima_sesion": "2026-11-22 12:39 INDIVIDUAL 1H - CARRERA"
  },
  "karting-campillos": {
@@ -92,9 +92,9 @@
   "sesiones": 0,
   "errores_lectura": 0,
   "titulo": "Carrera 34",
-  "ultima_ejecucion": "2026-12-03 02:11 UTC",
+  "ultima_ejecucion": "2026-12-03 06:06 UTC",
   "sesiones_total": 123,
-  "ultima_conexion_ok": "2026-12-03 02:11 UTC",
+  "ultima_conexion_ok": "2026-12-03 06:06 UTC",
   "ultima_sesion": "2026-12-02 17:25 Carrera 34"
  },
  "circuito-dr7": {
@@ -104,9 +104,9 @@
   "mensajes": 348,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-12-03 02:11 UTC",
+  "ultima_ejecucion": "2026-12-03 06:06 UTC",
   "sesiones_total": 77,
-  "ultima_conexion_ok": "2026-12-03 02:11 UTC",
+  "ultima_conexion_ok": "2026-12-03 06:06 UTC",
   "ultima_sesion": "2026-11-28 17:10 85B R2"
  },
  "karting-cabanillas": {
@@ -116,21 +116,21 @@
   "mensajes": 348,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-12-03 02:11 UTC",
+  "ultima_ejecucion": "2026-12-03 06:06 UTC",
   "sesiones_total": 6,
-  "ultima_conexion_ok": "2026-12-03 02:11 UTC",
+  "ultima_conexion_ok": "2026-12-03 06:06 UTC",
   "ultima_sesion": "2026-11-22 17:46 Sesión 35"
  },
  "karting-los-santos": {
   "nombre": "Karting Los Santos",
   "conectado": true,
   "conexiones": 1,
-  "mensajes": 349,
+  "mensajes": 348,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-12-03 02:11 UTC",
+  "ultima_ejecucion": "2026-12-03 06:06 UTC",
   "sesiones_total": 20,
-  "ultima_conexion_ok": "2026-12-03 02:11 UTC",
+  "ultima_conexion_ok": "2026-12-03 06:06 UTC",
   "ultima_sesion": "2026-11-29 18:01 Sesión 9"
  }
 }
