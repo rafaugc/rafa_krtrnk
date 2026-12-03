@@ -316,3 +316,14 @@ r14c6|tn|35.202 ⏎ r14c7|| ⏎ r14c8|| ⏎ r14|*i1|44201 ⏎
 r13c2|sr| ⏎ r13c8|tn|31.354 ⏎ r13c9|tn|2:04.978 ⏎ r13c13|in|5 ⏎ r13|*|124408|41430 ⏎ 
 dyn1|count|873108 ⏎ 
 r13c2|in| ⏎ 
+dyn1|count|903166 ⏎ 
+r13c6|ti|41.126 ⏎ r13c7|| ⏎ r13c8|| ⏎ r13|*i1|51852 ⏎ 
+r14c7|tb|43.719 ⏎ r14|*i2|27449 ⏎ 
+dyn1|count|933282 ⏎ 
+r13c7|ti|51.676 ⏎ 
+r13|*i2|31019 ⏎ 
+dyn1|count|963331 ⏎ 
+light|lf| ⏎ com||<p><b>17:22</b><span data-flag="chequered"></span>Llegada</p> ⏎ 
+dyn1|text| ⏎ 
+r14c7|ti|43.719 ⏎ 
+r14c2|sf| ⏎ r14c6|ib|35.114 ⏎ r14c7|ib|44.201 ⏎ r14c8|ib|27.974 ⏎ 
