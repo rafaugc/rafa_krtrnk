@@ -7,3 +7,27 @@ init|p| ⏎ best|hide| ⏎ css|no1|border-bottom-color:#0000FF !important; color
  ⏎ 
 init|r| ⏎ best|hide| ⏎ css|no1|border-bottom-color:#0000FF !important; color:#FFFFFF !important; ⏎ css|no2|border-bottom-color:#FF0000 !important; color:#FFFFFF !important; ⏎ css|no3|border-bottom-color:#FFFF00 !important; color:#000000 !important; ⏎ css|no4|border-bottom-color:#FFFF00 !important; color:#000000 !important; ⏎ css|no5|border-bottom-color:#E67300 !important; color:#FFFFFF !important; ⏎ css|no8|border-bottom-color:#FFB062 !important; color:#000000 !important; ⏎ css|no9|border-bottom-color:#FFFF00 !important; color:#000000 !important; ⏎ css|no10|border-bottom-color:#59FF83 !important; color:#000000 !important; ⏎ css|no6|border-bottom-color:#00FF00 !important; color:#000000 !important; ⏎ css|no7|border-bottom-color:#000000 !important; color:#FFFFFF !important; ⏎ css|pena1|color:#f00; font-size:11px; font-weight: bold; text-align:center; ⏎ effects||Mostrar Efectos ⏎ comments||Comentarios ⏎ title1|| ⏎ title2||Carrera 31 ⏎ dyn1|count|1510 ⏎ light|lg| ⏎ wth1|| ⏎ wth2|| ⏎ wth3|| ⏎ track||Karting Campillos ⏎ com|| ⏎ grid||<tbody><tr data-id="r0" class="head" data-pos="0"><td data-id="c1" data-type="rk" data-pr="1">Clasif.</td><td data-id="c2" data-type="dr" data-pr="1" data-width="10" data-min="16">Piloto</td><td data-id="c3" data-type="no" data-pr="1">Kart</td><td data-id="c4" data-type="s1" data-pr="3" data-width="11" data-min="6">S1</td><td data-id="c5" data-type="s2" data-pr="3" data-width="11" data-min="6">S2</td><td data-id="c6" data-type="s3" data-pr="3" data-width="11" data-min="6">S3</td><td data-id="c7" data-type="llp" data-pr="2" data-width="6" data-min="7">Última vuelta</td><td data-id="c8" data-type="gap" data-pr="1" data-width="5" data-min="8">Gap</td><td data-id="c9" data-type="int" data-pr="5" data-width="11" data-min="7">Interv.</td><td data-id="c10" data-type="blp" data-pr="6" data-width="11" data-min="7">Mejor vuelta</td><td data-id="c11" data-type="pit" data-pr="2" data-width="3" data-min="7">Pits</td><td data-id="c12" data-type="" data-pr="6" data-width="16" data-min="2">Vueltas</td></tr><tr data-id="r9" data-pos="1"><td class="rk"><div><p data-id="r9c1" class=""></p></div></td><td data-id="r9c2" class="dr">VANJOK</td><td class="no"><div data-id="r9c3" class="no2">36</div></td><td data-id="r9c4" class=""></td><td data-id="r9c5" class=""></td><td data-id="r9c6" class=""></td><td data-id="r9c7" class=""></td><td data-id="r9c8" class="ib"></td><td data-id="r9c9" class="in"></td><td data-id="r9c10" class="in"></td><td data-id="r9c11" class="in"></td><td data-id="r9c12" class="in"></td></tr><tr data-id="r10" data-pos="2"><td class="rk"><div><p data-id="r10c1" class=""></p></div></td><td data-id="r10c2" class="dr">ALEX91</td><td class="no"><div data-id="r10c3" class="no2">58</div></td><td data-id="r10c4" class=""></td><td data-id="r10c5" class=""></td><td data-id="r10c6" class=""></td><td data-id="r10c7" class=""></td><td data-id="r10c8" class="ib"></td><td data-id="r10c9" class="in"></td><td data-id="r10c10" class="in"></td><td data-id="r10c11" class="in"></td><td data-id="r10c12" class="in"></td></tr><tr data-id="r11" data-pos="3"><td class="rk"><div><p data-id="r11c1" class=""></p></div></td><td data-id="r11c2" class="dr">KENGA</td><td class="no"><div data-id="r11c3" class="no2">56</div></td><td data-id="r11c4" class=""></td><td data-id="r11c5" class=""></td><td data-id="r11c6" class=""></td><td data-id="r11c7" class=""></td><td data-id="r11c8" class="ib"></td><td data-id="r11c9" class="in"></td><td data-id="r11c10" class="in"></td><td data-id="r11c11" class="in"></td><td data-id="r11c12" class="in"></td></tr><tr data-id="r12" data-pos="4"><td class="rk"><div><p data-id="r12c1" class=""></p></div></td><td data-id="r12c2" class="dr">-DEN4IK</td><td class="no"><div data-id="r12c3" class="no2">40</div></td><td data-id="r12c4" class=""></td><td data-id="r12c5" class=""></td><td data-id="r12c6" class=""></td><td data-id="r12c7" class=""></td><td data-id="r12c8" class="ib"></td><td data-id="r12c9" class="in"></td><td data-id="r12c10" class="in"></td><td data-id="r12c11" class="in"></td><td data-id="r12c12" class="in"></td></tr></tbody> ⏎ msg|| ⏎ 
 r9|*|| ⏎ 
+r12|*|| ⏎ 
+r11|*|| ⏎ 
+r10|*|| ⏎ 
+dyn1|count|31691 ⏎ 
+r12c4|tb|34.125 ⏎ 
+r12|*i1| ⏎ 
+r9c4|ti|39.936 ⏎ r9|*i1| ⏎ 
+r11c4|ti|37.197 ⏎ r11|*i1| ⏎ 
+r10c4|ti|36.699 ⏎ 
+r10|*i1| ⏎ 
+dyn1|count|61719 ⏎ 
+r12c5|tb|38.536 ⏎ 
+r12|*i2| ⏎ 
+r9c5|ti|39.159 ⏎ r9|*i2| ⏎ 
+r11c5|ti|39.657 ⏎ 
+r11|*i2| ⏎ 
+dyn1|count|91726 ⏎ 
+r10c5|ti|53.512 ⏎ r10|*i2| ⏎ 
+r12c1||1 ⏎ r12c6|tb|24.333 ⏎ r12c7|tb|1:36.994 ⏎ r12c8|in|Vuelta 1 ⏎ r12c10|tb|1:36.994 ⏎ r12c12|in|1 ⏎ r9|#|2 ⏎ r10|#|3 ⏎ r11|#|4 ⏎ r12|*|96994|34125 ⏎ r12|#|1 ⏎ msg||Mejor vuelta : -DEN4IK - 1:36.994 ⏎ 
+r11c1||2 ⏎ 
+r11c6|ti|25.714 ⏎ r11c7|ti|1:42.568 ⏎ r11c8|ib|6.242 ⏎ r11c9|in|6.242 ⏎ r11c10|in|1:42.568 ⏎ r11c12|in|1 ⏎ r9|#|3 ⏎ r10|#|4 ⏎ r11|*|102568|37197 ⏎ r11|#|2 ⏎ 
+r9c1||3 ⏎ r9c6|ti|31.450 ⏎ r9c7|ti|1:50.545 ⏎ r9c8|ib|9.915 ⏎ r9c9|in|3.673 ⏎ r9c10|in|1:50.545 ⏎ r9c12|in|1 ⏎ r9|*|110545|39936 ⏎ 
+dyn1|count|121853 ⏎ 
+r10c1||4 ⏎ r10c6|ti|26.085 ⏎ r10c7|ti|1:56.296 ⏎ r10c8|ib|21.107 ⏎ r10c9|in|11.192 ⏎ r10c10|in|1:56.296 ⏎ r10c12|in|1 ⏎ r10|*|116296|36699 ⏎ 
