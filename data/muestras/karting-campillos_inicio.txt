@@ -200,3 +200,11 @@ r9c5|ti|37.347 ⏎ r9|*i2|24073 ⏎
 light|lf| ⏎ com||<p><b>16:45</b><span data-flag="chequered"></span>Llegada</p> ⏎ dyn1|text| ⏎ 
  ⏎ 
 r12c4|| ⏎ 
+r12c5|| ⏎ 
+r10c4|| ⏎ 
+r10c5|| ⏎ r10c8|ib|1 Vuelta ⏎ r10c9|in|1 Vuelta ⏎ 
+r11c4|| ⏎ r11c5|| ⏎ 
+r9c4|| ⏎ 
+r9c5|| ⏎ 
+ ⏎ 
+ ⏎ 
