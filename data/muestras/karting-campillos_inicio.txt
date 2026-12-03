@@ -599,3 +599,4 @@ light|lf| ⏎ com||<p><b>13:46</b><span data-flag="chequered"></span>Llegada</p>
 dyn1|text| ⏎ 
 r3c6|ti|23.668 ⏎ 
 r3c2|sf| ⏎ r3c6|ib|23.770 ⏎ r3c7|ib|30.693 ⏎ r3c8|ib|19.238 ⏎ 
+r2c2|sf| ⏎ 
