@@ -725,3 +725,9 @@ dyn1|count|693068 ⏎
 r2c7|tn|32.864 ⏎ 
 r2|*i2|20083 ⏎ 
 light|lf| ⏎ 
+com||<p><b>14:17</b><span data-flag="chequered"></span>Llegada</p> ⏎ dyn1|text| ⏎ 
+r3c2|sf| ⏎ 
+r3c6|ib|23.217 ⏎ r3c7|ib|30.821 ⏎ r3c8|ib|19.096 ⏎ 
+r2c2|sf| ⏎ 
+r2c6|ib|24.842 ⏎ r2c7|ib|32.069 ⏎ r2c8|ib|20.237 ⏎ 
+ ⏎ 
