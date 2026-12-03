@@ -851,3 +851,5 @@ com||<p><b>15:01</b><span data-flag="chequered"></span>Llegada</p> ⏎ dyn1|text
 r5c2|sf| ⏎ 
 r5c6|ib|27.622 ⏎ r5c7|ib|37.123 ⏎ r5c8|ib|23.133 ⏎ 
 r7c2|sf| ⏎ r7c6|ib|28.444 ⏎ r7c7|ib|37.165 ⏎ r7c8|ib|22.596 ⏎ 
+ ⏎ 
+ ⏎ 
