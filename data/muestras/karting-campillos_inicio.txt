@@ -344,3 +344,7 @@ r12c6|ti|33.231 ⏎ r12c7|| ⏎ r12c8|| ⏎ r12|*i1|42179 ⏎
 dyn1|count|933021 ⏎ 
 light|lf| ⏎ 
 com||<p><b>13:39</b><span data-flag="chequered"></span>Llegada</p> ⏎ dyn1|text| ⏎ 
+ ⏎ 
+r11c2|sf| ⏎ r11c6|ib|29.701 ⏎ r11c7|ib|37.940 ⏎ r11c8|ib|24.754 ⏎ 
+r12c2|sf| ⏎ r12c6|ib|33.605 ⏎ r12c7|ib|42.179 ⏎ r12c8|ib|25.748 ⏎ 
+ ⏎ 
