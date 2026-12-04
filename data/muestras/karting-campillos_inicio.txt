@@ -502,3 +502,6 @@ dyn1|count|1062772 ⏎
 r1c6|tn|48.945 ⏎ r1c7|| ⏎ r1c8|| ⏎ r1|*i1|45717 ⏎ 
 light|lf| ⏎ com||<p><b>10:59</b><span data-flag="chequered"></span>Llegada</p> ⏎ 
 dyn1|text| ⏎ 
+ ⏎ 
+ ⏎ 
+r1c2|sf| ⏎ r1c6|ib|36.093 ⏎ r1c7|ib|46.293 ⏎ r1c8|ib|28.699 ⏎ 
