@@ -6,9 +6,9 @@
   "mensajes": 349,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-12-04 13:20 UTC",
+  "ultima_ejecucion": "2026-12-04 17:16 UTC",
   "sesiones_total": 17,
-  "ultima_conexion_ok": "2026-12-04 13:20 UTC",
+  "ultima_conexion_ok": "2026-12-04 17:16 UTC",
   "ultima_sesion": "2026-11-29 18:04 Sesión 7"
  },
  "kartodromo-lucas-guerrero": {
@@ -18,9 +18,9 @@
   "mensajes": 349,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-12-04 13:20 UTC",
+  "ultima_ejecucion": "2026-12-04 17:16 UTC",
   "sesiones_total": 22,
-  "ultima_conexion_ok": "2026-12-04 13:20 UTC",
+  "ultima_conexion_ok": "2026-12-04 17:16 UTC",
   "ultima_sesion": "2026-12-01 18:02 Carrera 18"
  },
  "kartodromodeviana": {
@@ -30,9 +30,9 @@
   "mensajes": 349,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-12-04 13:20 UTC",
+  "ultima_ejecucion": "2026-12-04 17:16 UTC",
   "sesiones_total": 17,
-  "ultima_conexion_ok": "2026-12-04 13:20 UTC",
+  "ultima_conexion_ok": "2026-12-04 17:16 UTC",
   "ultima_sesion": "2026-11-29 17:26 Sessão 4"
  },
  "karting-vendrell": {
@@ -42,9 +42,9 @@
   "mensajes": 349,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-12-04 13:20 UTC",
+  "ultima_ejecucion": "2026-12-04 17:16 UTC",
   "sesiones_total": 28,
-  "ultima_conexion_ok": "2026-12-04 13:20 UTC",
+  "ultima_conexion_ok": "2026-12-04 17:16 UTC",
   "ultima_sesion": "2026-11-28 17:00 CARRERA 1 4T ZUERA"
  },
  "karting-sevilla": {
@@ -54,9 +54,9 @@
   "mensajes": 349,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-12-04 13:20 UTC",
+  "ultima_ejecucion": "2026-12-04 17:16 UTC",
   "sesiones_total": 0,
-  "ultima_conexion_ok": "2026-12-04 13:20 UTC",
+  "ultima_conexion_ok": "2026-12-04 17:16 UTC",
   "ultima_sesion": null
  },
  "karting-rivas": {
@@ -67,9 +67,9 @@
   "sesiones": 0,
   "errores_lectura": 0,
   "titulo": "Sesión 20",
-  "ultima_ejecucion": "2026-12-04 13:20 UTC",
+  "ultima_ejecucion": "2026-12-04 17:16 UTC",
   "sesiones_total": 8,
-  "ultima_conexion_ok": "2026-12-04 13:20 UTC",
+  "ultima_conexion_ok": "2026-12-04 17:16 UTC",
   "ultima_sesion": "2026-12-03 21:54 Carrera 19"
  },
  "henakart": {
@@ -79,23 +79,23 @@
   "mensajes": 349,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-12-04 13:20 UTC",
+  "ultima_ejecucion": "2026-12-04 17:16 UTC",
   "sesiones_total": 1,
-  "ultima_conexion_ok": "2026-12-04 13:20 UTC",
+  "ultima_conexion_ok": "2026-12-04 17:16 UTC",
   "ultima_sesion": "2026-11-22 12:39 INDIVIDUAL 1H - CARRERA"
  },
  "karting-campillos": {
   "nombre": "Karting Campillos",
   "conectado": true,
   "conexiones": 1,
-  "mensajes": 939,
-  "sesiones": 3,
+  "mensajes": 2049,
+  "sesiones": 10,
   "errores_lectura": 0,
-  "titulo": "Sesión 21",
-  "ultima_sesion": "2026-12-04 13:47 Carrera 19",
-  "ultima_ejecucion": "2026-12-04 13:20 UTC",
-  "sesiones_total": 148,
-  "ultima_conexion_ok": "2026-12-04 13:20 UTC"
+  "titulo": "10´",
+  "ultima_sesion": "2026-12-04 17:53 Sin anunciar",
+  "ultima_ejecucion": "2026-12-04 17:16 UTC",
+  "sesiones_total": 158,
+  "ultima_conexion_ok": "2026-12-04 17:16 UTC"
  },
  "circuito-dr7": {
   "nombre": "DR7",
@@ -104,9 +104,9 @@
   "mensajes": 349,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-12-04 13:20 UTC",
+  "ultima_ejecucion": "2026-12-04 17:16 UTC",
   "sesiones_total": 77,
-  "ultima_conexion_ok": "2026-12-04 13:20 UTC",
+  "ultima_conexion_ok": "2026-12-04 17:16 UTC",
   "ultima_sesion": "2026-11-28 17:10 85B R2"
  },
  "karting-cabanillas": {
@@ -116,9 +116,9 @@
   "mensajes": 349,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-12-04 13:20 UTC",
+  "ultima_ejecucion": "2026-12-04 17:16 UTC",
   "sesiones_total": 6,
-  "ultima_conexion_ok": "2026-12-04 13:20 UTC",
+  "ultima_conexion_ok": "2026-12-04 17:16 UTC",
   "ultima_sesion": "2026-11-22 17:46 Sesión 35"
  },
  "karting-los-santos": {
@@ -128,9 +128,9 @@
   "mensajes": 349,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-12-04 13:20 UTC",
+  "ultima_ejecucion": "2026-12-04 17:16 UTC",
   "sesiones_total": 20,
-  "ultima_conexion_ok": "2026-12-04 13:20 UTC",
+  "ultima_conexion_ok": "2026-12-04 17:16 UTC",
   "ultima_sesion": "2026-11-29 18:01 Sesión 9"
  }
 }
