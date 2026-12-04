@@ -18,6 +18,15 @@
   "lon": -3.01
  },
  {
+  "slug": "grancanaria-karting",
+  "nombre": "Gran Karting Club (Gran Canaria)",
+  "tz": "Atlantic/Canary",
+  "grabar": true,
+  "url": "https://live.apex-timing.com/grancanaria-karting/",
+  "lat": 27.8,
+  "lon": -15.5
+ },
+ {
   "slug": "henakart",
   "nombre": "Henakart",
   "tz": "Europe/Madrid",
