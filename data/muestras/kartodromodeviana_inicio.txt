@@ -115,3 +115,15 @@ init|p| ⏎ best|hide| ⏎ css|no2|border-bottom-color:#FF0000 !important; color
  ⏎ 
  ⏎ 
  ⏎ 
+ ⏎ 
+light|lg| ⏎ com||<p><b>09:31</b><span data-flag="green"></span>Partida</p> ⏎ 
+r23854c2|sr| ⏎ r23854|*|| ⏎ 
+r23849c2|sr| ⏎ 
+r23849|*|| ⏎ 
+r23848c2|sr| ⏎ r23848|*|| ⏎ 
+r23840c2|sr| ⏎ r23840|*|| ⏎ 
+r23847c2|sr| ⏎ 
+r23847|*|| ⏎ 
+r23852c2|sr| ⏎ 
+r23852|*|| ⏎ 
+r23850c2|sr| ⏎ r23855c2|sr| ⏎ r23850|*|| ⏎ r23855|*|| ⏎ 
