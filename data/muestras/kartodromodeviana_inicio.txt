@@ -640,3 +640,15 @@ init|r| ⏎ best|hide| ⏎ css|no2|border-bottom-color:#FF0000 !important; color
  ⏎ 
  ⏎ 
  ⏎ 
+light|lg| ⏎ com||<p><b>10:05</b><span data-flag="green"></span>Partida</p> ⏎ 
+dyn1|countdown|600360 ⏎ r23859|*|| ⏎ r23868|*|| ⏎ 
+r23858|*|| ⏎ 
+r23870|*|| ⏎ r23862|*|| ⏎ 
+r23869|*|| ⏎ 
+r23864|*|| ⏎ 
+r23860|*|| ⏎ 
+r23871|*|| ⏎ r23863|*|| ⏎ 
+r23861|*|| ⏎ r23872|*|| ⏎ 
+r23876|*|| ⏎ r23865|*|| ⏎ 
+r23873|*|| ⏎ 
+r23875|*|| ⏎ 
