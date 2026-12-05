@@ -1200,3 +1200,8 @@ dyn1|count|782971 ⏎
 dyn1|count|813011 ⏎ 
 dyn1|count|843154 ⏎ 
 dyn1|count|873269 ⏎ 
+dyn1|count|903314 ⏎ 
+dyn1|count|933368 ⏎ 
+light|lf| ⏎ 
+com||<p><b>14:42</b><span data-flag="chequered"></span>Llegada</p> ⏎ dyn1|text| ⏎ 
+ ⏎ 
