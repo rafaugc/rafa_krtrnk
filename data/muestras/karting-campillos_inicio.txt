@@ -1817,3 +1817,9 @@ light|lf| ⏎
 com||<p><b>18:33</b><span data-flag="chequered"></span>Llegada</p> ⏎ 
 dyn1|text| ⏎ 
 r173c2|in| ⏎ 
+r172c2|sf| ⏎ r172c6|ib|26.731 ⏎ 
+r177c2|sf| ⏎ 
+r177c6|ib|29.454 ⏎ 
+r174c2|sf| ⏎ r174c6|ib|27.684 ⏎ r176c2|sf| ⏎ r176c6|ib|33.362 ⏎ 
+r175c2|sf| ⏎ 
+r175c6|ib|35.684 ⏎ 
