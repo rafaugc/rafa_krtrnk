@@ -123,6 +123,8 @@ body.prot[data-rd="r"] .pv,body.prot[data-rd="r"] .ks{transform:translateX(var(-
 body.prot[data-rd="l"] .pv,body.prot[data-rd="l"] .ks{transform:translateY(var(--pw)) rotate(-90deg)}
 .lockb{height:clamp(34px,8.5vh,54px);min-width:clamp(34px,8.5vh,54px);border-radius:12px;border:2px solid var(--line);background:var(--panel2);color:var(--mute);font-size:clamp(16px,4.2vh,26px);cursor:pointer;padding:0 8px}
 .lockb.on{border-color:var(--acc-line);background:var(--acc-bg);color:var(--acc-txt)}
+.pv .kbtn.recb{font-size:clamp(13px,3.6vh,24px)}
+.pv .kbtn.recb.rec{border-color:var(--vslow);color:var(--vslow)}
 body.plock #chgK{opacity:.6}.pv .kbtn.confirm{opacity:1!important;background:#b3261e;border-color:#b3261e;color:#fff}.pv .dl.tap{cursor:pointer}
 .xx.confirm{background:#b3261e;border-color:#b3261e;color:#fff}@media (orientation:portrait){body.pilot .rot{display:block}}
 tr.click{cursor:pointer}tr.click:hover td{background:var(--hover)}
@@ -1859,6 +1861,9 @@ function pilotSetup(el) {
   $('ksx').onclick = () => { setTimeout(rbPendPaint, 300); document.body.classList.remove('pilot'); document.querySelector('#tabs a[data-v=ranking]').click(); };
 }
 let pilotReady = false;
+// iniciar / terminar a mano la sesión del GPS desde el propio tablero
+let recArm = 0, recBusy = false, recNote = '', recNoteAt = 0;
+const recLabel = () => recBusy ? '⬆ Guardando…' : recNote && Date.now() - recNoteAt < 6000 ? recNote : RBX.rec ? '⏹ Terminar sesión' : '⏺ Iniciar sesión';
 function renderPilot(force) {
   // Solo se pinta si la pestaña abierta es la vista piloto. Si no, un aviso tardío (el «¿Salir?» de 3 s, un mensaje del box, el GPS) volvía a poner la pantalla fija y sin menú encima de otra pestaña.
   if (document.querySelector('#tabs a.on')?.dataset.v !== 'piloto') { document.body.classList.remove('pilot'); return; }
@@ -1872,7 +1877,7 @@ function renderPilot(force) {
     <span style="display:flex;gap:10px;align-items:center;min-width:0"><button class="kbtn" id="chgK" title="Cambiar de kart">⇄ Kart ${esc(pilotKart)}</button>
       <span style="min-width:0"><div>${esc(C.nombre)}</div><div style="color:var(--text)">${esc([live?.title1, live?.title2].filter(Boolean).join(' – '))}${me && me[1].tlp ? ' · vuelta ' + esc(me[1].tlp) : ''}</div></span>
       ${fl ? `<span class="flag" style="background:${fl[1]};font-size:clamp(12px,2.6vh,18px)">${(t => t.charAt(0).toUpperCase() + t.slice(1))(fl[0].replace('Bandera ', ''))}</span>` : ''}</span>
-    <span style="display:flex;gap:12px;align-items:center"><span class="clock" id="pclk">${clockTxt.replace('Quedan ', '')}</span>${RBX.st !== 'off' ? `<span class="flag" title="${esc(gpsN())}" style="background:${rbFresh() && RBX.last && RBX.last.valid ? '#0b8f3c' : '#b36b00'};color:#fff;font-size:clamp(12px,2.6vh,18px)">${gpsN() === 'RaceBox' ? 'RB' : gpsN() === 'Dragy' ? 'DG' : 'GPS'}</span>` : ''}${pilotLock ? '<button class="lockb" id="flipP" title="Girar 180°">⟲</button>' : ''}<button class="lockb ${pilotLock ? 'on' : ''}" id="lockP" title="${pilotLock ? 'Mantén pulsado para desbloquear' : 'Bloquear en horizontal'}">${pilotLock ? '🔒' : '🔓'}</button><button class="xx" id="exitP" title="Salir">✕</button></span></div>`;
+    <span style="display:flex;gap:12px;align-items:center"><span class="clock" id="pclk">${clockTxt.replace('Quedan ', '')}</span>${RBX.st !== 'off' ? `<span class="flag" title="${esc(gpsN())}" style="background:${rbFresh() && RBX.last && RBX.last.valid ? '#0b8f3c' : '#b36b00'};color:#fff;font-size:clamp(12px,2.6vh,18px)">${gpsN() === 'RaceBox' ? 'RB' : gpsN() === 'Dragy' ? 'DG' : 'GPS'}</span><button class="kbtn recb${RBX.rec ? ' rec' : ''}" id="recP" title="${RBX.rec ? 'Terminar la sesión del GPS y subirla' : 'Empezar una sesión nueva del GPS'}"${recBusy ? ' disabled' : ''}>${recLabel()}</button>` : ''}${pilotLock ? '<button class="lockb" id="flipP" title="Girar 180°">⟲</button>' : ''}<button class="lockb ${pilotLock ? 'on' : ''}" id="lockP" title="${pilotLock ? 'Mantén pulsado para desbloquear' : 'Bloquear en horizontal'}">${pilotLock ? '🔒' : '🔓'}</button><button class="xx" id="exitP" title="Salir">✕</button></span></div>`;
   if (!me && RBX.st !== 'off') { // sin datos de Apex pero con RaceBox: el tablero sale igual, con lo que mide el RaceBox
     const v = RBX.eng ? RBX.eng.view() : {}, L = RBX.last, apexTxt = live && live.ws && live.ws.readyState === 1 ? `El kart ${esc(pilotKart)} aún no aparece en Apex` : 'Sin conexión con Apex';
     if (RBX.rec && pilotKart) RBX.rec.info.kart = pilotKart;
@@ -2021,6 +2026,20 @@ function bindPilot() {
       chgArm = 0; pilotReady = false; pilotSetup($('pilotOut')); };
   }
   const band = $('dlb'); if (band) { band.classList.toggle('tap', RBX.st === 'off'); band.onclick = rbBandTap; }
+  const rp = $('recP'); if (rp) {
+    const arm = () => { rp.classList.add('confirm'); rp.textContent = '¿Terminar sesión?'; };
+    if (RBX.rec && !recBusy && Date.now() - recArm < 3000) arm();
+    rp.onclick = async () => {
+      if (recBusy) return;
+      const note = t => { recNote = t; recNoteAt = Date.now(); setTimeout(() => renderPilot(), 6100); };
+      if (!RBX.rec) { rbBegin(); if (pilotKart) RBX.rec.info.kart = pilotKart; if (RBX.name) RBX.rec.info.gps = RBX.name; rbCtlMsg = 'Sesión nueva empezada.'; note('⏺ Sesión iniciada'); renderPilot(); return; }
+      // terminar pide un segundo toque en 3 s, para que no salte sin querer en marcha
+      if (!rp.classList.contains('confirm')) { recArm = Date.now(); arm(); setTimeout(() => { if (Date.now() - recArm >= 2900) renderPilot(); }, 3000); return; }
+      recArm = 0; recBusy = true; recNote = ''; renderPilot();
+      const res = await rbEnd().catch(e => ({ error: String(e && e.message || e) })); recBusy = false; rbCtlMsg = rbUpMsg(res) || 'Sesión terminada.';
+      note(!res ? '✓ Sesión terminada' : res.error ? '✓ Guardada en el móvil' : res.subidas ? '✓ Guardada y subida' : '✓ Sesión guardada'); renderPilot();
+    };
+  }
 }
 document.addEventListener('visibilitychange', async () => { if (document.visibilityState === 'visible' && document.body.classList.contains('pilot')) { try { wake = await navigator.wakeLock?.request('screen'); } catch {} } });
 // ================= MENSAJES AL PILOTO (ntfy.sh, gratis y al instante) =================
@@ -2331,6 +2350,6 @@ loadCircuits();
 })();
 </script>
 <script>document.querySelector('#tabs a[data-v=tele]').onclick = () => { location.href = 'telemetria.html?v=20261127j'; };
-document.querySelector('#tabs a[data-v=ingp]').onclick = () => { location.href = 'ingeniero-pista.html?v=20261205b'; };</script>
+document.querySelector('#tabs a[data-v=ingp]').onclick = () => { location.href = 'ingeniero-pista.html?v=20261205c'; };</script>
 </body>
 </html>
