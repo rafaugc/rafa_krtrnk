@@ -1377,3 +1377,11 @@ dyn1|countdown|537422 ⏎
 r1c2|sr| ⏎ r1c7|tn|1:03.647 ⏎ r1c13|in|6 ⏎ r1|*|62793| ⏎ 
 dyn1|countdown|507300 ⏎ 
 r1c2|in| ⏎ 
+dyn1|countdown|477275 ⏎ 
+r1c2|sr| ⏎ r1c7|tn|1:03.378 ⏎ r1c13|in|7 ⏎ r1|*|63076| ⏎ 
+dyn1|countdown|447124 ⏎ 
+r1c2|in| ⏎ 
+dyn1|countdown|417012 ⏎ 
+dyn1|countdown|386925 ⏎ 
+r1c2|sr| ⏎ r1c7|tn|1:03.609 ⏎ r1c13|in|8 ⏎ r1|*|63227| ⏎ 
+r1c2|in| ⏎ 
