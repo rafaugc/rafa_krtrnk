@@ -1411,3 +1411,8 @@ dyn1|countdown|55892 ⏎
 dyn1|countdown|25852 ⏎ 
 r1c2|sr| ⏎ 
 r1c7|tn|1:02.187 ⏎ r1c13|in|14 ⏎ r1|*|62175| ⏎ 
+light|lf| ⏎ 
+com||<p><b>15:28</b><span data-flag="chequered"></span>Final</p><p><b>15:13</b><span data-flag="green"></span>Partida</p> ⏎ dyn1|text| ⏎ 
+r1c2|in| ⏎ 
+r1c2|sf| ⏎ r1c7|tb|1:01.895 ⏎ r1c11|ib|1:01.895 ⏎ r1c13|in|15 ⏎ r1|*|| ⏎ 
+ ⏎ 
