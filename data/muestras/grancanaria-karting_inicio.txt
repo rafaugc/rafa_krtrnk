@@ -1817,3 +1817,159 @@ r6310c12|in|0:07 ⏎
 r6282c1|in| ⏎ 
 r6319c7|tn|31.065 ⏎ r6319c8|| ⏎ r6319c9|| ⏎ r6319|*i1|25967 ⏎ 
 r6344c1|in| ⏎ 
+r6324c12|tn|32.224 ⏎ 
+r6324c13|| ⏎ r6324c14|| ⏎ r6324|*i1|26157 ⏎ 
+r6305c11|in|0:08 ⏎ 
+r6385c2|in| ⏎ r6364c2|in| ⏎ 
+r6372c12|tn|32.011 ⏎ 
+r6372c13|| ⏎ r6372c14|| ⏎ r6372|*i1|26524 ⏎ 
+r6286c13|tn|26.135 ⏎ 
+r6286|*i2|38664 ⏎ r6305c2|sr| ⏎ 
+r6305c7|tn|1:36.753 ⏎ r6305c14|tn|38.716 ⏎ r6305|*|96714|31817 ⏎ r6368c13|tn|26.419 ⏎ r6368|*i2|38735 ⏎ 
+r6364c11|in|0:03 ⏎ 
+r6378c13|tn|26.495 ⏎ 
+r6378|*i2|38656 ⏎ 
+dyn1|countdown|88187177 ⏎ 
+r6310c13|tn|26.228 ⏎ 
+r6310|*i2|39002 ⏎ 
+r6291c13|tn|26.449 ⏎ 
+r6297c2|sr| ⏎ r6297c7|tn|1:36.411 ⏎ r6297c8|ib|3.257 ⏎ r6297c9|in|3.257 ⏎ r6297c14|tn|38.694 ⏎ r6291|*i2|38893 ⏎ r6297|*|96271|31581 ⏎ 
+r6382c5|drteam|PEREZ LARA Diego [0:30] ⏎ 
+r6286c5|drteam|SANSONI Andrea [0:30] ⏎ r6378c5|drteam|CLEMENTE Francisco [0:30] ⏎ r6291c5|drteam|ZACCARON Simone [0:30] ⏎ r6324c5|drteam|FONTEYNE Florent [0:30] ⏎ r6305c5|drteam|SANTANA MÉNDEZ Gabriel [0:08] ⏎ r6297c5|drteam|LEPELAAR Ian [0:17] ⏎ r6329c5|drteam|HANSEN Sofus [0:12] ⏎ r6385c5|drteam|REOL Maxime [0:14] ⏎ r6364c5|drteam|ZAPOLLA Marco [0:03] ⏎ r6350c5|drteam|REDONDO NÚÑEZ Erik [0:03] ⏎ r6358c13|tn|26.176 ⏎ r6358|*i2|38826 ⏎ 
+r6329c2|sr| ⏎ r6329c7|tn|1:36.936 ⏎ r6329c8|ib|10.447 ⏎ r6329c9|in|7.190 ⏎ r6329c14|tn|38.808 ⏎ r6329|*|96862|31845 ⏎ 
+r6333c12|tn|32.307 ⏎ r6333c13|| ⏎ r6333c14|| ⏎ r6333|*i1|26907 ⏎ 
+r6385c2|sr| ⏎ 
+r6385c7|tn|1:36.914 ⏎ r6385c8|ib|13.449 ⏎ r6385c9|in|3.002 ⏎ r6385c14|tn|38.828 ⏎ r6385|*|96836|31799 ⏎ r6350c12|tn|32.379 ⏎ r6350c13|| ⏎ r6350c14|| ⏎ r6350|*i1|26876 ⏎ 
+r6329c5|drteam|HANSEN Sofus [0:13] ⏎ 
+r6329c11|in|0:13 ⏎ 
+r6364c2|sr| ⏎ r6364c7|tn|1:37.632 ⏎ r6364c8|ib|15.134 ⏎ r6364c9|in|1.685 ⏎ r6364c14|tn|39.243 ⏎ r6364|*|97597|32059 ⏎ 
+r6382c5|dr|LOS EMILIOS KARTING TEAAM ⏎ r6286c5|dr|PAGG AND PASTINA ⏎ r6378c5|dr|JARAMAFAN ENDURANCE ⏎ r6291c5|dr|PAGG RACING HD ⏎ r6324c5|dr|ID RACING  ⏎ r6305c5|dr|CH-T ⏎ r6297c5|dr|BEL-AMIS PRO ⏎ r6329c5|dr|SALLIE'S ⏎ r6385c5|dr|RGP ⏎ r6364c5|dr|SVK RACING ⏎ r6350c5|dr|LOS TIGRES ⏎ 
+r6319c7|tn|1:35.852 ⏎ r6319c8|in|Vuelta 19 ⏎ r6319c14|tn|38.566 ⏎ r6282c2|in| ⏎ r6377c2|in| ⏎ r6301c2|in| ⏎ r6382c2|in| ⏎ r6368c2|in| ⏎ r6286c2|in| ⏎ r6358c2|in| ⏎ r6324c2|in| ⏎ r6372c2|in| ⏎ r6333c2|in| ⏎ r6305c2|in| ⏎ r6297c2|in| ⏎ r6329c2|in| ⏎ r6385c2|in| ⏎ r6364c2|in| ⏎ r6344c2|in| ⏎ r6350c2|in| ⏎ r6319|*|95852|31376 ⏎ 
+r6282c2|sr| ⏎ r6282c6|ib|0.142 ⏎ r6282c7|tn|1:35.775 ⏎ r6282c8|ib|0.142 ⏎ r6282c9|in|0.142 ⏎ r6282c14|tn|38.494 ⏎ r6282|*|95734|31367 ⏎ 
+r6377c2|sr| ⏎ r6377c6|ib|0.484 ⏎ r6377c7|tn|1:35.745 ⏎ r6377c8|ib|0.484 ⏎ r6377c9|in|0.342 ⏎ r6377c14|tn|38.464 ⏎ r6377|*|95745|31362 ⏎ 
+r6324c13|tn|26.278 ⏎ 
+r6324|*i2|39097 ⏎ 
+r6350c11|in|0:04 ⏎ 
+r6297c11|in|0:18 ⏎ 
+r6378c2|in| ⏎ 
+r6372c13|tn|27.355 ⏎ 
+r6372|*i2|38976 ⏎ 
+r6310c2|in| ⏎ r6291c2|in| ⏎ 
+r6301c2|sr| ⏎ 
+r6301c6|ib|5.315 ⏎ r6301c7|tn|1:36.150 ⏎ r6301c8|ib|5.315 ⏎ r6301c9|in|4.831 ⏎ r6301c14|tn|38.581 ⏎ r6301|*|96097|31504 ⏎ 
+r6382c2|sr| ⏎ 
+r6382c6|ib|5.520 ⏎ r6382c7|tn|1:36.106 ⏎ r6382c8|ib|5.520 ⏎ r6382c9|in|0.205 ⏎ r6382c14|tn|38.544 ⏎ r6382|*|96073|31510 ⏎ 
+r6305c12|tn|31.765 ⏎ r6305c13|| ⏎ r6305c14|| ⏎ r6305|*i1|26150 ⏎ 
+r6344c2|sr| ⏎ r6344c7|tn|1:37.931 ⏎ r6344c9|in|16.790 ⏎ r6344c14|tn|39.332 ⏎ r6344|*|97864|32042 ⏎ 
+dyn1|countdown|88157193 ⏎ 
+r6297c12|tn|31.649 ⏎ r6297c13|| ⏎ r6297c14|| ⏎ r6297|*i1|26061 ⏎ 
+r6382c5|drteam|PEREZ LARA Diego [0:30] ⏎ r6286c5|drteam|SANSONI Andrea [0:30] ⏎ r6378c5|drteam|CLEMENTE Francisco [0:30] ⏎ r6291c5|drteam|ZACCARON Simone [0:30] ⏎ r6324c5|drteam|FONTEYNE Florent [0:30] ⏎ r6305c5|drteam|SANTANA MÉNDEZ Gabriel [0:08] ⏎ r6297c5|drteam|LEPELAAR Ian [0:18] ⏎ r6329c5|drteam|HANSEN Sofus [0:13] ⏎ r6385c5|drteam|REOL Maxime [0:14] ⏎ r6364c5|drteam|ZAPOLLA Marco [0:03] ⏎ r6350c5|drteam|REDONDO NÚÑEZ Erik [0:04] ⏎ 
+r6344c11|in|0:23 ⏎ 
+r6333c13|tn|26.744 ⏎ 
+r6333|*i2|39362 ⏎ 
+r6286c1|gf| ⏎ 
+r6286c2|su| ⏎ r6286c3||6 ⏎ r6286c6|ib|16.578 ⏎ r6286c7|tn|1:36.238 ⏎ r6286c8|ib|16.578 ⏎ r6286c9|in|11.058 ⏎ r6286c14|tn|38.648 ⏎ r6368c1|gm| ⏎ r6368c2|sd| ⏎ r6368c3||7 ⏎ r6368c9|in| ⏎ r6378c9|in|2.210 ⏎ r6368|#|7 ⏎ r6286|*|96238|31455 ⏎ r6286|#|6 ⏎ 
+r6368c6|ib|16.852 ⏎ r6368c7|tn|1:36.946 ⏎ r6368c8|ib|16.852 ⏎ r6368c9|in|0.274 ⏎ r6368c14|tn|38.685 ⏎ r6368|*|96731|31836 ⏎ 
+r6350c13|tn|26.760 ⏎ r6350|*i2|39584 ⏎ 
+r6378c2|sr| ⏎ r6378c6|ib|18.996 ⏎ r6378c7|tn|1:36.880 ⏎ r6378c8|ib|18.996 ⏎ r6378c9|in|2.144 ⏎ r6378c14|tn|38.761 ⏎ r6378|*|96616|31416 ⏎ 
+r6310c2|sr| ⏎ r6310c6|ib|19.652 ⏎ r6310c7|tn|1:36.585 ⏎ r6310c8|ib|19.652 ⏎ r6310c9|in|0.656 ⏎ r6310c14|tn|38.729 ⏎ r6385c5|drteam|REOL Maxime [0:15] ⏎ r6385c11|in|0:15 ⏎ r6310|*|96565|31628 ⏎ 
+r6291c2|sr| ⏎ r6291c6|ib|20.091 ⏎ r6291c7|tn|1:36.815 ⏎ r6291c8|ib|20.091 ⏎ r6291c9|in|0.439 ⏎ r6291c14|tn|38.761 ⏎ r6291|*|96747|31578 ⏎ 
+r6329c12|tn|31.862 ⏎ 
+r6329c13|| ⏎ r6329c14|| ⏎ r6329|*i1|26124 ⏎ 
+r6358c2|sr| ⏎ 
+r6358c6|ib|23.372 ⏎ r6358c7|tn|1:37.176 ⏎ r6358c8|ib|23.372 ⏎ r6358c9|in|3.281 ⏎ r6358c14|tn|38.950 ⏎ r6358|*|96977|31920 ⏎ 
+r6385c12|tn|31.877 ⏎ r6385c13|| ⏎ r6385c14|| ⏎ r6385|*i1|26088 ⏎ 
+r6382c5|dr|LOS EMILIOS KARTING TEAAM ⏎ 
+r6286c5|dr|PAGG AND PASTINA ⏎ r6378c5|dr|JARAMAFAN ENDURANCE ⏎ r6291c5|dr|PAGG RACING HD ⏎ r6324c5|dr|ID RACING  ⏎ r6305c5|dr|CH-T ⏎ r6297c5|dr|BEL-AMIS PRO ⏎ r6329c5|dr|SALLIE'S ⏎ r6385c5|dr|RGP ⏎ r6364c5|dr|SVK RACING ⏎ r6350c5|dr|LOS TIGRES ⏎ 
+r6364c12|tn|32.033 ⏎ 
+r6364c13|| ⏎ r6364c14|| ⏎ r6364|*i1|26235 ⏎ 
+r6319c11|in|0:31 ⏎ r6282c11|in|0:31 ⏎ r6377c11|in|0:31 ⏎ r6301c11|in|0:31 ⏎ r6382c11|in|0:31 ⏎ r6286c11|in|0:31 ⏎ r6368c11|in|0:31 ⏎ r6378c11|in|0:31 ⏎ r6310c11|in|0:31 ⏎ r6291c11|in|0:31 ⏎ r6358c11|in|0:31 ⏎ r6324c11|in|0:31 ⏎ r6372c11|in|0:31 ⏎ r6333c11|in|0:31 ⏎ 
+r6319c12|tn|31.370 ⏎ 
+r6319c13|| ⏎ r6319c14|| ⏎ r6319|*i1|25880 ⏎ 
+r6282c12|tn|31.407 ⏎ r6282c13|| ⏎ r6282c14|| ⏎ r6377c12|tn|31.397 ⏎ r6377c13|| ⏎ r6377c14|| ⏎ r6377|*i1|25881 ⏎ r6282|*i1|25871 ⏎ 
+r6305c11|in|0:09 ⏎ 
+r6305c13|tn|26.190 ⏎ 
+r6305|*i2|38716 ⏎ 
+r6301c12|tn|31.555 ⏎ 
+r6301c13|| ⏎ r6301c14|| ⏎ r6301|*i1|25935 ⏎ 
+r6382c12|tn|31.579 ⏎ 
+r6382c13|| ⏎ r6382c14|| ⏎ r6364c11|in|0:04 ⏎ r6382|*i1|26012 ⏎ 
+r6297c13|tn|26.037 ⏎ r6297|*i2|38571 ⏎ 
+r6324c2|sr| ⏎ 
+r6324c6|ib|39.921 ⏎ r6324c7|tn|1:37.687 ⏎ r6324c8|ib|39.921 ⏎ r6324c9|in|16.549 ⏎ r6324c14|tn|39.185 ⏎ r6324|*|97487|32182 ⏎ 
+dyn1|countdown|88127182 ⏎ 
+r6372c2|sr| ⏎ r6372c6|ib|41.711 ⏎ r6372c7|tn|1:38.646 ⏎ r6372c8|ib|41.711 ⏎ r6372c9|in|1.790 ⏎ r6372c14|tn|39.280 ⏎ r6372|*|97601|31873 ⏎ 
+r6344c12|tn|32.215 ⏎ r6344c13|| ⏎ r6344c14|| ⏎ r6344|*i1|26442 ⏎ 
+r6382c5|drteam|PEREZ LARA Diego [0:31] ⏎ 
+r6286c5|drteam|SANSONI Andrea [0:31] ⏎ r6378c5|drteam|CLEMENTE Francisco [0:31] ⏎ r6291c5|drteam|ZACCARON Simone [0:31] ⏎ r6324c5|drteam|FONTEYNE Florent [0:31] ⏎ r6305c5|drteam|SANTANA MÉNDEZ Gabriel [0:09] ⏎ r6297c5|drteam|LEPELAAR Ian [0:18] ⏎ r6329c5|drteam|HANSEN Sofus [0:13] ⏎ r6385c5|drteam|REOL Maxime [0:15] ⏎ r6364c5|drteam|ZAPOLLA Marco [0:04] ⏎ r6350c5|drteam|REDONDO NÚÑEZ Erik [0:04] ⏎ 
+r6329c13|tn|26.161 ⏎ 
+r6329|*i2|38713 ⏎ 
+r6286c12|tn|31.730 ⏎ r6286c13|| ⏎ r6286c14|| ⏎ r6286|*i1|26135 ⏎ 
+r6368c12|tn|31.798 ⏎ r6368c13|| ⏎ r6368c14|| ⏎ r6368|*i1|26105 ⏎ 
+r6385c13|tn|26.162 ⏎ 
+r6385|*i2|38698 ⏎ 
+r6378c12|tn|31.586 ⏎ r6378c13|| ⏎ r6378c14|| ⏎ r6378|*i1|26398 ⏎ 
+r6310c12|tn|31.643 ⏎ 
+r6310c13|| ⏎ r6310c14|| ⏎ r6291c12|ti|31.408 ⏎ r6291c13|| ⏎ r6291c14|| ⏎ r6364c13|tn|26.333 ⏎ r6291|*i1|26340 ⏎ r6310|*i1|26217 ⏎ r6364|*i2|39169 ⏎ 
+r6329c5|drteam|HANSEN Sofus [0:14] ⏎ 
+r6329c11|in|0:14 ⏎ 
+r6382c5|dr|LOS EMILIOS KARTING TEAAM ⏎ r6286c5|dr|PAGG AND PASTINA ⏎ r6378c5|dr|JARAMAFAN ENDURANCE ⏎ r6291c5|dr|PAGG RACING HD ⏎ r6324c5|dr|ID RACING  ⏎ r6305c5|dr|CH-T ⏎ r6297c5|dr|BEL-AMIS PRO ⏎ r6329c5|dr|SALLIE'S ⏎ r6385c5|dr|RGP ⏎ r6364c5|dr|SVK RACING ⏎ r6350c5|dr|LOS TIGRES ⏎ 
+r6333c2|sr| ⏎ r6333c6|ib|55.400 ⏎ r6333c7|tn|1:38.719 ⏎ r6333c8|ib|55.400 ⏎ r6333c9|in|13.689 ⏎ r6333c14|tn|39.668 ⏎ r6333|*|98702|32255 ⏎ 
+r6358c12|tn|32.049 ⏎ r6358c13|| ⏎ r6358c14|| ⏎ r6358|*i1|26150 ⏎ 
+r6319c13|tn|25.997 ⏎ 
+r6350c2|sr| ⏎ r6350c7|tn|1:38.660 ⏎ r6350c8|ib|47.395 ⏎ r6350c9|in|47.395 ⏎ r6350c14|tn|39.521 ⏎ r6319|*i2|38566 ⏎ r6350|*|98611|32307 ⏎ 
+r6282c13|tn|26.100 ⏎ r6282|*i2|38468 ⏎ 
+r6377c13|tn|25.995 ⏎ r6377|*i2|38450 ⏎ 
+r6350c11|in|0:05 ⏎ 
+r6297c11|in|0:19 ⏎ 
+r6333c2|si| ⏎ r6333c11|to|00. ⏎ r6333c12|| ⏎ r6333c13|| ⏎ r6333c14|| ⏎ r6333c15|in|1 ⏎ r6333|*in|0 ⏎ 
+r6333c11|to|01. ⏎ 
+r6301c13|tn|25.997 ⏎ r6301|*i2|38579 ⏎ 
+r6382c13|tn|26.034 ⏎ r6382|*i2|38544 ⏎ 
+r6333c11|to|02. ⏎ 
+r6333c11|to|03. ⏎ 
+r6333c11|to|04. ⏎ 
+r6333c11|to|05. ⏎ 
+r6333c11|to|06. ⏎ 
+r6333c11|to|07. ⏎ 
+r6344c13|tn|26.408 ⏎ 
+r6344|*i2|39274 ⏎ 
+r6333c11|to|08. ⏎ 
+r6333c11|to|09. ⏎ 
+dyn1|countdown|88097001 ⏎ 
+r6333c11|to|10. ⏎ 
+r6324c12|tn|32.051 ⏎ r6324c13|| ⏎ r6324c14|| ⏎ r6324|*i1|26161 ⏎ 
+r6333c11|to|11. ⏎ 
+r6333c11|to|12. ⏎ 
+r6286c13|ti|25.945 ⏎ r6286|*i2|38647 ⏎ 
+r6372c12|tn|32.024 ⏎ 
+r6372c13|| ⏎ r6372c14|| ⏎ r6372|*i1|26668 ⏎ r6333c11|to|13. ⏎ 
+r6382c5|drteam|PEREZ LARA Diego [0:31] ⏎ r6286c5|drteam|SANSONI Andrea [0:31] ⏎ r6368c13|tn|26.113 ⏎ r6378c5|drteam|CLEMENTE Francisco [0:31] ⏎ r6291c5|drteam|ZACCARON Simone [0:31] ⏎ r6324c5|drteam|FONTEYNE Florent [0:31] ⏎ r6305c2|sr| ⏎ r6305c5|drteam|SANTANA MÉNDEZ Gabriel [0:09] ⏎ r6305c7|tn|1:36.654 ⏎ r6305c14|tn|38.699 ⏎ r6297c5|drteam|LEPELAAR Ian [0:19] ⏎ r6329c5|drteam|HANSEN Sofus [0:14] ⏎ r6385c5|drteam|REOL Maxime [0:15] ⏎ r6364c5|drteam|ZAPOLLA Marco [0:04] ⏎ r6350c5|drteam|REDONDO NÚÑEZ Erik [0:05] ⏎ r6368|*i2|38685 ⏎ r6305|*|96654|31765 ⏎ 
+r6344c11|in|0:24 ⏎ 
+r6333c11|to|14. ⏎ 
+r6333c11|to|15. ⏎ 
+r6378c13|tn|26.565 ⏎ 
+r6378|*i2|38692 ⏎ 
+r6310c13|tn|26.264 ⏎ 
+r6310|*i2|38707 ⏎ r6333c11|to|16. ⏎ 
+r6291c13|tn|26.407 ⏎ r6291|*i2|38761 ⏎ 
+r6297c2|sr| ⏎ r6297c7|tn|1:36.435 ⏎ r6297c8|ib|3.038 ⏎ r6297c9|in|3.038 ⏎ r6297c14|tn|38.749 ⏎ r6297|*|96339|31586 ⏎ 
+r6333c11|to|17. ⏎ 
+r6385c5|drteam|REOL Maxime [0:16] ⏎ r6385c11|in|0:16 ⏎ 
+r6333c11|to|18. ⏎ 
+r6333c11|to|19. ⏎ 
+r6358c13|tn|26.262 ⏎ r6333c11|to|20. ⏎ r6358|*i2|38879 ⏎ 
+r6333c11|to|21. ⏎ 
+r6333c11|to|22. ⏎ 
+r6333c11|to|23. ⏎ 
+r6382c5|dr|LOS EMILIOS KARTING TEAAM ⏎ r6286c5|dr|PAGG AND PASTINA ⏎ r6378c5|dr|JARAMAFAN ENDURANCE ⏎ r6291c5|dr|PAGG RACING HD ⏎ r6324c5|dr|ID RACING  ⏎ r6305c5|dr|CH-T ⏎ r6297c5|dr|BEL-AMIS PRO ⏎ r6329c5|dr|SALLIE'S ⏎ r6385c5|dr|RGP ⏎ r6364c5|dr|SVK RACING ⏎ r6350c5|dr|LOS TIGRES ⏎ 
+r6329c2|sr| ⏎ r6329c7|tn|1:36.770 ⏎ r6329c8|ib|10.563 ⏎ r6329c9|in|7.525 ⏎ r6329c14|tn|38.747 ⏎ r6329|*|96770|31853 ⏎ 
+r6333c11|to|24. ⏎ 
+r6333c11|to|25. ⏎ 
+r6319c11|in|0:32 ⏎ r6282c11|in|0:32 ⏎ r6377c11|in|0:32 ⏎ r6301c11|in|0:32 ⏎ r6382c11|in|0:32 ⏎ r6286c11|in|0:32 ⏎ r6368c11|in|0:32 ⏎ r6378c11|in|0:32 ⏎ r6310c11|in|0:32 ⏎ r6291c11|in|0:32 ⏎ r6358c11|in|0:32 ⏎ r6324c11|in|0:32 ⏎ r6372c11|in|0:32 ⏎ 
+r6333c11|to|26. ⏎ 
+r6385c2|sr| ⏎ r6385c7|tn|1:36.868 ⏎ r6385c8|ib|13.663 ⏎ r6385c9|in|3.100 ⏎ r6385c14|tn|38.829 ⏎ r6385|*|96842|31838 ⏎ r6333c11|to|27. ⏎ 
+r6333c11|to|28. ⏎ r6350c12|tn|32.323 ⏎ 
+r6350c13|| ⏎ r6350c14|| ⏎ r6350|*i1|26760 ⏎ 
+r6333c11|to|29. ⏎ 
+r6364c2|sr| ⏎ r6364c7|tn|1:37.458 ⏎ r6364c8|ib|15.938 ⏎ r6364c9|in|2.275 ⏎ r6364c14|tn|39.092 ⏎ r6364|*|97458|32017 ⏎ 
