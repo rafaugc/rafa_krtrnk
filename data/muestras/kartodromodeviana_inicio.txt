@@ -1368,3 +1368,12 @@ r1c2|sr| ⏎
 r1c7|tb|1:02.626 ⏎ r1c11|ib|1:02.626 ⏎ r1c13|in|4 ⏎ r1|*|62626| ⏎ 
 r1c2|in| ⏎ 
 dyn1|countdown|627705 ⏎ 
+dyn1|countdown|597665 ⏎ 
+r1c2|sr| ⏎ 
+r1c7|tn|1:02.959 ⏎ r1c13|in|5 ⏎ r1|*|62626| ⏎ 
+dyn1|countdown|567527 ⏎ 
+r1c2|in| ⏎ 
+dyn1|countdown|537422 ⏎ 
+r1c2|sr| ⏎ r1c7|tn|1:03.647 ⏎ r1c13|in|6 ⏎ r1|*|62793| ⏎ 
+dyn1|countdown|507300 ⏎ 
+r1c2|in| ⏎ 
