@@ -6,9 +6,9 @@
   "mensajes": 348,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-12-05 08:20 UTC",
+  "ultima_ejecucion": "2026-12-05 09:25 UTC",
   "sesiones_total": 17,
-  "ultima_conexion_ok": "2026-12-05 08:20 UTC",
+  "ultima_conexion_ok": "2026-12-05 09:25 UTC",
   "ultima_sesion": "2026-11-29 18:04 Sesión 7"
  },
  "kartodromo-lucas-guerrero": {
@@ -18,21 +18,22 @@
   "mensajes": 349,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-12-05 08:20 UTC",
+  "ultima_ejecucion": "2026-12-05 09:25 UTC",
   "sesiones_total": 22,
-  "ultima_conexion_ok": "2026-12-05 08:20 UTC",
+  "ultima_conexion_ok": "2026-12-05 09:25 UTC",
   "ultima_sesion": "2026-12-01 18:02 Carrera 18"
  },
  "kartodromodeviana": {
   "nombre": "Kartódromo de Viana do Castelo",
   "conectado": true,
   "conexiones": 1,
-  "mensajes": 348,
+  "mensajes": 351,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-12-05 08:20 UTC",
+  "titulo": "MCS - MANGA AB - Qualificação",
+  "ultima_ejecucion": "2026-12-05 09:25 UTC",
   "sesiones_total": 17,
-  "ultima_conexion_ok": "2026-12-05 08:20 UTC",
+  "ultima_conexion_ok": "2026-12-05 09:25 UTC",
   "ultima_sesion": "2026-11-29 17:26 Sessão 4"
  },
  "karting-vendrell": {
@@ -42,9 +43,9 @@
   "mensajes": 348,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-12-05 08:20 UTC",
+  "ultima_ejecucion": "2026-12-05 09:25 UTC",
   "sesiones_total": 28,
-  "ultima_conexion_ok": "2026-12-05 08:20 UTC",
+  "ultima_conexion_ok": "2026-12-05 09:25 UTC",
   "ultima_sesion": "2026-11-28 17:00 CARRERA 1 4T ZUERA"
  },
  "karting-sevilla": {
@@ -54,9 +55,9 @@
   "mensajes": 348,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-12-05 08:20 UTC",
+  "ultima_ejecucion": "2026-12-05 09:25 UTC",
   "sesiones_total": 0,
-  "ultima_conexion_ok": "2026-12-05 08:20 UTC",
+  "ultima_conexion_ok": "2026-12-05 09:25 UTC",
   "ultima_sesion": null
  },
  "karting-rivas": {
@@ -67,9 +68,9 @@
   "sesiones": 0,
   "errores_lectura": 0,
   "titulo": "Sesión 20",
-  "ultima_ejecucion": "2026-12-05 08:20 UTC",
+  "ultima_ejecucion": "2026-12-05 09:25 UTC",
   "sesiones_total": 8,
-  "ultima_conexion_ok": "2026-12-05 08:20 UTC",
+  "ultima_conexion_ok": "2026-12-05 09:25 UTC",
   "ultima_sesion": "2026-12-03 21:54 Carrera 19"
  },
  "henakart": {
@@ -79,23 +80,23 @@
   "mensajes": 348,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-12-05 08:20 UTC",
+  "ultima_ejecucion": "2026-12-05 09:25 UTC",
   "sesiones_total": 1,
-  "ultima_conexion_ok": "2026-12-05 08:20 UTC",
+  "ultima_conexion_ok": "2026-12-05 09:25 UTC",
   "ultima_sesion": "2026-11-22 12:39 INDIVIDUAL 1H - CARRERA"
  },
  "karting-campillos": {
   "nombre": "Karting Campillos",
   "conectado": true,
   "conexiones": 1,
-  "mensajes": 349,
-  "sesiones": 0,
+  "mensajes": 1237,
+  "sesiones": 2,
   "errores_lectura": 0,
-  "titulo": "10´",
-  "ultima_ejecucion": "2026-12-05 08:20 UTC",
-  "sesiones_total": 173,
-  "ultima_conexion_ok": "2026-12-05 08:20 UTC",
-  "ultima_sesion": "2026-12-04 18:35 10´"
+  "titulo": "Sesión 7",
+  "ultima_sesion": "2026-12-05 10:13 Sesión 6",
+  "ultima_ejecucion": "2026-12-05 09:25 UTC",
+  "sesiones_total": 175,
+  "ultima_conexion_ok": "2026-12-05 09:25 UTC"
  },
  "circuito-dr7": {
   "nombre": "DR7",
@@ -104,9 +105,9 @@
   "mensajes": 348,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-12-05 08:20 UTC",
+  "ultima_ejecucion": "2026-12-05 09:25 UTC",
   "sesiones_total": 77,
-  "ultima_conexion_ok": "2026-12-05 08:20 UTC",
+  "ultima_conexion_ok": "2026-12-05 09:25 UTC",
   "ultima_sesion": "2026-11-28 17:10 85B R2"
  },
  "karting-cabanillas": {
@@ -116,9 +117,9 @@
   "mensajes": 348,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-12-05 08:20 UTC",
+  "ultima_ejecucion": "2026-12-05 09:25 UTC",
   "sesiones_total": 6,
-  "ultima_conexion_ok": "2026-12-05 08:20 UTC",
+  "ultima_conexion_ok": "2026-12-05 09:25 UTC",
   "ultima_sesion": "2026-11-22 17:46 Sesión 35"
  },
  "karting-los-santos": {
@@ -128,22 +129,22 @@
   "mensajes": 348,
   "sesiones": 0,
   "errores_lectura": 0,
-  "ultima_ejecucion": "2026-12-05 08:20 UTC",
+  "ultima_ejecucion": "2026-12-05 09:25 UTC",
   "sesiones_total": 20,
-  "ultima_conexion_ok": "2026-12-05 08:20 UTC",
+  "ultima_conexion_ok": "2026-12-05 09:25 UTC",
   "ultima_sesion": "2026-11-29 18:01 Sesión 9"
  },
  "grancanaria-karting": {
   "nombre": "Gran Karting Club (Gran Canaria)",
   "conectado": true,
   "conexiones": 1,
-  "mensajes": 349,
+  "mensajes": 350,
   "sesiones": 0,
   "errores_lectura": 0,
   "titulo": "Sesión 35",
-  "ultima_ejecucion": "2026-12-05 08:20 UTC",
+  "ultima_ejecucion": "2026-12-05 09:25 UTC",
   "sesiones_total": 0,
-  "ultima_conexion_ok": "2026-12-05 08:20 UTC",
+  "ultima_conexion_ok": "2026-12-05 09:25 UTC",
   "ultima_sesion": null
  }
 }
