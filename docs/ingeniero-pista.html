@@ -294,6 +294,22 @@ body.fs .fsonly{display:inline-block}
 .vres:empty{display:none}
 .vres video{width:100%;max-height:180px;background:#000;border-radius:6px}
 #v-video .seg button{padding:6px 10px}
+#v-video.vsized .vstage{flex:0 0 var(--vsf,50%);min-height:120px}
+#vGrip{cursor:row-resize}
+.vsize{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--mute)}
+.vcol{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.vcol input[type=color]{width:42px;height:30px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer}
+.vsw{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.vsw:hover{border-color:var(--ink)}
+.vbox .vsub>label input[type=range]{accent-color:var(--a)}
+.vbox label.chk{flex-direction:row;align-items:center;gap:7px;color:var(--ink);font-size:13.5px}
+.vbox label.chk input{width:16px;height:16px;accent-color:var(--a);flex:none}
+.vbox h5{margin:4px 0 0;font:700 italic 15px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.vgfx{display:flex;flex-direction:column;gap:5px}
+.vgfx:empty{display:none}
+.vgfx .it{display:flex;gap:8px;align-items:center;font-size:13.5px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;cursor:pointer}
+.vgfx .it.on{border-color:var(--a)}
+.vgfx .it span{flex:1;min-width:0}
 @media (max-width:980px){
   #v-video{overflow:auto}
   .vstage{flex:none;aspect-ratio:16/9;min-height:0}
@@ -518,6 +534,7 @@ body:not([data-page="ses"]) .layout,body:not([data-page="ses"]) .sesonly{display
             <button class="btn" id="vCancel" type="button">Cancelar</button>
           </div>
         </div>
+        <div class="hgrip" id="vGrip" role="separator" aria-label="Cambiar el alto del vídeo" title="Arrastra para hacer el vídeo más grande o más pequeño. Doble clic: tamaño automático." hidden></div>
         <div class="vtrans" id="vTrans" hidden>
           <button class="play" id="vPlay" type="button" aria-label="Reproducir vídeo">▶</button>
           <div class="seg" id="vSteps" role="group" aria-label="Mover el vídeo">
@@ -525,6 +542,7 @@ body:not([data-page="ses"]) .layout,body:not([data-page="ses"]) .sesonly{display
           </div>
           <input type="range" id="vScrub" min="0" max="1" step="0.01" value="0" aria-label="Posición en el vídeo">
           <span class="time" id="vTime">0.0</span>
+          <span class="vsize">Tamaño del vídeo<span class="seg" id="vSize"><button type="button" data-f="0" class="on">Auto</button><button type="button" data-f="30">Pequeño</button><button type="button" data-f="50">Mediano</button><button type="button" data-f="68">Grande</button><button type="button" data-f="88">Máximo</button></span></span>
         </div>
         <div class="vtlbar" id="vTlBar" hidden><span>Línea de tiempo: arriba mueves el vídeo; abajo <b>arrastras las vueltas</b> para sincronizarlas con la imagen.</span><span class="seg" id="vTlZoom"><button type="button" data-z="0" class="on">Todo</button><button type="button" data-z="30">30 s</button><button type="button" data-z="8">8 s</button></span></div>
         <div class="vtl" id="vTlWrap" hidden><canvas id="vTl" aria-label="Línea de tiempo del vídeo y de las vueltas"></canvas></div>
@@ -542,8 +560,10 @@ body:not([data-page="ses"]) .layout,body:not([data-page="ses"]) .sesonly{display
             <label>Plantilla (dónde va cada marcador)<select id="vStyle"></select></label>
             <label>Rotulación (aspecto de los marcadores)<select id="vSkin"></select></label>
             <label>Tipografía de los marcadores<select id="vFont"></select></label>
-            <p class="vmsg">Cada módulo se mueve arrastrándolo sobre el vídeo y cambia de tamaño desde su esquina inferior derecha o con la rueda del ratón. <button class="btn small" id="vTplReset" type="button">Restablecer plantilla</button></p>
+            <div class="vsub" id="vLook"></div>
+            <p class="vmsg">Cada módulo se mueve arrastrándolo sobre el vídeo y cambia de tamaño desde su esquina inferior derecha o con la rueda del ratón. Al moverlo aparecen guías rosas cuando queda alineado (con la tecla Alt no se pega). <button class="btn small" id="vTplReset" type="button">Restablecer plantilla</button></p>
             <div class="vchecks" id="vChecks"></div>
+            <div class="vsub" id="vGfx"></div>
             <div class="vsub" id="vArCtl" hidden></div>
             <p class="vmsg warn" id="vArMsg" hidden>Mueve los cuatro ajustes hasta que la línea pise el asfalto en una recta. Necesita buena sincronización y es aproximado: con lentes muy angulares se separa en los bordes.</p>
             <p class="vmsg" id="vRef"></p>
@@ -2077,14 +2097,31 @@ function vTemplate(name) {
 function modOn(id) { var m = VD.opts.mods[id]; return !!(m && m.on); }
 function teleMask() { return { vel: modOn('vel'), pedales: modOn('pedales'), g: modOn('g') }; }
 function vOptsLoad() {
-  var o = { style: 'clasico', skin: 'kr', ar: false }, k; for (k in VNUM) o[k] = VNUM[k]; VD.opts = o; vTemplate('clasico');
+  var o = { style: 'clasico', skin: 'kr', ar: false, acc: '', opBg: 100, opAll: 100, snap: true, grid: false, dashTrace: true, gfx: { full: [], lado: [], vert: [] } }, k; for (k in VNUM) o[k] = VNUM[k]; VD.opts = o; vTemplate('clasico');
   try {
     var s = JSON.parse(localStorage.getItem('ip_vopts3') || 'null');
-    if (s) { o.ar = !!s.ar; if (s.font) o.font = s.font; if (VSK[s.skin]) o.skin = s.skin; for (k in VNUM) if (isFinite(s[k])) o[k] = +s[k]; if (VTPL[s.style]) vTemplate(s.style); if (s.mods) MODS.forEach(function (d) { var a = s.mods[d[0]], b = o.mods[d[0]]; if (a && isFinite(a.dx) && isFinite(a.dy) && isFinite(a.s)) { b.on = !!a.on; b.ax = +a.ax || 0; b.ay = +a.ay || 0; b.dx = +a.dx; b.dy = +a.dy; b.s = Math.max(0.3, Math.min(4, +a.s)); } }); }
+    if (s) { o.ar = !!s.ar; if (/^#[0-9a-f]{6}$/i.test(s.acc || '')) o.acc = s.acc; if (isFinite(s.opBg)) o.opBg = Math.max(0, Math.min(100, +s.opBg)); if (isFinite(s.opAll)) o.opAll = Math.max(20, Math.min(100, +s.opAll)); if (s.snap === false) o.snap = false; o.grid = !!s.grid; if (s.dashTrace === false) o.dashTrace = false;
+      if (s.gfx) ['full', 'lado', 'vert'].forEach(function (key) { if (s.gfx[key] && s.gfx[key].forEach) s.gfx[key].forEach(function (q) { if (q && gCh(q.ch) && isFinite(q.x) && isFinite(q.y) && q.w > 0 && q.h > 0) o.gfx[key].push({ id: ++GSEQ, ch: q.ch, x: +q.x, y: +q.y, w: +q.w, h: +q.h }); }); });
+      if (s.font) o.font = s.font; if (VSK[s.skin]) o.skin = s.skin; for (k in VNUM) if (isFinite(s[k])) o[k] = +s[k]; if (VTPL[s.style]) vTemplate(s.style); if (s.mods) MODS.forEach(function (d) { var a = s.mods[d[0]], b = o.mods[d[0]]; if (a && isFinite(a.dx) && isFinite(a.dy) && isFinite(a.s)) { b.on = !!a.on; b.ax = +a.ax || 0; b.ay = +a.ay || 0; b.dx = +a.dx; b.dy = +a.dy; b.s = Math.max(0.3, Math.min(4, +a.s)); } }); }
   } catch (e) {}
 }
 function vOptsSave() { try { localStorage.setItem('ip_vopts3', JSON.stringify(VD.opts)); } catch (e) {} }
 function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+/* gráficas libres: las que quieras, cada una con su canal, colocadas y estiradas a mano (x, y, ancho y alto en fracción de la imagen) */
+var GSEQ = 0;
+var GCH = [['vel', 'Velocidad', 'VELOCIDAD', 'KM/H'], ['dt', 'Diferencia de tiempo con B', 'DIF. CON B', 'S'], ['glat', 'Fuerza G en curva (lateral)', 'G LATERAL', 'G'], ['glon', 'Fuerza G de freno y gas', 'G FRENO / GAS', 'G'], ['off', 'Trazada (posición a lo ancho de la pista)', 'TRAZADA', 'M'], ['alt', 'Altitud', 'ALTITUD', 'M']];
+function gCh(ch) { return GCH.filter(function (d) { return d[0] === ch; })[0] || null; }
+function gArr(ch, P, B) {
+  return ch === 'vel' ? function (q) { return P.v[q] * 3.6; } : ch === 'dt' ? function (q) { return P.t[q] - B.t[q]; } : ch === 'glat' ? function (q) { return P.gt[q]; } : ch === 'glon' ? function (q) { return (P.gls || P.gl)[q]; } : ch === 'off' ? function (q) { return P.off[q]; } : function (q) { return P.alt[q]; };
+}
+function gFmt(ch, v) { return !isFinite(v) ? '–' : ch === 'vel' || ch === 'alt' ? String(Math.round(v)) : ch === 'dt' ? sg(v, 2) : ch === 'off' ? v.toFixed(1).replace('.', ',') : v.toFixed(2).replace('.', ','); }
+/* cada vista guarda sus propias gráficas: datos encima del vídeo (y solo datos), horizontal y vertical */
+function gfxKey() { var o = VD.busy && VD.expOut ? VD.expOut : vOutSel(); return VD.mode === 'video' && (o === 'lado' || o === 'vert') ? o : 'full'; }
+function gfxL() { return VD.opts.gfx[gfxKey()]; }
+function gfxAdd(ch) { var L = gfxL(), n = L.length % 6, q = { id: ++GSEQ, ch: ch, x: 0.22 + n * 0.03, y: 0.56 - n * 0.07, w: 0.56, h: 0.17 }; L.push(q); VD.selMod = 'gfx' + q.id; return q; }
+function gfxGet(id) { return gfxL().filter(function (q) { return 'gfx' + q.id === id; })[0] || null; }
+function gfxDel(id) { VD.opts.gfx[gfxKey()] = gfxL().filter(function (q) { return 'gfx' + q.id !== id; }); if (VD.selMod === id) VD.selMod = null; }
+function skOp() { return VD.solid || VD.opts.opBg == null ? 1 : VD.opts.opBg / 100; }
 
 /* inicio de cada vuelta en segundos desde el principio de la sesión */
 function lapStarts(ses) {
@@ -2171,7 +2208,7 @@ function skGet() {
 function skUse(fn) {
   var F0 = FONT, S0 = SK, c0 = { ink: COL.ink, a: COL.a, b: COL.b, gain: COL.gain, loss: COL.loss }, G0 = GRY, V0 = VR, O0 = ORG, k = skGet();
   SK = k; FONT = vFam() + ',"Barlow Condensed","Arial Narrow",Arial,sans-serif'; GRY = k.mute; if (k.vr) VR = k.vr; if (k.org) ORG = k.org;
-  if (k.ink) COL.ink = k.ink; if (k.a) COL.a = k.a; if (k.b) COL.b = k.b; if (k.gain) COL.gain = k.gain; if (k.loss) COL.loss = k.loss;
+  if (k.ink) COL.ink = k.ink; if (k.a) COL.a = k.a; if (VD.opts.acc) COL.a = VD.opts.acc; if (k.b) COL.b = k.b; if (k.gain) COL.gain = k.gain; if (k.loss) COL.loss = k.loss;
   if (!k.hdrInk || !VSK[k.id].hdrInk) k.hdrInk = VSK[k.id].hdrInk || COL.ink;
   try { fn(); } finally { SK = S0; FONT = F0; GRY = G0; VR = V0; ORG = O0; for (var q in c0) COL[q] = c0[q]; }
 }
@@ -2208,7 +2245,7 @@ function skStroke(g, x, y, w, h, u, r) {
 }
 function skBox(g, x, y, w, h, u) {
   var f = skPaint(g, VD.solid ? SK.solid : SK.fill, x, y, w, h, u), e = SK.edge;
-  skPath(g, x, y, w, h, u); if (f) { g.fillStyle = f; g.fill(); }
+  skPath(g, x, y, w, h, u); if (f) { var ga = g.globalAlpha; g.globalAlpha = ga * skOp(); g.fillStyle = f; g.fill(); g.globalAlpha = ga; }
   if (e) {
     var t = e[2] * u, m = 60 * u; g.save(); skPath(g, x, y, w, h, u); g.clip(); g.fillStyle = skc(e[1]);
     if (e[0] === 'bottom') g.fillRect(x - m, y + h - t, w + 2 * m, t); else if (e[0] === 'top') g.fillRect(x - m, y, w + 2 * m, t); else if (e[0] === 'right') g.fillRect(x + w - t - m / 6, y, t + m, h); else g.fillRect(x - m, y, t + m, h);
@@ -2253,8 +2290,10 @@ function drawCard(g, x, y, w, u, o) {
   var h = CARD_H * u, hh = 56 * u;
   var e = 60 * u;
   g.save(); skPath(g, x, y, w, h, u, SK.cardR); g.clip();
+  var ga = g.globalAlpha; g.globalAlpha = ga * skOp();
   g.fillStyle = skPaint(g, VD.solid ? SK.cardSolid : SK.card, x, y, w, h, u); g.fillRect(x - e, y, w + 2 * e, h);
   g.fillStyle = skPaint(g, VD.solid ? SK.hdrSolid : SK.hdr, x, y, w, h, u); g.fillRect(x - e, y, w + 2 * e, hh);
+  g.globalAlpha = ga;
   g.fillStyle = o.accent; g.fillRect(x - e, y + hh, w + 2 * e, 5 * u);
   g.restore(); skStroke(g, x, y, w, h, u, SK.cardR);
   g.fillStyle = o.accent; g.beginPath(); g.moveTo(x + 14 * u, y + 10 * u); g.lineTo(x + 66 * u, y + 10 * u); g.lineTo(x + 58 * u, y + 46 * u); g.lineTo(x + 6 * u, y + 46 * u); g.closePath(); g.fill();
@@ -2383,12 +2422,13 @@ var VFONTS = [['auto', 'La propia de la rotulación', ''], ['barlow', 'Barlow Co
 function vFam() { var f = VFONTS.filter(function (x) { return x[0] === VD.opts.font; })[0]; return f && f[2] ? f[2] : (vSkinDef().font || '"Barlow Condensed"'); }
 function vFontLoad() { var fam = vFam(); return document.fonts && document.fonts.load ? Promise.all(['italic 700', '700', '600', 'italic 600', '400'].map(function (q) { return document.fonts.load(q + ' 40px ' + fam); })).catch(function () {}) : Promise.resolve(); }
 function drawOverlay(g, X, Y, W, H, st, rects) { skUse(function () { drawOverlay0(g, X, Y, W, H, st, rects); }); }
-function drawDash(g, X0, Y0, W, H, st, layout, v) { skUse(function () { drawDash0(g, X0, Y0, W, H, st, layout, v); }); }
+function drawDash(g, X0, Y0, W, H, st, layout, v, rects) { skUse(function () { drawDash0(g, X0, Y0, W, H, st, layout, v, rects); }); }
 function drawOverlay0(g, X, Y, W, H, st, rects) {
   if (!st || W < 40 || H < 40) return;
   var u = Math.min(W, H) / 1080, O = VD.opts;
   g.save(); g.translate(X, Y); g.textBaseline = 'alphabetic'; g.lineCap = 'round'; g.lineJoin = 'round';
   if (O.ar && st.lap) { var ac = arRender(Math.round(W), Math.round(H), st); if (ac) g.drawImage(ac, 0, 0, W, H); }
+  g.globalAlpha = VD.solid || O.opAll == null ? 1 : O.opAll / 100;
   MODS.forEach(function (d) {
     var id = d[0]; if (!modOn(id)) return; var r = modRect(id, W, H, u), q = r.u; if (rects) rects.push(r);
     if (id === 'card') drawCard(g, r.x, r.y, r.w, q, cardA(st));
@@ -2403,7 +2443,31 @@ function drawOverlay0(g, X, Y, W, H, st, rects) {
     else if (id === 'traza') drawTrace(g, r.x, r.y, r.w, r.h, q, st);
     else if (id === 'curva') drawCurva(g, 2 * (r.x + r.w / 2), r.y, q, st);
   });
+  drawGfx(g, W, H, u, st, rects);
   g.restore();
+}
+function drawGfx(g, W, H, u, st, rects) {
+  gfxL().forEach(function (q) { var r = { id: 'gfx' + q.id, x: q.x * W, y: q.y * H, w: q.w * W, h: q.h * H, u: u, free: true }; if (rects) rects.push(r); drawGraph(g, r.x, r.y, r.w, r.h, u, st, q.ch); });
+}
+function drawGraph(g, x, y, w, h, u, st, ch) {
+  var tl = st.tl, N = tl.N, P = st.lap ? st.lap.P : st.flash ? st.flash.P : null, B = tl.B, d = gCh(ch) || GCH[0], fu = u * Math.max(0.6, Math.min(1.5, h / (150 * u))), pad = 12 * fu, lo = 1e9, hi = -1e9, k, v;
+  var fa = P ? gArr(d[0], P, B) : null, fb = d[0] === 'dt' ? null : gArr(d[0], B, B);
+  panelBox(g, x, y, w, h, u);
+  for (k = 0; k <= N; k += 2) { if (fa) { v = fa(k); if (v < lo) lo = v; if (v > hi) hi = v; } if (fb) { v = fb(k); if (v < lo) lo = v; if (v > hi) hi = v; } }
+  if (!(hi >= lo)) { lo = 0; hi = 1; } if (d[0] !== 'vel' && d[0] !== 'alt') { lo = Math.min(lo, 0); hi = Math.max(hi, 0); } if (hi - lo < 1e-6) hi = lo + 1;
+  var top = y + pad + 24 * fu, bot = y + h - pad; if (bot - top < 8 * fu) top = y + pad;
+  function X(q) { return x + pad + q / N * (w - 2 * pad); } function Y(val) { return bot - (val - lo) / (hi - lo) * (bot - top); }
+  g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
+  g.strokeStyle = SK.grid; g.lineWidth = 2 * u; [tl.T.secs[1], tl.T.secs[2]].forEach(function (s) { g.beginPath(); g.moveTo(X(s), top); g.lineTo(X(s), bot); g.stroke(); });
+  if (lo < 0 && hi > 0) { g.setLineDash([6 * u, 6 * u]); g.beginPath(); g.moveTo(x + pad, Y(0)); g.lineTo(x + w - pad, Y(0)); g.stroke(); g.setLineDash([]); }
+  function path(f, col, lw) { g.beginPath(); for (var q = 0; q <= N; q += 2) { if (q) g.lineTo(X(q), Y(f(q))); else g.moveTo(X(q), Y(f(q))); } g.strokeStyle = col; g.lineWidth = lw; g.stroke(); }
+  if (fb && B !== P) path(fb, COL.b, 2 * u); if (fa) path(fa, COL.a, 3.5 * u);
+  g.restore();
+  if (top > y + pad) {
+    tx(g, d[2], x + pad, y + pad + 15 * fu, 19 * fu, 600, GRY, 'left');
+    if (st.lap && fa) { var kk = Math.max(0, Math.min(N, Math.round(st.k))), val = fa(kk), col = d[0] === 'dt' ? (val > 0.0005 ? COL.loss : val < -0.0005 ? COL.gain : COL.ink) : COL.ink; tx(g, gFmt(d[0], val) + ' ' + d[3], x + w - pad, y + pad + 16 * fu, 22 * fu, 700, col, 'right'); }
+  }
+  if (st.lap && fa) { var cx = X(st.k), k2 = Math.max(0, Math.min(N, Math.round(st.k))); g.strokeStyle = SK.hi; g.lineWidth = 2 * u; g.beginPath(); g.moveTo(cx, top); g.lineTo(cx, bot); g.stroke(); g.fillStyle = COL.a; g.beginPath(); g.arc(cx, Y(fa(k2)), 6 * u, 0, 7); g.fill(); }
 }
 
 /* ---------- formatos con el vídeo a un lado y la telemetría en su propio espacio ---------- */
@@ -2418,7 +2482,7 @@ function drawTrace(g, x, y, w, h, u, st) {
   tx(g, 'VELOCIDAD · ' + Math.round(lo * 3.6) + '–' + Math.round(hi * 3.6) + ' KM/H', x + pad, y + pad + 12 * u, 18 * u, 600, GRY, 'left');
   if (st.lap) { var cx = X(st.k); g.strokeStyle = SK.hi; g.lineWidth = 2 * u; g.beginPath(); g.moveTo(cx, y + pad); g.lineTo(cx, y + h - pad); g.stroke(); g.fillStyle = COL.a; g.beginPath(); g.arc(cx, Yv(lerp(P.v, st.k)), 7 * u, 0, 7); g.fill(); }
 }
-function drawDash0(g, X0, Y0, W, H, st, layout, v) {
+function drawDash0(g, X0, Y0, W, H, st, layout, v, rects) {
   g.save(); g.translate(X0, Y0); g.fillStyle = SK.bg; g.fillRect(0, 0, W, H); g.textBaseline = 'alphabetic'; g.lineCap = 'round'; g.lineJoin = 'round';
   var vw = v && v.videoWidth || 16, vh = v && v.videoHeight || 9, u, p, box, O = { ar: VD.opts.ar, mapa: modOn('mapa') }, y, tw;
   if (layout === 'vert') { u = W / 1080; p = 36 * u; var bh = Math.min(W * vh / vw, H * 0.46), bw = bh * vw / vh; box = [(W - bw) / 2, 0, bw, bh]; }
@@ -2431,15 +2495,16 @@ function drawDash0(g, X0, Y0, W, H, st, layout, v) {
     tw = teleW(u); if (tw > 0) drawTele(g, p, y, u, st); deltaChip(g, W - p - 136 * u, y + 44 * u, 1.6 * u, st); y += 180 * u + 22 * u;
     var th = 150 * u, mu = Math.max(0.6 * u, Math.min(2 * u, (H - y - th - p - 20 * u) / 330, (W - 2 * p - 320 * u) / 330));
     if (O.mapa) drawMini(g, p, y, mu, st); drawTower(g, p + (O.mapa ? 330 * mu + 20 * u : 0), y, u, st);
-    drawTrace(g, p, H - p - th, W - 2 * p, th, u, st);
+    if (VD.opts.dashTrace !== false) drawTrace(g, p, H - p - th, W - 2 * p, th, u, st);
   } else {
     var w = 480 * u - 2 * p, cu = 0.72 * u; y = p; drawCard(g, p, y, w, cu, cardA(st)); y += CARD_H * cu + 12 * u;
     deltaChip(g, p + w / 2, y, 1.2 * u, st); y += 82 * u;
     tw = teleW(u); if (tw > 0) { var tu = u * Math.min(1, w / tw); drawTele(g, p, y, tu, st); y += 180 * tu + 12 * u; }
     if (O.mapa) { var m2 = Math.min(u, w / 330); drawMini(g, p + (w - 330 * m2) / 2, y, m2, st); y += 330 * m2 + 12 * u; }
     if (H - y - p > 130 * u) drawTower(g, p, y, u * Math.min(1, w / (300 * u), (H - y - p) / (396 * u)) * (w / (300 * u) > 1 ? 1 : 1), st);
-    var ty = box[3] + 12 * u, th2 = H - ty - p; if (th2 > 60 * u) drawTrace(g, 480 * u, ty, W - 480 * u - p, th2, u, st);
+    var ty = box[3] + 12 * u, th2 = H - ty - p; if (th2 > 60 * u && VD.opts.dashTrace !== false) drawTrace(g, 480 * u, ty, W - 480 * u - p, th2, u, st);
   }
+  drawGfx(g, W, H, Math.min(W, H) / 1080, st, rects);
   g.restore();
 }
 function vOutSel() { var o = $('vOut') ? $('vOut').value : 'full'; return VD.mode === 'video' ? (o || 'full') : (o === 'transp' ? 'transp' : 'verde'); }
@@ -2515,14 +2580,36 @@ function vDraw() {
   var g = cv.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H);
   if (VD.mode === 'capa') { var q = 24 * dpr; for (var yy = 0; yy * q < c.h * dpr; yy++) for (var xx = 0; xx * q < c.w * dpr; xx++) { g.fillStyle = (xx + yy) % 2 ? '#1c2430' : '#161d27'; g.fillRect(c.x * dpr + xx * q, c.y * dpr + yy * q, Math.min(q, c.w * dpr - xx * q), Math.min(q, c.h * dpr - yy * q)); } }
   if (VD.busy && VD.exp) { if (VD.mode === 'capa' || VD.expOut !== 'full') g.drawImage(VD.exp, c.x * dpr, c.y * dpr, c.w * dpr, c.h * dpr); }
-  else if (vIsDash()) drawDash(g, c.x * dpr, c.y * dpr, c.w * dpr, c.h * dpr, vState(t), vOutSel(), $('vid'));
   else if (VD.mode) {
-    var rects = []; drawOverlay(g, c.x * dpr, c.y * dpr, c.w * dpr, c.h * dpr, vState(t), rects); VD.rects = rects; VD.rc = { X: c.x * dpr, Y: c.y * dpr, W: c.w * dpr, H: c.h * dpr, u: Math.min(c.w, c.h) * dpr / 1080, dpr: dpr };
+    var rects = []; if (vIsDash()) drawDash(g, c.x * dpr, c.y * dpr, c.w * dpr, c.h * dpr, vState(t), vOutSel(), $('vid'), rects); else drawOverlay(g, c.x * dpr, c.y * dpr, c.w * dpr, c.h * dpr, vState(t), rects); VD.rects = rects; VD.rc = { X: c.x * dpr, Y: c.y * dpr, W: c.w * dpr, H: c.h * dpr, u: Math.min(c.w, c.h) * dpr / 1080, dpr: dpr };
     rects.forEach(function (r) { var sel = VD.selMod === r.id, hov = VD.hovMod === r.id; if (!sel && !hov) return; g.save(); g.translate(VD.rc.X, VD.rc.Y); g.setLineDash([6 * dpr, 4 * dpr]); g.strokeStyle = sel ? '#fff' : 'rgba(255,255,255,.55)'; g.lineWidth = 1.5 * dpr; g.strokeRect(r.x, r.y, r.w, r.h); g.setLineDash([]); if (sel) { g.fillStyle = '#fff'; g.fillRect(r.x + r.w - 9 * dpr, r.y + r.h - 9 * dpr, 18 * dpr, 18 * dpr); g.fillStyle = '#10151c'; g.fillRect(r.x + r.w - 5 * dpr, r.y + r.h - 5 * dpr, 10 * dpr, 10 * dpr); } g.restore(); });
+    vGuides(g, dpr);
   } else VD.rects = [];
   tlDraw();
   $('vScrub').value = t; $('vTime').textContent = fmt(t, 1) + ' / ' + fmt(VD.dur || 0, 1);
   $('vPlay').textContent = vPaused() ? '▶' : '❚❚'; $('vPlay').setAttribute('aria-label', vPaused() ? 'Reproducir' : 'Pausar');
+}
+function vGuides(g, dpr) {
+  var rc = VD.rc, O = VD.opts, G = VD.guides; if (!rc || VD.busy) return;
+  g.save(); g.translate(rc.X, rc.Y); g.lineWidth = dpr;
+  if (O.grid) {
+    var m = 36 * rc.u; g.strokeStyle = 'rgba(255,255,255,.38)'; g.setLineDash([4 * dpr, 6 * dpr]); g.beginPath();
+    [1 / 3, 2 / 3].forEach(function (f) { g.moveTo(rc.W * f, 0); g.lineTo(rc.W * f, rc.H); g.moveTo(0, rc.H * f); g.lineTo(rc.W, rc.H * f); }); g.stroke();
+    g.strokeRect(m, m, rc.W - 2 * m, rc.H - 2 * m); g.setLineDash([]); g.strokeStyle = 'rgba(255,255,255,.6)'; g.beginPath(); g.moveTo(rc.W / 2, 0); g.lineTo(rc.W / 2, rc.H); g.moveTo(0, rc.H / 2); g.lineTo(rc.W, rc.H / 2); g.stroke();
+  }
+  if (G) { g.strokeStyle = '#ff3df2'; g.lineWidth = 1.5 * dpr; g.setLineDash([]); g.beginPath(); G.forEach(function (q) { if (q.v != null) { g.moveTo(q.v, 0); g.lineTo(q.v, rc.H); } else { g.moveTo(0, q.h); g.lineTo(rc.W, q.h); } }); g.stroke(); }
+  g.restore();
+}
+/* al mover o estirar un rótulo se pega al centro, a los márgenes y a los bordes y centros de los demás; con Alt no se pega */
+function vSnap(id, x, y, w, h, size, uni, e) {
+  var rc = VD.rc, o = { x: x, y: y, w: w, h: h }; VD.guides = null; if (VD.opts.snap === false || (e && e.altKey)) return o;
+  var th = 7 * rc.dpr, m = 36 * rc.u, xs = [0, m, rc.W / 2, rc.W - m, rc.W], ys = [0, m, rc.H / 2, rc.H - m, rc.H], G = [];
+  (VD.rects || []).forEach(function (r) { if (r.id === id) return; xs.push(r.x, r.x + r.w / 2, r.x + r.w); ys.push(r.y, r.y + r.h / 2, r.y + r.h); });
+  function near(vals, cands) { var best = null; vals.forEach(function (v) { cands.forEach(function (c) { var d = c - v; if (Math.abs(d) <= th && (!best || Math.abs(d) < Math.abs(best.d))) best = { d: d, c: c }; }); }); return best; }
+  var bx = near(size ? [x + w] : [x, x + w / 2, x + w], xs), by = uni ? null : near(size ? [y + h] : [y, y + h / 2, y + h], ys);
+  if (bx) { if (size) o.w += bx.d; else o.x += bx.d; G.push({ v: bx.c }); }
+  if (by) { if (size) o.h += by.d; else o.y += by.d; G.push({ h: by.c }); }
+  if (G.length) VD.guides = G; return o;
 }
 function vLoop(ts) {
   VD.raf = 0; if (S.tab !== 'video' || !VD.mode) return;
@@ -2573,17 +2660,24 @@ function tlInit() {
 /* ---------- mover y estirar los módulos sobre la vista previa ---------- */
 function modInit() {
   var cv = $('vOv'), drag = null;
-  function hit(e) { var rc = VD.rc; if (!rc || !VD.rects || vIsDash() || VD.busy) return null; var b = cv.getBoundingClientRect(), x = (e.clientX - b.left) * rc.dpr - rc.X, y = (e.clientY - b.top) * rc.dpr - rc.Y, f = null; VD.rects.forEach(function (r) { if (x >= r.x - 4 && x <= r.x + r.w + 12 * rc.dpr && y >= r.y - 4 && y <= r.y + r.h + 12 * rc.dpr) f = r; }); return f ? { r: f, x: x, y: y, grip: VD.selMod === f.id && x > f.x + f.w - 14 * rc.dpr && y > f.y + f.h - 14 * rc.dpr } : null; }
-  cv.addEventListener('pointerdown', function (e) { var h = hit(e); VD.selMod = h ? h.r.id : null; if (h) { cv.setPointerCapture(e.pointerId); drag = { id: h.r.id, x0: e.clientX, y0: e.clientY, r: h.r, grip: h.grip, s: VD.opts.mods[h.r.id].s }; } vKick(); });
+  function hit(e) { var rc = VD.rc; if (!rc || !VD.rects || VD.busy) return null; var b = cv.getBoundingClientRect(), x = (e.clientX - b.left) * rc.dpr - rc.X, y = (e.clientY - b.top) * rc.dpr - rc.Y, f = null; VD.rects.forEach(function (r) { if (x >= r.x - 4 && x <= r.x + r.w + 12 * rc.dpr && y >= r.y - 4 && y <= r.y + r.h + 12 * rc.dpr) f = r; }); return f ? { r: f, x: x, y: y, grip: VD.selMod === f.id && x > f.x + f.w - 14 * rc.dpr && y > f.y + f.h - 14 * rc.dpr } : null; }
+  cv.addEventListener('pointerdown', function (e) { var h = hit(e); VD.selMod = h ? h.r.id : null; if (h) { cv.setPointerCapture(e.pointerId); drag = { id: h.r.id, x0: e.clientX, y0: e.clientY, r: h.r, grip: h.grip, s: h.r.free ? 1 : VD.opts.mods[h.r.id].s }; } gfxList(); vKick(); });
   cv.addEventListener('pointermove', function (e) {
     var rc = VD.rc; if (!drag) { var h = hit(e), id = h ? h.r.id : null; cv.style.cursor = h ? (h.grip ? 'nwse-resize' : 'move') : ''; if (id !== VD.hovMod) { VD.hovMod = id; vKick(); } return; }
     var dx = (e.clientX - drag.x0) * rc.dpr, dy = (e.clientY - drag.y0) * rc.dpr;
-    if (drag.grip) modSet(drag.id, drag.r.x, drag.r.y, drag.s * Math.max(0.2, (drag.r.w + dx) / drag.r.w), rc.W, rc.H, rc.u); else modSet(drag.id, drag.r.x + dx, drag.r.y + dy, drag.s, rc.W, rc.H, rc.u);
+    var R = drag.r, n;
+    if (R.free) {
+      var q = gfxGet(drag.id); if (!q) return;
+      if (drag.grip) { n = vSnap(drag.id, R.x, R.y, Math.max(90 * rc.u, R.w + dx), Math.max(40 * rc.u, R.h + dy), true, false, e); q.w = Math.max(0.04, n.w / rc.W); q.h = Math.max(0.03, n.h / rc.H); }
+      else { n = vSnap(drag.id, R.x + dx, R.y + dy, R.w, R.h, false, false, e); q.x = Math.max(-q.w * 0.6, Math.min(1 - q.w * 0.4, n.x / rc.W)); q.y = Math.max(-q.h * 0.6, Math.min(1 - q.h * 0.4, n.y / rc.H)); }
+    } else if (drag.grip) { n = vSnap(drag.id, R.x, R.y, Math.max(R.w * 0.2, R.w + dx), R.h, true, true, e); modSet(drag.id, R.x, R.y, drag.s * n.w / R.w, rc.W, rc.H, rc.u); }
+    else { n = vSnap(drag.id, R.x + dx, R.y + dy, R.w, R.h, false, false, e); modSet(drag.id, n.x, n.y, drag.s, rc.W, rc.H, rc.u); }
     vKick();
   });
-  function up() { if (drag) { drag = null; vOptsSave(); } }
+  function up() { if (drag) { drag = null; VD.guides = null; vOptsSave(); vKick(); } }
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('pointerleave', function () { if (!drag && VD.hovMod) { VD.hovMod = null; vKick(); } });
-  cv.addEventListener('wheel', function (e) { var h = hit(e); if (!h) return; e.preventDefault(); var rc = VD.rc, m = VD.opts.mods[h.r.id]; VD.selMod = h.r.id; modSet(h.r.id, h.r.x, h.r.y, m.s * (e.deltaY < 0 ? 1.06 : 0.94), rc.W, rc.H, rc.u); vOptsSave(); vKick(); }, { passive: false });
+  document.addEventListener('keydown', function (e) { if (S.tab !== 'video' || (e.key !== 'Delete' && e.key !== 'Backspace') || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || !VD.selMod || !gfxGet(VD.selMod)) return; e.preventDefault(); gfxDel(VD.selMod); vOptsSave(); gfxList(); vKick(); });
+  cv.addEventListener('wheel', function (e) { var h = hit(e); if (!h) return; e.preventDefault(); var rc = VD.rc; VD.selMod = h.r.id; if (h.r.free) { var q = gfxGet(h.r.id), f = e.deltaY < 0 ? 1.06 : 0.94; if (q && q.w * f > 0.04 && q.h * f > 0.03 && q.w * f < 1.2) { q.x += q.w * (1 - f) / 2; q.y += q.h * (1 - f) / 2; q.w *= f; q.h *= f; } vOptsSave(); vKick(); return; } var m = VD.opts.mods[h.r.id]; modSet(h.r.id, h.r.x, h.r.y, m.s * (e.deltaY < 0 ? 1.06 : 0.94), rc.W, rc.H, rc.u); vOptsSave(); vKick(); }, { passive: false });
 }
 /* ---------- cargar vídeo, capa sola y sincronizar ---------- */
 function vLoad(file) {
@@ -2673,12 +2767,73 @@ function vBuildControls() {
     function show() { sp.textContent = a[1] + ': ' + String(+(+r.value).toFixed(2)).replace('.', ',') + a[5]; }
     r.oninput = function () { VD.opts[a[0]] = +r.value; show(); vOptsSave(); vKick(); }; show(); l.appendChild(sp); l.appendChild(r); $('vArCtl').appendChild(l);
   });
+  vBuildLook(); vBuildGfx(); vSizeInit();
   vChecks();
+}
+function vBuildLook() {
+  var box = $('vLook'), O = VD.opts, row = el('div', 'vcol'), ci = el('input'), rst = el('button', 'btn small', 'El de la rotulación');
+  box.appendChild(el('span', 'vlbl', 'Color de resalte de los rótulos'));
+  ci.type = 'color'; ci.setAttribute('aria-label', 'Color de resalte de los rótulos'); ci.value = O.acc || (/^#[0-9a-f]{6}$/i.test(COL.a) ? COL.a : '#ffb21e');
+  function setAcc(c) { O.acc = c; if (c) ci.value = c; vOptsSave(); vKick(); }
+  ci.oninput = function () { setAcc(ci.value); }; row.appendChild(ci);
+  [['#e6ff00', 'Amarillo flúor'], ['#ffb21e', 'Naranja'], ['#ff3b30', 'Rojo'], ['#ff3df2', 'Rosa'], ['#2e9bff', 'Azul'], ['#2ee66b', 'Verde'], ['#ffffff', 'Blanco']].forEach(function (c) { var b = el('button', 'vsw'); b.type = 'button'; b.style.background = c[0]; b.title = c[1]; b.setAttribute('aria-label', c[1]); b.onclick = function () { setAcc(c[0]); }; row.appendChild(b); });
+  rst.type = 'button'; rst.onclick = function () { setAcc(''); }; row.appendChild(rst); box.appendChild(row);
+  [['opBg', 'Fondo de los rótulos', 0, 'transparente del todo'], ['opAll', 'Rótulo entero (fondo y letras)', 20, '']].forEach(function (a) {
+    var l = el('label'), sp = el('span'), r = el('input'); r.type = 'range'; r.min = a[2]; r.max = 100; r.step = 5; r.value = O[a[0]];
+    function show() { sp.textContent = a[1] + ': ' + (+r.value >= 100 ? 'como viene en la rotulación' : +r.value <= 0 ? a[3] : r.value + ' % de opacidad'); }
+    r.oninput = function () { O[a[0]] = +r.value; show(); vOptsSave(); vKick(); }; show(); l.appendChild(sp); l.appendChild(r); box.appendChild(l);
+  });
+  [['snap', 'Guías al mover: se pegan al centro, a los márgenes y a los demás rótulos'], ['grid', 'Ver la cuadrícula de referencia (no sale en el vídeo)']].forEach(function (a) {
+    var l = el('label', 'chk'), c = el('input'); c.type = 'checkbox'; c.checked = a[0] === 'snap' ? O.snap !== false : !!O.grid; c.onchange = function () { O[a[0]] = c.checked; vOptsSave(); vKick(); }; l.appendChild(c); l.appendChild(document.createTextNode(a[1])); box.appendChild(l);
+  });
+}
+function vBuildGfx() {
+  var box = $('vGfx'), O = VD.opts, row = el('div', 'vrow'), sel = el('select'), add = el('button', 'btn small', 'Añadir gráfica'), l = el('label', 'chk'), c = el('input');
+  box.appendChild(el('h5', null, 'Gráficas de telemetría'));
+  box.appendChild(el('p', 'vmsg', 'Añade todas las que quieras. Cada una se mueve arrastrándola y se estira a lo ancho y a lo alto desde su esquina inferior derecha, también en las vistas con el vídeo y la telemetría al lado o debajo.'));
+  GCH.forEach(function (d) { var o = el('option', null, d[1]); o.value = d[0]; sel.appendChild(o); }); sel.setAttribute('aria-label', 'Dato de la gráfica'); sel.style.flex = '1 1 160px';
+  add.type = 'button'; add.onclick = function () { gfxAdd(sel.value); vOptsSave(); gfxList(); vKick(); };
+  row.appendChild(sel); row.appendChild(add); box.appendChild(row);
+  var wh = el('p', 'vmsg'); wh.id = 'vGfxWhere'; box.appendChild(wh);
+  var list = el('div', 'vgfx'); list.id = 'vGfxList'; box.appendChild(list);
+  c.type = 'checkbox'; c.checked = O.dashTrace !== false; c.onchange = function () { O.dashTrace = c.checked; vOptsSave(); vKick(); };
+  l.appendChild(c); l.appendChild(document.createTextNode('En las vistas horizontal y vertical, dejar la gráfica de velocidad fija')); box.appendChild(l);
+  gfxList();
+}
+function gfxList() {
+  var list = $('vGfxList'); if (!list) return; list.textContent = ''; var key = gfxKey();
+  $('vGfxWhere').textContent = 'Estás colocando las de la vista «' + (key === 'lado' ? 'Horizontal: vídeo y telemetría al lado' : key === 'vert' ? 'Vertical: vídeo arriba y telemetría debajo' : 'Datos encima del vídeo') + '». Cada vista guarda las suyas; se cambia en «3 · Crear vídeo → Qué se graba».';
+  gfxL().forEach(function (q, i) {
+    var id = 'gfx' + q.id, it = el('div', 'it' + (VD.selMod === id ? ' on' : '')), x = el('button', 'btn small', 'Quitar'); x.type = 'button';
+    it.appendChild(el('span', null, (i + 1) + ' · ' + gCh(q.ch)[1])); it.appendChild(x);
+    it.onclick = function () { VD.selMod = id; gfxList(); vKick(); };
+    x.onclick = function (e) { e.stopPropagation(); gfxDel(id); vOptsSave(); gfxList(); vKick(); };
+    list.appendChild(it);
+  });
+}
+/* alto de la ventana de vídeo: tamaños fijos o arrastrando la barra que hay debajo del vídeo */
+function vSizeSet(f, save) {
+  var v = $('v-video'); f = f > 0 ? Math.max(15, Math.min(92, f)) : 0;
+  v.classList.toggle('vsized', f > 0); if (f) v.style.setProperty('--vsf', f + '%');
+  Array.prototype.forEach.call($('vSize').children, function (b) { b.classList.toggle('on', Math.abs(+b.dataset.f - f) < 0.5); });
+  if (save) try { localStorage.setItem('ip_vui', JSON.stringify({ f: f })); } catch (e) {}
+  vKick();
+}
+function vSizeInit() {
+  var grip = $('vGrip'), d = null, f0 = 0; try { f0 = +(JSON.parse(localStorage.getItem('ip_vui') || '{}').f) || 0; } catch (e) {}
+  vSizeSet(f0, false);
+  Array.prototype.forEach.call($('vSize').children, function (b) { b.onclick = function () { vSizeSet(+b.dataset.f, true); }; });
+  grip.addEventListener('pointerdown', function (e) { grip.setPointerCapture(e.pointerId); d = { top: $('vStage').getBoundingClientRect().top, H: $('v-video').getBoundingClientRect().height, f: 0 }; e.preventDefault(); });
+  grip.addEventListener('pointermove', function (e) { if (!d) return; d.f = (e.clientY - d.top) / d.H * 100; vSizeSet(d.f, false); });
+  function up() { if (d && d.f) vSizeSet(d.f, true); d = null; }
+  grip.addEventListener('pointerup', up); grip.addEventListener('pointercancel', up);
+  grip.addEventListener('dblclick', function () { vSizeSet(0, true); });
+  if (window.ResizeObserver) new ResizeObserver(function () { vKick(); }).observe($('vStage'));
 }
 function vChecks() { Array.prototype.forEach.call(document.querySelectorAll('#vChecks input[data-m]'), function (c) { c.checked = modOn(c.dataset.m); }); $('vArChk').checked = !!VD.opts.ar; $('vStyle').value = VD.opts.style; }
 function vRender() {
   var has = !!VD.mode, vid = VD.mode === 'video', tl = has ? vTimeline() : null;
-  $('vEmpty').hidden = has; $('vTrans').hidden = !has; $('vPanel').hidden = !has; $('vTlBar').hidden = !has; $('vTlWrap').hidden = !has; if (!has) { $('vid').style.visibility = 'hidden'; return; }
+  $('vEmpty').hidden = has; $('vTrans').hidden = !has; $('vGrip').hidden = !has; $('vPanel').hidden = !has; $('vTlBar').hidden = !has; $('vTlWrap').hidden = !has; if (!has) { $('vid').style.visibility = 'hidden'; return; }
   vBuildControls();
   if (VD.mode === 'capa') vLayerClock(); else if (ctx && VD.dur > 0 && VD.sid !== ctx.ses.id) vApplySync(false);
   $('vScrub').max = VD.dur || 1;
@@ -2702,11 +2857,12 @@ function vRender() {
   else vMsg('Sincronizado con «' + ctx.ses.title + '». Si los datos van por delante de la imagen pulsa +, si van por detrás pulsa −.' + (tl.exact ? '' : ' Esta sesión se importó antes de añadir el vídeo: si se desfasa en otra vuelta, sincroniza en la que vayas a grabar.'), 'ok');
   $('vArCtl').hidden = !VD.opts.ar;
   $('vArMsg').hidden = !VD.opts.ar;
+  if (VD.selMod && /^gfx/.test(VD.selMod) && !gfxGet(VD.selMod)) VD.selMod = null;
   /* qué se graba */
   var vo = $('vOut'), keepO = vo.value; vo.textContent = '';
   [['full', 'Vídeo con los datos encima', vid], ['lado', 'Horizontal: vídeo y telemetría al lado', vid], ['vert', 'Vertical: vídeo arriba y telemetría debajo', vid], ['verde', 'Solo los datos, fondo verde para croma', true], ['transp', 'Solo los datos, fondo transparente', true]].forEach(function (x) { if (!x[2]) return; var o = el('option', null, x[1]); o.value = x[0]; vo.appendChild(o); });
   if (keepO && vo.querySelector('option[value="' + keepO + '"]')) vo.value = keepO;
-  $('vid').style.visibility = vid && !vIsDash() ? 'visible' : 'hidden';
+  $('vid').style.visibility = vid && !vIsDash() ? 'visible' : 'hidden'; gfxList();
   $('vOutMsg').textContent = vo.value === 'vert' ? 'Vertical 1080×1920 para móvil y redes: el onboard arriba y la telemetría debajo. Lo que ves en la vista previa es lo que se graba.' : vo.value === 'lado' ? 'Horizontal 1920×1080: el onboard a la derecha, la telemetría en una columna a la izquierda y la gráfica de velocidad debajo. Sirve también para analizar sin grabar nada.' : vo.value === 'verde' ? 'Sale en MP4. En tu editor (CapCut, DaVinci, Premiere…) ponlo encima del onboard y quítale el verde con «clave de croma».' : vo.value === 'transp' ? 'Sale en WebM con transparencia. Funciona en DaVinci Resolve y en CapCut de ordenador; si tu editor lo muestra con fondo negro, usa el fondo verde.' : 'Se graba en tiempo real: una vuelta de 1:05 tarda 1:05. Deja esta pestaña a la vista mientras tanto. En 4K el vídeo con datos encima sale a 4K solo si tu onboard original es 4K; los formatos de solo datos, vertical y horizontal sí se generan a 4K. Pide mucho al ordenador: si va a saltos, usa 1080p.';
   /* tramos para exportar */
   var rs = [], vs = $('vRange'), keepR = vs.value;
@@ -3487,7 +3643,7 @@ function exportAll(btn) {
   allDocs().then(function (docs) {
     var keys = Object.keys(docs), nSes = keys.filter(function (k) { return k.indexOf('ses_') === 0; }).length;
     if (!nSes) { done('No hay ninguna sesión guardada que exportar.'); return; }
-    var local = {}; ['ip_export', 'ip_lay', 'ip_layouts', 'ip_ui', 'ip_vopts3', 'ip_wins'].forEach(function (k) { try { var v = localStorage.getItem(k); if (v != null) local[k] = v; } catch (e) {} });
+    var local = {}; ['ip_export', 'ip_lay', 'ip_layouts', 'ip_ui', 'ip_vopts3', 'ip_vui', 'ip_wins'].forEach(function (k) { try { var v = localStorage.getItem(k); if (v != null) local[k] = v; } catch (e) {} });
     var stamp = new Date().toISOString().slice(0, 10);
     function pack(limit) {
       var parts = [], cur = {}, size = 0;
