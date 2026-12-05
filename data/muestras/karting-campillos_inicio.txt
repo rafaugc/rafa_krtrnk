@@ -645,8 +645,6 @@ init|p| ⏎ best|hide| ⏎ css|no1|border-bottom-color:#0000FF !important; color
  ⏎ 
  ⏎ 
  ⏎ 
- ⏎ 
- ⏎ 
 r26c2|sr| ⏎ r26|*|| ⏎ 
 r25c2|sr| ⏎ 
 r25|*|| ⏎ 
@@ -659,4 +657,15 @@ r23c2|sr| ⏎
 r23|*|| ⏎ 
 r25c6|ti|44.965 ⏎ r25|*i1| ⏎ 
 r23c2|in| ⏎ 
+r24c2|sr| ⏎ 
 r24|*|| ⏎ 
+r24c2|in| ⏎ 
+dyn1|count|100849 ⏎ 
+r23c6|tb|31.118 ⏎ 
+r26c6|ti|31.805 ⏎ r23|*i1| ⏎ 
+r22c2|sr| ⏎ r22|*|| ⏎ 
+r26c7|tb|50.880 ⏎ r26|*i2| ⏎ 
+r25c7|tb|42.104 ⏎ 
+r26c7|ti|50.880 ⏎ r25|*i2| ⏎ 
+r24c6|ti|31.887 ⏎ r24|*i1| ⏎ 
+r22c2|in| ⏎ 
