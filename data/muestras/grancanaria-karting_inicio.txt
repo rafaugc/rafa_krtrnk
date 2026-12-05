@@ -4040,3 +4040,171 @@ r6324c2|sd| ⏎
 r6324c13|tn|3:06.1 ⏎ r6324|*i1|26643 ⏎ r6305c12|to|28. ⏎ 
 r6368c2|in| ⏎ r6291c12|in|0:42 ⏎ 
 r6385c12|to|39. ⏎ r6329c12|in|0:29 ⏎ r6378c12|to|1:57. ⏎ 
+r6385c12|to|40. ⏎ 
+r6378c12|to|1:58. ⏎ 
+r6305c12|to|30. ⏎ 
+r6385c12|to|41. ⏎ 
+r6378c12|to|1:59. ⏎ 
+r6305c12|to|31. ⏎ 
+r6385c12|to|42. ⏎ 
+r6378c12|to|2:00. ⏎ 
+r6305c12|to|32. ⏎ 
+r6385c12|to|43. ⏎ 
+r6378c12|to|2:01. ⏎ 
+r6333c13|tn|32.396 ⏎ 
+r6333c14|| ⏎ r6333c15|| ⏎ r6333|*i1|27455 ⏎ r6344c13|tn|31.897 ⏎ r6344c14|| ⏎ r6344c15|| ⏎ r6344|*i1|26968 ⏎ 
+r6305c12|to|33. ⏎ 
+r6350c14|tn|27.015 ⏎ r6350|*i2|39773 ⏎ r6385c12|to|44. ⏎ 
+r6378c12|to|2:02. ⏎ 
+r6358c14|tn|27.250 ⏎ r6358|*i2|39605 ⏎ 
+r6305c12|to|34. ⏎ 
+r6385c12|to|45. ⏎ 
+r6378c12|to|2:03. ⏎ r6319c14|tn|26.439 ⏎ 
+r6319|*i2|39014 ⏎ 
+r6305c12|to|35. ⏎ 
+r6282c2|sr| ⏎ 
+r6282c7|ib|23.606 ⏎ r6282c8|tn|1:36.917 ⏎ r6282c9|ib|23.606 ⏎ r6282c10|in|23.606 ⏎ r6282c15|tn|38.846 ⏎ r6385c12|to|46. ⏎ r6344c12|in|0:45 ⏎ r6282|*|96744|31577 ⏎ r6301c5|drteam|KRÜGER Niklas [1:25] ⏎ r6282c5|drteam|BROCHARD Martin [1:43] ⏎ r6297c5|drteam|LEPELAAR Ian [2:42] ⏎ r6382c5|drteam|PEREZ LARA Diego [3:38] ⏎ r6305c5|drteam|CHICHARRO BÁEZ Jose Luis [1:05] ⏎ r6291c5|drteam|SANSONI Alessio [1:35] ⏎ r6378c5|drteam|CARBALLO Eduardo [0:00] ⏎ r6286c5|drteam|DALL AGLIO Stefano [0:39] ⏎ r6319c5|drteam|BOUVIER Boris [1:26] ⏎ r6385c5|drteam|ROBERT-GRANDPIERRE Maxime [1:24] ⏎ r6377c5|drteam|LOPEZ-VILLASEÑOR Gonzalo [2:53] ⏎ r6329c5|drteam|MADSEN Jesper [2:27] ⏎ r6368c5|drteam|TANTSIURA Denys [0:48] ⏎ r6310c5|drteam|LOPEZ Daniel [1:36] ⏎ r6372c5|drteam|ADÁN Díaz [1:37] ⏎ r6358c5|drteam|ŠVAGLIS Ričards Alekss [0:24] ⏎ r6364c5|drteam|HAPPACHER Mattia [0:46] ⏎ r6344c5|drteam|KOZAKOV Iegor [1:47] ⏎ r6324c5|drteam|DELAMARE Thomas [1:01] ⏎ r6350c5|drteam|BENITEZ INGLOTT BELLINI Castor [1:00] ⏎ r6333c5|drteam|SAAVEDRA SUÁREZ Ayoze [0:37] ⏎ 
+r6378c12|to|2:04. ⏎ 
+r6368c14|tn|26.934 ⏎ 
+r6368|*i2|39141 ⏎ r6305c12|to|36. ⏎ 
+r6291c5|drteam|SANSONI Alessio [1:36] ⏎ r6310c12|in|0:23 ⏎ r6364c14|tn|26.626 ⏎ r6364|*i2|39204 ⏎ r6385c12|to|47. ⏎ 
+r6378c12|to|2:05. ⏎ 
+r6344c5|drteam|KOZAKOV Iegor [1:48] ⏎ 
+r6305c12|to|37. ⏎ r6372c12|in|0:51 ⏎ 
+r6358c12|in|0:06 ⏎ r6385c12|to|48. ⏎ 
+r6378c12|to|2:06. ⏎ 
+r6305c12|to|38. ⏎ 
+r6329c1|gs| ⏎ r6310c1|gf| ⏎ r6310c2|su| ⏎ r6310c3||13 ⏎ r6310c8|tn|1:38.515 ⏎ r6310c9|ib|5 Vueltas ⏎ r6310c10|in|1:30.695 ⏎ r6310c15|tn|39.370 ⏎ r6368c2|sd| ⏎ r6368c3||14 ⏎ r6368c9|ib| ⏎ r6372c9|ib|21.561 ⏎ r6372c10|in|2:20.214 ⏎ r6358c9|ib|34.522 ⏎ r6364c9|ib|37.863 ⏎ r6344c9|ib|1:00.968 ⏎ r6368|#|14 ⏎ r6310|*|98296|32129 ⏎ r6310|#|13 ⏎ 
+r6385c12|to|49. ⏎ 
+r6378c12|to|2:07. ⏎ 
+r6305c12|to|39. ⏎ 
+r6377c5|drteam|LOPEZ-VILLASEÑOR Gonzalo [2:54] ⏎ 
+r6385c12|to|50. ⏎ 
+r6378c12|to|2:08. ⏎ 
+r6305c12|to|40. ⏎ 
+r6385c12|to|51. ⏎ r6329c5|drteam|MADSEN Jesper [2:28] ⏎ 
+r6378c12|to|2:09. ⏎ 
+r6305c12|to|41. ⏎ r6372c2|in| ⏎ 
+r6385c12|to|52. ⏎ 
+r6378c12|to|2:10. ⏎ 
+r6301c5|drteam|KRÜGER Niklas [1:26] ⏎ r6305c12|to|42. ⏎ 
+r6385c12|to|53. ⏎ 
+dyn1|countdown|66054778 ⏎ r6378c12|to|2:11. ⏎ 
+r6382c12|in|0:58 ⏎ r6305c12|to|43. ⏎ 
+r6385c12|to|54. ⏎ 
+r6378c12|to|2:12. ⏎ 
+r6305c12|to|44. ⏎ 
+r6385c12|to|55. ⏎ 
+r6378c12|to|2:13. ⏎ 
+r6297c2|sr| ⏎ r6297c7|ib|33.467 ⏎ r6297c8|tn|1:36.869 ⏎ r6297c9|ib|33.467 ⏎ r6297c10|in|9.861 ⏎ r6297c15|tn|38.877 ⏎ r6305c12|to|45. ⏎ r6297|*|96515|31547 ⏎ 
+r6385c12|to|56. ⏎ 
+r6301c5|dr|PF RACING ⏎ r6282c5|dr|RED RACING SPIRIT ⏎ r6297c5|dr|BEL-AMIS PRO ⏎ r6382c5|dr|LOS EMILIOS KARTING TEAAM ⏎ r6305c5|dr|CH-T ⏎ r6291c5|dr|PAGG RACING HD ⏎ r6378c5|dr|JARAMAFAN ENDURANCE ⏎ r6286c5|dr|PAGG AND PASTINA ⏎ r6319c5|dr|PFV  ⏎ r6385c5|dr|RGP ⏎ r6377c5|dr|JARAMAFAN RACING ⏎ r6329c5|dr|SALLIE'S ⏎ r6310c5|dr|STINT32 ⏎ r6368c5|dr|JUSTINI-RT ⏎ r6372c5|dr|SPEEDSUIT ENDURANCE CANARIAS ⏎ r6358c5|dr|MOVERS.LV ⏎ r6364c5|dr|SVK RACING ⏎ r6344c5|dr|NFS 7J  ⏎ r6324c5|dr|ID RACING  ⏎ r6350c5|dr|LOS TIGRES ⏎ r6333c5|dr|ASTON KARTING RT MOTORSPORT ⏎ r6378c12|to|2:14. ⏎ 
+r6329c2|sr| ⏎ r6329c8|tn|1:38.377 ⏎ r6329c9|ib|18.273 ⏎ r6329c10|in|18.273 ⏎ r6329c15|tn|39.130 ⏎ r6329|*|97544|31963 ⏎ 
+r6305c12|to|46. ⏎ 
+r6385c12|to|57. ⏎ 
+r6378c12|to|2:15. ⏎ 
+r6305c12|to|47. ⏎ 
+r6385c12|to|58. ⏎ 
+r6378c12|to|2:16. ⏎ 
+r6305c12|to|48. ⏎ 
+r6385c12|to|59. ⏎ 
+r6378c12|to|2:17. ⏎ 
+r6305c12|to|49. ⏎ 
+r6385c12|to|1:00. ⏎ 
+r6378c12|to|2:18. ⏎ 
+r6305c12|to|50. ⏎ 
+r6385c12|to|1:01. ⏎ 
+r6301c13|tn|32.177 ⏎ 
+r6301c14|| ⏎ r6301c15|| ⏎ r6378c12|to|2:19. ⏎ r6301|*i1|26176 ⏎ 
+r6305c12|to|51. ⏎ 
+r6385c12|to|1:02. ⏎ 
+r6378c12|to|2:20. ⏎ 
+r6305c12|to|52. ⏎ 
+r6385c12|to|1:03. ⏎ 
+r6378c12|to|2:21. ⏎ 
+r6305c12|to|53. ⏎ 
+r6385c12|to|1:04. ⏎ 
+r6378c12|to|2:22. ⏎ 
+r6305c12|to|54. ⏎ r6358c2|in| ⏎ 
+r6385c12|to|1:05. ⏎ 
+r6378c12|to|2:23. ⏎ 
+r6364c12|in|0:47 ⏎ 
+r6305c12|to|55. ⏎ r6324c14|tn|27.526 ⏎ 
+r6324|*i2|39270 ⏎ r6377c12|in|0:28 ⏎ 
+r6385c12|to|1:06. ⏎ r6378c12|to|2:24. ⏎ 
+r6305c12|to|56. ⏎ 
+r6385c12|to|1:07. ⏎ 
+r6378c12|to|2:25. ⏎ 
+r6305c12|to|57. ⏎ 
+r6291c2|sr| ⏎ r6291c10|in|1:02.328 ⏎ r6291c15|tn|39.356 ⏎ r6378c10|in|1 Vuelta ⏎ r6291|*|98059|32024 ⏎ 
+r6385c12|to|1:08. ⏎ r6364c2|in| ⏎ 
+r6378c12|to|2:26. ⏎ 
+r6305c12|to|58. ⏎ r6350c12|in|0:18 ⏎ 
+r6385c12|to|1:09. ⏎ 
+r6378c12|to|2:27. ⏎ 
+r6305c12|to|59. ⏎ 
+r6385c12|to|1:10. ⏎ 
+r6378c12|to|2:28. ⏎ 
+r6377c13|tn|31.850 ⏎ r6377c14|| ⏎ r6377c15|| ⏎ r6377|*i1|26364 ⏎ 
+r6344c14|tn|27.315 ⏎ r6344|*i2|39333 ⏎ r6333c14|tn|27.531 ⏎ r6333|*i2|39640 ⏎ 
+r6305c12|to|1:00. ⏎ r6286c1|gf| ⏎ r6286c2|su| ⏎ r6286c3||7 ⏎ r6286c8|tn|1:38.237 ⏎ r6286c9|ib|2 Vueltas ⏎ r6286c10|in|1 Vuelta ⏎ r6286c15|tn|39.116 ⏎ r6378c1|gl| ⏎ r6378c3||8 ⏎ r6378c9|ib| ⏎ r6378c10|in| ⏎ r6286|*|97960|31866 ⏎ r6286|#|7 ⏎ r6378|#|8 ⏎ 
+r6385c12|to|1:11. ⏎ 
+r6378c12|to|2:29. ⏎ 
+r6382c2|sr| ⏎ r6382c7|ib|49.201 ⏎ r6382c8|tn|1:36.973 ⏎ r6382c9|ib|49.201 ⏎ r6382c10|in|15.734 ⏎ r6382c15|tn|39.020 ⏎ r6382|*|96973|31769 ⏎ 
+r6310c1|gs| ⏎ r6372c1|gf| ⏎ r6372c2|su| ⏎ r6372c3||14 ⏎ r6372c8|tn|1:39.785 ⏎ r6372c9|ib|22.831 ⏎ r6372c10|in|22.831 ⏎ r6372c15|tn|39.579 ⏎ r6368c3||15 ⏎ r6358c10|in|2:33.175 ⏎ r6368|#|15 ⏎ r6372|*|99005|32109 ⏎ r6372|#|14 ⏎ r6305c12|to|1:01. ⏎ 
+r6385c12|to|1:12. ⏎ 
+r6378c12|to|2:30. ⏎ 
+r6305c12|to|1:02. ⏎ 
+r6385c12|to|1:13. ⏎ 
+r6378c12|to|2:31. ⏎ 
+r6305c12|to|1:03. ⏎ 
+r6385c12|to|1:14. ⏎ r6378c2|so| ⏎ 
+r6378|*out|0 ⏎ 
+r6305c12|to|1:04. ⏎ 
+r6385c12|to|1:15. ⏎ 
+r6305c12|to|1:05. ⏎ 
+r6385c12|to|1:16. ⏎ 
+r6301c5|drteam|KRÜGER Niklas [1:26] ⏎ r6282c5|drteam|BROCHARD Martin [1:43] ⏎ r6297c5|drteam|LEPELAAR Ian [2:43] ⏎ r6382c5|drteam|PEREZ LARA Diego [3:38] ⏎ r6305c5|drteam|CHICHARRO BÁEZ Jose Luis [1:06] ⏎ r6291c5|drteam|SANSONI Alessio [1:36] ⏎ r6286c5|drteam|DALL AGLIO Stefano [0:39] ⏎ r6378c5|drteam|CARBALLO Eduardo [0:00] ⏎ r6319c5|drteam|BOUVIER Boris [1:26] ⏎ r6385c5|drteam|REOL Maxime [2:23] ⏎ r6377c5|drteam|LOPEZ-VILLASEÑOR Gonzalo [2:54] ⏎ r6329c5|drteam|MADSEN Jesper [2:28] ⏎ r6310c5|drteam|LOPEZ Daniel [1:37] ⏎ r6372c5|drteam|ADÁN Díaz [1:38] ⏎ r6368c5|drteam|TANTSIURA Denys [0:48] ⏎ r6358c5|drteam|ŠVAGLIS Ričards Alekss [0:24] ⏎ r6364c5|drteam|HAPPACHER Mattia [0:47] ⏎ r6344c5|drteam|KOZAKOV Iegor [1:48] ⏎ r6324c5|drteam|DELAMARE Thomas [1:02] ⏎ r6350c5|drteam|BENITEZ INGLOTT BELLINI Castor [1:01] ⏎ r6333c5|drteam|SAAVEDRA SUÁREZ Ayoze [0:37] ⏎ 
+r6305c12|to|1:06. ⏎ 
+r6385c12|to|1:17. ⏎ 
+r6305c12|to|1:07. ⏎ 
+r6385c12|to|1:18. ⏎ 
+r6305c12|to|1:08. ⏎ 
+r6385c12|to|1:19. ⏎ 
+r6282c13|tn|31.626 ⏎ 
+r6282c14|| ⏎ r6282c15|| ⏎ r6282|*i1|26307 ⏎ 
+r6305c12|to|1:09. ⏎ 
+r6385c12|to|1:20. ⏎ 
+r6305c12|to|1:10. ⏎ 
+r6385c12|to|1:21. ⏎ 
+r6301c14|tn|26.640 ⏎ r6301|*i2|38799 ⏎ 
+r6310c13|tn|32.233 ⏎ r6310c14|| ⏎ r6310c15|| ⏎ r6310|*i1|26857 ⏎ r6301c12|in|0:04 ⏎ r6305c12|to|1:11. ⏎ 
+r6385c12|to|1:22. ⏎ 
+r6286c12|in|0:10 ⏎ 
+r6305c12|to|1:12. ⏎ r6368c5|drteam|TANTSIURA Denys [0:49] ⏎ 
+r6385c12|to|1:23. ⏎ 
+dyn1|countdown|66024617 ⏎ 
+r6350c2|sr| ⏎ 
+r6350c8|tn|1:39.039 ⏎ r6350c10|in|3 Vueltas ⏎ r6350c15|tn|39.692 ⏎ r6350|*|99039|32314 ⏎ r6305c12|to|1:13. ⏎ 
+r6385c12|to|1:24. ⏎ 
+r6319c2|sr| ⏎ r6319c5|drteam|BOUVIER Boris [1:27] ⏎ r6319c8|tn|1:37.437 ⏎ r6319c10|in|2:46.965 ⏎ r6319c15|tn|38.975 ⏎ r6372c1|gs| ⏎ r6358c2|su| ⏎ r6358c3||15 ⏎ r6358c8|tn|1:39.440 ⏎ r6358c9|ib|35.447 ⏎ r6358c10|in|12.616 ⏎ r6358c15|tn|39.929 ⏎ r6368c3||16 ⏎ r6364c1|gs| ⏎ r6364c10|in|2:36.516 ⏎ r6368|#|16 ⏎ r6358|*|99121|32241 ⏎ r6358|#|15 ⏎ r6319|*|97063|31729 ⏎ 
+r6305c12|to|1:14. ⏎ 
+r6385c12|to|1:25. ⏎ 
+r6305c12|to|1:15. ⏎ 
+r6385c12|to|1:26. ⏎ r6364c1|gm| ⏎ 
+r6364c2|su| ⏎ r6364c3||16 ⏎ r6364c8|tn|1:37.848 ⏎ r6364c9|ib|37.196 ⏎ r6364c10|in|1.749 ⏎ r6364c15|tn|39.409 ⏎ r6368c3||17 ⏎ r6344c10|in|2:59.621 ⏎ r6368|#|17 ⏎ r6364|*|97491|31813 ⏎ r6364|#|16 ⏎ r6301c5|dr|PF RACING ⏎ 
+r6282c5|dr|RED RACING SPIRIT ⏎ r6297c5|dr|BEL-AMIS PRO ⏎ r6382c5|dr|LOS EMILIOS KARTING TEAAM ⏎ r6305c5|dr|CH-T ⏎ r6291c5|dr|PAGG RACING HD ⏎ r6286c5|dr|PAGG AND PASTINA ⏎ r6378c5|dr|JARAMAFAN ENDURANCE ⏎ r6319c5|dr|PFV  ⏎ r6385c5|dr|RGP ⏎ r6377c5|dr|JARAMAFAN RACING ⏎ r6329c5|dr|SALLIE'S ⏎ r6310c5|dr|STINT32 ⏎ r6372c5|dr|SPEEDSUIT ENDURANCE CANARIAS ⏎ r6358c5|dr|MOVERS.LV ⏎ r6364c5|dr|SVK RACING ⏎ r6368c5|dr|JUSTINI-RT ⏎ r6344c5|dr|NFS 7J  ⏎ r6324c5|dr|ID RACING  ⏎ r6350c5|dr|LOS TIGRES ⏎ r6333c5|dr|ASTON KARTING RT MOTORSPORT ⏎ 
+r6305c12|to|1:16. ⏎ 
+r6368c8|tn|4:14.981 ⏎ r6368c9|ib|37.813 ⏎ r6368c10|in|0.617 ⏎ r6368c12|in|0:01 ⏎ r6368c15|tn|40.158 ⏎ r6368|*|97773|32196 ⏎ r6385c12|to|1:27. ⏎ 
+r6297c13|tn|31.604 ⏎ 
+r6297c14|| ⏎ r6297c15|| ⏎ r6297|*i1|26248 ⏎ r6305c12|to|1:17. ⏎ 
+r6385c12|to|1:28. ⏎ 
+r6329c13|tn|31.860 ⏎ 
+r6329c14|| ⏎ r6329c15|| ⏎ r6329|*i1|26519 ⏎ 
+r6305c12|to|1:18. ⏎ 
+r6385c12|to|1:29. ⏎ 
+r6297c12|in|0:28 ⏎ 
+r6305c12|to|1:19. ⏎ 
+r6385c12|to|1:30. ⏎ 
+r6305c12|to|1:20. ⏎ 
+r6385c12|to|1:31. ⏎ 
