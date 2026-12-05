@@ -1847,3 +1847,4 @@ light|lf| ⏎ com||<p><b>16:39</b><span data-flag="chequered"></span>Final</p><p
 r10c2|sf| ⏎ r10c7|ti|1:09.913 ⏎ r10c11|ib|1:09.913 ⏎ r10c12|in|8.245 ⏎ r10c13|in|12 ⏎ r10|*|| ⏎ 
 r13c2|in| ⏎ 
 r11c2|sf| ⏎ r11c7|tn|1:05.594 ⏎ r11c13|in|13 ⏎ r11|*|| ⏎ 
+r8c2|sf| ⏎ 
