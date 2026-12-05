@@ -1401,3 +1401,13 @@ r1c2|in| ⏎
 dyn1|countdown|176221 ⏎ 
 dyn1|countdown|146170 ⏎ 
 r1c2|sr| ⏎ r1c7|tb|1:02.163 ⏎ r1c11|ib|1:02.163 ⏎ r1c13|in|12 ⏎ r1|*|62163| ⏎ 
+r1c2|in| ⏎ 
+dyn1|countdown|116148 ⏎ 
+dyn1|countdown|85994 ⏎ 
+r1c2|sr| ⏎ 
+r1c7|tn|1:02.484 ⏎ r1c13|in|13 ⏎ r1|*|62163| ⏎ 
+r1c2|in| ⏎ 
+dyn1|countdown|55892 ⏎ 
+dyn1|countdown|25852 ⏎ 
+r1c2|sr| ⏎ 
+r1c7|tn|1:02.187 ⏎ r1c13|in|14 ⏎ r1|*|62175| ⏎ 
