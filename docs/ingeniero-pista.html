@@ -1867,12 +1867,20 @@ var CHANS = [
   ['dv', 'Diferencia de velocidad', 'Cuántos km/h llevas de más o de menos que la referencia B en ese mismo punto de la pista. En verde, por encima de cero, vas más rápido que B; en rojo, más lento.'],
   ['dt', 'Diferencia de tiempo', 'Tiempo acumulado de A frente a B, en segundos. Si la línea sube, estás perdiendo tiempo en ese tramo; si baja, lo estás ganando. Por encima de cero vas por detrás de B.'],
   ['gl', 'G longitudinal', 'Fuerza hacia delante o hacia atrás. Por encima de cero (verde) el kart acelera; por debajo (rojo) frena, y cuanto más baja, más fuerte es la frenada. Como no hay sensor de pedales, de aquí salen los puntos de frenada y de vuelta al gas. La línea azul es B.'],
+  ['glg', 'G longitudinal (GPS)', 'La misma fuerza de frenar y acelerar, pero calculada solo con la velocidad del GPS (cuánto cambia la velocidad en cada metro), sin usar el acelerómetro. La línea ámbar es A y la azul B; la línea gris discontinua es el acelerómetro de A, para compararlas. Si las dos se parecen, el acelerómetro está bien montado y la diferencia entre ellas es solo el suavizado; si el acelerómetro marca fuerza donde la velocidad no cambia, es una cuesta, una vibración o el aparato algo torcido.'],
   ['gt', 'G lateral', 'Fuerza hacia los lados en las curvas. Hacia un lado de cero son las curvas a izquierdas y hacia el otro las de derechas. Cuanto más lejos de cero, más rápido pasas por esa curva. Ámbar es A y azul es B.'],
   ['yw', 'Guiñada', 'Velocidad a la que gira el kart sobre sí mismo, en grados por segundo (giroscopio). Hacia arriba gira a izquierdas y hacia abajo a derechas. Un pico brusco en mitad de una curva es un deslizamiento o una corrección de volante; si en la misma curva giras menos grados por segundo que B, vas más lento o más abierto. Si la sesión no trae giroscopio (o se importó antes de añadir este canal), se calcula con el rumbo del GPS.'],
   ['gtot', 'G total (agarre usado)', 'Suma de la fuerza de frenar o acelerar y la de girar: cuánto agarre de las ruedas estás usando en cada punto. Si en una curva queda por debajo de lo que alcanzas en otras, hay margen para pasar más rápido.'],
   ['off', 'Posición en la pista', 'Metros que te separas del centro de la pista (el centro se calcula con todas tus vueltas). Arriba es hacia la izquierda y abajo hacia la derecha, mirando en el sentido de la marcha. Sirve para comparar tu trazada (ámbar) con la de B (azul): dónde te abres y dónde te cierras.'],
   ['alt', 'Relieve del circuito', 'Subidas y bajadas del circuito en metros, según el GPS. Ayuda a entender por qué el kart frena o corre más en algunas zonas.']
 ];
+/* G longitudinal calculada solo con la velocidad del GPS: a = v · dv/ds (la rejilla va por metros). Se calcula con ±4 puntos y se suaviza
+   un poco, para que el temblor del GPS no parezca frenadas. Se guarda en la propia vuelta (P.glg). */
+function gpsG(P) {
+  if (P.glg) return P.glg; var v = P.v, n = v.length, ds = (ctx && ctx.T && ctx.T.ds) || 1, w = 4, a = new Float32Array(n);
+  for (var k = 0; k < n; k++) { var i0 = Math.max(0, k - w), i1 = Math.min(n - 1, k + w), dd = (i1 - i0) * ds; a[k] = dd > 0 ? v[k] * (v[i1] - v[i0]) / dd / 9.80665 : 0; }
+  return (P.glg = RE.movavg(a, 3));
+}
 function chDerived() {
   if (ctx.dx) return ctx.dx; var N = ctx.N, A = ctx.a.P, B = ctx.b.P, dv = new Float32Array(N + 1), ga = new Float32Array(N + 1), gb = new Float32Array(N + 1), oa = new Float32Array(N + 1), ob = new Float32Array(N + 1);
   for (var k = 0; k <= N; k++) { dv[k] = (A.v[k] - B.v[k]) * 3.6; ga[k] = Math.hypot(A.gls[k], A.gt[k]); gb[k] = Math.hypot(B.gls[k], B.gt[k]); var mid = (ctx.T.wl[k] + ctx.T.wr[k]) / 2; oa[k] = A.off[k] - mid; ob[k] = B.off[k] - mid; }
@@ -1930,6 +1938,14 @@ function drawCharts() {
       }, true, tip);
     },
     gl: function (h, tip) { panel(h, 'G LONGITUDINAL · arriba acelera, abajo frena', -0.7, 0.4, function (Y) { area(A.gls, 1, Y, true, 'rgba(47,210,122,.55)'); area(A.gls, 1, Y, false, 'rgba(255,79,107,.55)'); lineB(B.gls, 1, Y); }, true, tip); },
+    glg: function (h, tip) {
+      var ga = gpsG(A), gb = ctx.same ? ga : gpsG(B);
+      panel(h, 'G LONGITUDINAL CALCULADA CON EL GPS · gris = acelerómetro de A', -0.7, 0.4, function (Y) {
+        area(ga, 1, Y, true, 'rgba(47,210,122,.22)'); area(ga, 1, Y, false, 'rgba(255,79,107,.22)');
+        path(A.gls, 1, Y); g.setLineDash([4, 3]); g.strokeStyle = 'rgba(200,210,225,.7)'; g.lineWidth = 1.2; g.stroke(); g.setLineDash([]);
+        lineB(gb, 1, Y); lineA(ga, 1, Y);
+      }, true, tip);
+    },
     gt: function (h, tip) { var r = rng([A.gt, B.gt], 1, true, 1); panel(h, 'G LATERAL · fuerza en curva', r[0], r[1], function (Y) { lineB(B.gt, 1, Y); lineA(A.gt, 1, Y); }, true, tip); },
     yw: function (h, tip) { var ya = A.yw || new Float32Array(N + 1), yb = B.yw || ya, r = rng([ya, yb], 1, true, 30); panel(h, 'GUIÑADA (°/s) · arriba gira a izquierdas' + (A.ywm ? '' : ' · calculada con el GPS'), r[0], r[1], function (Y) { lineB(yb, 1, Y); lineA(ya, 1, Y); }, true, tip); },
     gtot: function (h, tip) { var r = rng([D.ga, D.gb], 1, true, 1); panel(h, 'G TOTAL · agarre usado', 0, r[1], function (Y) { area(D.ga, 1, Y, true, 'rgba(255,178,30,.22)'); lineB(D.gb, 1, Y); lineA(D.ga, 1, Y); }, false, tip); },
@@ -1969,7 +1985,7 @@ function renderReadout(kA) {
   function it(l, v) { var s = el('span', null, l + ' '); s.appendChild(el('b', null, v)); r.appendChild(s); }
   it('Distancia', Math.round(kA * T.ds) + ' m' + (ci >= 0 ? ' · tramo C' + (ci + 1) : ''));
   it('A', n1(lerp(A.v, kA) * 3.6) + ' km/h'); if (!ctx.same) { it('B', n1(lerp(B.v, kA) * 3.6) + ' km/h'); it('Diferencia', sg(lerp(ctx.cmp.delta, kA)) + ' s'); }
-  it('G long.', sg(lerp(A.gls, kA), 2)); it('G lat.', n1(Math.abs(lerp(A.gt, kA)))); if (A.yw) it('Guiñada', Math.round(lerp(A.yw, kA)) + ' °/s');
+  it('G long.', sg(lerp(A.gls, kA), 2)); if (UI.chans.indexOf('glg') >= 0) it('G long. GPS', sg(lerp(gpsG(A), kA), 2)); it('G lat.', n1(Math.abs(lerp(A.gt, kA)))); if (A.yw) it('Guiñada', Math.round(lerp(A.yw, kA)) + ' °/s');
   var E = ctx.ext; if (E) { it('Máxima', n1(E.gmax.v) + ' km/h a ' + E.gmax.m + ' m, ' + E.gmax.where); it('Mínima', n1(E.gmin.v) + ' km/h a ' + E.gmin.m + ' m, ' + E.gmin.where); }
 }
 
@@ -2225,13 +2241,13 @@ function vOptsSave() { try { localStorage.setItem('ip_vopts3', JSON.stringify(VD
 function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
 /* gráficas libres: las que quieras, cada una con su canal, colocadas y estiradas a mano (x, y, ancho y alto en fracción de la imagen) */
 var GSEQ = 0;
-var GCH = [['vel', 'Velocidad', 'VELOCIDAD', 'KM/H'], ['dt', 'Diferencia de tiempo con B', 'DIF. CON B', 'S'], ['glat', 'Fuerza G en curva (lateral)', 'G LATERAL', 'G'], ['glon', 'Fuerza G de freno y gas', 'G FRENO / GAS', 'G'], ['yaw', 'Guiñada (giro del kart)', 'GUIÑADA', '°/S'], ['off', 'Trazada (posición a lo ancho de la pista)', 'TRAZADA', 'M'], ['alt', 'Altitud', 'ALTITUD', 'M']];
+var GCH = [['vel', 'Velocidad', 'VELOCIDAD', 'KM/H'], ['dt', 'Diferencia de tiempo con B', 'DIF. CON B', 'S'], ['glat', 'Fuerza G en curva (lateral)', 'G LATERAL', 'G'], ['glon', 'Fuerza G de freno y gas', 'G FRENO / GAS', 'G'], ['glgps', 'Fuerza G de freno y gas calculada con el GPS', 'G FRENO / GAS (GPS)', 'G'], ['yaw', 'Guiñada (giro del kart)', 'GUIÑADA', '°/S'], ['off', 'Trazada (posición a lo ancho de la pista)', 'TRAZADA', 'M'], ['alt', 'Altitud', 'ALTITUD', 'M']];
 function gCh(ch) { return GCH.filter(function (d) { return d[0] === ch; })[0] || null; }
 /* piezas que no son gráficas: el propio vídeo (solo en la composición libre) y el mapa grande con la foto aérea */
 var GXT = [['mapa', 'Mapa del circuito con la trazada (y la foto aérea, si la tiene)'], ['video', 'Vídeo onboard (solo en «Composición libre»)']];
 function gName(ch) { var d = gCh(ch) || GXT.filter(function (x) { return x[0] === ch; })[0]; return d ? d[1] : ''; }
 function gArr(ch, P, B) {
-  return ch === 'vel' ? function (q) { return P.v[q] * 3.6; } : ch === 'dt' ? function (q) { return P.t[q] - B.t[q]; } : ch === 'glat' ? function (q) { return P.gt[q]; } : ch === 'glon' ? function (q) { return (P.gls || P.gl)[q]; } : ch === 'yaw' ? function (q) { return P.yw ? P.yw[q] : 0; } : ch === 'off' ? function (q) { return P.off[q]; } : function (q) { return P.alt[q]; };
+  return ch === 'vel' ? function (q) { return P.v[q] * 3.6; } : ch === 'dt' ? function (q) { return P.t[q] - B.t[q]; } : ch === 'glat' ? function (q) { return P.gt[q]; } : ch === 'glon' ? function (q) { return (P.gls || P.gl)[q]; } : ch === 'glgps' ? (function (a) { return function (q) { return a[q]; }; })(gpsG(P)) : ch === 'yaw' ? function (q) { return P.yw ? P.yw[q] : 0; } : ch === 'off' ? function (q) { return P.off[q]; } : function (q) { return P.alt[q]; };
 }
 function gFmt(ch, v) { return !isFinite(v) ? '–' : ch === 'vel' || ch === 'alt' || ch === 'yaw' ? String(Math.round(v)) : ch === 'dt' ? sg(v, 2) : ch === 'off' ? v.toFixed(1).replace('.', ',') : v.toFixed(2).replace('.', ','); }
 /* cada vista guarda sus propias gráficas: datos encima del vídeo (y solo datos), horizontal y vertical */
