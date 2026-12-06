@@ -138,3 +138,31 @@ init|r| ⏎ best|hide| ⏎ css|no1|border-bottom-color:#0000FF !important; color
 dyn1|count|31465 ⏎ 
 dyn1|count|61603 ⏎ 
 dyn1|count|91612 ⏎ 
+dyn1|count|121757 ⏎ 
+dyn1|count|151771 ⏎ 
+r36|*|| ⏎ 
+r34|*|| ⏎ 
+r35|*|| ⏎ 
+r38|*|| ⏎ 
+r40|*|| ⏎ r41|*|| ⏎ 
+r39|*|| ⏎ 
+dyn1|count|181804 ⏎ 
+r36c4|tb|31.472 ⏎ 
+r36|*i1| ⏎ 
+r34c4|ti|32.623 ⏎ r34|*i1| ⏎ 
+r38c4|ti|32.768 ⏎ r38|*i1| ⏎ 
+r40c4|ti|32.875 ⏎ r40|*i1| ⏎ r35c4|ti|33.256 ⏎ r41c4|ti|32.594 ⏎ r35|*i1| ⏎ r41|*i1| ⏎ 
+r39c4|ti|40.431 ⏎ r39|*i1| ⏎ 
+dyn1|count|211872 ⏎ 
+r36c5|tb|35.336 ⏎ 
+r36|*i2| ⏎ 
+r35c5|ti|36.478 ⏎ r35|*i2| ⏎ 
+r38c5|ti|36.629 ⏎ r38|*i2| ⏎ 
+r41c5|ti|37.099 ⏎ 
+r41|*i2| ⏎ 
+r34c5|ti|38.156 ⏎ 
+r40c5|ti|37.536 ⏎ r34|*i2| ⏎ r40|*i2| ⏎ 
+dyn1|count|241903 ⏎ 
+r39c5|ti|46.814 ⏎ r39|*i2| ⏎ 
+r35c1||1 ⏎ 
+r35c6|tb|23.156 ⏎ r35c7|tb|1:32.890 ⏎ r35c8|in|Vuelta 1 ⏎ r35c10|tb|1:32.890 ⏎ r35c12|in|1 ⏎ r34|#|2 ⏎ r35|*|92890|33256 ⏎ r35|#|1 ⏎ msg||Mejor vuelta : JUANI - 1:32.890 ⏎ 
