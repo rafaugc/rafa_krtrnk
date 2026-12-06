@@ -203,6 +203,14 @@ dialog::backdrop{background:rgba(4,7,10,.7)}
 .oses summary small{display:block;color:var(--mute);font-size:11.5px}
 .lap-name small.note{white-space:normal;font-style:italic}
 .dlg .check{flex-direction:row;align-items:center;gap:8px;color:var(--ink);font-size:14px}
+.dlg.mhelp{gap:10px;max-width:680px}
+dialog:has(.mhelp){width:min(680px,calc(100vw - 32px))}
+.mhelp h4{font:700 15px/1.2 var(--display,inherit);letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:8px 0 0}
+.mhelp p{margin:0;font-size:14px;line-height:1.45}
+.mhelp .hi{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:center;font-size:14px;line-height:1.4}
+.mhelp .hi svg{display:block}
+.mhelp .tipbox{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.legend .lhelp{cursor:pointer;text-decoration:underline;text-underline-offset:2px;pointer-events:auto}
 .dlg .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .dlg .file{border:1px solid var(--line);border-radius:6px;padding:10px;display:flex;flex-direction:column;gap:8px}
 .dlg .file .sum{color:var(--mute);font-size:12.5px}
@@ -537,7 +545,7 @@ body:not([data-page="ses"]) .layout,body:not([data-page="ses"]) .sesonly{display
             <div class="vrow keep"><button class="btn primary small" id="secDone" type="button">Listo</button><button class="btn small" id="secEven" type="button">Tres partes iguales</button></div>
           </div>
           <input type="file" id="bgFile" accept="image/*" hidden>
-          <div class="overlay tr"><div class="seg"><button type="button" class="fsonly" id="btnFsTel">Telemetría</button><button type="button" id="btnFs">Pantalla completa</button><button type="button" id="btnLay">Qué se ve</button><button type="button" id="btnMods">Módulos libres</button></div><div class="seg"><button type="button" id="zoomOut" aria-label="Alejar">−</button><button type="button" id="zoomFit">Encajar</button><button type="button" id="zoomIn" aria-label="Acercar">+</button></div></div>
+          <div class="overlay tr"><div class="seg"><button type="button" class="fsonly" id="btnFsTel">Telemetría</button><button type="button" id="btnFs">Pantalla completa</button><button type="button" id="btnHelp" title="Qué significa cada color, marca y número del mapa">Cómo leerlo</button><button type="button" id="btnLay">Qué se ve</button><button type="button" id="btnMods">Módulos libres</button></div><div class="seg"><button type="button" id="zoomOut" aria-label="Alejar">−</button><button type="button" id="zoomFit">Encajar</button><button type="button" id="zoomIn" aria-label="Acercar">+</button></div></div>
           <div class="overlay bl"><div class="legend" id="mapLegend"></div></div>
         </div>
         <p class="empty" id="modHint" hidden>Módulos libres: cada ventana (mapa, gráficas, tarjetas, datos del cursor, mini-mapa, onboards) se mueve arrastrando su barra y se estira a lo ancho y a lo alto desde su esquina inferior derecha. Abre o cierra módulos con «Ventanas» y guarda cómo lo dejas con «Guardar disposición», arriba.</p>
@@ -1832,6 +1840,60 @@ function renderLegend() {
   else { item(COL.loss, 'frenando'); item('#c9b98a', 'por inercia'); item(COL.gain, 'acelerando'); }
   item(COL.b, 'trazada B'); item(COL.loss, '▮ frenada'); item(COL.gain, '▶ vuelve al gas'); item(COL.b, 'marcas de B', true);
   L.appendChild(el('span', null, bgCur() ? 'Foto aérea colocada a mano' : 'Sin foto aérea: anchura de pista estimada'));
+  var hl = el('span', 'lhelp', '? Cómo leer el mapa'); hl.onclick = mapHelp; L.appendChild(hl);
+}
+/* ayuda: qué significa cada cosa del mapa (se adapta al modo de color elegido) */
+function mapHelp() {
+  openDlg(function (box, close) {
+    box.classList.add('mhelp');
+    box.appendChild(el('h3', null, 'Cómo leer el mapa'));
+    function sw(svg) { var d = document.createElement('div'); d.innerHTML = '<svg width="58" height="22" viewBox="0 0 58 22">' + svg + '</svg>'; return d.firstChild; }
+    function line(c, w) { return '<line x1="3" y1="11" x2="55" y2="11" stroke="' + c + '" stroke-width="' + (w || 5) + '" stroke-linecap="round"/>'; }
+    function grad(id, cs) { return '<defs><linearGradient id="' + id + '">' + cs.map(function (c, i) { return '<stop offset="' + (i / (cs.length - 1)) + '" stop-color="' + c + '"/>'; }).join('') + '</linearGradient></defs>' + line('url(#' + id + ')'); }
+    function chipS(c, t, w) { w = w || 26; return '<rect x="' + (29 - w / 2) + '" y="3" width="' + w + '" height="16" rx="3" fill="' + c + '"/><text x="29" y="15" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">' + t + '</text>'; }
+    function hi(svg, txt) { var r = el('div', 'hi'); r.appendChild(sw(svg)); r.appendChild(el('div', null, txt)); box.appendChild(r); }
+    function h(t) { box.appendChild(el('h4', null, t)); }
+    var same = ctx && ctx.same, m = S.mode;
+    h('El color de tu trazada (A)');
+    if (m === 'delta' && !same) {
+      box.appendChild(el('p', null, 'Ahora está en «Gano / pierdo»: compara tu vuelta A con la referencia B metro a metro.'));
+      hi(line(COL.gain), 'Verde: en ese trozo vas más rápido que B y le estás ganando tiempo.');
+      hi(line(COL.loss), 'Rojo: ahí B es más rápido y te está quitando tiempo.');
+      hi(line('#dee4ec'), 'Blanco: vais igual; en ese trozo ni ganas ni pierdes. Suele salir en las rectas, donde los dos karts corren lo mismo.');
+      hi(grad('hg', ['#dee4ec', '#ff9aaa', COL.loss]), 'La intensidad dice lo deprisa que ganas o pierdes: blanco rosado es muy poco, y el rojo o el verde pleno es mucho (unas 3,5 décimas por cada 100 m o más).');
+    } else if (m === 'pedal') {
+      box.appendChild(el('p', null, 'Ahora está en «Freno / gas»: dice qué hace el kart en cada punto según la fuerza G de frenar y acelerar.'));
+      hi(line(COL.loss), 'Rojo: frenando.'); hi(line('#c9b98a'), 'Beige: por inercia (ni frena ni acelera de verdad, por ejemplo al levantar el pie).'); hi(line(COL.gain), 'Verde: acelerando.');
+    } else {
+      box.appendChild(el('p', null, same ? 'Estás viendo una vuelta sola (sin B), así que la línea se colorea por velocidad.' : 'Ahora está en «Velocidad».'));
+      hi(grad('hv', ['#3a6cff', '#ffd23b', '#ff563b']), 'De azul (lo más lento de la vuelta) a amarillo y rojo (lo más rápido). Es relativo a esta vuelta, no a km/h fijos.');
+    }
+    box.appendChild(el('p', null, 'Arriba a la izquierda cambias el modo: «Gano / pierdo», «Velocidad» o «Freno / gas».'));
+    h('Líneas y puntos');
+    if (!same) hi(line(COL.b, 1.6), 'Línea azul fina: la trazada de B. Donde se separa de la tuya, B va por otro sitio (más abierto, más cerrado, otro vértice).');
+    hi('<circle cx="20" cy="11" r="6.5" fill="' + COL.a + '" stroke="#0b0f15" stroke-width="2"/>' + (same ? '' : '<circle cx="40" cy="11" r="5" fill="' + COL.b + '" stroke="#0b0f15" stroke-width="2"/>'), same ? 'Punto amarillo: dónde está tu kart en el momento del reproductor.' : 'Punto amarillo: dónde está A en el momento del reproductor; punto azul: dónde está B en ese mismo instante. La distancia entre los dos es la ventaja en metros.');
+    hi('<line x1="10" y1="11" x2="48" y2="11" stroke="#fff" stroke-width="3" stroke-dasharray="3 3"/>', 'Línea blanca discontinua: la META. Las líneas blancas continuas con S2 y S3 son el inicio de los sectores 2 y 3.');
+    h('Frenadas y vuelta al gas');
+    hi('<rect x="18" y="3" width="5" height="16" fill="' + COL.loss + '" stroke="#0b0f15"/><path d="M36 4 L46 11 L36 18 Z" fill="' + COL.gain + '" stroke="#0b0f15"/>', 'Barra roja: donde empiezas a frenar. Triángulo verde: donde vuelves a acelerar.');
+    if (!same) hi('<rect x="18" y="3" width="5" height="16" fill="#0b0f15" stroke="' + COL.b + '" stroke-width="1.5"/><path d="M36 4 L46 11 L36 18 Z" fill="#0b0f15" stroke="' + COL.b + '" stroke-width="1.5"/>', 'Las mismas marcas huecas en azul son las de B. Si tu barra roja sale antes que la azul, frenas antes que B; si tu triángulo verde sale después del azul, vuelves al gas más tarde.');
+    box.appendChild(el('p', null, 'Las curvas que se pasan sin frenar (solo levantando el pie) no tienen barra.'));
+    h('Etiquetas de curva');
+    hi(chipS('rgba(20,92,54,.95)', 'C6 −0.17', 54), 'En verde con número: en el tramo de esa curva le ganas a B esos segundos (aquí 17 centésimas).');
+    hi(chipS('rgba(120,28,45,.95)', 'C12 +0.28', 56), 'En rojo: en ese tramo pierdes esos segundos frente a B.');
+    hi(chipS('rgba(34,44,58,.95)', 'C5', 26), 'Gris sin número: la diferencia es de menos de 3 centésimas; ahí vais igual.');
+    box.appendChild(el('p', null, 'Cada tramo va desde la mitad de la recta de antes hasta la mitad de la recta de después, así que incluye la frenada, el paso por curva y la salida. Sumando todos los tramos sale la diferencia total de la vuelta.'));
+    h('Números de velocidad (km/h, de tu vuelta A)');
+    hi(chipS('#2f5fe0', '48'), 'Azul: la velocidad mínima en esa curva (el punto más lento, normalmente cerca del vértice).');
+    hi(chipS('#d9482b', '62'), 'Naranja: la velocidad máxima en la recta, justo antes de frenar.');
+    hi(chipS('#d9482b', 'MÁX 72', 50), 'Las etiquetas grandes «MÁX» y «MÍN» son la velocidad más alta y la más baja de toda la vuelta.');
+    h('Cómo sacarle partido');
+    var tb = el('div', 'tipbox');
+    ['1. Busca las etiquetas rojas: ahí está el tiempo que se te escapa.', '2. Mira dónde empieza el rojo de la línea: si empieza antes de la curva, es la frenada (compara tu barra roja con la azul de B); si está en mitad de la curva, pasas más lento (mira el número azul); si está a la salida, aceleras tarde o sales más lento (compara los triángulos verdes).', '3. Un rojo que sigue por la recta siguiente casi siempre viene de una mala salida de la curva anterior: la velocidad que pierdes al salir la arrastras toda la recta.'].forEach(function (t) { var q = el('p', null, t); q.style.marginBottom = '6px'; tb.appendChild(q); });
+    tb.appendChild(el('p', null, 'Pasa el ratón por la línea para ver los datos de cada punto debajo del mapa. En la pestaña «Curvas» tienes el detalle curva a curva (frenada, velocidad mínima y salida de A y de B), y con «Qué se ve» quitas o pones cada capa del mapa.'));
+    box.appendChild(tb);
+    var row = el('div', 'row'), ok = el('button', 'btn primary', 'Entendido'); ok.type = 'button'; ok.onclick = close; row.appendChild(ok); box.appendChild(row);
+  });
+  setTimeout(function () { $('dlg').scrollTop = 0; }, 0);
 }
 function mapNearest(px, py) {
   var best = 1e9, bk = -1; for (var k = 0; k <= ctx.N; k += 1) { var dx = MX(ctx.la.x[k]) - px, dy = MY(ctx.la.y[k]) - py, d = dx * dx + dy * dy; if (d < best) { best = d; bk = k; } }
@@ -3638,7 +3700,7 @@ function initLayers() {
   var box = $('layList');
   LAYS.forEach(function (l) { var lb = el('label'), c = el('input'); c.type = 'checkbox'; c.dataset.k = l[0]; c.checked = S.lay[l[0]]; c.onchange = function () { S.lay[l[0]] = c.checked; layApply(true); }; lb.appendChild(c); lb.appendChild(document.createTextNode(l[1])); box.appendChild(lb); });
   function tog() { $('layPanel').hidden = !$('layPanel').hidden; }
-  $('btnLay').onclick = tog; $('btnLay3').onclick = tog; $('layClose').onclick = tog;
+  $('btnHelp').onclick = mapHelp; $('btnLay').onclick = tog; $('btnLay3').onclick = tog; $('layClose').onclick = tog;
   $('layAll').onclick = function () { LAYS.forEach(function (l) { S.lay[l[0]] = true; }); layApply(true); };
   $('layMin').onclick = function () { LAYS.forEach(function (l) { S.lay[l[0]] = l[0] === 'a' || l[0] === 'b' || l[0] === 'photo' || l[0] === 'secs' || l[0] === 'vext'; }); layApply(true); };
   layApply(false);
