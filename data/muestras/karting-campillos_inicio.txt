@@ -343,3 +343,17 @@ dyn1|count|31824 ⏎
 dyn1|count|61930 ⏎ 
 dyn1|count|91880 ⏎ 
 dyn1|count|121934 ⏎ 
+dyn1|count|151972 ⏎ 
+r43c2|sr| ⏎ r43|*|| ⏎ 
+dyn1|count|182003 ⏎ 
+r43c2|in| ⏎ 
+r42c2|sr| ⏎ r42|*|| ⏎ 
+r42c2|in| ⏎ 
+dyn1|count|212034 ⏎ 
+r43c6|tb|48.808 ⏎ r43|*i1| ⏎ 
+dyn1|count|242173 ⏎ 
+r42c6|ti|53.872 ⏎ r42|*i1| ⏎ 
+r43c7|tb|37.974 ⏎ 
+r43|*i2| ⏎ 
+dyn1|count|272244 ⏎ 
+r43c1|gs| ⏎ r43c2|su| ⏎ r43c3||1 ⏎ r43c8|tb|23.647 ⏎ r43c9|tb|1:50.429 ⏎ r43c10|ib|1:50.429 ⏎ r43c13|in|1 ⏎ r42|#|2 ⏎ r43|*|110429|48808 ⏎ r43|#|1 ⏎ 
