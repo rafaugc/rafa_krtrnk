@@ -64,7 +64,7 @@ h1,h2,h3,h4{font-family:var(--display);margin:0;text-wrap:balance}
 .fwin .readout{border:0;flex:1;overflow:auto;align-content:flex-start}
 #v-trazada.nomap .telebox{flex:1 1 auto!important}
 #v-trazada.nomap #chartGrip{display:none}
-.main:not([data-tab="trazada"]) #w-map,.main:not([data-tab="trazada"]) #w-read{display:none}
+.main:not([data-tab="trazada"]) #w-map{display:none}
 .ses-main{flex:1;min-width:0;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:7px 10px}
 .ses-main b{display:block;font:600 16px/1.15 var(--display);letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ses-main span{display:block;color:var(--mute);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -111,6 +111,9 @@ h1,h2,h3,h4{font-family:var(--display);margin:0;text-wrap:balance}
 .tabs{display:flex;gap:2px;padding:0 16px;border-bottom:1px solid var(--line);flex:none;overflow-x:auto}
 .tab{background:none;border:0;border-bottom:3px solid transparent;padding:8px 14px;font:600 16px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
 .tab[aria-selected="true"]{color:var(--ink);border-color:var(--a)}
+.tabsep{flex:1 1 12px;min-width:12px}
+.tab.tablive{font:600 12.5px/1 var(--font, inherit);letter-spacing:.02em;text-transform:none;border:1px solid var(--line);border-radius:99px;margin:5px 0;padding:6px 12px}
+.tab.tablive.on{color:var(--ink);border-color:var(--a);background:var(--panel2)}
 .views{flex:1;min-height:0;position:relative}
 .view{position:absolute;inset:0;display:none;min-height:0}
 .view.on{display:flex;flex-direction:column}
@@ -127,7 +130,17 @@ h1,h2,h3,h4{font-family:var(--display);margin:0;text-wrap:balance}
 .readout b{color:var(--ink);font-weight:600}
 .telebox{flex:1 1 40%;min-height:120px;min-width:0;display:flex;flex-direction:column}
 .chartwrap{flex:1 1 auto;min-height:0;min-width:0;position:relative;display:flex;flex-direction:column}
-.chartcv{flex:1;min-height:60px;position:relative}
+.chartcv{flex:1;min-height:60px;position:relative;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable;overscroll-behavior:contain}
+.chsz{position:relative;min-height:100%}
+#chartCv{position:sticky;top:0;display:block;touch-action:pan-y}
+.chgrp{display:inline-flex;gap:5px;flex-wrap:wrap;align-items:center;padding-right:8px;margin-right:2px;border-right:1px solid var(--line)}
+.chsrc{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:5px;background:var(--panel2);color:var(--mute);cursor:help}
+.chsrc.src-gps{color:#7fd4ff}.chsrc.src-acc{color:#ffc65c}.chsrc.src-gyr{color:#c6a2ff}.chsrc.src-mix{color:#9fe3b6}
+.chtools{flex:none;display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:4px 10px;border-bottom:1px solid var(--line);background:var(--panel)}
+.chtools .btn.small{min-width:30px}.chtools .btn.on{border-color:var(--a);color:var(--ink)}
+#chPan{flex:1 1 140px;min-width:110px;max-width:360px}
+#chPan:disabled{opacity:.35}
+.chcol .chanbar{display:none}
 .three{flex:1;position:relative;min-height:0;background:#101823;overflow:hidden}
 .hud{position:absolute;pointer-events:none;font-family:var(--display)}
 .tower{top:10px;left:12px;background:rgba(11,15,21,.82);border-radius:6px;padding:6px 0;min-width:150px;pointer-events:auto}
@@ -497,6 +510,9 @@ body:not([data-page="ses"]) .layout,body:not([data-page="ses"]) .sesonly{display
       <button class="tab" role="tab" id="tab-video" data-tab="video" aria-selected="false" type="button">Vídeo</button>
       <button class="tab" role="tab" id="tab-curvas" data-tab="curvas" aria-selected="false" type="button">Curvas</button>
       <button class="tab" role="tab" id="tab-ing" data-tab="ing" aria-selected="false" type="button">Ingeniero</button>
+      <span class="tabsep" aria-hidden="true"></span>
+      <button class="tab tablive" id="tabCharts" type="button" aria-pressed="false" data-tip="Saca las gráficas de telemetría en una ventana que se ve en todas las pestañas (Trazada, 3D, Vídeo, Curvas e Ingeniero) y se mueve en tiempo real con la reproducción o con el vídeo.">Gráficas en todas las vistas</button>
+      <button class="tab tablive" id="tabGG" type="button" aria-pressed="false" data-tip="Círculo de G en una ventana que se ve en todas las pestañas y se mueve en tiempo real.">Círculo de G</button>
     </nav>
     <div class="stage" id="stage"><div class="views">
       <div class="mappanel laypanel" id="layPanel" hidden>
@@ -554,7 +570,7 @@ body:not([data-page="ses"]) .layout,body:not([data-page="ses"]) .sesonly{display
           <div class="readout" id="readout"></div>
           <div class="chartwrap" id="chartWrap">
             <div class="chanbar" id="chanBar"><span class="vlbl">Canales</span><span class="vlbl teleposl">Telemetría</span><div class="seg telepos" id="telePos" role="group" aria-label="Dónde va la telemetría"><button type="button" data-pos="bottom">Abajo</button><button type="button" data-pos="left">Izquierda</button><button type="button" data-pos="right">Derecha</button></div></div>
-            <div class="chartcv" id="chartCvBox"><canvas id="chartCv" aria-label="Gráficas de telemetría de los canales elegidos"></canvas></div>
+            <div class="chartcv" id="chartCvBox"><div class="chsz" id="chartSz"><canvas id="chartCv" aria-label="Gráficas de telemetría de los canales elegidos"></canvas></div></div>
           </div>
         </div>
       </section>
@@ -742,7 +758,10 @@ var ALIASES = {
   gl: ['longitudinalacc', 'longacc', 'gforcex', 'longitudinalg'],
   gt: ['lateralacc', 'latacc', 'gforcey', 'lateralg'],
   alt: ['altitude', 'alt', 'height'],
-  yaw: ['zrateofrotation', 'yawrate', 'gyroz', 'rotz', 'zgyro']
+  yaw: ['zrateofrotation', 'yawrate', 'gyroz', 'rotz', 'zgyro'],
+  gz: ['zacc', 'accz', 'gforcez', 'verticalacc', 'zacceleration'],
+  rx: ['xrateofrotation', 'rollrate', 'gyrox', 'rotx', 'xgyro'],
+  ry: ['yrateofrotation', 'pitchrate', 'gyroy', 'roty', 'ygyro']
 };
 function findCol(names, key) {
   var al = ALIASES[key], i, j;
@@ -787,7 +806,8 @@ function parseCSV(text) {
   var cap = lines.length - start;
   var t = new Float64Array(cap), lat = new Float64Array(cap), lon = new Float64Array(cap), v = new Float32Array(cap),
       lap = new Int32Array(cap), gl = ix.gl >= 0 ? new Float32Array(cap) : null, gt = ix.gt >= 0 ? new Float32Array(cap) : null,
-      alt = ix.alt >= 0 ? new Float32Array(cap) : null, yw = ix.yaw >= 0 ? new Float32Array(cap) : null, n = 0, vmax = 0;
+      alt = ix.alt >= 0 ? new Float32Array(cap) : null, yw = ix.yaw >= 0 ? new Float32Array(cap) : null, n = 0, vmax = 0,
+      gz = ix.gz >= 0 ? new Float32Array(cap) : null, rx = ix.rx >= 0 ? new Float32Array(cap) : null, ry = ix.ry >= 0 ? new Float32Array(cap) : null;
   for (i = start; i < lines.length; i++) {
     var ln = lines[i]; if (!ln) continue;
     var r = ln.indexOf('"') < 0 ? ln.split(d) : splitLine(ln, d);
@@ -803,6 +823,9 @@ function parseCSV(text) {
     if (gl) { var a = +r[ix.gl]; gl[n] = isFinite(a) ? a : 0; }
     if (gt) { var b = +r[ix.gt]; gt[n] = isFinite(b) ? b : 0; }
     if (yw) { var yv = +r[ix.yaw]; yw[n] = isFinite(yv) ? yv : 0; }
+    if (gz) { var zv = +r[ix.gz]; gz[n] = isFinite(zv) && r[ix.gz] !== '' ? zv : (n ? gz[n - 1] : 1); }
+    if (rx) { var xv = +r[ix.rx]; rx[n] = isFinite(xv) ? xv : 0; }
+    if (ry) { var wv = +r[ix.ry]; ry[n] = isFinite(wv) ? wv : 0; }
     if (alt) { var z = +r[ix.alt]; alt[n] = isFinite(z) && r[ix.alt] !== '' ? z : (n ? alt[n - 1] : 0); }
     n++;
   }
@@ -811,7 +834,9 @@ function parseCSV(text) {
   var f = unit === 'kmh' ? 1 / 3.6 : unit === 'mph' ? 0.44704 : 1;
   if (f !== 1) for (i = 0; i < n; i++) v[i] *= f;
   if (ix.lap < 0) throw new Error('NO_LAPS');
-  return { meta: meta, n: n, t: t, lat: lat, lon: lon, v: v, lap: lap, gl: gl, gt: gt, alt: alt, yw: yw };
+  /* columnas que vienen vacías o a cero (aparatos sin ese sensor) no cuentan */
+  function live(a) { if (!a) return null; var mn = 1e9, mx = -1e9; for (var q = 0; q < n; q++) { if (a[q] < mn) mn = a[q]; if (a[q] > mx) mx = a[q]; } return mx - mn > 1e-3 ? a : null; }
+  return { meta: meta, n: n, t: t, lat: lat, lon: lon, v: v, lap: lap, gl: gl, gt: gt, alt: alt, yw: yw, gz: live(gz), rx: live(rx), ry: live(ry), glm: !!gl, gtm: !!gt };
 }
 
 /* ---------- sesión: corte de vueltas y remuestreo a 1 m ---------- */
@@ -840,6 +865,7 @@ function processSession(P) {
     X[c] = { f: f, t: P.t[c - 1] + f * (P.t[c] - P.t[c - 1]) };
   });
   var chans = [x, y, P.t, P.v]; if (P.gl) chans.push(P.gl); if (P.gt) chans.push(P.gt); if (P.alt) chans.push(P.alt); if (P.yw) chans.push(P.yw);
+  if (P.gz) chans.push(P.gz); if (P.rx) chans.push(P.rx); if (P.ry) chans.push(P.ry);
   function at(ch, c, f) { return ch[c - 1] + f * (ch[c] - ch[c - 1]); }
   var laps = [];
   for (var ri = 0; ri < runs.length - 1; ri++) {
@@ -872,6 +898,7 @@ function processSession(P) {
     }
     var L = { n: r.lap, t0: X[r.a].t - P.t[0], time: time, len: len, ds: ds, x: out[0], y: out[1], t: out[2], v: out[3], name: '', pilot: '', ref: false };
     var ci = 4; L.gl = P.gl ? out[ci++] : null; L.gt = P.gt ? out[ci++] : null; L.alt = P.alt ? out[ci++] : null; L.yw = P.yw ? out[ci++] : null;
+    L.gz = P.gz ? out[ci++] : null; L.rx = P.rx ? out[ci++] : null; L.ry = P.ry ? out[ci++] : null; L.glm = !!P.gl; L.gtm = !!P.gt;
     deriveG(L); laps.push(L);
   }
   if (!laps.length) throw new Error('FEW_LAPS');
@@ -908,7 +935,9 @@ function deriveYaw(L) {
     ph[k] = p + off; prev = ph[k];
   }
   for (k = 0; k < M; k++) { var q0 = Math.max(0, k - w), q1 = Math.min(M - 1, k + w); d[k] = (ph[q1] - ph[q0]) / ((q1 - q0) * L.ds || 1) * L.v[k] * 180 / Math.PI; }
-  d = movavg(d, 2);
+  d = movavg(d, 2); L.ywg = d;
+  /* G lateral solo con el GPS (velocidad × giro del rumbo), para compararla con la del acelerómetro */
+  var gg = new Float32Array(M); for (k = 0; k < M; k++) gg[k] = d[k] * Math.PI / 180 * L.v[k] / G; L.gtg = gg;
   if (L.yw) { for (k = 0; k < M; k++) sum += L.yw[k] * d[k]; if (sum < 0) for (k = 0; k < M; k++) L.yw[k] = -L.yw[k]; L.ywm = true; } else { L.yw = d; L.ywm = false; }
 }
 
@@ -925,12 +954,15 @@ function decArr(a, scale, delta) {
 }
 function encodeLap(L) {
   return { n: L.n, t0: L.t0, time: L.time, len: L.len, ds: L.ds, x: encArr(L.x, 100, 1), y: encArr(L.y, 100, 1), t: encArr(L.t, 1000, 1),
-    v: encArr(L.v, 100, 1), gl: encArr(L.gl, 200, 0), gt: encArr(L.gt, 200, 0), alt: encArr(L.alt, 10, 1), yw: L.yw ? encArr(L.yw, 10, 0) : null, ywm: L.ywm ? 1 : 0 };
+    v: encArr(L.v, 100, 1), gl: encArr(L.gl, 200, 0), gt: encArr(L.gt, 200, 0), alt: encArr(L.alt, 10, 1), yw: L.yw ? encArr(L.yw, 10, 0) : null, ywm: L.ywm ? 1 : 0,
+    gz: L.gz ? encArr(L.gz, 200, 0) : null, rx: L.rx ? encArr(L.rx, 10, 0) : null, ry: L.ry ? encArr(L.ry, 10, 0) : null, glm: L.glm === false ? 0 : 1, gtm: L.gtm === false ? 0 : 1 };
 }
 function decodeLap(E) {
   var L = { n: E.n, t0: E.t0, time: E.time, len: E.len, ds: E.ds, x: decArr(E.x, 100, 1), y: decArr(E.y, 100, 1), t: decArr(E.t, 1000, 1),
     v: decArr(E.v, 100, 1), gl: decArr(E.gl, 200, 0), gt: decArr(E.gt, 200, 0), alt: decArr(E.alt, 10, 1), name: '', pilot: '', ref: false };
-  if (E.yw && E.yw.length === E.x.length) L.yw = decArr(E.yw, 10, 0); deriveYaw(L); L.ywm = !!E.ywm; return L;
+  if (E.yw && E.yw.length === E.x.length) L.yw = decArr(E.yw, 10, 0); deriveYaw(L); L.ywm = !!E.ywm;
+  ['gz', 'rx', 'ry'].forEach(function (c) { if (E[c] && E[c].length === E.x.length) L[c] = decArr(E[c], c === 'gz' ? 200 : 10, 0); });
+  L.glm = E.glm !== 0; L.gtm = E.gtm !== 0; return L;
 }
 
 /* ---------- pista: eje, curvas, sectores, relieve y anchura ---------- */
@@ -1042,14 +1074,17 @@ function projectLap(T, L) {
   var R = { t: new Float32Array(N + 1), v: new Float32Array(N + 1), gl: new Float32Array(N + 1), gt: new Float32Array(N + 1),
     off: new Float32Array(N + 1), alt: new Float32Array(N + 1), yw: new Float32Array(N + 1), ywm: !!L.ywm, time: L.time, valid: mxOff < 25 && s[M - 1] > N * ds - 30 };
   var src = [L.t, L.v, L.gl, L.gt, of, L.alt, L.yw || new Float32Array(M)], dst = [R.t, R.v, R.gl, R.gt, R.off, R.alt, R.yw];
+  /* canales que no siempre hay: G lateral y guiñada solo con GPS, G vertical, balanceo y cabeceo */
+  ['gtg', 'ywg', 'gz', 'rx', 'ry'].forEach(function (c) { if (L[c]) { R[c] = new Float32Array(N + 1); src.push(L[c]); dst.push(R[c]); } });
+  R.glm = L.glm !== false; R.gtm = L.gtm !== false; var NC = src.length;
   i = 0;
   for (var k = 0; k <= N; k++) {
     var tg = k * ds, c;
-    if (tg <= s[0]) { for (c = 0; c < 7; c++) dst[c][k] = src[c][0]; R.t[k] = L.t[0] - (s[0] - tg) / Math.max(L.v[0], 1); continue; }
-    if (tg >= s[M - 1]) { for (c = 0; c < 7; c++) dst[c][k] = src[c][M - 1]; R.t[k] = L.t[M - 1] + (tg - s[M - 1]) / Math.max(L.v[M - 1], 1); continue; }
+    if (tg <= s[0]) { for (c = 0; c < NC; c++) dst[c][k] = src[c][0]; R.t[k] = L.t[0] - (s[0] - tg) / Math.max(L.v[0], 1); continue; }
+    if (tg >= s[M - 1]) { for (c = 0; c < NC; c++) dst[c][k] = src[c][M - 1]; R.t[k] = L.t[M - 1] + (tg - s[M - 1]) / Math.max(L.v[M - 1], 1); continue; }
     while (i < M - 2 && s[i + 1] < tg) i++;
     var w = (tg - s[i]) / (s[i + 1] - s[i] || 1);
-    for (c = 0; c < 7; c++) dst[c][k] = src[c][i] + w * (src[c][i + 1] - src[c][i]);
+    for (c = 0; c < NC; c++) dst[c][k] = src[c][i] + w * (src[c][i + 1] - src[c][i]);
   }
   var t0 = R.t[0], sc = (R.t[N] - t0) > 0 ? L.time / (R.t[N] - t0) : 1;
   if (Math.abs(sc - 1) > 0.01) sc = 1;
@@ -1924,18 +1959,57 @@ function initMap() {
 /* ================= gráficas ================= */
 var chart = { cv: null, g: null, w: 0, h: 0, L: 46, R: 12 };
 function ticks(lo, hi, n) { var span = hi - lo || 1, step = Math.pow(10, Math.floor(Math.log10(span / n))), e = span / n / step; step *= e > 5 ? 10 : e > 2 ? 5 : e > 1 ? 2 : 1; var o = []; for (var v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) o.push(Math.round(v / step) * step); return o; }
+/* de qué sensor sale cada dato: GPS (posición y velocidad), acelerómetro (fuerzas G) y giroscopio (giros del kart) */
+var SRC = { gps: ['GPS', 'GPS', 'Posición y velocidad del GPS'], acc: ['Acelerómetro', 'ACEL', 'Fuerzas G medidas por el acelerómetro del aparato'], gyr: ['Giroscopio', 'GIRO', 'Giros del kart medidos por el giroscopio del aparato'], mix: ['GPS + giroscopio', 'GPS+GIRO', 'Se comparan el giroscopio y el GPS'] };
 var CHANS = [
-  ['v', 'Velocidad', 'Velocidad del kart en km/h a lo largo de la vuelta. La línea ámbar es tu vuelta A y la azul la referencia B. El triángulo rojo marca dónde empiezas a frenar y el verde dónde vuelves a acelerar.'],
-  ['dv', 'Diferencia de velocidad', 'Cuántos km/h llevas de más o de menos que la referencia B en ese mismo punto de la pista. En verde, por encima de cero, vas más rápido que B; en rojo, más lento.'],
-  ['dt', 'Diferencia de tiempo', 'Tiempo acumulado de A frente a B, en segundos. Si la línea sube, estás perdiendo tiempo en ese tramo; si baja, lo estás ganando. Por encima de cero vas por detrás de B.'],
-  ['gl', 'G longitudinal', 'Fuerza hacia delante o hacia atrás. Por encima de cero (verde) el kart acelera; por debajo (rojo) frena, y cuanto más baja, más fuerte es la frenada. Como no hay sensor de pedales, de aquí salen los puntos de frenada y de vuelta al gas. La línea azul es B.'],
-  ['glg', 'G longitudinal (GPS)', 'La misma fuerza de frenar y acelerar, pero calculada solo con la velocidad del GPS (cuánto cambia la velocidad en cada metro), sin usar el acelerómetro. La línea ámbar es A y la azul B; la línea gris discontinua es el acelerómetro de A, para compararlas. Si las dos se parecen, el acelerómetro está bien montado y la diferencia entre ellas es solo el suavizado; si el acelerómetro marca fuerza donde la velocidad no cambia, es una cuesta, una vibración o el aparato algo torcido.'],
-  ['gt', 'G lateral', 'Fuerza hacia los lados en las curvas. Hacia un lado de cero son las curvas a izquierdas y hacia el otro las de derechas. Cuanto más lejos de cero, más rápido pasas por esa curva. Ámbar es A y azul es B.'],
-  ['yw', 'Guiñada', 'Velocidad a la que gira el kart sobre sí mismo, en grados por segundo (giroscopio). Hacia arriba gira a izquierdas y hacia abajo a derechas. Un pico brusco en mitad de una curva es un deslizamiento o una corrección de volante; si en la misma curva giras menos grados por segundo que B, vas más lento o más abierto. Si la sesión no trae giroscopio (o se importó antes de añadir este canal), se calcula con el rumbo del GPS.'],
-  ['gtot', 'G total (agarre usado)', 'Suma de la fuerza de frenar o acelerar y la de girar: cuánto agarre de las ruedas estás usando en cada punto. Si en una curva queda por debajo de lo que alcanzas en otras, hay margen para pasar más rápido.'],
-  ['off', 'Posición en la pista', 'Metros que te separas del centro de la pista (el centro se calcula con todas tus vueltas). Arriba es hacia la izquierda y abajo hacia la derecha, mirando en el sentido de la marcha. Sirve para comparar tu trazada (ámbar) con la de B (azul): dónde te abres y dónde te cierras.'],
-  ['alt', 'Relieve del circuito', 'Subidas y bajadas del circuito en metros, según el GPS. Ayuda a entender por qué el kart frena o corre más en algunas zonas.']
+  ['v', 'Velocidad', 'Velocidad del kart en km/h a lo largo de la vuelta. La línea ámbar es tu vuelta A y la azul la referencia B. El triángulo rojo marca dónde empiezas a frenar y el verde dónde vuelves a acelerar.', 'gps'],
+  ['dv', 'Diferencia de velocidad', 'Cuántos km/h llevas de más o de menos que la referencia B en ese mismo punto de la pista. En verde, por encima de cero, vas más rápido que B; en rojo, más lento.', 'gps'],
+  ['dt', 'Diferencia de tiempo', 'Tiempo acumulado de A frente a B, en segundos. Si la línea sube, estás perdiendo tiempo en ese tramo; si baja, lo estás ganando. Por encima de cero vas por detrás de B.', 'gps'],
+  ['glg', 'G longitudinal (GPS)', 'La fuerza de frenar y acelerar calculada solo con la velocidad del GPS (cuánto cambia la velocidad en cada metro), sin usar el acelerómetro. La línea ámbar es A y la azul B; la línea gris discontinua es el acelerómetro de A, para compararlas. Si las dos se parecen, el acelerómetro está bien montado; si el acelerómetro marca fuerza donde la velocidad no cambia, es una cuesta, una vibración o el aparato algo torcido.', 'gps'],
+  ['gtg', 'G lateral (GPS)', 'La fuerza en curva calculada solo con el GPS: velocidad multiplicada por lo rápido que cambia el rumbo. No le afectan las vibraciones ni que el aparato vaya algo torcido, pero reacciona un poco más tarde. La línea gris discontinua es el acelerómetro de A, para compararlas.', 'gps'],
+  ['off', 'Posición en la pista', 'Metros que te separas del centro de la pista (el centro se calcula con todas tus vueltas). Arriba es hacia la izquierda y abajo hacia la derecha, mirando en el sentido de la marcha. Sirve para comparar tu trazada (ámbar) con la de B (azul): dónde te abres y dónde te cierras.', 'gps'],
+  ['alt', 'Relieve del circuito', 'Subidas y bajadas del circuito en metros, según el GPS. Ayuda a entender por qué el kart frena o corre más en algunas zonas.', 'gps'],
+  ['gl', 'G longitudinal', 'Fuerza hacia delante o hacia atrás. Por encima de cero (verde) el kart acelera; por debajo (rojo) frena, y cuanto más baja, más fuerte es la frenada. Como no hay sensor de pedales, de aquí salen los puntos de frenada y de vuelta al gas. La línea azul es B.', 'acc'],
+  ['gt', 'G lateral', 'Fuerza hacia los lados en las curvas. Hacia un lado de cero son las curvas a izquierdas y hacia el otro las de derechas. Cuanto más lejos de cero, más rápido pasas por esa curva. Ámbar es A y azul es B.', 'acc'],
+  ['gtot', 'G total (agarre usado)', 'Suma de la fuerza de frenar o acelerar y la de girar: cuánto agarre de las ruedas estás usando en cada punto. Si en una curva queda por debajo de lo que alcanzas en otras, hay margen para pasar más rápido.', 'acc'],
+  ['jk', 'Brusquedad de freno y gas', 'Lo rápido que cambia la fuerza de frenar o acelerar, en G por segundo. Un pico hacia abajo es un pisotón de freno; hacia arriba, una suelta de freno o un gas de golpe. Picos más pequeños y anchos = pilotaje más suave, que suele cansar menos las gomas.', 'acc'],
+  ['gv', 'G vertical (pianos y baches)', 'Golpes hacia arriba y hacia abajo, en G, sin contar la gravedad. Los picos son pianos, baches o saltos. Sirve para ver dónde pisas piano y si lo haces más que en la vuelta B. Necesita el eje vertical del acelerómetro (el RaceBox lo graba).', 'acc'],
+  ['yw', 'Guiñada', 'Velocidad a la que gira el kart sobre sí mismo, en grados por segundo (giroscopio). Hacia arriba gira a izquierdas y hacia abajo a derechas. Un pico brusco en mitad de una curva es un deslizamiento o una corrección de volante; si en la misma curva giras menos grados por segundo que B, vas más lento o más abierto. La línea gris discontinua es el giro calculado con el GPS. Si la sesión no trae giroscopio, se calcula con el rumbo del GPS.', 'gyr'],
+  ['sw', 'Suavidad de volante', 'Lo rápido que cambia el giro del kart, en grados por segundo al cuadrado. Los picos son volantazos, correcciones o el kart soltándose. Cuanto más planas, más limpio estás pasando las curvas.', 'gyr'],
+  ['rl', 'Balanceo', 'Giro del kart hacia los lados (inclinación), en grados por segundo, con el giroscopio. En curva el kart levanta la rueda trasera interior; los picos grandes son pianos o la rueda interior cayendo de golpe.', 'gyr'],
+  ['pt', 'Cabeceo', 'Giro del kart hacia delante y hacia atrás, en grados por segundo, con el giroscopio. Picos en las frenadas fuertes, en los cambios de rasante y en los pianos.', 'gyr'],
+  ['beh', 'Comportamiento (sobreviraje / subviraje)', 'Compara lo que gira el kart (giroscopio) con lo que gira tu trayectoria (GPS). Por encima de cero el kart gira más de lo que pide la curva: se va de atrás (sobreviraje). Por debajo gira menos: se va de morro (subviraje). Cerca de cero, el kart va neutro. Necesita giroscopio.', 'mix']
 ];
+function chSrc(id, P) {
+  if (!P) return SRC.gps[0];
+  switch (id) {
+    case 'gl': case 'jk': return P.glm ? SRC.acc[0] : 'GPS (no hay acelerómetro)';
+    case 'gt': return P.gtm ? SRC.acc[0] : 'GPS (no hay acelerómetro)';
+    case 'gtot': return P.glm && P.gtm ? SRC.acc[0] : 'GPS (no hay acelerómetro)';
+    case 'gv': return SRC.acc[0] + ' · eje vertical';
+    case 'yw': case 'sw': return P.ywm ? SRC.gyr[0] : 'GPS (no hay giroscopio)';
+    case 'rl': return SRC.gyr[0] + ' · eje X';
+    case 'pt': return SRC.gyr[0] + ' · eje Y';
+    case 'beh': return SRC.mix[0];
+    case 'glg': case 'gtg': return 'GPS (calculada)';
+    default: return SRC.gps[0];
+  }
+}
+/* datos calculados a partir de los canales de cada vuelta (se guardan en la propia vuelta proyectada) */
+function pDer(P) {
+  if (P.der) return P.der; var N = P.v.length - 1, t = P.t, k, w = 3, D = {};
+  function rate(a, sm) { var o = new Float32Array(N + 1); for (k = 0; k <= N; k++) { var i0 = Math.max(0, k - w), i1 = Math.min(N, k + w), dt = t[i1] - t[i0]; o[k] = dt > 0 ? (a[i1] - a[i0]) / dt : 0; } return RE.movavg(o, sm); }
+  D.jk = rate(P.gls || P.gl, 3);
+  var yw = P.yw ? RE.movavg(P.yw, 3) : null; D.sw = yw ? rate(yw, 3) : null;
+  if (P.ywm && P.ywg && yw) { var b = new Float32Array(N + 1); for (k = 0; k <= N; k++) { var pg = P.ywg[k], s = Math.abs(pg) > 6 ? (pg > 0 ? 1 : -1) : 0; b[k] = (yw[k] - pg) * s; } D.beh = RE.movavg(b, 4); }
+  if (P.gtg) { var sum = 0, g2 = new Float32Array(N + 1); for (k = 0; k <= N; k++) sum += P.gtg[k] * P.gt[k]; for (k = 0; k <= N; k++) g2[k] = sum < 0 ? -P.gtg[k] : P.gtg[k]; D.gtg = g2; }
+  if (P.gz) { var srt = Array.prototype.slice.call(P.gz).sort(function (x, y) { return x - y; }), med = srt[srt.length >> 1], gv = new Float32Array(N + 1); for (k = 0; k <= N; k++) gv[k] = P.gz[k] - med; D.gv = gv; }
+  D.rl = P.rx ? RE.movavg(P.rx, 1) : null; D.pt = P.ry ? RE.movavg(P.ry, 1) : null;
+  return (P.der = D);
+}
+/* comportamiento medio del kart en un tramo (curva): °/s de más (+, se va de atrás) o de menos (−, se va de morro) */
+function behSpan(P, a, b) { var D = pDer(P); if (!D.beh) return null; var s = 0, n = 0; for (var k = Math.max(0, a); k <= Math.min(b, D.beh.length - 1); k++) if (Math.abs(P.ywg[k]) > 8) { s += D.beh[k]; n++; } return n > 4 ? s / n : null; }
+function behTxt(v) { return v == null ? '–' : (v > 0 ? '+' : '') + Math.round(v) + ' °/s · ' + (v > 3 ? 'de atrás' : v < -3 ? 'de morro' : 'neutro'); }
 /* G longitudinal calculada solo con la velocidad del GPS: a = v · dv/ds (la rejilla va por metros). Se calcula con ±4 puntos y se suaviza
    un poco, para que el temblor del GPS no parezca frenadas. Se guarda en la propia vuelta (P.glg). */
 function gpsG(P) {
@@ -1948,74 +2022,126 @@ function chDerived() {
   for (var k = 0; k <= N; k++) { dv[k] = (A.v[k] - B.v[k]) * 3.6; ga[k] = Math.hypot(A.gls[k], A.gt[k]); gb[k] = Math.hypot(B.gls[k], B.gt[k]); var mid = (ctx.T.wl[k] + ctx.T.wr[k]) / 2; oa[k] = A.off[k] - mid; ob[k] = B.off[k] - mid; }
   return (ctx.dx = { dv: dv, ga: ga, gb: gb, oa: oa, ob: ob });
 }
+/* ---------- tamaño, desplazamiento y zoom de las gráficas ----------
+   Cada gráfica tiene un alto fijo (Bajo / Medio / Alto) y la caja se desplaza hacia abajo con la rueda o el dedo; con «Ajustar» se reparten el
+   espacio como antes. A lo ancho se acerca con Ctrl + rueda (o pellizco en el trackpad), los botones + y −, y se mueve con Mayús + rueda,
+   el deslizador o arrastrando la barra de abajo. «Seguir cursor» mantiene a la vista el punto que se reproduce. */
+function chartSize() {
+  var box = $('chartCvBox'), dpr = Math.min(window.devicePixelRatio || 1, 2), w = box.clientWidth, h = box.clientHeight; chart.w = w; chart.h = h; if (!w || !h) return false;
+  chart.cv.style.width = w + 'px'; chart.cv.style.height = h + 'px'; chart.cv.width = Math.round(w * dpr); chart.cv.height = Math.round(h * dpr); chart.g.setTransform(dpr, 0, 0, dpr, 0, 0); return true;
+}
+function chView() { var N = ctx ? ctx.N : 1; if (chart.N !== N || !(chart.v1 > chart.v0)) { chart.N = N; chart.v0 = 0; chart.v1 = N; } return [chart.v0, chart.v1]; }
+function chSet(v0, span) { var N = ctx.N, mn = Math.min(N, 25 / ((ctx.T && ctx.T.ds) || 1)); span = Math.max(mn, Math.min(N, span)); v0 = Math.max(0, Math.min(N - span, v0)); chart.v0 = v0; chart.v1 = v0 + span; chToolsSync(); }
+function chZoom(f, anchor) { if (!ctx) return; var v = chView(), span = v[1] - v[0], a = anchor == null ? (v[0] + v[1]) / 2 : anchor, ns = span / f; chSet(a - (a - v[0]) / span * ns, ns); drawCharts(); }
+function chFollow(k, playing) {
+  if (!ctx || !UI.chfollow) return; var v = chView(), span = v[1] - v[0]; if (span >= ctx.N - 0.5) return;
+  if (playing) chSet(k - span * 0.3, span); else if (k < v[0] + span * 0.04 || k > v[1] - span * 0.04) chSet(k - span * 0.3, span);
+}
+function chToolsSync() {
+  var t = $('chTools'); if (!t) return; var v = ctx ? chView() : [0, 1], N = ctx ? ctx.N : 1, span = v[1] - v[0], zoomed = span < N - 0.5, pan = $('chPan');
+  pan.disabled = !zoomed; pan.value = zoomed ? Math.round(v[0] / (N - span) * 1000) : 0; $('chZoomTxt').textContent = ctx ? (zoomed ? Math.round(span * ctx.T.ds) + ' m a la vista' : 'Toda la vuelta') : '';
+  $('chartWrap').classList.toggle('chcol', !!UI.chcol); $('chCol').textContent = UI.chcol ? 'Mostrar canales' : 'Ocultar canales';
+  $('chFollow').classList.toggle('on', !!UI.chfollow); $('chFollow').setAttribute('aria-pressed', UI.chfollow ? 'true' : 'false');
+  Array.prototype.forEach.call($('chHgt').children, function (b) { b.classList.toggle('on', +b.dataset.h === UI.chh); });
+}
 function drawCharts() {
   var g = chart.g, W = chart.w, H = chart.h; chart.hits = []; if (!g || !W) return; g.clearRect(0, 0, W, H); if (!ctx) return;
-  var L = chart.L, pw = W - L - chart.R, N = ctx.N, T = ctx.T, A = ctx.a.P, B = ctx.b.P, top = 16, bot = 18, gap = 8, k;
+  var L = chart.L, pw = W - L - chart.R, N = ctx.N, T = ctx.T, A = ctx.a.P, B = ctx.b.P, top = 16, bot = 18, gap = 8, k, box = $('chartCvBox'), sz = $('chartSz');
   var on = CHANS.filter(function (c) { return UI.chans.indexOf(c[0]) >= 0; });
-  if (!on.length) { g.fillStyle = COL.mute; g.font = '600 14px ' + FONT; g.textAlign = 'center'; g.fillText('Elige arriba al menos un canal para ver su gráfica.', W / 2, H / 2); return; }
-  var avail = H - top - bot - gap * (on.length - 1), wsum = 0, y = top; on.forEach(function (c) { wsum += c[0] === 'v' ? 1.5 : 1; });
-  function X(k) { return L + k / N * pw; }
+  if (!on.length) { sz.style.height = H + 'px'; g.fillStyle = COL.mute; g.font = '600 14px ' + FONT; g.textAlign = 'center'; g.fillText('Elige arriba al menos un canal para ver su gráfica.', W / 2, H / 2); return; }
+  var hs, fixed = UI.chh > 0, total;
+  if (fixed) { hs = on.map(function (c) { return Math.round(UI.chh * (c[0] === 'v' ? 1.4 : 1)); }); total = top + bot + gap * (on.length - 1) + hs.reduce(function (s, h) { return s + h; }, 0); }
+  else { var avail = H - top - bot - gap * (on.length - 1), wsum = 0; on.forEach(function (c) { wsum += c[0] === 'v' ? 1.5 : 1; }); hs = on.map(function (c) { return Math.max(12, avail * (c[0] === 'v' ? 1.5 : 1) / wsum); }); total = H; }
+  total = Math.max(H, Math.round(total)); if (sz.style.height !== total + 'px') sz.style.height = total + 'px';
+  var sy = Math.min(box.scrollTop, Math.max(0, total - H)), y = top - sy, vw = chView(), v0 = vw[0], v1 = vw[1], span = v1 - v0;
+  var q0 = Math.max(0, Math.floor(v0) - 1), q1 = Math.min(N, Math.ceil(v1) + 1);
+  function X(k) { return L + (k - v0) / span * pw; }
   g.fillStyle = 'rgba(255,255,255,.045)';
-  T.corners.forEach(function (c) { g.fillRect(X(c.a), top, X(c.b) - X(c.a), H - top - bot); });
-  g.font = '600 11px ' + FONT; g.textAlign = 'center'; g.fillStyle = COL.mute;
-  var lastX = -99; T.corners.forEach(function (c, i) { var cx = X((c.a + c.b) / 2); if (cx - lastX < 20) return; lastX = cx; g.fillText('C' + (i + 1), cx, 11); });
+  T.corners.forEach(function (c) { if (c.b < v0 || c.a > v1) return; var xa = Math.max(L, X(c.a)), xb = Math.min(W - chart.R, X(c.b)); g.fillRect(xa, top, xb - xa, H - top - bot); });
   g.strokeStyle = '#46546a'; g.setLineDash([3, 3]); g.lineWidth = 1;
-  [T.secs[1], T.secs[2]].forEach(function (s) { g.beginPath(); g.moveTo(X(s), top); g.lineTo(X(s), H - bot); g.stroke(); }); g.setLineDash([]);
-  var dstep = pw / (T.len / 100) < 44 ? 200 : 100; for (var d = 0; d <= T.len; d += dstep) g.fillText(d + ' m', X(d / T.ds), H - 5);
+  [T.secs[1], T.secs[2]].forEach(function (s) { if (s < v0 || s > v1) return; g.beginPath(); g.moveTo(X(s), top); g.lineTo(X(s), H - bot); g.stroke(); }); g.setLineDash([]);
   function panel(h, title, lo, hi, draw, zero, tip) {
+    if (y + h < top - 4 || y > H - bot + 4) { y += h + gap; return; }
     function Y(v) { return y + h - (v - lo) / (hi - lo || 1) * h; }
+    g.save(); g.beginPath(); g.rect(0, top, W, H - top - bot); g.clip();
     g.strokeStyle = COL.line; g.lineWidth = 1; g.textAlign = 'right'; g.fillStyle = COL.mute; g.font = '500 10.5px ' + FONT;
-    ticks(lo, hi, h < 60 ? 2 : 3).forEach(function (v) { g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(W - chart.R, Y(v)); g.stroke(); g.fillText(String(Math.round(v * 100) / 100).replace('.', ','), L - 5, Y(v) + 3.5); });
+    ticks(lo, hi, h < 60 ? 2 : h > 170 ? 5 : 3).forEach(function (v) { g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(W - chart.R, Y(v)); g.stroke(); g.fillText(String(Math.round(v * 100) / 100).replace('.', ','), L - 5, Y(v) + 3.5); });
     if (zero) { g.strokeStyle = '#5b6a80'; g.beginPath(); g.moveTo(L, Y(0)); g.lineTo(W - chart.R, Y(0)); g.stroke(); }
-    g.save(); g.beginPath(); g.rect(L, y - 2, pw, h + 4); g.clip(); draw(Y);
-    g.font = '600 11px ' + FONT; var tw = g.measureText(title).width; g.fillStyle = 'rgba(11,15,21,.62)'; g.fillRect(L + 2, y + 1, tw + 9, 14);
-    g.textAlign = 'left'; g.fillStyle = COL.mute; g.fillText(title, L + 6, y + 11); g.restore();
-    chart.hits.push({ x: L + 2, y: y, w: Math.min(tw + 9, pw), h: 16, tip: tip });
+    g.beginPath(); g.rect(L, Math.max(top, y - 2), pw, h + 4); g.clip(); draw(Y);
+    g.restore(); g.save(); g.beginPath(); g.rect(0, top, W, H - top - bot); g.clip();
+    var ty = Math.max(y, Math.min(top, y + h - 16)); g.font = '600 11px ' + FONT; var tw = g.measureText(title).width; g.fillStyle = 'rgba(11,15,21,.78)'; g.fillRect(L + 2, ty + 1, tw + 9, 14);
+    g.textAlign = 'left'; g.fillStyle = COL.mute; g.fillText(title, L + 6, ty + 11); g.restore();
+    if (ty + 1 >= top) chart.hits.push({ x: L + 2, y: ty, w: Math.min(tw + 9, pw), h: 16, tip: tip });
     y += h + gap;
   }
-  function path(arr, f, Y) { g.beginPath(); for (var q = 0; q <= N; q++) { var px = X(q), py = Y(arr[q] * f); if (q) g.lineTo(px, py); else g.moveTo(px, py); } }
-  function area(arr, f, Y, pos, col) { g.beginPath(); g.moveTo(X(0), Y(0)); for (var q = 0; q <= N; q++) { var v = arr[q] * f; g.lineTo(X(q), Y(pos ? Math.max(v, 0) : Math.min(v, 0))); } g.lineTo(X(N), Y(0)); g.closePath(); g.fillStyle = col; g.fill(); }
-  function rng(arrs, f, zero, minSpan) { var lo = 1e9, hi = -1e9; arrs.forEach(function (a) { for (var q = 0; q <= N; q++) { var v = a[q] * f; if (v < lo) lo = v; if (v > hi) hi = v; } }); if (zero) { lo = Math.min(lo, 0); hi = Math.max(hi, 0); } var pad = Math.max(((minSpan || 0) - (hi - lo)) / 2, (hi - lo) * 0.12, 1e-3); return [lo - pad, hi + pad]; }
-  function lineB(arr, f, Y) { if (ctx.same) return; path(arr, f, Y); g.strokeStyle = COL.b; g.lineWidth = 1.2; g.stroke(); }
-  function lineA(arr, f, Y) { path(arr, f, Y); g.strokeStyle = COL.a; g.lineWidth = 1.8; g.stroke(); }
-  var D = chDerived();
+  function none(h, title, msg, tip) { panel(h, title, 0, 1, function (Y) { g.fillStyle = COL.mute; g.font = '500 12px ' + FONT; g.textAlign = 'center'; g.fillText(msg, L + pw / 2, Y(0.45)); }, false, tip); }
+  function path(arr, f, Y) { g.beginPath(); for (var q = q0; q <= q1; q++) { var px = X(q), py = Y(arr[q] * f); if (q > q0) g.lineTo(px, py); else g.moveTo(px, py); } }
+  function area(arr, f, Y, pos, col) { g.beginPath(); g.moveTo(X(q0), Y(0)); for (var q = q0; q <= q1; q++) { var v = arr[q] * f; g.lineTo(X(q), Y(pos ? Math.max(v, 0) : Math.min(v, 0))); } g.lineTo(X(q1), Y(0)); g.closePath(); g.fillStyle = col; g.fill(); }
+  function rng(arrs, f, zero, minSpan) { var lo = 1e9, hi = -1e9; arrs.forEach(function (a) { if (!a) return; for (var q = 0; q <= N; q++) { var v = a[q] * f; if (v < lo) lo = v; if (v > hi) hi = v; } }); if (!(hi >= lo)) { lo = -1; hi = 1; } if (zero) { lo = Math.min(lo, 0); hi = Math.max(hi, 0); } var pad = Math.max(((minSpan || 0) - (hi - lo)) / 2, (hi - lo) * 0.12, 1e-3); return [lo - pad, hi + pad]; }
+  function lineB(arr, f, Y) { if (ctx.same || !arr) return; path(arr, f, Y); g.strokeStyle = COL.b; g.lineWidth = 1.2; g.stroke(); }
+  function lineA(arr, f, Y) { if (!arr) return; path(arr, f, Y); g.strokeStyle = COL.a; g.lineWidth = 1.8; g.stroke(); }
+  function dash(arr, f, Y) { if (!arr) return; path(arr, f, Y); g.setLineDash([4, 3]); g.strokeStyle = 'rgba(200,210,225,.7)'; g.lineWidth = 1.2; g.stroke(); g.setLineDash([]); }
+  function T2(id, t) { return t + ' · ' + chSrc(id, A).toUpperCase(); }
+  var D = chDerived(), DA = pDer(A), DB = ctx.same ? DA : pDer(B);
   var DRAW = {
     v: function (h, tip) {
       var vlo = 1e9, vhi = 0; for (k = 0; k <= N; k++) { vlo = Math.min(vlo, A.v[k], B.v[k]); vhi = Math.max(vhi, A.v[k], B.v[k]); }
-      panel(h, 'VELOCIDAD km/h', Math.floor(vlo * 3.6 / 5) * 5, Math.ceil(vhi * 3.6 / 5) * 5 + 2, function (Y) {
+      panel(h, T2('v', 'VELOCIDAD km/h'), Math.floor(vlo * 3.6 / 5) * 5, Math.ceil(vhi * 3.6 / 5) * 5 + 2, function (Y) {
         lineB(B.v, 3.6, Y); lineA(A.v, 3.6, Y);
         ctx.cmp.rows.forEach(function (r) {
-          function tri(kk, up, col) { if (kk == null || kk < 0) return; var px = X(kk), py = Y(A.v[kk] * 3.6) + (up ? 9 : -9), s = up ? -5 : 5; g.beginPath(); g.moveTo(px, py + s); g.lineTo(px - 4.5, py - s * 0.4); g.lineTo(px + 4.5, py - s * 0.4); g.closePath(); g.fillStyle = col; g.fill(); }
+          function tri(kk, up, col) { if (kk == null || kk < 0 || kk < v0 || kk > v1) return; var px = X(kk), py = Y(A.v[kk] * 3.6) + (up ? 9 : -9), s = up ? -5 : 5; g.beginPath(); g.moveTo(px, py + s); g.lineTo(px - 4.5, py - s * 0.4); g.lineTo(px + 4.5, py - s * 0.4); g.closePath(); g.fillStyle = col; g.fill(); }
           if (r.a.type !== 'fondo') tri(r.a.kBrake, false, COL.loss); tri(r.a.kGas, true, COL.gain);
         });
       }, false, tip);
     },
-    dv: function (h, tip) { var r = rng([D.dv], 1, true, 4); panel(h, 'DIFERENCIA DE VELOCIDAD A − B (km/h) · arriba = más rápido que B', r[0], r[1], function (Y) { area(D.dv, 1, Y, true, 'rgba(47,210,122,.28)'); area(D.dv, 1, Y, false, 'rgba(255,79,107,.28)'); path(D.dv, 1, Y); g.strokeStyle = COL.ink; g.lineWidth = 1.4; g.stroke(); }, true, tip); },
+    dv: function (h, tip) { var r = rng([D.dv], 1, true, 4); panel(h, T2('dv', 'DIFERENCIA DE VELOCIDAD A − B (km/h) · arriba = más rápido que B'), r[0], r[1], function (Y) { area(D.dv, 1, Y, true, 'rgba(47,210,122,.28)'); area(D.dv, 1, Y, false, 'rgba(255,79,107,.28)'); path(D.dv, 1, Y); g.strokeStyle = COL.ink; g.lineWidth = 1.4; g.stroke(); }, true, tip); },
     dt: function (h, tip) {
       var dl = 0, dh = 0; for (k = 0; k <= N; k++) { dl = Math.min(dl, ctx.cmp.delta[k]); dh = Math.max(dh, ctx.cmp.delta[k]); }
       var pad = Math.max(0.05, (dh - dl) * 0.12);
-      panel(h, 'DIFERENCIA DE TIEMPO A − B (s) · sube = pierdes', dl - pad, dh + pad, function (Y) {
+      panel(h, T2('dt', 'DIFERENCIA DE TIEMPO A − B (s) · sube = pierdes'), dl - pad, dh + pad, function (Y) {
         area(ctx.cmp.delta, 1, Y, true, 'rgba(255,79,107,.28)'); area(ctx.cmp.delta, 1, Y, false, 'rgba(47,210,122,.28)');
         path(ctx.cmp.delta, 1, Y); g.strokeStyle = COL.ink; g.lineWidth = 1.5; g.stroke();
       }, true, tip);
     },
-    gl: function (h, tip) { panel(h, 'G LONGITUDINAL · arriba acelera, abajo frena', -0.7, 0.4, function (Y) { area(A.gls, 1, Y, true, 'rgba(47,210,122,.55)'); area(A.gls, 1, Y, false, 'rgba(255,79,107,.55)'); lineB(B.gls, 1, Y); }, true, tip); },
+    gl: function (h, tip) { panel(h, T2('gl', 'G LONGITUDINAL · arriba acelera, abajo frena'), -0.7, 0.4, function (Y) { area(A.gls, 1, Y, true, 'rgba(47,210,122,.55)'); area(A.gls, 1, Y, false, 'rgba(255,79,107,.55)'); lineB(B.gls, 1, Y); }, true, tip); },
     glg: function (h, tip) {
       var ga = gpsG(A), gb = ctx.same ? ga : gpsG(B);
-      panel(h, 'G LONGITUDINAL CALCULADA CON EL GPS · gris = acelerómetro de A', -0.7, 0.4, function (Y) {
+      panel(h, T2('glg', 'G LONGITUDINAL CON EL GPS · gris = acelerómetro de A'), -0.7, 0.4, function (Y) {
         area(ga, 1, Y, true, 'rgba(47,210,122,.22)'); area(ga, 1, Y, false, 'rgba(255,79,107,.22)');
-        path(A.gls, 1, Y); g.setLineDash([4, 3]); g.strokeStyle = 'rgba(200,210,225,.7)'; g.lineWidth = 1.2; g.stroke(); g.setLineDash([]);
-        lineB(gb, 1, Y); lineA(ga, 1, Y);
+        if (A.glm) dash(A.gls, 1, Y); lineB(gb, 1, Y); lineA(ga, 1, Y);
       }, true, tip);
     },
-    gt: function (h, tip) { var r = rng([A.gt, B.gt], 1, true, 1); panel(h, 'G LATERAL · fuerza en curva', r[0], r[1], function (Y) { lineB(B.gt, 1, Y); lineA(A.gt, 1, Y); }, true, tip); },
-    yw: function (h, tip) { var ya = A.yw || new Float32Array(N + 1), yb = B.yw || ya, r = rng([ya, yb], 1, true, 30); panel(h, 'GUIÑADA (°/s) · arriba gira a izquierdas' + (A.ywm ? '' : ' · calculada con el GPS'), r[0], r[1], function (Y) { lineB(yb, 1, Y); lineA(ya, 1, Y); }, true, tip); },
-    gtot: function (h, tip) { var r = rng([D.ga, D.gb], 1, true, 1); panel(h, 'G TOTAL · agarre usado', 0, r[1], function (Y) { area(D.ga, 1, Y, true, 'rgba(255,178,30,.22)'); lineB(D.gb, 1, Y); lineA(D.ga, 1, Y); }, false, tip); },
-    off: function (h, tip) { var r = rng([D.oa, D.ob], 1, true, 3); panel(h, 'POSICIÓN EN LA PISTA (m) · arriba izquierda, abajo derecha', r[0], r[1], function (Y) { lineB(D.ob, 1, Y); lineA(D.oa, 1, Y); }, true, tip); },
-    alt: function (h, tip) { var r = rng([T.z], 1, true, 1); panel(h, 'RELIEVE DEL CIRCUITO (m)', 0, r[1], function (Y) { area(T.z, 1, Y, true, 'rgba(139,152,170,.3)'); path(T.z, 1, Y); g.strokeStyle = COL.ink; g.lineWidth = 1.3; g.stroke(); }, false, tip); }
+    gtg: function (h, tip) {
+      if (!DA.gtg) { none(h, T2('gtg', 'G LATERAL CON EL GPS'), 'Vuelve a importar esta sesión para calcular este canal.', tip); return; }
+      var r = rng([DA.gtg, DB.gtg, A.gt], 1, true, 1); panel(h, T2('gtg', 'G LATERAL CON EL GPS · gris = acelerómetro de A'), r[0], r[1], function (Y) { if (A.gtm) dash(A.gt, 1, Y); lineB(DB.gtg, 1, Y); lineA(DA.gtg, 1, Y); }, true, tip);
+    },
+    gt: function (h, tip) { var r = rng([A.gt, B.gt], 1, true, 1); panel(h, T2('gt', 'G LATERAL · fuerza en curva'), r[0], r[1], function (Y) { lineB(B.gt, 1, Y); lineA(A.gt, 1, Y); }, true, tip); },
+    yw: function (h, tip) { var ya = A.yw || new Float32Array(N + 1), yb = B.yw || ya, r = rng([ya, yb], 1, true, 30); panel(h, T2('yw', 'GUIÑADA (°/s) · arriba gira a izquierdas' + (A.ywm ? ' · gris = GPS' : '')), r[0], r[1], function (Y) { if (A.ywm && A.ywg) dash(A.ywg, 1, Y); lineB(yb, 1, Y); lineA(ya, 1, Y); }, true, tip); },
+    gtot: function (h, tip) { var r = rng([D.ga, D.gb], 1, true, 1); panel(h, T2('gtot', 'G TOTAL · agarre usado'), 0, r[1], function (Y) { area(D.ga, 1, Y, true, 'rgba(255,178,30,.22)'); lineB(D.gb, 1, Y); lineA(D.ga, 1, Y); }, false, tip); },
+    jk: function (h, tip) { var r = rng([DA.jk, DB.jk], 1, true, 2); panel(h, T2('jk', 'BRUSQUEDAD DE FRENO Y GAS (G/s) · abajo pisa freno, arriba suelta o acelera'), r[0], r[1], function (Y) { lineB(DB.jk, 1, Y); lineA(DA.jk, 1, Y); }, true, tip); },
+    gv: function (h, tip) {
+      if (!DA.gv) { none(h, T2('gv', 'G VERTICAL'), 'Esta vuelta no trae el eje vertical del acelerómetro. Las sesiones del RaceBox lo traen al volver a leerlas.', tip); return; }
+      var r = rng([DA.gv, DB.gv], 1, true, 0.4); panel(h, T2('gv', 'G VERTICAL · picos = pianos y baches'), r[0], r[1], function (Y) { lineB(DB.gv, 1, Y); lineA(DA.gv, 1, Y); }, true, tip);
+    },
+    sw: function (h, tip) { if (!DA.sw) { none(h, T2('sw', 'SUAVIDAD DE VOLANTE'), 'No hay datos de giro.', tip); return; } var r = rng([DA.sw, DB.sw], 1, true, 60); panel(h, T2('sw', 'SUAVIDAD DE VOLANTE (°/s²) · picos = volantazos o correcciones'), r[0], r[1], function (Y) { lineB(DB.sw, 1, Y); lineA(DA.sw, 1, Y); }, true, tip); },
+    rl: function (h, tip) { if (!DA.rl) { none(h, T2('rl', 'BALANCEO'), 'Esta vuelta no trae el eje X del giroscopio. Las sesiones del RaceBox lo traen al volver a leerlas.', tip); return; } var r = rng([DA.rl, DB.rl], 1, true, 10); panel(h, T2('rl', 'BALANCEO (°/s) · inclinación hacia los lados'), r[0], r[1], function (Y) { lineB(DB.rl, 1, Y); lineA(DA.rl, 1, Y); }, true, tip); },
+    pt: function (h, tip) { if (!DA.pt) { none(h, T2('pt', 'CABECEO'), 'Esta vuelta no trae el eje Y del giroscopio. Las sesiones del RaceBox lo traen al volver a leerlas.', tip); return; } var r = rng([DA.pt, DB.pt], 1, true, 10); panel(h, T2('pt', 'CABECEO (°/s) · hacia delante y hacia atrás'), r[0], r[1], function (Y) { lineB(DB.pt, 1, Y); lineA(DA.pt, 1, Y); }, true, tip); },
+    beh: function (h, tip) {
+      if (!DA.beh) { none(h, T2('beh', 'COMPORTAMIENTO'), 'Necesita una sesión con giroscopio (el RaceBox lo trae).', tip); return; }
+      var r = rng([DA.beh, DB.beh], 1, true, 16); panel(h, T2('beh', 'COMPORTAMIENTO (°/s) · arriba se va de atrás, abajo de morro'), r[0], r[1], function (Y) { area(DA.beh, 1, Y, true, 'rgba(255,122,26,.25)'); area(DA.beh, 1, Y, false, 'rgba(70,160,255,.25)'); lineB(DB.beh, 1, Y); lineA(DA.beh, 1, Y); }, true, tip);
+    },
+    off: function (h, tip) { var r = rng([D.oa, D.ob], 1, true, 3); panel(h, T2('off', 'POSICIÓN EN LA PISTA (m) · arriba izquierda, abajo derecha'), r[0], r[1], function (Y) { lineB(D.ob, 1, Y); lineA(D.oa, 1, Y); }, true, tip); },
+    alt: function (h, tip) { var r = rng([T.z], 1, true, 1); panel(h, T2('alt', 'RELIEVE DEL CIRCUITO (m)'), 0, r[1], function (Y) { area(T.z, 1, Y, true, 'rgba(139,152,170,.3)'); path(T.z, 1, Y); g.strokeStyle = COL.ink; g.lineWidth = 1.3; g.stroke(); }, false, tip); }
   };
-  on.forEach(function (c) { DRAW[c[0]](Math.max(12, avail * (c[0] === 'v' ? 1.5 : 1) / wsum), c[1] + '. ' + c[2]); });
-  var kA = RE.sAtTime(A, S.tau, N); g.strokeStyle = COL.a; g.lineWidth = 1; g.beginPath(); g.moveTo(X(kA), top); g.lineTo(X(kA), H - bot); g.stroke();
+  on.forEach(function (c, i) { DRAW[c[0]](hs[i], c[1] + ' (' + chSrc(c[0], A) + '). ' + c[2]); });
+  /* bandas fijas: curvas arriba y metros abajo, aunque se desplace la caja */
+  g.fillStyle = COL.panel || '#0f141b'; g.fillRect(0, 0, W, top); g.fillRect(0, H - bot, W, bot);
+  g.font = '600 11px ' + FONT; g.textAlign = 'center'; g.fillStyle = COL.mute;
+  var lastX = -99; T.corners.forEach(function (c, i) { var cx = X((c.a + c.b) / 2); if (cx < L || cx > W - chart.R || cx - lastX < 20) return; lastX = cx; g.fillText('C' + (i + 1), cx, 11); });
+  var ppm = pw / (span * T.ds), dstep = [5, 10, 20, 50, 100, 200, 500].filter(function (s) { return s * ppm >= 46; })[0] || 1000;
+  for (var d = Math.ceil(v0 * T.ds / dstep) * dstep; d <= v1 * T.ds; d += dstep) g.fillText(d + ' m', X(d / T.ds), H - 5);
+  var ext = S.tab === 'video' && chart.ext, kA = ext ? ext.k : RE.sAtTime(A, S.tau, N);
+  if (kA >= v0 && kA <= v1) { g.strokeStyle = COL.a; g.lineWidth = 1; g.beginPath(); g.moveTo(X(kA), top); g.lineTo(X(kA), H - bot); g.stroke(); if (ext) { g.fillStyle = COL.a; g.textAlign = 'left'; g.fillText('Vídeo · V' + ext.n, Math.min(X(kA) + 4, W - 90), top + 12); } }
 }
 function tipShow(txt, x, y) { var t = $('tip'); t.textContent = txt; t.style.display = 'block'; var w = t.offsetWidth, h = t.offsetHeight; t.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, x)) + 'px'; t.style.top = (y + h + 8 > window.innerHeight ? Math.max(8, y - h - 34) : y) + 'px'; }
 function tipHide() { $('tip').style.display = 'none'; }
@@ -2023,19 +2149,48 @@ function chanSync() {
   Array.prototype.forEach.call(document.querySelectorAll('#chanBar .chb'), function (b) { var on = UI.chans.indexOf(b.dataset.ch) >= 0; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   Array.prototype.forEach.call($('telePos').children, function (b) { b.classList.toggle('on', b.dataset.pos === UI.telepos); });
   Array.prototype.forEach.call($('dockSide').children, function (b) { b.classList.toggle('on', b.dataset.side === UI.dockside); });
+  chToolsSync();
 }
 function initCharts() {
   chart.cv = $('chartCv'); chart.g = chart.cv.getContext('2d'); var down = false, bar = $('chanBar'), ref = bar.children[1];
-  CHANS.forEach(function (c) {
-    var b = el('button', 'chb', c[1]); b.type = 'button'; b.dataset.ch = c[0]; b.dataset.tip = c[2];
-    b.onclick = function () { var i = UI.chans.indexOf(c[0]); if (i >= 0) UI.chans.splice(i, 1); else UI.chans.push(c[0]); uiSave(); chanSync(); teleApply(); resizeAll(); };
-    bar.insertBefore(b, ref);
+  bar.firstChild.textContent = 'Canales';
+  ['gps', 'acc', 'gyr', 'mix'].forEach(function (sk) {
+    var grp = el('span', 'chgrp'), lb = el('span', 'chsrc src-' + sk, SRC[sk][0]); lb.dataset.tip = SRC[sk][2] + '.'; grp.appendChild(lb);
+    CHANS.forEach(function (c) {
+      if (c[3] !== sk) return; var b = el('button', 'chb', c[1]); b.type = 'button'; b.dataset.ch = c[0]; b.dataset.tip = c[2] + ' Sale de: ' + SRC[sk][0] + '.';
+      b.onclick = function () { var i = UI.chans.indexOf(c[0]); if (i >= 0) UI.chans.splice(i, 1); else UI.chans.push(c[0]); uiSave(); chanSync(); teleApply(); resizeAll(); };
+      grp.appendChild(b);
+    });
+    bar.insertBefore(grp, ref);
   });
+  /* herramientas: zoom a lo ancho, desplazamiento, seguir cursor y alto de cada gráfica */
+  var tl = el('div', 'chtools'); tl.id = 'chTools';
+  function btn(txt, tip, fn, id) { var b = el('button', 'btn small', txt); b.type = 'button'; b.dataset.tip = tip; b.onclick = fn; if (id) b.id = id; tl.appendChild(b); return b; }
+  tl.appendChild(el('span', 'vlbl', 'A lo ancho'));
+  btn('−', 'Alejar: ver más metros de la vuelta.', function () { chZoom(1 / 1.6); }); btn('+', 'Acercar: ver menos metros con más detalle. También Ctrl + rueda del ratón o pellizcando el trackpad.', function () { var k = ctx ? RE.sAtTime(ctx.a.P, S.tau, ctx.N) : null; chZoom(1.6, k); });
+  btn('Toda la vuelta', 'Volver a ver la vuelta entera.', function () { if (!ctx) return; chSet(0, ctx.N); drawCharts(); });
+  var pan = el('input'); pan.type = 'range'; pan.min = 0; pan.max = 1000; pan.id = 'chPan'; pan.setAttribute('aria-label', 'Desplazar las gráficas a lo largo de la vuelta'); pan.oninput = function () { if (!ctx) return; var v = chView(), span = v[1] - v[0]; chSet(+pan.value / 1000 * (ctx.N - span), span); drawCharts(); }; tl.appendChild(pan);
+  tl.appendChild(el('span', 'vlbl', '')).id = 'chZoomTxt';
+  btn(UI.chcol ? 'Mostrar canales' : 'Ocultar canales', 'Esconde la lista de canales para dejar más sitio a las gráficas (útil en la ventana flotante).', function () { UI.chcol = !UI.chcol; uiSave(); chToolsSync(); resizeAll(); }, 'chCol');
+  btn('Seguir cursor', 'Con zoom, las gráficas se desplazan solas para que el punto que se reproduce (o el del vídeo) siempre se vea.', function () { UI.chfollow = !UI.chfollow; uiSave(); chToolsSync(); onCursor(true); }, 'chFollow');
+  tl.appendChild(el('span', 'vlbl', 'Alto de cada gráfica'));
+  var hg = el('div', 'seg'); hg.id = 'chHgt'; hg.setAttribute('role', 'group'); hg.setAttribute('aria-label', 'Alto de cada gráfica');
+  [[0, 'Ajustar'], [90, 'Bajo'], [150, 'Medio'], [240, 'Alto'], [380, 'Muy alto']].forEach(function (q) { var b = el('button', null, q[1]); b.type = 'button'; b.dataset.h = q[0]; b.dataset.tip = q[0] ? 'Cada gráfica mide lo mismo y la caja se desplaza hacia abajo con la rueda del ratón o el dedo.' : 'Todas las gráficas caben en la caja, sin desplazar.'; b.onclick = function () { UI.chh = q[0]; uiSave(); chToolsSync(); drawCharts(); }; hg.appendChild(b); });
+  tl.appendChild(hg);
+  bar.parentNode.insertBefore(tl, bar.nextSibling);
   $('telePos').addEventListener('click', function (e) { var p = e.target.dataset.pos; if (!p) return; UI.telepos = p; uiSave(); uiApply(); });
   function tipOf(e) { var q = e.target && e.target.closest ? e.target.closest('[data-tip]') : null; if (q) { var r = q.getBoundingClientRect(); tipShow(q.dataset.tip, r.left, r.bottom + 6); } else if (e.target !== chart.cv) tipHide(); }
   document.addEventListener('mouseover', tipOf); document.addEventListener('focusin', tipOf); document.addEventListener('focusout', tipHide);
-  function at(e) { if (!ctx) return; var r = chart.cv.getBoundingClientRect(), k = (e.clientX - r.left - chart.L) / (chart.w - chart.L - chart.R) * ctx.N; setCursorK(Math.max(0, Math.min(ctx.N, k))); }
+  function kAt(e) { var r = chart.cv.getBoundingClientRect(), v = chView(); return v[0] + (e.clientX - r.left - chart.L) / (chart.w - chart.L - chart.R) * (v[1] - v[0]); }
+  function at(e) { if (!ctx) return; setCursorK(Math.max(0, Math.min(ctx.N, kAt(e)))); }
   function hit(e) { var r = chart.cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, hs = chart.hits || []; for (var i = 0; i < hs.length; i++) if (x >= hs[i].x && x <= hs[i].x + hs[i].w && y >= hs[i].y && y <= hs[i].y + hs[i].h) return hs[i]; return null; }
+  var raf = 0; $('chartCvBox').addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; drawCharts(); }); }, { passive: true });
+  chart.cv.addEventListener('wheel', function (e) {
+    if (!ctx) return; var v = chView(), span = v[1] - v[0];
+    if (e.ctrlKey || e.metaKey) { e.preventDefault(); chZoom(Math.exp(-e.deltaY * 0.004), kAt(e)); return; }
+    var dx = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX;
+    if (Math.abs(dx) > Math.abs(e.deltaY) || e.shiftKey) { if (span >= ctx.N - 0.5) return; e.preventDefault(); chSet(v[0] + dx / (chart.w - chart.L - chart.R) * span, span); drawCharts(); }
+  }, { passive: false });
   chart.cv.addEventListener('pointerdown', function (e) { down = true; chart.cv.setPointerCapture(e.pointerId); at(e); });
   chart.cv.addEventListener('pointermove', function (e) { var h = e.pointerType === 'mouse' && !down ? hit(e) : null; if (h) { tipShow(h.tip, e.clientX + 12, e.clientY + 16); chart.cv.style.cursor = 'help'; return; } tipHide(); chart.cv.style.cursor = ''; if (down || e.pointerType === 'mouse') at(e); });
   chart.cv.addEventListener('pointerleave', tipHide);
@@ -2048,6 +2203,14 @@ function renderReadout(kA) {
   it('Distancia', Math.round(kA * T.ds) + ' m' + (ci >= 0 ? ' · tramo C' + (ci + 1) : ''));
   it('A', n1(lerp(A.v, kA) * 3.6) + ' km/h'); if (!ctx.same) { it('B', n1(lerp(B.v, kA) * 3.6) + ' km/h'); it('Diferencia', sg(lerp(ctx.cmp.delta, kA)) + ' s'); }
   it('G long.', sg(lerp(A.gls, kA), 2)); if (UI.chans.indexOf('glg') >= 0) it('G long. GPS', sg(lerp(gpsG(A), kA), 2)); it('G lat.', n1(Math.abs(lerp(A.gt, kA)))); if (A.yw) it('Guiñada', Math.round(lerp(A.yw, kA)) + ' °/s');
+  var DA = pDer(A), on = function (c) { return UI.chans.indexOf(c) >= 0; };
+  if (on('gtg') && DA.gtg) it('G lat. GPS', n1(Math.abs(lerp(DA.gtg, kA))));
+  if (DA.beh) { var bv = lerp(DA.beh, kA); it('Comportamiento', Math.abs(A.ywg[Math.round(kA)] || 0) > 8 ? behTxt(bv) : 'recta'); }
+  if (on('jk')) it('Brusquedad', sg(lerp(DA.jk, kA), 1) + ' G/s');
+  if (on('gv') && DA.gv) it('G vert.', sg(lerp(DA.gv, kA), 2));
+  if (on('sw') && DA.sw) it('Volante', Math.round(lerp(DA.sw, kA)) + ' °/s²');
+  if (on('rl') && DA.rl) it('Balanceo', Math.round(lerp(DA.rl, kA)) + ' °/s');
+  if (on('pt') && DA.pt) it('Cabeceo', Math.round(lerp(DA.pt, kA)) + ' °/s');
   var E = ctx.ext; if (E) { it('Máxima', n1(E.gmax.v) + ' km/h a ' + E.gmax.m + ' m, ' + E.gmax.where); it('Mínima', n1(E.gmin.v) + ' km/h a ' + E.gmin.m + ' m, ' + E.gmin.where); }
 }
 
@@ -2057,16 +2220,23 @@ function gasTxt(m) { if (m.dGas == null) return '–'; return m.dGas >= 0 ? n1(m
 function goCorner(i, tab) { var r = ctx.cmp.rows[i], k = r.a.kBrake >= 0 ? Math.max(0, r.a.kBrake - Math.round(15 / ctx.T.ds)) : ctx.T.bnd[i]; showTab(tab); setCursorK(k); }
 function renderCurvas() {
   var box = $('curvas'); box.textContent = ''; if (!ctx) return;
-  box.appendChild(el('p', 'hint', 'Distancias respecto al vértice de cada curva. La frenada es donde el kart empieza a decelerar con fuerza (más de 0,10 G) y el gas es donde vuelve a ganar velocidad: no hay sensor de pedales. Pulsa una fila para verla en el mapa.'));
+  box.appendChild(el('p', 'hint', 'Distancias respecto al vértice de cada curva. La frenada es donde el kart empieza a decelerar con fuerza (más de 0,10 G) y el gas es donde vuelve a ganar velocidad: no hay sensor de pedales. La etiqueta de cada columna dice de qué sensor sale (GPS, ACEL = acelerómetro, GIRO = giroscopio). «Comportamiento»: grados por segundo que el kart gira de más (se va de atrás) o de menos (se va de morro) respecto a lo que pide la curva. Pulsa una fila para verla en el mapa.'));
   var t = el('table'), th = el('tr');
-  ['Curva', 'Tiempo A − B', 'Frenada A', 'Frenada B', 'Vel. mínima A', 'B', 'Vuelta al gas A', 'B', 'Salida A', 'B', 'G lat. A', 'Guiñada máx. A', 'B'].forEach(function (h) { th.appendChild(el('th', null, h)); });
+  var A = ctx.a.P, B = ctx.b.P, T = ctx.T, hasBeh = !!pDer(A).beh;
+  var heads = ['Curva', 'Tiempo A − B', 'Frenada A', 'Frenada B', 'Vel. entrada A', 'B', 'Vel. mínima A', 'B', 'Vuelta al gas A', 'B', 'Salida A', 'B', 'G lat. A', 'B', 'Guiñada máx. A', 'B'];
+  if (hasBeh) heads.push('Comportamiento A', 'B');
+  var SRCH = { 'Frenada A': 'acc', 'Vel. entrada A': 'gps', 'Vel. mínima A': 'gps', 'Salida A': 'gps', 'G lat. A': 'acc', 'Guiñada máx. A': 'gyr', 'Comportamiento A': 'mix', 'Tiempo A − B': 'gps' };
+  heads.forEach(function (h) { var c = el('th', null, h); if (SRCH[h]) { var sk = SRCH[h]; c.appendChild(el('small', 'chsrc src-' + sk, SRC[sk][1])); c.lastChild.style.marginLeft = '5px'; c.title = 'Sale de: ' + SRC[sk][0]; } th.appendChild(c); });
   var hd = el('thead'); hd.appendChild(th); t.appendChild(hd); var tb = el('tbody');
   ctx.cmp.rows.forEach(function (r, i) {
     var tr = el('tr', 'rowbtn'); tr.tabIndex = 0; tr.onclick = function () { goCorner(i, 'trazada'); }; tr.onkeydown = function (e) { if (e.key === 'Enter') goCorner(i, 'trazada'); };
     var c0 = el('td'); c0.appendChild(el('b', null, r.name + ' ')); c0.appendChild(el('small', null, (r.dir === 'I' ? 'izquierda' : 'derecha') + ' · ' + r.ang + '°')); tr.appendChild(c0);
     var c1 = el('td'); c1.appendChild(el('span', 'pill ' + (ctx.same || Math.abs(r.dT) <= 0.03 ? 'flat' : r.dT > 0 ? 'loss' : 'gain'), sg(r.dT) + ' s')); tr.appendChild(c1);
     function td(txt, cls) { var d = el('td'); d.appendChild(el('span', cls, txt)); tr.appendChild(d); }
-    td(brakeTxt(r.a), 'a'); td(brakeTxt(r.b), 'b'); td(n1(r.a.vMin) + ' km/h', 'a'); td(n1(r.b.vMin), 'b'); td(gasTxt(r.a), 'a'); td(gasTxt(r.b), 'b'); td(n1(r.a.vOut) + ' km/h', 'a'); td(n1(r.b.vOut), 'b'); td(r.a.gLat.toFixed(2).replace('.', ','), ''); td(Math.round(r.a.yaw || 0) + ' °/s', 'a'); td(String(Math.round(r.b.yaw || 0)), 'b');
+    function vin(P, m) { var k = m.kBrake >= 0 && m.type !== 'fondo' ? m.kBrake : T.bnd[i]; return n1(P.v[Math.max(0, Math.min(ctx.N, Math.round(k)))] * 3.6); }
+    function gl2(m) { return m.gLat != null && isFinite(m.gLat) ? m.gLat.toFixed(2).replace('.', ',') : '–'; }
+    td(brakeTxt(r.a), 'a'); td(brakeTxt(r.b), 'b'); td(vin(A, r.a) + ' km/h', 'a'); td(vin(B, r.b), 'b'); td(n1(r.a.vMin) + ' km/h', 'a'); td(n1(r.b.vMin), 'b'); td(gasTxt(r.a), 'a'); td(gasTxt(r.b), 'b'); td(n1(r.a.vOut) + ' km/h', 'a'); td(n1(r.b.vOut), 'b'); td(gl2(r.a), 'a'); td(gl2(r.b), 'b'); td(Math.round(r.a.yaw || 0) + ' °/s', 'a'); td(String(Math.round(r.b.yaw || 0)), 'b');
+    if (hasBeh) { td(behTxt(behSpan(A, T.bnd[i], T.bnd[i + 1])), 'a'); td(ctx.same ? '–' : behTxt(behSpan(B, T.bnd[i], T.bnd[i + 1])), 'b'); }
     tb.appendChild(tr);
   });
   t.appendChild(tb); box.appendChild(t);
@@ -2089,7 +2259,11 @@ function renderIng() {
       var a = el('div', 'advice' + (gain ? ' gain' : '')), h = el('header');
       h.appendChild(el('b', null, r.name)); h.appendChild(el('span', 'pill ' + (gain ? 'gain' : 'loss'), sg(r.dT) + ' s')); h.appendChild(el('span', null, (r.dir === 'I' ? 'Izquierda' : 'Derecha') + ' de ' + r.ang + '° · mínima ' + n1(r.a.vMin) + ' km/h'));
       var b1 = el('button', 'btn small go', 'Mapa'); b1.type = 'button'; b1.onclick = function () { goCorner(r.i, 'trazada'); }; var b2 = el('button', 'btn small', '3D'); b2.type = 'button'; b2.onclick = function () { goCorner(r.i, '3d'); }; h.appendChild(b1); h.appendChild(b2);
-      a.appendChild(h); var ul = el('ul'); r.causes.forEach(function (c) { ul.appendChild(el('li', null, c)); }); a.appendChild(ul);
+      a.appendChild(h); var ul = el('ul'); r.causes.forEach(function (c) { ul.appendChild(el('li', null, c)); });
+      var ba = behSpan(ctx.a.P, ctx.T.bnd[r.i], ctx.T.bnd[r.i + 1]), bb = behSpan(ctx.b.P, ctx.T.bnd[r.i], ctx.T.bnd[r.i + 1]);
+      if (ba != null && ba > 3 && (bb == null || ba - bb > 2)) ul.appendChild(el('li', null, 'El kart se te va de atrás: gira ' + Math.round(ba) + ' °/s más de lo que pide la curva' + (bb != null ? ' (en B, ' + Math.round(bb) + ')' : '') + '. Giroscopio + GPS.'));
+      else if (ba != null && ba < -3 && (bb == null || bb - ba > 2)) ul.appendChild(el('li', null, 'El kart se te va de morro: gira ' + Math.round(-ba) + ' °/s menos de lo que pide la curva' + (bb != null ? ' (en B, ' + Math.round(bb) + ')' : '') + '. Giroscopio + GPS.'));
+      a.appendChild(ul);
       if (r.tips.length) a.appendChild(el('div', 'tip', r.tips.join(' ')));
       return a;
     }
@@ -2107,8 +2281,42 @@ function renderIng() {
   ['La vuelta ideal junta tu mejor paso por cada curva de la sesión: es tu techo realista, no una vuelta que hayas dado entera.',
    'Las vueltas se comparan metro a metro sobre el mismo punto de la pista, no por distancia recorrida, para que una trazada más larga no falsee la diferencia.',
    'Los bordes de la pista son una estimación a partir de tus trazadas: sirven para orientarse, no para medir al centímetro.'].forEach(function (t) { how.appendChild(el('p', 'hint', t)); });
+  var fk = el('div'); fk.style.marginTop = '14px'; fk.appendChild(el('h3', null, 'Firma del kart'));
+  fk.appendChild(el('p', 'hint', 'Tu mejor vuelta con cada kart en este circuito. Velocidad punta (GPS): sobre todo motor. G lateral que aguanta en curva (acelerómetro): chasis y gomas. El kart sale del campo «Kart o coche» de la vuelta o del nombre de la sesión del RaceBox. Ojo: el día, la goma y el piloto también cuentan.'));
+  var fb = el('div'); fb.appendChild(el('p', 'hint', 'Calculando…')); fk.appendChild(fb); right.appendChild(fk); firmaFill(fb);
   right.appendChild(how);
   wrap.appendChild(left); wrap.appendChild(right); box.appendChild(wrap);
+}
+var firmaTok = 0;
+function firmaFill(box) {
+  var tok = ++firmaTok, tid = ctx.ses.trackId, list = S.sessions.filter(function (x) { return x.trackId === tid && x.laps && x.laps.length; }).sort(function (a, b) { return b.date - a.date; }).slice(0, 40), rows = {};
+  function kartOf(ses, lm) { if (lm.car) return String(lm.car).trim(); var m = /kart\s*([a-z0-9]+)/i.exec(ses.title || ''); return m ? m[1] : null; }
+  list.reduce(function (p, ses) {
+    return p.then(function () {
+      if (tok !== firmaTok) return; var best = null; ses.laps.forEach(function (lm) { if (lm.time > 0 && (!best || lm.time < best.time)) best = lm; }); if (!best) return; var kt = kartOf(ses, best); if (!kt) return;
+      return ensureLaps(ses.id).then(function () {
+        var L = null; (S.laps[ses.id] || []).forEach(function (l) { if (l.n === best.n) L = l; }); if (!L) return;
+        var vm = 0, gs = []; for (var k = 0; k < L.v.length; k++) { if (L.v[k] > vm) vm = L.v[k]; var a = Math.abs(L.gt[k]); if (a > 0.4) gs.push(a); }
+        gs.sort(function (x, y) { return x - y; }); var g85 = gs.length > 20 ? gs[Math.floor(gs.length * 0.85)] : null, o = rows[kt];
+        if (!o || best.time < o.time) rows[kt] = { kart: kt, time: best.time, v: vm * 3.6, g: g85, date: ses.date, ses: ses.id, n: best.n };
+      }).catch(function () {});
+    });
+  }, Promise.resolve()).then(function () {
+    if (tok !== firmaTok || !box.isConnected) return; box.textContent = ''; var R = Object.keys(rows).map(function (k) { return rows[k]; }).sort(function (a, b) { return a.time - b.time; });
+    if (!R.length) { box.appendChild(el('p', 'hint', 'Aún no hay vueltas con kart en este circuito. Pon el número de kart en tus vueltas (botón ✎ de la vuelta) o elige el kart al grabar con el RaceBox.')); return; }
+    function med(f) { var a = R.map(f).filter(function (x) { return x != null; }).sort(function (x, y) { return x - y; }); return a.length ? a[a.length >> 1] : null; }
+    var mv = med(function (r) { return r.v; }), mg = med(function (r) { return r.g; }), t = el('table'), th = el('tr'), tb = el('tbody'), hd = el('thead');
+    [['Kart', null], ['Mejor vuelta', 'gps'], ['Punta', 'gps'], ['G lat. en curva', 'acc'], ['Lectura', null]].forEach(function (h) { var c = el('th', null, h[0]); if (h[1]) { c.appendChild(el('small', 'chsrc src-' + h[1], SRC[h[1]][1])); c.lastChild.style.marginLeft = '5px'; } th.appendChild(c); });
+    hd.appendChild(th); t.appendChild(hd);
+    R.forEach(function (r) {
+      var tr = el('tr', 'rowbtn'); tr.tabIndex = 0; tr.title = 'Abrir esta vuelta como A'; tr.onclick = function () { if (ctx && ctx.ses.id === r.ses) setA(r.ses, r.n); else selectSession(r.ses); };
+      var mot = R.length > 1 && r.v >= mv + 1, cur = R.length > 1 && r.g != null && mg != null && r.g >= mg + 0.03, low = R.length > 1 && r.v <= mv - 1 && r.g != null && mg != null && r.g <= mg - 0.03;
+      var lec = R.length < 2 ? '–' : mot && cur ? 'Bueno en todo' : mot ? 'Bueno de motor' : cur ? 'Bueno en curva' : low ? 'Flojo' : 'Normal';
+      [[/kart/i.test(r.kart) ? r.kart : 'Kart ' + r.kart, ''], [fmt(r.time), ''], [n1(r.v) + ' km/h', ''], [r.g == null ? '–' : r.g.toFixed(2).replace('.', ',') + ' G', ''], [lec, lec === 'Flojo' ? 'loss' : lec === 'Normal' || lec === '–' ? '' : 'gain']].forEach(function (c) { var d = el('td'); d.appendChild(el('span', c[1] ? 'pill ' + c[1] : null, c[0])); tr.appendChild(d); });
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb); box.appendChild(t);
+  });
 }
 function md(node, text) {
   node.textContent = ''; var ul = null;
@@ -2157,9 +2365,10 @@ function draw3D(snap) { if (S.tab !== '3d' || !window.View3D || !View3D.ok || !c
 function onCursor(snap) {
   if (!ctx) return; var N = ctx.N, kA = RE.sAtTime(ctx.a.P, S.tau, N), kB = RE.sAtTime(ctx.b.P, S.tau, N);
   $('scrub').value = S.tau; $('tauOut').textContent = fmt(S.tau, 2) + ' / ' + fmt(ctx.dur);
-  if (S.tab === 'trazada') { drawMap(); drawCharts(); renderReadout(kA); } else if (WN.cf) drawCharts();
+  if (S.tab !== 'video') chart.ext = null; chFollow(kA, S.playing);
+  if (S.tab === 'trazada') { drawMap(); drawCharts(); renderReadout(kA); } else { if (WN.cf) drawCharts(); if (WN.w.read && WN.w.read.open) renderReadout(kA); }
   if (S.tab === '3d') { updateHud(kA, kB); draw3D(snap); }
-  winCursor(kA, kB);
+  winCursor(kA, kB); ggDraw();
 }
 function updateHud(kA, kB) {
   var A = ctx.a.P, T = ctx.T, g = lerp(A.gls, kA), d = lerp(ctx.cmp.delta, kA);
@@ -2187,22 +2396,25 @@ function renderHudStatic() {
 function showTab(tab) {
   S.tab = tab; document.querySelector('.main').dataset.tab = tab;
   ['trazada', '3d', 'video', 'curvas', 'ing'].forEach(function (t) { $('v-' + t).classList.toggle('on', t === tab); $('tab-' + t).setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
-  $('transport').style.display = tab === 'trazada' || tab === '3d' ? '' : 'none';
+  transportSync();
   if (tab === 'trazada') resizeAll();
   if (tab === '3d') open3D();
   if (tab === 'video') vRender(); else if (!VD.busy) $('vid').pause();
-  if (tab !== 'trazada' && tab !== '3d' && S.playing) setPlaying(false);
+  if (tab !== 'trazada' && tab !== '3d' && $('transport').style.display === 'none' && S.playing) setPlaying(false);
   onCursor(true);
 }
+/* la barra de reproducción sale también en Curvas e Ingeniero si hay gráficas o círculo de G a la vista, para verlos en tiempo real */
+function transportSync() { var t = S.tab, live = WN.cf || (WN.w.gg && WN.w.gg.open) || (WN.w.read && WN.w.read.open); $('transport').style.display = t === 'trazada' || t === '3d' || (live && (t === 'curvas' || t === 'ing')) ? '' : 'none'; }
 function open3D() {
   var msg = $('threeMsg');
   if (!window.View3D || !View3D.init($('threeWrap'), $('threeCv'))) { msg.hidden = false; msg.textContent = 'No se ha podido cargar la vista 3D en este dispositivo. El mapa y el resto del análisis funcionan igual.'; return; }
   View3D.resize(); if (ctx && View3D.stamp !== ctx) { View3D.setCtx(ctx, segColor); View3D.stamp = ctx; }
 }
 function resizeAll() {
-  if (S.tab === 'trazada') { var fit = sizeCanvas(map, $('mapWrap')); sizeCanvas(chart, $('chartCvBox')); if (fit && ctx) { mapFit(); } drawMap(); drawCharts(); }
+  if (S.tab === 'trazada') { var fit = sizeCanvas(map, $('mapWrap')); chartSize(); if (fit && ctx) { mapFit(); } drawMap(); drawCharts(); }
   if (S.tab === '3d' && window.View3D && View3D.ok) { View3D.resize(); draw3D(true); }
-  if (S.tab !== 'trazada' && WN.cf) { sizeCanvas(chart, $('chartCvBox')); drawCharts(); }
+  if (S.tab !== 'trazada' && WN.cf) { chartSize(); drawCharts(); }
+  ggDraw();
 }
 function renderAll() {
   renderTop(); renderSide(); renderVersus(); renderLegend(); bgPanels(); renderCurvas(); renderIng(); renderHudStatic(); vRender(); obCtx();
@@ -2250,7 +2462,9 @@ function boot() {
   window.addEventListener('dragover', function (e) { e.preventDefault(); });
   window.addEventListener('dragleave', function () { depth = Math.max(0, depth - 1); if (!depth) dz.style.display = 'none'; });
   window.addEventListener('drop', function (e) { e.preventDefault(); depth = 0; dz.style.display = 'none'; if (e.dataTransfer && e.dataTransfer.files.length) { var f0 = e.dataTransfer.files[0]; if (/^video\//.test(f0.type) || /\.(mp4|mov|m4v|webm)$/i.test(f0.name)) { showTab('video'); vLoad(f0); } else importFiles(e.dataTransfer.files); } });
-  Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (b) { b.onclick = function () { showTab(b.dataset.tab); }; });
+  Array.prototype.forEach.call(document.querySelectorAll('.tab[data-tab]'), function (b) { b.onclick = function () { showTab(b.dataset.tab); }; });
+  $('tabCharts').onclick = function () { var W = WN.w.charts; if (!W.open && W.r.join() === '0.02,0.6,0.6,0.36') W.r = [0.005, 0.56, 0.99, 0.43]; winOpen('charts', !W.open); };
+  $('tabGG').onclick = function () { winOpen('gg', !WN.w.gg.open); };
   $('btnPlay').onclick = function () { setPlaying(!S.playing); };
   $('scrub').addEventListener('input', function () { if (S.playing) setPlaying(false); S.tau = +this.value; onCursor(true); });
   $('rateSeg').addEventListener('click', function (e) { var r = e.target.dataset.rate; if (!r) return; S.rate = +r; Array.prototype.forEach.call(this.children, function (b) { b.classList.toggle('on', b.dataset.rate === r); }); });
@@ -2303,15 +2517,19 @@ function vOptsSave() { try { localStorage.setItem('ip_vopts3', JSON.stringify(VD
 function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
 /* gráficas libres: las que quieras, cada una con su canal, colocadas y estiradas a mano (x, y, ancho y alto en fracción de la imagen) */
 var GSEQ = 0;
-var GCH = [['vel', 'Velocidad', 'VELOCIDAD', 'KM/H'], ['dt', 'Diferencia de tiempo con B', 'DIF. CON B', 'S'], ['glat', 'Fuerza G en curva (lateral)', 'G LATERAL', 'G'], ['glon', 'Fuerza G de freno y gas', 'G FRENO / GAS', 'G'], ['glgps', 'Fuerza G de freno y gas calculada con el GPS', 'G FRENO / GAS (GPS)', 'G'], ['yaw', 'Guiñada (giro del kart)', 'GUIÑADA', '°/S'], ['off', 'Trazada (posición a lo ancho de la pista)', 'TRAZADA', 'M'], ['alt', 'Altitud', 'ALTITUD', 'M']];
+var GCH = [['vel', 'Velocidad', 'VELOCIDAD', 'KM/H'], ['dt', 'Diferencia de tiempo con B', 'DIF. CON B', 'S'], ['glat', 'Fuerza G en curva (lateral)', 'G LATERAL', 'G'], ['glon', 'Fuerza G de freno y gas', 'G FRENO / GAS', 'G'], ['glgps', 'Fuerza G de freno y gas calculada con el GPS', 'G FRENO / GAS (GPS)', 'G'], ['yaw', 'Guiñada (giro del kart)', 'GUIÑADA', '°/S'], ['off', 'Trazada (posición a lo ancho de la pista)', 'TRAZADA', 'M'], ['alt', 'Altitud', 'ALTITUD', 'M'],
+  ['gltg', 'Fuerza G en curva calculada con el GPS', 'G LATERAL (GPS)', 'G'], ['beh', 'Comportamiento: se va de atrás / de morro', 'COMPORTAMIENTO', '°/S'], ['jk', 'Brusquedad de freno y gas', 'BRUSQUEDAD', 'G/S'],
+  ['gv', 'G vertical (pianos y baches)', 'G VERTICAL', 'G'], ['sw', 'Suavidad de volante', 'VOLANTE', '°/S²'], ['roll', 'Balanceo', 'BALANCEO', '°/S'], ['pitch', 'Cabeceo', 'CABECEO', '°/S']];
 function gCh(ch) { return GCH.filter(function (d) { return d[0] === ch; })[0] || null; }
 /* piezas que no son gráficas: el propio vídeo (solo en la composición libre) y el mapa grande con la foto aérea */
 var GXT = [['mapa', 'Mapa del circuito con la trazada (y la foto aérea, si la tiene)'], ['video', 'Vídeo onboard (solo en «Composición libre»)']];
 function gName(ch) { var d = gCh(ch) || GXT.filter(function (x) { return x[0] === ch; })[0]; return d ? d[1] : ''; }
 function gArr(ch, P, B) {
+  var DX = { gltg: 'gtg', beh: 'beh', jk: 'jk', gv: 'gv', sw: 'sw', roll: 'rl', pitch: 'pt' };
+  if (DX[ch]) { var arr = pDer(P)[DX[ch]]; return function (q) { return arr ? arr[q] : 0; }; }
   return ch === 'vel' ? function (q) { return P.v[q] * 3.6; } : ch === 'dt' ? function (q) { return P.t[q] - B.t[q]; } : ch === 'glat' ? function (q) { return P.gt[q]; } : ch === 'glon' ? function (q) { return (P.gls || P.gl)[q]; } : ch === 'glgps' ? (function (a) { return function (q) { return a[q]; }; })(gpsG(P)) : ch === 'yaw' ? function (q) { return P.yw ? P.yw[q] : 0; } : ch === 'off' ? function (q) { return P.off[q]; } : function (q) { return P.alt[q]; };
 }
-function gFmt(ch, v) { return !isFinite(v) ? '–' : ch === 'vel' || ch === 'alt' || ch === 'yaw' ? String(Math.round(v)) : ch === 'dt' ? sg(v, 2) : ch === 'off' ? v.toFixed(1).replace('.', ',') : v.toFixed(2).replace('.', ','); }
+function gFmt(ch, v) { return !isFinite(v) ? '–' : ch === 'vel' || ch === 'alt' || ch === 'yaw' || ch === 'beh' || ch === 'sw' || ch === 'roll' || ch === 'pitch' ? String(Math.round(v)) : ch === 'jk' ? v.toFixed(1).replace('.', ',') : ch === 'dt' ? sg(v, 2) : ch === 'off' ? v.toFixed(1).replace('.', ',') : v.toFixed(2).replace('.', ','); }
 /* cada vista guarda sus propias gráficas: datos encima del vídeo (y solo datos), horizontal y vertical */
 function gfxKey() { var o = VD.busy && VD.expOut ? VD.expOut : vOutSel(); return VD.mode === 'video' && (o === 'lado' || o === 'vert' || o === 'comp') ? o : 'full'; }
 function gfxL() { return VD.opts.gfx[gfxKey()]; }
@@ -2873,9 +3091,15 @@ function vDraw() {
     rects.forEach(function (r) { var sel = VD.selMod === r.id, hov = VD.hovMod === r.id; if (!sel && !hov) return; g.save(); g.translate(VD.rc.X, VD.rc.Y); g.setLineDash([6 * dpr, 4 * dpr]); g.strokeStyle = sel ? '#fff' : 'rgba(255,255,255,.55)'; g.lineWidth = 1.5 * dpr; g.strokeRect(r.x, r.y, r.w, r.h); g.setLineDash([]); if (sel) { g.fillStyle = '#fff'; g.fillRect(r.x + r.w - 9 * dpr, r.y + r.h - 9 * dpr, 18 * dpr, 18 * dpr); g.fillStyle = '#10151c'; g.fillRect(r.x + r.w - 5 * dpr, r.y + r.h - 5 * dpr, 10 * dpr, 10 * dpr); } g.restore(); });
     vGuides(g, dpr); if (!vIsDash()) arHandles(g, dpr, vState(t)); else VD.arH = [];
   } else VD.rects = [];
-  tlDraw();
+  tlDraw(); vLive(t);
   $('vScrub').value = t; $('vTime').textContent = fmt(t, 1) + ' / ' + fmt(VD.dur || 0, 1);
   $('vPlay').textContent = vPaused() ? '▶' : '❚❚'; $('vPlay').setAttribute('aria-label', vPaused() ? 'Reproducir' : 'Pausar');
+}
+/* las gráficas, el círculo de G y los datos del cursor siguen al vídeo mientras se reproduce o se mueve */
+function vLive(t) {
+  if (!ctx || !(WN.cf || (WN.w.gg && WN.w.gg.open) || (WN.w.read && WN.w.read.open))) return; var st = VD.mode ? vState(t) : null;
+  if (!st || !st.lap || st.tl.N !== ctx.N) return; var nk = { k: st.k, n: st.lap.n }; if (chart.ext && Math.abs(chart.ext.k - nk.k) < 0.05 && chart.ext.n === nk.n) return;
+  chart.ext = nk; chFollow(st.k, !vPaused()); if (WN.cf) drawCharts(); ggDraw(); if (WN.w.read && WN.w.read.open) renderReadout(st.k);
 }
 function vGuides(g, dpr) {
   var rc = VD.rc, O = VD.opts, G = VD.guides; if (!rc || VD.busy) return;
@@ -3627,7 +3851,7 @@ function renderCirc() {
   sel.value = S.circ === '' || !ctx ? '' : ctx.ses.trackId; $('circCount').textContent = ids.length || '';
   return sel.value;
 }
-var UI = { sidew: 372, charth: 0, charthF: 0, noside: false, telepos: 'bottom', telew: 0, telewF: 0, chans: ['v', 'dt', 'gl'], dockw: 420, dockside: 'right' };
+var UI = { sidew: 372, charth: 0, charthF: 0, noside: false, telepos: 'bottom', telew: 0, telewF: 0, chans: ['v', 'dt', 'gl'], dockw: 420, dockside: 'right', chh: 150, chfollow: true };
 function uiSave() { try { localStorage.setItem('ip_ui', JSON.stringify(UI)); } catch (e) {} }
 function szKey(k) { return document.body.classList.contains('fs') ? k + 'F' : k; }
 function telePos() { return window.innerWidth <= 980 || WN.cf ? 'bottom' : UI.telepos; }
@@ -3635,7 +3859,7 @@ function teleApply() {
   var tb = $('teleBox'), mw = $('mapWrap'), vt = $('v-trazada'), pos = telePos(), side = pos !== 'bottom', tw = UI[szKey('telew')], ch = UI[szKey('charth')];
   vt.classList.toggle('tele-side', side); vt.classList.toggle('tele-left', pos === 'left');
   if (WN.cf) { tb.style.flex = '0 0 auto'; tb.style.minHeight = '0'; mw.style.flex = '1 1 0'; }
-  else { tb.style.minHeight = ''; if (side) { tb.style.flex = '0 0 ' + (tw > 0 ? tw + 'px' : '40%'); mw.style.flex = '1 1 0'; } else if (ch > 0) { tb.style.flex = '0 0 ' + ch + 'px'; mw.style.flex = '1 1 0'; } else { var vh = vt.clientHeight, wsum = 0; UI.chans.forEach(function (c) { wsum += c === 'v' ? 1.5 : 1; }); if (vh > 0) { tb.style.flex = '0 0 ' + Math.round(Math.max(200, Math.min(vh * 0.58, 150 + 62 * Math.max(1, wsum)))) + 'px'; mw.style.flex = '1 1 0'; } else { tb.style.flex = ''; mw.style.flex = ''; } } }
+  else { tb.style.minHeight = ''; if (side) { tb.style.flex = '0 0 ' + (tw > 0 ? tw + 'px' : '40%'); mw.style.flex = '1 1 0'; } else if (ch > 0) { tb.style.flex = '0 0 ' + ch + 'px'; mw.style.flex = '1 1 0'; } else { var vh = vt.clientHeight, wsum = 0; UI.chans.forEach(function (c) { wsum += c === 'v' ? 1.5 : 1; }); if (vh > 0) { tb.style.flex = '0 0 ' + Math.round(UI.chh > 0 ? Math.max(300, vh * 0.66) : Math.max(200, Math.min(vh * 0.58, 150 + 62 * Math.max(1, wsum)))) + 'px'; mw.style.flex = '1 1 0'; } else { tb.style.flex = ''; mw.style.flex = ''; } } }
 }
 function uiApply() {
   var lay = document.querySelector('.layout'); lay.style.setProperty('--sidew', UI.sidew + 'px'); lay.classList.toggle('noside', UI.noside); $('btnSide').textContent = UI.noside ? 'Mostrar lista' : 'Ocultar lista';
@@ -3654,6 +3878,7 @@ function setFs(on) {
 function initUI() {
   try { var u = JSON.parse(localStorage.getItem('ip_ui') || 'null'); if (u) { if (u.sidew >= 240 && u.sidew <= 700) UI.sidew = u.sidew; if (u.charth >= 0) UI.charth = u.charth; UI.noside = !!u.noside;
     if (u.telepos === 'left' || u.telepos === 'right') UI.telepos = u.telepos; if (u.telew >= 0) UI.telew = u.telew; if (u.telewF >= 0) UI.telewF = u.telewF; if (u.charthF >= 0) UI.charthF = u.charthF; if (u.dockw >= 240) UI.dockw = u.dockw; if (u.dockside === 'left') UI.dockside = 'left';
+    if ([0, 90, 150, 240, 380].indexOf(u.chh) >= 0) UI.chh = u.chh; if (u.chfollow === false) UI.chfollow = false; UI.chcol = !!u.chcol;
     if (u.chans && u.chans.filter) UI.chans = u.chans.filter(function (c) { return CHANS.some(function (q) { return q[0] === c; }); }); } } catch (e) {}
   $('btnSide').onclick = function () { UI.noside = !UI.noside; uiSave(); uiApply(); };
   function drag(grip, move) {
@@ -3892,7 +4117,7 @@ function initBase() {
 
 /* ================= ventanas flotantes, onboards enlazados y disposiciones ================= */
 var WN = { w: {}, z: 20, cf: false, applying: false };
-var WDEFS = [['map', 'Mapa de la trazada', [0.005, 0.065, 0.55, 0.575]], ['read', 'Datos del cursor', [0.565, 0.24, 0.43, 0.13]], ['obA', 'Onboard A', [0.56, 0.02, 0.43, 0.46]], ['obB', 'Onboard B', [0.56, 0.5, 0.43, 0.46]], ['mini', 'Mini-mapa', [0.78, 0.1, 0.2, 0.32]], ['charts', 'Gráficas', [0.02, 0.6, 0.6, 0.36]], ['cards', 'Tarjetas A y B', [0.02, 0.08, 0.3, 0.3]]];
+var WDEFS = [['map', 'Mapa de la trazada', [0.005, 0.065, 0.55, 0.575]], ['read', 'Datos del cursor', [0.565, 0.24, 0.43, 0.13]], ['obA', 'Onboard A', [0.56, 0.02, 0.43, 0.46]], ['obB', 'Onboard B', [0.56, 0.5, 0.43, 0.46]], ['mini', 'Mini-mapa', [0.78, 0.1, 0.2, 0.32]], ['charts', 'Gráficas', [0.02, 0.6, 0.6, 0.36]], ['cards', 'Tarjetas A y B', [0.02, 0.08, 0.3, 0.3]], ['gg', 'Círculo de G', [0.7, 0.08, 0.28, 0.44]]];
 function mainEl() { return document.querySelector('.main'); }
 function winPlace(W) { if (W.dock) return; var m = mainEl().getBoundingClientRect(), r = W.r; if (!m.width || !m.height) return; WN.applying = true; W.el.style.left = Math.round(r[0] * m.width) + 'px'; W.el.style.top = Math.round(r[1] * m.height) + 'px'; W.el.style.width = Math.max(200, Math.round(r[2] * m.width)) + 'px'; W.el.style.height = Math.max(130, Math.round(r[3] * m.height)) + 'px'; setTimeout(function () { WN.applying = false; }, 50); }
 function winRead(W) { if (WN.applying || !W.open || W.dock) return; var m = mainEl().getBoundingClientRect(), b = W.el.getBoundingClientRect(); if (!m.width || !b.width) return; W.r = [(b.left - m.left) / m.width, (b.top - m.top) / m.height, b.width / m.width, b.height / m.height]; winSave(); }
@@ -3922,6 +4147,12 @@ function winOpen(id, on, quiet) {
   var W = WN.w[id]; if (!W || W.open === on) { if (W && on) winPlace(W); dockUpdate(); return; }
   W.open = on; W.el.hidden = !on; dockUpdate(); if (on) { W.el.style.zIndex = ++WN.z; winPlace(W); if (W.onOpen) W.onOpen(); } else if (W.onClose) W.onClose();
   if (!quiet) { winMenu(); winSave(); onCursor(true); }
+  liveSync();
+}
+/* botones de la barra de pestañas para sacar las gráficas y el círculo de G en cualquier vista */
+function liveSync() {
+  [['tabCharts', 'charts'], ['tabGG', 'gg']].forEach(function (q) { var b = $(q[0]), W = WN.w[q[1]]; if (!b || !W) return; b.classList.toggle('on', !!W.open); b.setAttribute('aria-pressed', W.open ? 'true' : 'false'); });
+  if (typeof transportSync === 'function' && S.tab) transportSync();
 }
 function modsSync() { var on = WN.w.map && WN.w.map.open; $('btnMods').textContent = on ? 'Vista normal' : 'Módulos libres'; $('btnMods').classList.toggle('on', !!on); $('modHint').hidden = !(on && WN.cf); setTimeout(function () { resizeAll(); onCursor(true); }, 60); }
 function winMenu() { Array.prototype.forEach.call(document.querySelectorAll('#winList input'), function (c) { c.checked = WN.w[c.dataset.k].open; }); }
@@ -3998,6 +4229,30 @@ function miniDraw(kA, kB) {
   drawMini(g, (w - 330 * u) / 2, (h - 330 * u) / 2, u, { tl: { T: ctx.T, N: ctx.N, box: ctx.mbox, B: ctx.b.P }, lap: { P: ctx.a.P }, k: kA, kB: kB });
 }
 function winCursor(kA, kB) { miniDraw(kA, kB); obDrive(); }
+/* círculo de G: frenada/gas (arriba acelera, abajo frena) frente a fuerza en curva. Nube tenue de toda la vuelta A (ámbar) y B (azul),
+   el último segundo y medio de A como estela y un punto donde está ahora el cursor (o el vídeo). Se ve en todas las pestañas. */
+function ggDraw() {
+  var W = WN.w.gg; if (!W || !W.open || !ctx || !W.cv) return; var cv = W.cv, r = W.body.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2), w = Math.round(r.width * dpr), h = Math.round(r.height * dpr); if (!w || !h) return;
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } var g = cv.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h);
+  var A = ctx.a.P, B = ctx.b.P, N = ctx.N, ext = S.tab === 'video' && chart.ext, kA = ext ? ext.k : RE.sAtTime(A, S.tau, N), k, mx = 0.5;
+  var all = []; for (k = 0; k <= N; k += 2) all.push(Math.hypot(A.gls[k], A.gt[k])); all.sort(function (x, y) { return x - y; }); mx = Math.max(mx, all[Math.floor(all.length * 0.985)] || 0);
+  var R = Math.ceil(mx * 1.1 * 2) / 2, cx = w / 2, cy = h / 2 + 4 * dpr, rad = Math.max(20, Math.min(w, h - 40 * dpr) / 2 - 6 * dpr), u = rad / R;
+  function P(lat, lon) { return [cx + lat * u, cy - lon * u]; }
+  g.strokeStyle = COL.line; g.lineWidth = dpr; g.fillStyle = COL.mute; g.font = '600 ' + 10 * dpr + 'px ' + FONT; g.textAlign = 'left';
+  for (var q = 0.5; q <= R + 1e-6; q += 0.5) { g.beginPath(); g.arc(cx, cy, q * u, 0, 7); g.stroke(); g.fillText(String(q).replace('.', ',') + ' G', cx + q * u * 0.71 + 2 * dpr, cy - q * u * 0.71); }
+  g.beginPath(); g.moveTo(cx - rad, cy); g.lineTo(cx + rad, cy); g.moveTo(cx, cy - rad); g.lineTo(cx, cy + rad); g.stroke();
+  g.textAlign = 'center'; g.fillText('GAS', cx, cy - rad - 6 * dpr); g.fillText('FRENO', cx, cy + rad + 13 * dpr);
+  g.save(); g.beginPath(); g.rect(0, 0, w, h); g.clip();
+  function cloud(Pp, col) { g.fillStyle = col; for (var j = 0; j <= N; j += 2) { var p = P(Pp.gt[j], Pp.gls[j]); g.fillRect(p[0] - dpr, p[1] - dpr, 2 * dpr, 2 * dpr); } }
+  if (!ctx.same) cloud(B, 'rgba(55,200,255,.22)'); cloud(A, 'rgba(255,178,30,.28)');
+  var t1 = lerp(A.t, kA), k0 = RE.sAtTime(A, Math.max(0, t1 - 1.5), N); g.beginPath();
+  for (k = Math.floor(k0); k <= Math.ceil(kA); k++) { var p = P(lerp(A.gt, Math.min(k, kA)), lerp(A.gls, Math.min(k, kA))); if (k === Math.floor(k0)) g.moveTo(p[0], p[1]); else g.lineTo(p[0], p[1]); }
+  g.strokeStyle = COL.a; g.lineWidth = 2 * dpr; g.stroke();
+  var la = lerp(A.gt, kA), lo = lerp(A.gls, kA), pc = P(la, lo); g.fillStyle = COL.a; g.beginPath(); g.arc(pc[0], pc[1], 6 * dpr, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5 * dpr; g.stroke();
+  if (!ctx.same) { var kB = ext ? ext.k : RE.sAtTime(B, S.tau, N), pb = P(lerp(B.gt, kB), lerp(B.gls, kB)); g.fillStyle = COL.b; g.beginPath(); g.arc(pb[0], pb[1], 4.5 * dpr, 0, 7); g.fill(); }
+  g.restore(); g.textAlign = 'left'; g.fillStyle = COL.ink; g.font = '700 ' + 12 * dpr + 'px ' + FONT; g.fillText(n1(Math.hypot(la, lo)).replace('.', ',') + ' G total', 8 * dpr, 16 * dpr);
+  g.fillStyle = COL.mute; g.font = '500 ' + 10 * dpr + 'px ' + FONT; g.fillText('Acelerómetro · lleno = combinas freno y giro', 8 * dpr, 30 * dpr);
+}
 /* ---------- disposiciones ---------- */
 var LAYOUTS = {
   'Clásica': { ui: { sidew: 372, noside: false, charth: 0, telepos: 'bottom' }, lay: {}, wins: {}, tab: 'trazada' },
@@ -4027,6 +4282,7 @@ function layoutMenu(sel) {
 function initWin() {
   WDEFS.forEach(winMake);
   obBuild(WN.w.obA, 'a'); obBuild(WN.w.obB, 'b');
+  var gw = WN.w.gg; gw.cv = el('canvas'); gw.cv.className = 'minicv'; gw.cv.setAttribute('aria-label', 'Círculo de G de la vuelta A y B'); gw.body.appendChild(gw.cv); gw.onSize = function () { ggDraw(); }; gw.onOpen = function () { setTimeout(ggDraw, 30); };
   var mw = WN.w.mini; mw.cv = el('canvas'); mw.cv.className = 'minicv'; mw.body.appendChild(mw.cv); mw.onSize = function () { onCursor(true); };
   var cw = WN.w.charts; cw.onOpen = function () { WN.cf = true; S.lay.charts = true; cw.body.appendChild($('chartWrap')); layApply(false); }; cw.onClose = function () { WN.cf = false; $('teleBox').appendChild($('chartWrap')); layApply(false); };
   var pw = WN.w.map; pw.onOpen = function () { pw.body.appendChild($('mapWrap')); $('v-trazada').classList.add('nomap'); modsSync(); }; pw.onClose = function () { $('v-trazada').insertBefore($('mapWrap'), $('chartGrip')); $('v-trazada').classList.remove('nomap'); modsSync(); };
@@ -4463,18 +4719,23 @@ function rbMark(id) { var d = lsGet('ip_rbdone', {}); d[id] = 1; try { localStor
 function rbKeep(it) { var old = sesById(it.ses.id); if (!old) return; for (var k in old) if (['laps', 'chunks', 'best', 't0', 'trackId', 'trackName', 'date', 'file', 'kind', 'id', 'rb'].indexOf(k) < 0) it.ses[k] = old[k]; }
 /* al abrir la app: las grabaciones del RaceBox que aún no están en la vista de sesión se añaden solas (hasta 6 cada vez) */
 function rbAuto() {
-  if (!window.RaceBox || S.rbAuto) return; S.rbAuto = true; var done = lsGet('ip_rbdone', {}), n = 0, pending = {}, lastId = null;
+  if (!window.RaceBox || S.rbAuto) return; S.rbAuto = true; var done = lsGet('ip_rbdone', {}), x3 = lsGet('ip_rbx3', {}), n = 0, up = 0, pending = {}, lastId = null;
   rbList().then(function (ses) {
     var todo = ses.filter(function (s) { return (s.laps || []).length >= 2 && !done[s.id] && !S.sessions.some(function (x) { return x.rb === s.id; }); }).slice(0, 6);
-    return todo.reduce(function (p, s) {
+    /* las ya añadidas antes de que se leyeran G vertical, balanceo y cabeceo se vuelven a leer una vez (hasta 6 cada vez) */
+    var again = ses.filter(function (s) { return !x3[s.id] && S.sessions.some(function (x) { return x.rb === s.id && !x.x3; }); }).slice(0, 6);
+    return todo.concat(again).reduce(function (p, s) {
+      var re = again.indexOf(s) >= 0;
       return p.then(function () { return rbCsv(s); }).then(function (r) {
+        if (re) { x3[s.id] = 1; try { localStorage.setItem('ip_rbx3', JSON.stringify(x3)); } catch (e) {} }
         if (!r) { rbMark(s.id); return; } var it;
         try { it = prepare(RE.processSession(RE.parseCSV(r.csv)), r.title.replace(/[\/:]/g, '-') + '.csv', pending); } catch (e) { rbMark(s.id); return; }
-        it.ses.rb = s.id; rbKeep(it); pistasApply(pending);
-        return importSave(it).then(function () { rbMark(s.id); n++; lastId = it.ses.id; });
+        it.ses.rb = s.id; rbKeep(it); it.ses.x3 = 1; pistasApply(pending);
+        return importSave(it).then(function () { rbMark(s.id); if (re) { up++; if (ctx && ctx.ses.id === it.ses.id) refresh(); } else { n++; lastId = it.ses.id; } });
       }).catch(function () {});
     }, Promise.resolve());
   }).catch(function () {}).then(function () {
+    if (up && !n) { toast('Se han vuelto a leer ' + up + ' sesiones del RaceBox con los canales nuevos (G vertical, balanceo y cabeceo).', 6000); renderSide(); }
     if (!n) return; toast(n === 1 ? 'Se ha añadido 1 sesión grabada con el RaceBox.' : 'Se han añadido ' + n + ' sesiones grabadas con el RaceBox.', 6000);
     if (S.page === 'circ') renderCircPage(); if (!ctx || (S.demo && S.demo.ses && ctx.ses.id === S.demo.ses.id)) selectSession(lastId); else { renderTop(); renderSide(); }
   });
@@ -4555,7 +4816,7 @@ function initKR() {
   $('impAllFile').onchange = function () { importAll(this.files); this.value = ''; };
 }
 
-window.__app = { GH: GH, ghFlush: ghFlush, ghPull: ghPull, importAll: importAll, exportAll: exportAll, allDocs: allDocs, rbOpen: rbOpen, pistasApply: pistasApply, loadLibrary: loadLibrary,  showPage: showPage, UI: UI, winDock: winDock, S: S, ctx: function () { return ctx; }, showTab: showTab, importFiles: importFiles, VD: VD, vLoad: vLoad, vState: vState, AR: AR, setB: setB, WN: WN, winOpen: winOpen, layoutSet: layoutSet, LAYOUTS: LAYOUTS, setCursorK: setCursorK, BG: BG, bgImport: bgImport, secClick: secClick, vboApply: vboApply, pinClick: pinClick, bgCur: bgCur, bgFwd: bgFwd, scr: function (x, y) { return [MX(x), MY(y)]; } };
+window.__app = { GH: GH, ghFlush: ghFlush, ghPull: ghPull, importAll: importAll, exportAll: exportAll, allDocs: allDocs, rbOpen: rbOpen, pistasApply: pistasApply, loadLibrary: loadLibrary,  showPage: showPage, UI: UI, winDock: winDock, S: S, ctx: function () { return ctx; }, showTab: showTab, importFiles: importFiles, VD: VD, vLoad: vLoad, vState: vState, AR: AR, setB: setB, WN: WN, winOpen: winOpen, layoutSet: layoutSet, LAYOUTS: LAYOUTS, setCursorK: setCursorK, BG: BG, bgImport: bgImport, secClick: secClick, vboApply: vboApply, pinClick: pinClick, bgCur: bgCur, bgFwd: bgFwd, scr: function (x, y) { return [MX(x), MY(y)]; }, chart: chart, CHANS: CHANS, chZoom: chZoom, chSet: chSet, uiSave: uiSave, chanSync: chanSync, teleApply: teleApply, resizeAll: resizeAll, setPlaying: setPlaying, pDer: pDer, behSpan: behSpan };
 boot();
 })();
 
