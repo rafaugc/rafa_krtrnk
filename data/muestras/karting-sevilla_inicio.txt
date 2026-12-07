@@ -573,3 +573,26 @@ r2298c11|to|1:16. ⏎
 r2298c11|to|1:17. ⏎ 
 r2298c11|to|1:18. ⏎ 
 r2298c11|to|1:19. ⏎ 
+r2299c6|ti|34.901 ⏎ r2299c7|in|34.901 ⏎ r2299c8|in|Vuelta 6 ⏎ r2299c10|in|34.901 ⏎ r2298c8|ib|2 Vueltas ⏎ r2298c9|in|2 Vueltas ⏎ r2299|*|34901|12888 ⏎ 
+r2298c11|to|1:20. ⏎ 
+r2298c11|to|1:21. ⏎ 
+r2299c5|dr|PUL EQUIPO B ⏎ 
+r2298c5|dr|PUL EQUIPO A ⏎ r2298c11|to|1:22. ⏎ 
+r2298c11|to|1:23. ⏎ 
+r2298c1|so| ⏎ r2298|*out|0 ⏎ 
+r2299|*i1|14524 ⏎ 
+r2298c1|in| ⏎ 
+r2298|*i1|14227 ⏎ 
+dyn1|countdown|325474 ⏎ 
+r2299c5|drteam|PUL B1 [0:04] ⏎ r2298c5|drteam|PUL A2 [0:00] ⏎ 
+r2299|*i2|7489 ⏎ 
+r2298|*i2|7366 ⏎ 
+r2299c5|dr|PUL EQUIPO B ⏎ r2298c5|dr|PUL EQUIPO A ⏎ 
+r2299c6|ti|34.874 ⏎ 
+r2299c7|in|34.874 ⏎ r2299c8|in|Vuelta 7 ⏎ r2299c10|in|34.874 ⏎ r2298c8|ib|3 Vueltas ⏎ r2298c9|in|3 Vueltas ⏎ r2299|*|34874|12875 ⏎ 
+r2298c1|sr| ⏎ r2298c6|tn|2:31.391 ⏎ r2298c11|in|0:00 ⏎ r2298|*|34208|12615 ⏎ 
+r2299|*i1|14524 ⏎ 
+dyn1|countdown|295335 ⏎ 
+r2299c11|in|0:05 ⏎ 
+r2298|*i1|14227 ⏎ 
+r2299c5|drteam|PUL B1 [0:05] ⏎ r2298c5|drteam|PUL A2 [0:00] ⏎ 
