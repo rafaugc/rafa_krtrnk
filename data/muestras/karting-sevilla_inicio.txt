@@ -85,71 +85,6 @@
  ⏎ 
  ⏎ 
  ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
 init|r| ⏎ best|hide| ⏎ css|no1|border-bottom-color:#8000FF !important; color:#FFFFFF !important; ⏎ css|no2|border-bottom-color:#00FF00 !important; color:#000000 !important; ⏎ css|pena1|color:#f00; font-size:11px; font-weight: bold; text-align:center; ⏎ effects||Mostrar Efectos ⏎ comments||Comentarios ⏎ title1||CLAUDE TEST SIMULADOR ⏎ title2||TEST RESISTENCIA SIM ⏎ dyn1|countdown|470221 ⏎ light|lg| ⏎ wth1|| ⏎ wth2|| ⏎ wth3|| ⏎ track||Pista Principal (1560m) ⏎ com|| ⏎ grid||<tbody><tr data-id="r0" class="head" data-pos="0"><td data-id="c1" data-type="sta" data-pr="1"></td><td data-id="c2" data-type="rk" data-pr="1">Clasif.</td><td data-id="c3" data-type="no" data-pr="1">Kart</td><td data-id="c4" data-type="" data-pr="6" data-width="13">Categoría</td><td data-id="c5" data-type="dr" data-pr="1" data-width="19" data-min="16">Equipo</td><td data-id="c6" data-type="llp" data-pr="2" data-width="10" data-min="7">Última vuelta</td><td data-id="c7" data-type="blp" data-pr="6" data-width="8" data-min="7">Mejor vuelta</td><td data-id="c8" data-type="gap" data-pr="1" data-width="10" data-min="8">Gap</td><td data-id="c9" data-type="int" data-pr="5" data-width="7" data-min="7">Interv.</td><td data-id="c10" data-type="blp" data-pr="6" data-width="8" data-min="7">Mejor vuelta</td><td data-id="c11" data-type="otr" data-pr="2" data-width="7" data-min="8">Tiempo en PIT</td><td data-id="c12" data-type="pit" data-pr="2" data-width="5" data-min="7">Pits</td><td data-id="c13" data-type="" data-pr="6" data-width="6" data-min="5">Penalización</td></tr><tr data-id="r2291" data-pos="1"><td data-id="r2291c1" class="sr"></td><td class="rk"><div><p data-id="r2291c2" class="">1</p></div></td><td class="no"><div data-id="r2291c3" class="no1">3</div></td><td data-id="r2291c4" class="in"></td><td data-id="r2291c5" class="dr">SIM EQUIPO C</td><td data-id="r2291c6" class="ti">35.550</td><td data-id="r2291c7" class="in">35.550</td><td data-id="r2291c8" class="in">Vuelta 2</td><td data-id="r2291c9" class="in"></td><td data-id="r2291c10" class="in">35.550</td><td data-id="r2291c11" class="in">0:01</td><td data-id="r2291c12" class="in"></td><td data-id="r2291c13" class=""></td></tr><tr data-id="r2289" data-pos="2"><td data-id="r2289c1" class="sr"></td><td class="rk"><div><p data-id="r2289c2" class="">2</p></div></td><td class="no"><div data-id="r2289c3" class="no1">1</div></td><td data-id="r2289c4" class="in"></td><td data-id="r2289c5" class="dr">SIM EQUIPO A</td><td data-id="r2289c6" class="ti">36.332</td><td data-id="r2289c7" class="in">36.332</td><td data-id="r2289c8" class="ib">1.093</td><td data-id="r2289c9" class="in">1.093</td><td data-id="r2289c10" class="in">36.332</td><td data-id="r2289c11" class="in">0:02</td><td data-id="r2289c12" class="in"></td><td data-id="r2289c13" class=""></td></tr><tr data-id="r2290" data-pos="3"><td data-id="r2290c1" class="sr"></td><td class="rk"><div><p data-id="r2290c2" class="">3</p></div></td><td class="no"><div data-id="r2290c3" class="no1">2</div></td><td data-id="r2290c4" class="in"></td><td data-id="r2290c5" class="dr">SIM EQUIPO B</td><td data-id="r2290c6" class="tb">33.570</td><td data-id="r2290c7" class="tb">33.570</td><td data-id="r2290c8" class="ib">7.073</td><td data-id="r2290c9" class="in">5.980</td><td data-id="r2290c10" class="tb">33.570</td><td data-id="r2290c11" class="in">0:01</td><td data-id="r2290c12" class="in"></td><td data-id="r2290c13" class=""></td></tr></tbody> ⏎ msg||Mejor vuelta : SIM EQUIPO B - 33.570 (167.29 Km/h) ⏎ 
 r2291c11|in|0:02 ⏎ 
 r2291|*i1|14770 ⏎ 
@@ -206,6 +141,7 @@ r2291c6|ti|35.029 ⏎
 r2291c7|in|35.029 ⏎ r2291c8|in|Vuelta 4 ⏎ r2291c10|in|35.029 ⏎ r2290c1|in| ⏎ r2289c8|ib|1 Vuelta ⏎ r2291|*|35029|12937 ⏎ 
 dyn1|countdown|410163 ⏎ r2289c11|to|35. ⏎ 
 r2289c11|to|36. ⏎ 
+r2291c11|in|0:03 ⏎ 
 r2289c11|to|37. ⏎ 
 r2290c1|sr| ⏎ 
 r2290c6|tb|33.176 ⏎ r2290c7|tb|33.176 ⏎ r2290c8|ib|3.301 ⏎ r2290c9|in|3.301 ⏎ r2290c10|tb|33.176 ⏎ r2289c9|in|1 Vuelta ⏎ r2290|*|33176|12255 ⏎ msg||Mejor vuelta : SIM EQUIPO B - 33.176 (169.28 Km/h) ⏎ 
@@ -241,8 +177,6 @@ r2289c11|to|1:02. ⏎
 r2289c11|to|1:03. ⏎ 
 r2290|*i2|7111 ⏎ 
 r2289c11|to|1:04. ⏎ 
-r2289c11|to|1:05. ⏎ 
-dyn1|countdown|380006 ⏎ 
 r2289c11|to|1:06. ⏎ 
 r2289c11|to|1:07. ⏎ 
 r2289c11|to|1:08. ⏎ 
@@ -596,3 +530,46 @@ r2298c11|to|40. ⏎
 r2298c11|to|41. ⏎ 
 r2299c5|drteam|PUL B1 [0:03] ⏎ 
 r2298c5|drteam|PUL A1 [0:03] ⏎ r2298c11|to|42. ⏎ 
+r2298c11|to|43. ⏎ 
+r2298c11|to|44. ⏎ 
+r2299c6|ti|35.021 ⏎ r2299c7|in|35.021 ⏎ r2299c8|in|Vuelta 5 ⏎ r2299c10|in|35.021 ⏎ r2298c8|ib|1 Vuelta ⏎ r2298c9|in|1 Vuelta ⏎ r2299|*|35021|12944 ⏎ 
+r2298c11|to|45. ⏎ 
+r2298c11|to|46. ⏎ 
+r2298c11|to|47. ⏎ 
+r2298c11|to|48. ⏎ 
+r2298c11|to|49. ⏎ 
+r2298c11|to|50. ⏎ 
+r2298c11|to|51. ⏎ 
+r2299c5|dr|PUL EQUIPO B ⏎ 
+r2298c5|dr|PUL EQUIPO A ⏎ r2298c11|to|52. ⏎ 
+r2298c11|to|53. ⏎ 
+r2298c11|to|54. ⏎ 
+r2298c11|to|55. ⏎ 
+r2298c11|to|56. ⏎ 
+r2298c11|to|57. ⏎ 
+r2299|*i1|14559 ⏎ 
+r2298c11|to|58. ⏎ 
+r2298c11|to|59. ⏎ 
+r2298c11|to|1:00. ⏎ 
+r2298c11|to|1:01. ⏎ 
+r2298c11|to|1:02. ⏎ 
+r2298c11|to|1:03. ⏎ 
+r2298c11|to|1:04. ⏎ 
+r2298c11|to|1:05. ⏎ 
+r2298c11|to|1:06. ⏎ 
+r2298c11|to|1:07. ⏎ 
+r2298c11|to|1:08. ⏎ 
+dyn1|countdown|355395 ⏎ 
+r2298c11|to|1:09. ⏎ 
+r2298c11|to|1:10. ⏎ 
+r2299c11|in|0:04 ⏎ 
+r2298c11|to|1:11. ⏎ 
+r2299|*i2|7518 ⏎ 
+r2299c5|drteam|PUL B1 [0:04] ⏎ r2298c5|drteam|PUL A1 [0:04] ⏎ r2298c11|to|1:12. ⏎ 
+r2298c11|to|1:13. ⏎ 
+r2298c11|to|1:14. ⏎ 
+r2298c11|to|1:15. ⏎ 
+r2298c11|to|1:16. ⏎ 
+r2298c11|to|1:17. ⏎ 
+r2298c11|to|1:18. ⏎ 
+r2298c11|to|1:19. ⏎ 
