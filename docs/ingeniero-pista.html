@@ -228,6 +228,8 @@ dialog:has(.mhelp){width:min(680px,calc(100vw - 32px))}
 .dlg .file{border:1px solid var(--line);border-radius:6px;padding:10px;display:flex;flex-direction:column;gap:8px}
 .dlg .file .sum{color:var(--mute);font-size:12.5px}
 .dlg .err{color:var(--loss);font-size:13px}
+#toast button{margin-left:10px;background:#0b0f15;color:var(--ink);border:0;border-radius:4px;padding:3px 10px;font:inherit;cursor:pointer}
+.trash{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}.trash h3{font:700 italic 20px/1 var(--display);margin:0 0 6px}.trash .titem{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #1d2633;font-size:13.5px}.trash .titem span{flex:1 1 260px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#0b0f15;padding:8px 14px;border-radius:6px;font-weight:600;display:none;z-index:50;max-width:calc(100vw - 32px)}
 #drop{position:fixed;inset:10px;border:3px dashed var(--a);border-radius:12px;background:rgba(11,15,21,.85);display:none;place-items:center;font:700 italic 32px/1 var(--display);z-index:40}
 .empty{color:var(--mute);padding:24px 16px}
@@ -557,9 +559,10 @@ body:not([data-page="ses"]) .layout,body:not([data-page="ses"]) .sesonly{display
         <div class="mapwrap" id="mapWrap"><canvas id="mapCv" aria-label="Mapa de la trazada"></canvas>
           <div class="overlay tl"><div class="seg" id="modeSeg" role="group" aria-label="Color de la trazada">
             <button type="button" data-mode="delta" class="on">Gano / pierdo</button><button type="button" data-mode="speed">Velocidad</button><button type="button" data-mode="pedal">Freno / gas</button></div>
-            <div class="seg"><button type="button" id="btnBg">Poner foto aérea</button><button type="button" id="btnSec">Sectores</button></div></div>
+            <div class="seg"><button type="button" id="btnBg">Poner foto aérea</button><button type="button" id="btnBgBack" hidden>Recuperar foto anterior</button><button type="button" id="btnSec">Sectores</button></div></div>
           <div class="mappanel" id="bgPanel" data-mini hidden>
             <b>Coloca la foto bajo tu trazada</b>
+            <span class="vlbl lockNote"></span>
             <span>Lo más fácil es colocarla con puntos. También puedes arrastrarla y estirarla a mano: el ancho y el alto se cambian por separado.</span>
             <div class="vrow"><button class="btn primary small" id="bgPins" type="button">Colocar con puntos (recomendado)</button></div>
             <label>Tamaño<input type="range" id="bgSize" min="-4.6" max="1.2" step="0.002"></label>
@@ -579,12 +582,13 @@ body:not([data-page="ses"]) .layout,body:not([data-page="ses"]) .sesonly{display
           </div>
           <div class="mappanel" id="secPanel" data-mini hidden>
             <b>Sectores de este circuito</b>
+            <span class="vlbl lockNote"></span>
             <span>A mano: pulsa sobre tu trazada en el punto donde empieza el sector 2 o el sector 3 y se mueve la marca más cercana. Se guarda para todas las sesiones de este circuito.</span>
             <span class="vlbl" id="secInfo"></span>
             <span>O cópialos de RaceChrono: escribe los tiempos de sector 1 y sector 2 de una o varias vueltas. Con tres o más vueltas la app calcula también el giro de la línea y los tiempos cuadran a la centésima.</span>
             <div class="sectab" id="secTab"></div>
             <div class="vrow"><button class="btn small" id="secFromT" type="button">Colocar con estos tiempos</button></div>
-            <div class="vrow keep"><button class="btn primary small" id="secDone" type="button">Listo</button><button class="btn small" id="secEven" type="button">Tres partes iguales</button></div>
+            <div class="vrow keep"><button class="btn primary small" id="secDone" type="button">Listo</button><button class="btn small" id="secEven" type="button">Tres partes iguales</button><button class="btn small" id="secUndo" type="button">Deshacer</button></div>
           </div>
           <input type="file" id="bgFile" accept="image/*" hidden>
           <div class="overlay tr"><div class="seg"><button type="button" class="fsonly" id="btnFsTel">Telemetría</button><button type="button" id="btnFs">Pantalla completa</button><button type="button" id="btnHelp" title="Qué significa cada color, marca y número del mapa">Cómo leerlo</button><button type="button" id="btnLay">Qué se ve</button><button type="button" id="btnMods">Módulos libres</button></div><div class="seg"><button type="button" id="zoomOut" aria-label="Alejar">−</button><button type="button" id="zoomFit">Encajar</button><button type="button" id="zoomIn" aria-label="Acercar">+</button></div></div>
@@ -717,6 +721,7 @@ body:not([data-page="ses"]) .layout,body:not([data-page="ses"]) .sesonly{display
   <div class="pghead"><h2>Circuitos</h2><span class="vlbl" id="circPgCount"></span> <button class="btn primary" id="circAdd" type="button">Añadir circuito</button>
     <p class="hint">Cada sesión que importas se coloca sola en su circuito por la posición del GPS. Con «Añadir circuito» das de alta uno nuevo con su sesión, foto, ubicación y lastre. Aquí cambias sus datos y abres cualquiera de sus sesiones. La foto aérea y los sectores se ponen desde el mapa, en la vista de sesión, y se guardan por circuito.</p></div>
   <div class="cgrid" id="circGrid"></div>
+  <div class="trash" id="trashBox" hidden></div>
 </div>
 <div class="page" id="pg-exp">
   <div class="pghead"><h2>Lista a exportar</h2><span class="vlbl" id="expCount"></span>
@@ -744,6 +749,7 @@ body:not([data-page="ses"]) .layout,body:not([data-page="ses"]) .sesonly{display
     <div class="vrow"><button class="btn" id="btnExpAll" type="button">Exportar todo</button></div></div>
 </div>
 <dialog id="dlg"></dialog>
+<dialog id="lockDlg"></dialog>
 <div id="tip" role="tooltip"></div>
 <div id="toast" role="status"></div>
 <div id="drop">Suelta aquí tus sesiones CSV o tu vídeo</div>
@@ -1480,7 +1486,7 @@ function lapLabel(lm) { return lm.name || 'Vuelta ' + lm.n; }
 function lapPilot(ses, lm) { return lm.pilot || ses.pilot || 'Sin piloto'; }
 function bestLap(ses) { var b = ses.laps[0]; ses.laps.forEach(function (l) { if (l.time < b.time) b = l; }); return b; }
 function dateStr(ms) { try { return new Date(ms).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; } }
-function toast(msg, ms) { var t = $('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(function () { t.style.display = 'none'; }, ms || 3800); }
+function toast(msg, ms, act) { var t = $('toast'); t.textContent = msg; if (act) { var bt = document.createElement('button'); bt.type = 'button'; bt.textContent = act.label || 'Deshacer'; bt.onclick = function () { t.style.display = 'none'; act.fn(); }; t.appendChild(bt); } t.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(function () { t.style.display = 'none'; }, ms || (act ? 10000 : 3800)); }
 function trackId(T) { return 't' + Math.round(T.lat0 * 1e4) + '_' + Math.round(Math.abs(T.lon0) * 1e4) + '_' + Math.round(T.len); }
 
 function ensureLaps(sid) {
@@ -1779,6 +1785,8 @@ function sessionDialog(ses) {
     var c = el('button', 'btn', 'Cancelar'); c.type = 'button'; c.onclick = close;
     var ok = el('button', 'btn primary', 'Guardar'); ok.type = 'submit';
     ok.onclick = function () {
+      var tn0 = $('ses-track').value.trim();
+      if (tn0 && tn0 !== S.tracks[ses.trackId].name && !lockOk(ses.trackId)) { lockAsk(ses.trackId, 'cambiar el nombre', function () { ok.onclick(); lockEnd(); }); return; }
       ses.title = $('ses-title').value.trim() || ses.title; ses.pilot = $('ses-pilot').value.trim();
       var tn = $('ses-track').value.trim(), T = S.tracks[ses.trackId];
       if (tn && tn !== T.name) { T.name = tn; var td = RE.encodeTrack(T); td.kind = 'track'; td.id = ses.trackId; S.store.set('trk_' + ses.trackId, td).catch(function () {}); }
@@ -1789,14 +1797,45 @@ function sessionDialog(ses) {
   });
 }
 function deleteSession(ses) {
-  var p = S.store.del('ses_' + ses.id);
-  for (var i = 0; i < ses.chunks; i++) p = p.then((function (j) { return function () { return S.store.del('lap_' + ses.id + '_' + j); }; })(i));
-  S.sessions.splice(S.sessions.indexOf(ses), 1); delete S.laps[ses.id];
+  /* va a la papelera (Circuitos → Papelera): se puede recuperar */
+  var sid = ses.id, p = S.store.get('ses_' + sid).then(function (d) { d = d || JSON.parse(JSON.stringify(ses)); d.kind = 'session_del'; d.deletedAt = Date.now(); return S.store.set('ses_' + sid, d); });
+  S.sessions.splice(S.sessions.indexOf(ses), 1); delete S.laps[sid];
   if (S.demo && ses.id === S.demo.ses.id) { S.cfg.demoRemoved = true; p = p.then(function () { return S.store.set('cfg', S.cfg); }); }
-  if (!S.sessions.some(function (s) { return s.trackId === ses.trackId; })) { delete S.tracks[ses.trackId]; p = p.then(function () { return S.store.del('trk_' + ses.trackId); }); }
   p.catch(function () {});
   var nx = S.sessions.slice().sort(function (x, y) { return y.date - x.date; })[0];
-  toast('Sesión eliminada.'); selectSession(nx ? nx.id : null);
+  toast('Sesión eliminada. Está en la papelera.', 10000, { label: 'Deshacer', fn: function () { sesRestore(sid); } }); selectSession(nx ? nx.id : null);
+}
+function sesRestore(sid) {
+  return S.store.get('ses_' + sid).then(function (d) {
+    if (!d) return; d.kind = 'session'; delete d.deletedAt; return S.store.set('ses_' + sid, d);
+  }).then(function () { return loadLibrary(); }).then(function () { if (sesById(sid)) selectSession(sid); toast('Sesión recuperada.', 3000); if (S.page === 'circ') renderCircPage(); })
+    .catch(function () { toast('No se ha podido recuperar la sesión.', 5000); });
+}
+function sesPurge(d) {
+  var p = S.store.del('ses_' + d.id); for (var i = 0; i < (d.chunks || 0); i++) (function (j) { p = p.then(function () { return S.store.del('lap_' + d.id + '_' + j); }); })(i);
+  return p.catch(function () {});
+}
+/* papelera en la página Circuitos: sesiones borradas y fotos anteriores */
+function renderTrash() {
+  var box = $('trashBox'); if (!box || !S.store) return;
+  Promise.all([S.store.list('session_del'), S.store.list('bgtrash')]).then(function (r) {
+    var ss = r[0].sort(function (a, b) { return (b.deletedAt || 0) - (a.deletedAt || 0); }), fs = r[1].filter(function (t) { return t.items && t.items.length && S.tracks[t.id]; });
+    box.textContent = ''; box.hidden = !ss.length && !fs.length; if (box.hidden) return;
+    box.appendChild(el('h3', null, 'Papelera'));
+    box.appendChild(el('p', 'hint', 'Lo que quitas o borras queda aquí. «Recuperar» lo deja como estaba.'));
+    fs.forEach(function (t) { BG.trash[t.id] = t.items; t.items.forEach(function (x, i) {
+      var row = el('div', 'titem'); row.appendChild(el('span', null, 'Foto aérea de ' + S.tracks[t.id].name + ' · ' + (x.why === 'quitada' ? 'quitada' : 'sustituida') + ' el ' + dateStr(x.at)));
+      var rb = el('button', 'btn small primary', 'Recuperar'); rb.type = 'button';
+      rb.onclick = function () { var go = function () { bgTrashRestore(t.id, i).then(function () { lockEnd(); renderCircPage(); }); }; if (bgOf(t.id)) lockAsk(t.id, 'cambiar la foto aérea', go); else go(); };
+      row.appendChild(rb); box.appendChild(row); }); });
+    ss.forEach(function (d) {
+      var row = el('div', 'titem'); row.appendChild(el('span', null, 'Sesión «' + (d.title || 'sin nombre') + '» · ' + (S.tracks[d.trackId] ? S.tracks[d.trackId].name + ' · ' : '') + dateStr(d.date) + ' · borrada el ' + dateStr(d.deletedAt || Date.now())));
+      var rb = el('button', 'btn small primary', 'Recuperar'); rb.type = 'button'; rb.onclick = function () { sesRestore(d.id); };
+      var kb = el('button', 'btn small danger', 'Borrar del todo'); kb.type = 'button';
+      kb.onclick = function () { if (!kb.dataset.sure) { kb.dataset.sure = '1'; kb.textContent = 'Pulsa otra vez: no se podrá recuperar'; return; } sesPurge(d).then(renderTrash); };
+      row.appendChild(rb); row.appendChild(kb); box.appendChild(row);
+    });
+  }).catch(function () {});
 }
 
 /* ================= tarjetas A / B ================= */
@@ -3993,6 +4032,30 @@ function initCirc() {
   $('circAdd').onclick = function () { circDialog(null); };
 }
 
+/* ================= bloqueo de circuitos: foto, datos y sectores piden permiso ================= */
+var LOCK = { tid: null };
+function lockName(tid) { var T = S.tracks[tid]; return T ? String(T.name).split(' · ')[0].trim() : ''; }
+function lockNorm(x) { return String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+function lockOk(tid) { return !!tid && LOCK.tid === tid; }
+function lockEnd() { if (!LOCK.tid) return; LOCK.tid = null; lockUI(); }
+function lockUI() {
+  Array.prototype.forEach.call(document.querySelectorAll('.lockNote'), function (n) { n.textContent = LOCK.tid ? '🔓 Desbloqueado. Se vuelve a bloquear al pulsar «Listo».' : ''; });
+  if ($('btnSec')) $('btnSec').textContent = (BG.sec ? '' : '🔒 ') + 'Sectores';
+}
+function lockAsk(tid, what, fn) {
+  if (!tid || !S.tracks[tid] || lockOk(tid)) { fn(); return; }
+  var d = $('lockDlg'), nm = lockName(tid); d.textContent = '';
+  var b = el('form', 'dlg'); b.addEventListener('submit', function (e) { e.preventDefault(); ok.click(); });
+  b.appendChild(el('h3', null, '🔒 Circuito protegido'));
+  b.appendChild(el('p', 'hint', 'Vas a ' + what + ' de «' + S.tracks[tid].name + '». Para que no pase nada sin querer, escribe el nombre del circuito y pulsa «Desbloquear». Se vuelve a bloquear solo al terminar.'));
+  var L = field('Escribe: ' + nm, 'lock-name', '', nm), inp = L.lastChild; inp.autocomplete = 'off'; inp.setAttribute('autocapitalize', 'off'); b.appendChild(L);
+  var err = el('p', 'err'); b.appendChild(err);
+  var row = el('div', 'row'), c = el('button', 'btn', 'Cancelar'), ok = el('button', 'btn primary', 'Desbloquear'); c.type = 'button'; ok.type = 'button';
+  c.onclick = function () { d.close(); };
+  ok.onclick = function () { if (lockNorm(inp.value) !== lockNorm(nm)) { err.textContent = 'No coincide. Escribe «' + nm + '».'; inp.focus(); return; } LOCK.tid = tid; d.close(); lockUI(); fn(); };
+  row.appendChild(c); row.appendChild(ok); b.appendChild(row); d.appendChild(b); d.showModal(); setTimeout(function () { inp.focus(); }, 30);
+}
+
 /* ================= foto aérea del circuito y sectores a medida ================= */
 var LAYS = [['a', 'Tu trazada (A)'], ['b', 'Trazada de B'], ['brake', 'Puntos de frenada'], ['gas', 'Puntos de vuelta al gas'], ['bmarks', 'Marcas de B'], ['corners', 'Nombres de curva'], ['cdelta', 'Tiempo ganado o perdido en cada curva'], ['secs', 'Meta y sectores'], ['vext', 'Velocidad máxima y mínima de la vuelta'], ['vloc', 'Velocidad en cada curva y recta'], ['photo', 'Foto aérea'], ['cards', 'Tarjetas de A y B (arriba)'], ['charts', 'Datos y gráficas (bajo el mapa)'], ['hud', 'Marcadores de la vista 3D']];
 S.lay = {}; LAYS.forEach(function (l) { S.lay[l[0]] = l[0] !== 'vloc'; });
@@ -4014,7 +4077,8 @@ function initLayers() {
   $('layMin').onclick = function () { LAYS.forEach(function (l) { S.lay[l[0]] = l[0] === 'a' || l[0] === 'b' || l[0] === 'photo' || l[0] === 'secs' || l[0] === 'vext'; }); layApply(true); };
   layApply(false);
 }
-var BG = { map: {}, loading: {}, adj: false, sec: false, pin: null, saveT: 0 };
+var BG = { map: {}, loading: {}, adj: false, sec: false, pin: null, saveT: 0, trash: {}, secHist: {} };
+function bgCk(m, j) { return 'bgc_' + m.id + '_' + (m.ver ? m.ver + '_' : '') + j; }
 var RAD = Math.PI / 180;
 function bgNorm(b) { if (b.sx == null || !isFinite(b.sx)) { b.sx = b.sy = b.mpp; b.sh = 0; } return b; }
 function bgOf(tid) { var b = BG.map[tid]; return b && b.img ? b : null; }
@@ -4024,12 +4088,13 @@ window.__bg = function (T) { if (!S.lay.photo) return null; for (var id in S.tra
 function bgFwd(b, u, v) { var qx = u * b.sx + v * b.sy * b.sh, qy = v * b.sy, c = Math.cos(b.rot * RAD), s = Math.sin(b.rot * RAD); return [b.cx + qx * c - qy * s, b.cy - (qx * s + qy * c)]; }
 function bgInv(b, wx, wy) { var tx = wx - b.cx, ty = -(wy - b.cy), c = Math.cos(b.rot * RAD), s = Math.sin(b.rot * RAD), qx = tx * c + ty * s, qy = -tx * s + ty * c, v = qy / b.sy; return [(qx - v * b.sy * b.sh) / b.sx, v]; }
 window.__bgUV = function (b, gx, gy) { var p = bgInv(b, gx, gy); return [p[0] / b.w + 0.5, p[1] / b.h + 0.5]; };
-function bgMeta(b) { return { kind: 'bg', id: b.id, cx: b.cx, cy: b.cy, mpp: Math.sqrt(b.sx * b.sy), sx: b.sx, sy: b.sy, sh: b.sh, rot: b.rot, w: b.w, h: b.h, chunks: b.chunks }; }
+function bgMeta(b) { var o = { kind: 'bg', id: b.id, cx: b.cx, cy: b.cy, mpp: Math.sqrt(b.sx * b.sy), sx: b.sx, sy: b.sy, sh: b.sh, rot: b.rot, w: b.w, h: b.h, chunks: b.chunks }; if (b.ver) o.ver = b.ver; return o; }
 function bgLoad(tid) {
   if (tid in BG.map || BG.loading[tid]) return; BG.loading[tid] = true; var st = S.store;
+  bgTrashLoad(tid);
   st.get('bg_' + tid).then(function (m) {
     if (!m || !m.chunks) { if (S.store === st) BG.map[tid] = null; return; }
-    var ps = []; for (var i = 0; i < m.chunks; i++) ps.push(st.get('bgc_' + tid + '_' + i));
+    var ps = []; for (var i = 0; i < m.chunks; i++) ps.push(st.get(bgCk(m, i)));
     return Promise.all(ps).then(function (ch) {
       return new Promise(function (res, rej) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = rej; im.src = ch.map(function (c) { return c ? c.d : ''; }).join(''); });
     }).then(function (im) { m.img = im; BG.map[tid] = bgNorm(m); bgChanged(tid); });
@@ -4041,11 +4106,11 @@ function bgChanged(tid) {
   if (window.View3D) { if (View3D.reset) View3D.reset(); if (S.tab === '3d') { open3D(); draw3D(true); } }
 }
 function bgSaveMeta() { var b = bgCur(); if (!b) return; clearTimeout(BG.saveT); BG.saveT = setTimeout(function () { S.store.set('bg_' + b.id, bgMeta(b)).catch(function () {}); }, 600); }
-function bgStoreImage(b, data, oldChunks) {
+function bgStoreImage(b, data) {
+  /* cada foto guarda sus trozos con su propia versión: la anterior no se pisa y se puede recuperar */
   var parts = [], p = Promise.resolve(), i; for (i = 0; i < data.length; i += 170000) parts.push(data.slice(i, i + 170000));
-  b.chunks = parts.length;
-  parts.forEach(function (d, j) { p = p.then(function () { return S.store.set('bgc_' + b.id + '_' + j, { kind: 'bgchunk', d: d }); }); });
-  for (i = parts.length; i < (oldChunks || 0); i++) (function (j) { p = p.then(function () { return S.store.del('bgc_' + b.id + '_' + j); }); })(i);
+  b.chunks = parts.length; b.ver = b.ver || Date.now().toString(36);
+  parts.forEach(function (d, j) { p = p.then(function () { return S.store.set(bgCk(b, j), { kind: 'bgchunk', d: d }); }); });
   return p.then(function () { return S.store.set('bg_' + b.id, bgMeta(b)); }).catch(function () { toast('No se ha podido guardar la foto. Se mantiene solo en esta visita.', 6000); });
 }
 function bgImport(file) {
@@ -4054,17 +4119,42 @@ function bgImport(file) {
     var s = Math.min(1, 2560 / Math.max(im.naturalWidth, im.naturalHeight)), w = Math.round(im.naturalWidth * s), h = Math.round(im.naturalHeight * s), c = document.createElement('canvas');
     c.width = w; c.height = h; c.getContext('2d').drawImage(im, 0, 0, w, h); URL.revokeObjectURL(url);
     var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (var k = 0; k <= T.n; k++) { x0 = Math.min(x0, T.x[k]); x1 = Math.max(x1, T.x[k]); y0 = Math.min(y0, T.y[k]); y1 = Math.max(y1, T.y[k]); }
-    var old = BG.map[tid], m = Math.max((x1 - x0) * 1.3 / w, (y1 - y0) * 1.3 / h), b = { kind: 'bg', id: tid, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, sx: m, sy: m, sh: 0, rot: 0, w: w, h: h, chunks: 0, img: c };
-    BG.map[tid] = b; bgStoreImage(b, c.toDataURL('image/jpeg', 0.85), old ? old.chunks : 0);
+    var old = BG.map[tid], m = Math.max((x1 - x0) * 1.3 / w, (y1 - y0) * 1.3 / h), b = { kind: 'bg', id: tid, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, sx: m, sy: m, sh: 0, rot: 0, w: w, h: h, chunks: 0, ver: Date.now().toString(36), img: c };
+    BG.map[tid] = b; var tp = old ? bgTrashPush(old, 'cambiada') : Promise.resolve(); tp.then(function () { return bgStoreImage(b, c.toDataURL('image/jpeg', 0.85)); });
+    if (old) toast('Foto aérea cambiada. La anterior queda guardada.', 10000, { label: 'Deshacer', fn: function () { bgTrashRestore(tid, 0); } });
     BG.adj = true; BG.sec = false; BG.pin = null; BG.hist = []; BG.redo = []; mapFit(); bgChanged(tid);
   };
   im.onerror = function () { URL.revokeObjectURL(url); toast('No se ha podido abrir esa imagen. Usa una captura en JPG o PNG.', 6000); };
   im.src = url;
 }
 function bgRemove() {
-  var b = bgCur(); if (!b) return; var tid = b.id, n = b.chunks; BG.map[tid] = null; BG.adj = false; BG.pin = null;
-  var p = S.store.del('bg_' + tid); for (var i = 0; i < n; i++) (function (j) { p = p.then(function () { return S.store.del('bgc_' + tid + '_' + j); }); })(i);
-  p.catch(function () {}); bgChanged(tid);
+  /* no se borra la imagen: pasa a la papelera del circuito y se puede recuperar */
+  var b = bgCur(); if (!b) return; var tid = b.id; BG.map[tid] = null; BG.adj = false; BG.pin = null; lockEnd();
+  bgTrashPush(b, 'quitada').then(function () { return S.store.del('bg_' + tid); }).catch(function () {});
+  bgChanged(tid); bgPanels(); drawMap();
+  toast('Foto aérea quitada. Queda guardada por si la quieres recuperar.', 12000, { label: 'Deshacer', fn: function () { bgTrashRestore(tid, 0); } });
+}
+/* papelera de fotos: las 3 últimas de cada circuito */
+function bgTrashLoad(tid) { if (tid in BG.trash) return Promise.resolve(BG.trash[tid]); return S.store.get('bgx_' + tid).then(function (t) { BG.trash[tid] = t && t.items ? t.items : []; bgPanels(); return BG.trash[tid]; }, function () { return []; }); }
+function bgTrashSave(tid) { var it = BG.trash[tid] || []; return it.length ? S.store.set('bgx_' + tid, { kind: 'bgtrash', id: tid, items: it }) : S.store.del('bgx_' + tid); }
+function bgTrashPush(b, why) {
+  var tid = b.id, meta = bgMeta(b);
+  return bgTrashLoad(tid).then(function (items) {
+    items = items.filter(function (x) { return (x.m.ver || '') !== (meta.ver || ''); }); items.unshift({ m: meta, at: Date.now(), why: why });
+    var gone = items.slice(3), cur = BG.map[tid]; BG.trash[tid] = items.slice(0, 3);
+    var p = bgTrashSave(tid);
+    gone.forEach(function (x) { if (cur && (cur.ver || '') === (x.m.ver || '')) return; for (var j = 0; j < x.m.chunks; j++) (function (k) { p = p.then(function () { return S.store.del(k); }); })(bgCk(x.m, j)); });
+    return p;
+  });
+}
+function bgTrashRestore(tid, idx) {
+  var items = BG.trash[tid] || [], x = items[idx]; if (!x) return Promise.resolve();
+  var cur = BG.map[tid]; BG.trash[tid] = items.filter(function (y) { return y !== x; });
+  var p = cur && cur.img ? bgTrashPush(cur, 'cambiada') : bgTrashSave(tid);
+  return p.then(function () { return S.store.set('bg_' + tid, x.m); }).then(function () {
+    delete BG.map[tid]; BG.loading[tid] = false; bgLoad(tid); toast('Foto aérea recuperada.', 4000);
+    if (S.page === 'circ') setTimeout(renderCircPage, 800);
+  }).catch(function () { toast('No se ha podido recuperar la foto. Inténtalo otra vez.', 6000); });
 }
 function bgState() { var b = bgCur(); return JSON.stringify({ cx: b.cx, cy: b.cy, sx: b.sx, sy: b.sy, sh: b.sh, rot: b.rot, pairs: BG.pin ? BG.pin.pairs : null }); }
 function bgHistBtns() { var n = BG.hist ? BG.hist.length : 0, r = BG.redo ? BG.redo.length : 0; ['bgUndo', 'pinUndo'].forEach(function (id) { $(id).disabled = !n; $(id).textContent = 'Deshacer' + (n ? ' (' + n + ')' : ''); }); ['bgRedo', 'pinRedo'].forEach(function (id) { $(id).disabled = !r; }); }
@@ -4122,10 +4212,13 @@ function pinDraw(g) {
   if (P.pend) { var f = bgFwd(b, P.pend[0], P.pend[1]); mk(MX(f[0]), MY(f[1]), P.pairs.length + 1, COL.a); }
 }
 function bgPanels() {
+  if (LOCK.tid && (BG.adj || BG.sec) && (!ctx || ctx.ses.trackId !== LOCK.tid)) { BG.adj = false; BG.sec = false; BG.pin = null; lockEnd(); }
   var b = bgCur(); if (!b) { BG.adj = false; BG.pin = null; } if (!ctx) BG.sec = false;
+  var tr = ctx ? BG.trash[ctx.ses.trackId] : null; $('btnBgBack').hidden = !(ctx && !b && tr && tr.length); lockUI();
+  if ($('secUndo')) { var sh = ctx ? BG.secHist[ctx.ses.trackId] : null; $('secUndo').disabled = !(sh && sh.length); $('secUndo').textContent = 'Deshacer' + (sh && sh.length ? ' (' + sh.length + ')' : ''); }
   $('bgPanel').hidden = !BG.adj || !!BG.pin; $('pinPanel').hidden = !BG.pin; $('secPanel').hidden = !BG.sec;
   $('btnBg').classList.toggle('on', BG.adj); $('btnSec').classList.toggle('on', BG.sec);
-  $('btnBg').textContent = b ? 'Ajustar foto aérea' : 'Poner foto aérea';
+  $('btnBg').textContent = b ? (BG.adj ? '' : '🔒 ') + 'Ajustar foto aérea' : 'Poner foto aérea';
   if (b) {
     $('bgSize').value = Math.log(Math.sqrt(b.sx * b.sy)); $('bgW').value = Math.log(b.sx); $('bgH').value = Math.log(b.sy); $('bgRot').value = b.rot;
     $('bgInfo').textContent = 'Ancho ' + Math.round(b.w * b.sx) + ' m · alto ' + Math.round(b.h * b.sy) + ' m · giro ' + b.rot.toFixed(1).replace('.', ',') + '°';
@@ -4150,16 +4243,27 @@ function secApply() {
   if (window.View3D && View3D.reset) View3D.reset();
   refresh().then(bgPanels);
 }
+function secSnap() { var T = ctx.T, tid = ctx.ses.trackId, h = BG.secHist[tid] = BG.secHist[tid] || []; h.push(JSON.stringify({ secs: T.secs, secf: T.secf || null, secsl: T.secsl || null })); if (h.length > 50) h.shift(); }
+function secUndo() { if (!ctx) return; var h = BG.secHist[ctx.ses.trackId]; if (!h || !h.length) return; var o = JSON.parse(h.pop()), T = ctx.T; T.secs = o.secs; T.secf = o.secf; T.secsl = o.secsl; secApply(); toast('Sectores como estaban antes.', 2500); }
 function secClick(k) {
   var T = ctx.T, N = T.n, m = Math.max(3, Math.round(15 / T.ds)); k = Math.max(m, Math.min(N - m, k));
   var a = T.secs[1], b = T.secs[2]; if (Math.abs(k - a) <= Math.abs(k - b)) a = k; else b = k;
   if (a > b) { var t = a; a = b; b = t; } if (b - a < m) return;
-  T.secs = [0, a, b, N]; T.secf = [a, b]; T.secsl = [0, 0]; secApply();
+  secSnap(); T.secs = [0, a, b, N]; T.secf = [a, b]; T.secsl = [0, 0]; secApply();
 }
 function initBase() {
   function upd() { bgPanels(); drawMap(); bgSaveMeta(); }
-  $('btnBg').onclick = function () { if (!ctx) return; if (!bgCur()) { $('bgFile').click(); return; } BG.adj = !BG.adj; BG.pin = null; BG.sec = false; bgPanels(); drawMap(); if (!BG.adj) bgChanged(ctx.ses.trackId); };
-  $('btnSec').onclick = function () { if (!ctx) return; BG.sec = !BG.sec; BG.adj = false; BG.pin = null; bgPanels(); drawMap(); };
+  $('btnBg').onclick = function () {
+    if (!ctx) return; var tid = ctx.ses.trackId; if (!bgCur()) { $('bgFile').click(); return; }
+    if (BG.adj) { BG.adj = false; BG.pin = null; lockEnd(); bgPanels(); drawMap(); bgChanged(tid); return; }
+    lockAsk(tid, 'ajustar, cambiar o quitar la foto aérea', function () { BG.adj = true; BG.pin = null; BG.sec = false; bgPanels(); drawMap(); });
+  };
+  $('btnBgBack').onclick = function () { if (ctx) bgTrashRestore(ctx.ses.trackId, 0); };
+  $('btnSec').onclick = function () {
+    if (!ctx) return; var tid = ctx.ses.trackId;
+    if (BG.sec) { BG.sec = false; lockEnd(); bgPanels(); drawMap(); return; }
+    lockAsk(tid, 'cambiar los sectores', function () { BG.sec = true; BG.adj = false; BG.pin = null; bgPanels(); drawMap(); });
+  };
   $('bgFile').onchange = function () { if (this.files[0]) bgImport(this.files[0]); this.value = ''; };
   ['bgSize', 'bgW', 'bgH', 'bgRot'].forEach(function (id) { ['pointerdown', 'keydown'].forEach(function (ev) { $(id).addEventListener(ev, bgSnap); }); });
   $('bgUndo').onclick = bgUndo; $('pinUndo').onclick = bgUndo; $('bgRedo').onclick = bgRedo; $('pinRedo').onclick = bgRedo;
@@ -4171,11 +4275,11 @@ function initBase() {
   Array.prototype.forEach.call(document.querySelectorAll('#bgFine button'), function (bt) {
     bt.onclick = function () { var b = bgCur(); if (!b) return; bgSnap(); var d = bt.dataset; if (d.s) { b.sx *= +d.s; b.sy *= +d.s; } if (d.w) b.sx *= +d.w; if (d.h) b.sy *= +d.h; if (d.r) b.rot = Math.max(-180, Math.min(180, b.rot + (+d.r))); upd(); };
   });
-  function done() { BG.adj = false; BG.sec = false; BG.pin = null; bgPanels(); drawMap(); var b = bgCur(); if (b) bgChanged(b.id); }
+  function done() { BG.adj = false; BG.sec = false; BG.pin = null; lockEnd(); bgPanels(); drawMap(); var b = bgCur(); if (b) bgChanged(b.id); }
   $('bgDone').onclick = done; $('secDone').onclick = done; $('pinDone').onclick = function () { BG.pin = null; bgPanels(); drawMap(); };
   $('bgPins').onclick = function () { bgSnap(); BG.pin = { pairs: [], pend: null }; bgPanels(); drawMap(); };
   $('bgSwap').onclick = function () { $('bgFile').click(); };
-  $('bgDel').onclick = bgRemove;
+  $('bgDel').onclick = function () { var bt = $('bgDel'); if (bt.dataset.sure) { delete bt.dataset.sure; bt.textContent = 'Quitar foto'; bgRemove(); return; } bt.dataset.sure = '1'; bt.textContent = 'Pulsa otra vez para quitarla'; setTimeout(function () { delete bt.dataset.sure; bt.textContent = 'Quitar foto'; }, 4000); };
   function secNum(s) { s = String(s).trim().replace(',', '.'); var m = s.match(/^(\d+):(\d+(?:\.\d+)?)$/); var v = m ? +m[1] * 60 + (+m[2]) : parseFloat(s); return isFinite(v) && v > 0 ? v : null; }
   $('secFromT').onclick = function () {
     if (!ctx) return; var ent = [], bad = false, ses = ctx.ses;
@@ -4193,10 +4297,11 @@ function initBase() {
       var s = n >= 3 && sxx > 0.5 ? Math.max(-2, Math.min(2, sxy / sxx)) : 0; sl.push(s); kf.push(mk - s * mo);
     });
     var a = Math.round(kf[0]), b = Math.round(kf[1]); if (a < 3 || b - a < 3 || b > N - 3) { toast('Con esos tiempos las marcas quedan demasiado juntas.', 5000); return; }
-    ctx.T.secs = [0, a, b, N]; ctx.T.secf = kf; ctx.T.secsl = sl; secApply();
+    secSnap(); ctx.T.secs = [0, a, b, N]; ctx.T.secf = kf; ctx.T.secsl = sl; secApply();
     toast('Sectores colocados a ' + Math.round(kf[0] * ctx.T.ds) + ' m y ' + Math.round(kf[1] * ctx.T.ds) + ' m de meta' + (ent.length >= 3 ? ', ajustados con ' + ent.length + ' vueltas.' : '. Añade más vueltas para afinar.'), 6000);
   };
-  $('secEven').onclick = function () { if (!ctx) return; var N = ctx.T.n; ctx.T.secs = [0, Math.round(N / 3), Math.round(2 * N / 3), N]; ctx.T.secf = null; ctx.T.secsl = null; secApply(); };
+  $('secUndo').onclick = secUndo;
+  $('secEven').onclick = function () { if (!ctx) return; secSnap(); var N = ctx.T.n; ctx.T.secs = [0, Math.round(N / 3), Math.round(2 * N / 3), N]; ctx.T.secf = null; ctx.T.secsl = null; secApply(); };
 }
 
 /* ================= ventanas flotantes, onboards enlazados y disposiciones ================= */
@@ -4430,7 +4535,8 @@ function knownLoad() {
 function knownFind(name) { var n = String(name || '').trim().toLowerCase(); if (!n || !KNOWN) return null; return KNOWN.filter(function (c) { return c.nombre.toLowerCase() === n; })[0] || KNOWN.filter(function (c) { return n.indexOf(c.nombre.toLowerCase()) >= 0 || c.nombre.toLowerCase().indexOf(n) >= 0; })[0] || null; }
 function trackSave(tid) { var T = S.tracks[tid], td = RE.encodeTrack(T); td.kind = 'track'; td.id = tid; return S.store.set('trk_' + tid, td); }
 function circDialog(tid) {
-  var T0 = tid ? S.tracks[tid] : null;
+  var T0 = tid ? S.tracks[tid] : null, prev = T0 ? { name: T0.name, layout: T0.layout, loc: T0.loc, kg10: T0.kg10, slug: T0.slug } : null;
+  if (T0) setTimeout(function () { $('dlg').addEventListener('close', function () { if (!BG.adj && !BG.sec) lockEnd(); }, { once: true }); }, 0);
   (function (known) {
     openDlg(function (b, close) {
       b.classList.add('cform');
@@ -4470,13 +4576,13 @@ function circDialog(tid) {
           return good.reduce(function (p, it) { return p.then(function () { return importSave(it).catch(function () {}); }); }, Promise.resolve()).then(function () {
             T = S.tracks[id] || T; T.name = nm + (lay === 'Normal' ? '' : ' · ' + lay); T.layout = lay; T.loc = locL.lastChild.value.trim(); T.kg10 = kg != null && isFinite(kg) ? kg : null; T.slug = k ? k.slug : (T.slug || '');
             S.sessions.forEach(function (x) { if (x.trackId === id) x.trackName = T.name; });
-            if (T.slug && T.kg10 != null) { k = (KNOWN || []).filter(function (q) { return q.slug === T.slug; })[0]; if (k) k.kg10 = T.kg10; fetch('https://ntfy.sh/' + AJ_TOPIC, { method: 'POST', body: JSON.stringify({ ops: [{ o: 'l', c: T.slug, v: T.kg10 }] }) }).catch(function () { toast('El lastre se ha guardado aquí, pero no se ha podido enviar a KartRank. Vuelve a guardarlo con conexión.', 7000); }); }
+            if (T.slug && T.kg10 != null) { k = (KNOWN || []).filter(function (q) { return q.slug === T.slug; })[0]; if (k) k.kg10 = T.kg10; fetch('https://ntfy.sh/' + AJ_TOPIC, { method: 'POST', body: JSON.stringify({ ops: [{ o: 'l', c: T.slug, v: T.kg10 }] }) }).catch(function () { toast('El lastre se ha guardado aquí, pero no se ha podido enviar a KartRank. Vuelve a guardarlo con conexión.', 10000, prev ? { label: 'Deshacer', fn: function () { circUndo(id, prev); } } : null); }); }
             return trackSave(id).catch(function () {});
           }).then(function () {
             close(); var last = good.length ? good[good.length - 1].ses : null;
             if (last) { S.circ = null; showPage('ses'); selectSession(last.id); } else { renderTop(); renderSide(); renderCircPage(); }
             if (pi.files[0]) setTimeout(function () { if (ctx && ctx.ses.trackId === id) bgImport(pi.files[0]); else { var s0 = S.sessions.filter(function (x) { return x.trackId === id; })[0]; if (s0) { showPage('ses'); selectSession(s0.id); setTimeout(function () { bgImport(pi.files[0]); }, 300); } } }, 300);
-            toast((existed ? 'Ese trazado ya estaba: he actualizado sus datos. ' : T0 ? 'Datos del circuito guardados. ' : 'Circuito añadido. ') + (S.tracks[id].secf ? '' : 'Los sectores son automáticos (tres partes): añade el .vbo de RaceChrono o colócalos con el botón «Sectores» del mapa.'), 8000);
+            toast((existed ? 'Ese trazado ya estaba: he actualizado sus datos. ' : T0 ? 'Datos del circuito guardados. ' : 'Circuito añadido. ') + (S.tracks[id].secf ? '' : 'Los sectores son automáticos (tres partes): añade el .vbo de RaceChrono o colócalos con el botón «Sectores» del mapa.'), 10000, prev ? { label: 'Deshacer', fn: function () { circUndo(id, prev); } } : null);
           });
         }).catch(function () { err.textContent = 'No se ha podido guardar. Inténtalo otra vez.'; ok.disabled = false; ok.textContent = T0 ? 'Guardar' : 'Añadir circuito'; });
       };
@@ -4485,22 +4591,31 @@ function circDialog(tid) {
     });
   })(KNOWN || []);
 }
+function circUndo(id, prev) {
+  var T = S.tracks[id]; if (!T) return; var kgCh = T.kg10 !== prev.kg10;
+  T.name = prev.name; T.layout = prev.layout; T.loc = prev.loc; T.kg10 = prev.kg10; T.slug = prev.slug;
+  S.sessions.forEach(function (x) { if (x.trackId === id) x.trackName = T.name; });
+  if (kgCh && T.slug && T.kg10 != null) fetch('https://ntfy.sh/' + AJ_TOPIC, { method: 'POST', body: JSON.stringify({ ops: [{ o: 'l', c: T.slug, v: T.kg10 }] }) }).catch(function () {});
+  trackSave(id).catch(function () {}); renderTop(); renderSide(); if (S.page === 'circ') renderCircPage(); toast('Datos del circuito como estaban antes.', 3000);
+}
 function openSession(sid) { S.circ = null; showPage('ses'); selectSession(sid); }
 function renderCircPage() {
   var box = $('circGrid'), ids = circIds(); box.textContent = '';
   $('circPgCount').textContent = ids.length ? ids.length + (ids.length === 1 ? ' circuito' : ' circuitos') + ' · ' + S.sessions.length + (S.sessions.length === 1 ? ' sesión' : ' sesiones') : '';
-  if (!ids.length) { box.appendChild(el('p', 'empty', 'Todavía no hay circuitos. Pulsa «Importar sesión CSV», arriba a la derecha, y el circuito se crea solo.')); return; }
+  if (!ids.length) { box.appendChild(el('p', 'empty', 'Todavía no hay circuitos. Pulsa «Importar sesión CSV», arriba a la derecha, y el circuito se crea solo.')); renderTrash(); return; }
   ids.forEach(function (id) {
     var c = circInfo(id), T = c.T, card = el('article', 'ccard' + (ctx && ctx.ses.trackId === id ? ' on' : '')), cv = el('canvas', 'cmini'), body = el('div', 'cbody');
     cv.width = 660; cv.height = 360; cv.setAttribute('aria-label', 'Dibujo del trazado de ' + T.name); card.appendChild(cv); trackThumb(cv, T);
-    var inp = el('input', 'cname'); inp.type = 'text'; inp.value = T.name; inp.setAttribute('aria-label', 'Nombre del circuito');
-    inp.onchange = function () { var nm = inp.value.trim(); if (!nm) { inp.value = T.name; return; } if (nm === T.name) return; T.name = nm; var td = RE.encodeTrack(T); td.kind = 'track'; td.id = id; S.store.set('trk_' + id, td).catch(function () { toast('No se ha podido guardar el nombre. Se mantiene solo en esta visita.'); }); renderTop(); renderSide(); toast('Nombre del circuito guardado.'); };
+    var inp = el('input', 'cname'); inp.type = 'text'; inp.value = T.name; inp.setAttribute('aria-label', 'Nombre del circuito'); inp.readOnly = true; inp.title = 'Circuito protegido: toca para cambiar el nombre';
+    inp.onclick = function () { if (!inp.readOnly) return; lockAsk(id, 'cambiar el nombre', function () { inp.readOnly = false; inp.focus(); inp.select(); }); };
+    inp.onblur = function () { setTimeout(function () { if (document.activeElement !== inp) { inp.readOnly = true; lockEnd(); } }, 50); };
+    inp.onchange = function () { var nm = inp.value.trim(); if (!nm) { inp.value = T.name; return; } if (nm === T.name) return; var old = T.name; T.name = nm; toast.after = old; var td = RE.encodeTrack(T); td.kind = 'track'; td.id = id; S.store.set('trk_' + id, td).catch(function () { toast('No se ha podido guardar el nombre. Se mantiene solo en esta visita.'); }); renderTop(); renderSide(); var old0 = toast.after; toast('Nombre del circuito guardado.', 10000, { label: 'Deshacer', fn: function () { T.name = old0; trackSave(id).catch(function () {}); S.sessions.forEach(function (x) { if (x.trackId === id) x.trackName = old0; }); renderTop(); renderSide(); renderCircPage(); } }); };
     body.appendChild(inp);
     var p1 = el('p', 'cstat'); p1.appendChild(el('b', null, Math.round(T.len) + ' m')); p1.appendChild(document.createTextNode(' · ' + T.corners.length + ' curvas · ' + c.ss.length + (c.ss.length === 1 ? ' sesión' : ' sesiones'))); body.appendChild(p1);
     if (c.best) { var p2 = el('p', 'cstat', 'Mejor vuelta '); p2.appendChild(el('b', null, fmt(c.best.lm.time))); p2.appendChild(document.createTextNode(' · ' + lapPilot(c.best.s, c.best.lm) + ' · ' + dateStr(c.best.s.date))); body.appendChild(p2); }
     var px = el('p', 'cstat'); if (T.loc) px.appendChild(document.createTextNode(T.loc + ' · ')); var mp = el('a', null, 'ver en el mapa'); mp.href = 'https://www.google.com/maps?q=' + T.lat0.toFixed(5) + ',' + T.lon0.toFixed(5); mp.target = '_blank'; mp.rel = 'noopener'; px.appendChild(mp);
     px.appendChild(document.createTextNode(' · lastre: ' + (T.kg10 != null ? String(T.kg10).replace('.', ',') + ' s por cada 10 kg sobre 85 kg' : 'sin poner'))); body.appendChild(px);
-    var ed = el('button', 'btn small', 'Editar datos del circuito'); ed.type = 'button'; ed.onclick = function () { circDialog(id); }; body.appendChild(ed);
+    var ed = el('button', 'btn small', '🔒 Editar datos del circuito'); ed.type = 'button'; ed.onclick = function () { lockAsk(id, 'cambiar los datos del circuito', function () { circDialog(id); }); }; body.appendChild(ed);
     body.appendChild(el('p', 'cstat', (c.favs ? c.favs + (c.favs === 1 ? ' vuelta favorita' : ' vueltas favoritas') : 'Sin vueltas favoritas') + ' · sectores ' + (T.secf ? 'a medida' : 'automáticos') + (bgOf(id) ? ' · con foto aérea' : '')));
     var list = el('div', 'cses');
     var sorted = c.ss.slice().sort(function (x, y) { return y.date - x.date; }), openAll = S.circOpen && S.circOpen[id];
@@ -4511,6 +4626,7 @@ function renderCircPage() {
     if (sorted.length > 4 && !openAll) { var mo = el('button', 'btn small', 'Ver las ' + sorted.length + ' sesiones'); mo.type = 'button'; mo.onclick = function () { S.circOpen = S.circOpen || {}; S.circOpen[id] = true; renderCircPage(); }; list.appendChild(mo); }
     body.appendChild(list); card.appendChild(body); box.appendChild(card);
   });
+  renderTrash();
 }
 /* ---------- lista a exportar ---------- */
 S.exp = []; try { var ex0 = JSON.parse(localStorage.getItem('ip_export') || '[]'); if (ex0 && ex0.filter) S.exp = ex0.filter(function (x) { return x && x.sid && isFinite(x.n); }); } catch (e) {}
