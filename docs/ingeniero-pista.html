@@ -294,7 +294,7 @@ body.fs .fsonly{display:inline-block}
 #v-video{overflow-y:auto}
 #v-video .vmid{flex:1 0 clamp(240px,46vh,620px);display:flex;min-height:0}
 #v-video .vmid .vstage{flex:1 1 auto;min-width:0;min-height:0}
-.vdock{flex:0 0 370px;max-width:44%;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.vdock{flex:0 0 370px;max-width:62%;min-width:0;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
 .vdock:empty{display:none}
 #vDockL{border-right:1px solid var(--line)}#vDockR{border-left:1px solid var(--line)}
 .vbh{display:flex;gap:8px;align-items:center;justify-content:space-between}
@@ -306,6 +306,28 @@ body.fs .fsonly{display:inline-block}
 .vbox.float.min{height:auto!important;resize:none}
 .vbox.float .vbh{cursor:move;position:sticky;top:-10px;background:var(--panel);z-index:2;padding:6px 0;margin-top:-6px}
 .vpanel.none{display:none}
+/* Paneles que se encogen de verdad (07/12/2026) */
+#v-video #vPanel{display:flex;flex-wrap:nowrap;align-items:stretch;gap:0;overflow-x:auto}
+#vPanel>.vbox{flex:var(--g,1) 1 0;min-width:240px}
+#vPanel>.vbox.min{flex:0 0 auto;min-width:0}
+#vPanel.allmin{flex-wrap:wrap;gap:8px}
+#vPanel.allmin>.vsplit{display:none}
+.vsplit{flex:0 0 12px;align-self:stretch;position:relative;cursor:col-resize;touch-action:none}
+.vsplit::after{content:"";position:absolute;left:5px;top:12%;bottom:12%;width:2px;border-radius:2px;background:var(--line)}
+.vsplit:hover::after,.vsplit.on::after{background:var(--a)}
+.vsplit.off{cursor:default;flex-basis:8px}.vsplit.off::after{display:none}
+.vbox.rail{cursor:pointer;padding:10px 0;align-items:center;flex:0 0 46px!important;width:46px;min-width:46px!important}
+.vbox.rail:hover{border-color:var(--a)}
+.vbox.rail .vbh{flex-direction:column;justify-content:flex-start;gap:10px}
+.vbox.rail .vbh::before{content:"+";font:700 18px/1 var(--display);color:var(--a)}
+.vbox.rail h4{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-size:15px}
+.vbox.rail .vbt{display:none}
+.vdock.rail{flex-basis:62px!important;padding:8px;align-items:center}
+.vdock.rail .vbox.rail{flex:0 0 auto!important;min-height:150px}
+.vdsplit{flex:0 0 7px;cursor:col-resize;background:var(--line);touch-action:none;position:relative;z-index:1}
+.vdsplit:hover,.vdsplit.on{background:var(--a)}
+.vdsplit.none{display:none}
+#vDockL,#vDockR{border:0}
 #v-video.tlmin #vTlWrap{display:none}
 #v-video.tlmin #vTlBar>span:first-child{display:none}
 .hseg{display:inline-flex;gap:0}
@@ -388,6 +410,10 @@ body.fs .fsonly{display:inline-block}
   #v-video .vmid .vstage{flex:none;aspect-ratio:16/9}
   .vdock{flex:none;max-width:none}
   .vpanel{grid-template-columns:minmax(0,1fr);max-height:none;overflow:visible}
+  #v-video #vPanel{flex-direction:column;overflow:visible}
+  #vPanel>.vbox{flex:none!important;min-width:0}
+  .vsplit,.vdsplit{display:none!important}
+  .vdock{flex-basis:auto!important}
 }
 @media (max-width:980px){
   body{overflow:auto;height:auto}
@@ -594,7 +620,7 @@ body:not([data-page="ses"]) .layout,body:not([data-page="ses"]) .sesonly{display
         </div>
       </section>
       <section class="view" id="v-video">
-        <div class="vmid" id="vMid"><div class="vdock" id="vDockL"></div>
+        <div class="vmid" id="vMid"><div class="vdock" id="vDockL"></div><div class="vdsplit none" id="vDsL" title="Arrastra para cambiar el ancho del panel · doble clic: ancho normal"></div>
         <div class="vstage" id="vStage">
           <video id="vid" playsinline preload="auto"></video>
           <canvas id="vOv" aria-label="Vídeo con la telemetría encima"></canvas>
@@ -615,7 +641,7 @@ body:not([data-page="ses"]) .layout,body:not([data-page="ses"]) .sesonly{display
             <button class="btn" id="vCancel" type="button">Cancelar</button>
           </div>
         </div>
-        <div class="vdock" id="vDockR"></div></div>
+        <div class="vdsplit none" id="vDsR" title="Arrastra para cambiar el ancho del panel · doble clic: ancho normal"></div><div class="vdock" id="vDockR"></div></div>
         <div class="hgrip" id="vGrip" role="separator" aria-label="Cambiar el alto del vídeo" title="Arrastra para hacer el vídeo más grande o más pequeño. Doble clic: tamaño automático." hidden></div>
         <div class="vtrans" id="vTrans" hidden>
           <button class="play" id="vPlay" type="button" aria-label="Reproducir vídeo">▶</button>
@@ -3332,7 +3358,7 @@ function vBuildControls() {
 }
 /* ---------- paneles de Vídeo: abajo, a un lado del vídeo, en ventana o minimizados; y línea de tiempo plegable ---------- */
 var VDK = null;
-function vDockLoad() { var d = lsGet('ip_vdock', null), wide = window.innerWidth >= 1200, o = { sync: { p: 'b', min: false }, see: { p: wide ? 'r' : 'b', min: false }, out: { p: 'b', min: false }, tl: false }; if (d) ['sync', 'see', 'out'].forEach(function (k) { if (d[k] && /^[blrf]$/.test(d[k].p || '')) o[k] = d[k]; }); if (d) o.tl = !!d.tl; VDK = o; }
+function vDockLoad() { var d = lsGet('ip_vdock', null), wide = window.innerWidth >= 1200, o = { sync: { p: 'b', min: false }, see: { p: wide ? 'r' : 'b', min: false }, out: { p: 'b', min: false }, tl: false }; if (d) ['sync', 'see', 'out'].forEach(function (k) { if (d[k] && /^[blrf]$/.test(d[k].p || '')) o[k] = d[k]; }); if (d) { o.tl = !!d.tl; if (d.wl > 0) o.wl = d.wl; if (d.wr > 0) o.wr = d.wr; } VDK = o; }
 function vDockSave() { try { localStorage.setItem('ip_vdock', JSON.stringify(VDK)); } catch (e) {} }
 function vDockApply() {
   var boxes = { sync: $('vbSync'), see: $('vbSee'), out: $('vbOut') }, panel = $('vPanel');
@@ -3345,17 +3371,49 @@ function vDockApply() {
   });
   ['sync', 'see', 'out'].forEach(function (k) { if (VDK[k].p === 'b') panel.appendChild(boxes[k]); });
   panel.classList.toggle('none', !['sync', 'see', 'out'].some(function (k) { return VDK[k].p === 'b'; }));
+  // Encoger de verdad: un panel minimizado se queda en una tira estrecha y los abiertos se reparten el ancho
+  var wide = window.innerWidth > 980, inB = ['sync', 'see', 'out'].filter(function (k) { return VDK[k].p === 'b'; }), openB = inB.filter(function (k) { return !VDK[k].min; });
+  panel.classList.toggle('allmin', inB.length > 0 && !openB.length);
+  [['l', $('vDockL'), $('vDsL'), 'wl'], ['r', $('vDockR'), $('vDsR'), 'wr']].forEach(function (d) {
+    var ks = ['sync', 'see', 'out'].filter(function (k) { return VDK[k].p === d[0]; }), rail = wide && ks.length > 0 && ks.every(function (k) { return VDK[k].min; });
+    d[1].classList.toggle('rail', rail); d[1].style.flexBasis = !rail && VDK[d[3]] ? VDK[d[3]] + 'px' : '';
+    d[2].classList.toggle('none', !ks.length || rail);
+    ks.forEach(function (k) { boxes[k].classList.toggle('rail', rail); });
+  });
+  inB.forEach(function (k) { var b = boxes[k]; b.classList.toggle('rail', wide && VDK[k].min && openB.length > 0); b.style.setProperty('--g', VDK[k].g > 0 ? VDK[k].g : 1); });
+  ['sync', 'see', 'out'].forEach(function (k) { var b = boxes[k]; if (VDK[k].p === 'f') b.classList.remove('rail'); b.title = b.classList.contains('rail') ? 'Abrir «' + b.querySelector('h4').textContent + '»' : ''; });
+  Array.prototype.slice.call(panel.querySelectorAll(':scope>.vsplit')).forEach(function (s) { s.remove(); });
+  var kids = Array.prototype.slice.call(panel.children).filter(function (c) { return c.classList.contains('vbox'); });
+  for (var i = 1; i < kids.length; i++) { var sp = el('div', 'vsplit'); sp.title = 'Arrastra para repartir el ancho · doble clic: a partes iguales'; if (kids[i - 1].classList.contains('min') || kids[i].classList.contains('min')) sp.classList.add('off'); vSplitBind(sp, kids[i - 1], kids[i]); panel.insertBefore(sp, kids[i]); }
   $('v-video').classList.toggle('tlmin', !!VDK.tl); if ($('vTlMin')) $('vTlMin').textContent = VDK.tl ? 'Mostrar la línea de tiempo' : 'Ocultar la línea de tiempo';
   vKick(); setTimeout(vKick, 80);
 }
+function vSplitBind(sp, a, b) {
+  var ka = a.dataset.k, kb = b.dataset.k, d = null;
+  sp.addEventListener('pointerdown', function (e) { if (sp.classList.contains('off')) return; var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); d = { x: e.clientX, wa: ra.width, wb: rb.width, g: (VDK[ka].g > 0 ? VDK[ka].g : 1) + (VDK[kb].g > 0 ? VDK[kb].g : 1) }; sp.classList.add('on'); sp.setPointerCapture(e.pointerId); e.preventDefault(); });
+  sp.addEventListener('pointermove', function (e) { if (!d) return; var tot = d.wa + d.wb, wa = Math.max(240, Math.min(tot - 240, d.wa + e.clientX - d.x)); VDK[ka].g = +(d.g * wa / tot).toFixed(3); VDK[kb].g = +(d.g - VDK[ka].g).toFixed(3); a.style.setProperty('--g', VDK[ka].g); b.style.setProperty('--g', VDK[kb].g); });
+  function up() { if (!d) return; d = null; sp.classList.remove('on'); vDockSave(); vKick(); } sp.addEventListener('pointerup', up); sp.addEventListener('pointercancel', up);
+  sp.addEventListener('dblclick', function () { if (sp.classList.contains('off')) return; ['sync', 'see', 'out'].forEach(function (k) { delete VDK[k].g; }); vDockSave(); vDockApply(); });
+}
+function vDockSplitInit() {
+  [['vDsL', 'vDockL', 'wl', 1], ['vDsR', 'vDockR', 'wr', -1]].forEach(function (o) {
+    var sp = $(o[0]), dk = $(o[1]), d = null;
+    sp.addEventListener('pointerdown', function (e) { d = { x: e.clientX, w: dk.getBoundingClientRect().width, max: $('vMid').getBoundingClientRect().width - 320 }; sp.classList.add('on'); sp.setPointerCapture(e.pointerId); e.preventDefault(); });
+    sp.addEventListener('pointermove', function (e) { if (!d) return; var w = Math.round(Math.max(220, Math.min(d.max, d.w + o[3] * (e.clientX - d.x)))); VDK[o[2]] = w; dk.style.flexBasis = w + 'px'; });
+    function up() { if (!d) return; d = null; sp.classList.remove('on'); vDockSave(); vKick(); } sp.addEventListener('pointerup', up); sp.addEventListener('pointercancel', up);
+    sp.addEventListener('dblclick', function () { delete VDK[o[2]]; vDockSave(); vDockApply(); });
+  });
+  var rt = null; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (VDK) vDockApply(); }, 200); });
+}
 function vDockInit() {
-  vDockLoad();
+  vDockLoad(); vDockSplitInit();
   ['vbSync', 'vbSee', 'vbOut'].forEach(function (id) {
     var b = $(id), k = b.dataset.k, bar = b.querySelector('.vbh'), t = el('span', 'vbt'), sel = el('select'), mn = el('button', null, 'Minimizar'), drag = null;
     [['b', 'Abajo'], ['l', 'A la izquierda'], ['r', 'A la derecha'], ['f', 'Ventana suelta']].forEach(function (o) { var op = el('option', null, o[1]); op.value = o[0]; sel.appendChild(op); });
     sel.setAttribute('aria-label', 'Dónde va este panel'); sel.title = 'Dónde va este panel'; sel.onchange = function () { VDK[k].p = sel.value; VDK[k].min = false; vDockSave(); vDockApply(); };
     mn.type = 'button'; mn.onclick = function () { VDK[k].min = !VDK[k].min; vDockSave(); vDockApply(); };
     t.appendChild(sel); t.appendChild(mn); bar.appendChild(t); b._sel = sel; b._min = mn;
+    b.addEventListener('click', function () { if (b.classList.contains('rail')) { VDK[k].min = false; vDockSave(); vDockApply(); } });
     bar.addEventListener('pointerdown', function (e) { if (VDK[k].p !== 'f' || e.target.closest('.vbt')) return; var r = b.getBoundingClientRect(); drag = { dx: e.clientX - r.left, dy: e.clientY - r.top }; bar.setPointerCapture(e.pointerId); e.preventDefault(); });
     bar.addEventListener('pointermove', function (e) { if (!drag) return; VDK[k].x = e.clientX - drag.dx; VDK[k].y = e.clientY - drag.dy; b.style.left = Math.max(0, Math.min(window.innerWidth - 120, VDK[k].x)) + 'px'; b.style.top = Math.max(0, Math.min(window.innerHeight - 60, VDK[k].y)) + 'px'; });
     function up() { if (drag) { drag = null; vDockSave(); } } bar.addEventListener('pointerup', up); bar.addEventListener('pointercancel', up);
