@@ -621,3 +621,10 @@ r2c2|ss| ⏎
  ⏎ 
 light|lf| ⏎ com||<p><b>12:20</b><span data-flag="chequered"></span>Llegada</p> ⏎ r9c2|sf| ⏎ r19c2|sf| ⏎ r18c2|sf| ⏎ r4c2|sf| ⏎ r8c2|sf| ⏎ r14c2|sf| ⏎ r7c2|sf| ⏎ r16c2|sf| ⏎ r12c2|sf| ⏎ r15c2|sf| ⏎ r2c2|sf| ⏎ r10c2|sf| ⏎ r17c2|sf| ⏎ r13c2|sf| ⏎ r5c2|sf| ⏎ 
  ⏎ 
+ ⏎ 
+dyn1|text|Vuelta 9/8 ⏎ 
+r19c3||1 ⏎ r19c6|tn|8:17.267 ⏎ r19c7|in|Vuelta 9 ⏎ r19c8|in| ⏎ r19c10|in|9 ⏎ r9c3||2 ⏎ r9c7|ib|1 Vuelta ⏎ r9c8|in|1 Vuelta ⏎ r18c8|in|3.264 ⏎ r10c7|ib|2 Vueltas ⏎ r5c7|ib|3 Vueltas ⏎ r9|#|2 ⏎ r19|*out|0 ⏎ r19|#|1 ⏎ 
+r18c3||2 ⏎ 
+r18c6|tn|8:18.231 ⏎ r18c7|ib|2.223 ⏎ r18c8|in|2.223 ⏎ r18c10|in|9 ⏎ r9c3||3 ⏎ r4c8|in|23.648 ⏎ r9|#|3 ⏎ r18|*out|0 ⏎ r18|#|2 ⏎ 
+r10c6|tn|8:28.211 ⏎ r10c7|ib|8:23.162 ⏎ r10c8|in|6:47.135 ⏎ r10c10|in|8 ⏎ r17c7|ib|2 Vueltas ⏎ r17c8|in|1 Vuelta ⏎ r13c7|ib|1:07.532 ⏎ r10|*out|0 ⏎ 
+r9c6|tn|8:24.530 ⏎ r9c7|ib|5.258 ⏎ r9c8|in|3.035 ⏎ r9c10|in|9 ⏎ r4c7|ib|1 Vuelta ⏎ r4c8|in|1 Vuelta ⏎ r8c7|ib|16.820 ⏎ r14c7|ib|16.965 ⏎ r7c7|ib|17.621 ⏎ r16c7|ib|21.642 ⏎ r12c7|ib|39.088 ⏎ r15c7|ib|53.256 ⏎ r2c7|ib|1:12.379 ⏎ r10c7|ib|7:59.514 ⏎ r9|*out|0 ⏎ 
