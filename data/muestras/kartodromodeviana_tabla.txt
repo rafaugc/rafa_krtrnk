@@ -9,13 +9,13 @@ css|pena1|color:#f00; font-size:11px; font-weight: bold; text-align:center;
 effects||Efeitos do display
 comments||Comentários
 title1||
-title2||Sessão 4
-dyn1|countdown|626400
-light|lg|
+title2||Sessão 6
+dyn1|text|00:15:00
+light|lr|
 wth1||
 wth2||
 wth3||
 track||Pista A (1117m)
-com||<p><b>15:45</b><span data-flag="green"></span>Partida</p>
-grid||<tbody><tr data-id="r0" class="head" data-pos="0"><td data-id="c1" data-type="grp" data-pr="6"></td><td data-id="c2" data-type="sta" data-pr="1"></td><td data-id="c3" data-type="rk" data-pr="1">Clssf.</td><td data-id="c4" data-type="no" data-pr="1">Kart</td><td data-id="c5" data-type="nat" data-pr="5" data-width="8">Nacionalidade</td><td data-id="c6" data-type="dr" data-pr="1" data-width="18" data-min="16">Piloto</td><td data-id="c7" data-type="llp" data-pr="2" data-width="13" data-min="7">Última V.</td><td data-id="c8" data-type="s1" data-pr="3" data-width="10" data-min="6">S1</td><td data-id="c9" data-type="s2" data-pr="3" data-width="10" data-min="6">S2</td><td data-id="c10" data-type="s3" data-pr="3" data-width="10" data-min="6">S3</td><td data-id="c11" data-type="blp" data-pr="1" data-width="13" data-min="7">Melhor V.</td><td data-id="c12" data-type="gap" data-pr="4" data-width="9" data-min="7">Diferença</td><td data-id="c13" data-type="tlp" data-pr="5" data-width="5" data-min="4">Voltas</td></tr><tr data-id="r15" data-pos="2"><td data-id="r15c1" class="gs"></td><td data-id="r15c2" class="in"></td><td class="rk"><div><p data-id="r15c3" class="">2</p></div></td><td class="no"><div data-id="r15c4" class="no5">22</div></td><td data-id="r15c5" class=" nat"></td><td data-id="r15c6" class="dr">KART 22</td><td data-id="r15c7" class="ti">1:17.369</td><td data-id="r15c8" class=""></td><td data-id="r15c9" class=""></td><td data-id="r15c10" class=""></td><td data-id="r15c11" class="ib">1:17.369</td><td data-id="r15c12" class="in">13.243</td><td data-id="r15c13" class="in">3</td></tr><tr data-id="r16" data-pos="1"><td data-id="r16c1" class="gs"></td><td data-id="r16c2" class="sr"></td><td class="rk"><div><p data-id="r16c3" class="">1</p></div></td><td class="no"><div data-id="r16c4" class="no5">5</div></td><td data-id="r16c5" class=" nat"></td><td data-id="r16c6" class="dr">KART 5</td><td data-id="r16c7" class="tb">1:04.126</td><td data-id="r16c8" class=""></td><td data-id="r16c9" class=""></td><td data-id="r16c10" class=""></td><td data-id="r16c11" class="ib">1:04.126</td><td data-id="r16c12" class="in"></td><td data-id="r16c13" class="in">4</td></tr></tbody>
+com||
+grid||<tbody><tr data-id="r0" class="head" data-pos="0"><td data-id="c1" data-type="grp" data-pr="6"></td><td data-id="c2" data-type="sta" data-pr="1"></td><td data-id="c3" data-type="rk" data-pr="1">Clssf.</td><td data-id="c4" data-type="no" data-pr="1">Kart</td><td data-id="c5" data-type="nat" data-pr="5" data-width="8">Nacionalidade</td><td data-id="c6" data-type="dr" data-pr="1" data-width="18" data-min="16">Piloto</td><td data-id="c7" data-type="llp" data-pr="2" data-width="13" data-min="7">Última V.</td><td data-id="c8" data-type="s1" data-pr="3" data-width="10" data-min="6">S1</td><td data-id="c9" data-type="s2" data-pr="3" data-width="10" data-min="6">S2</td><td data-id="c10" data-type="s3" data-pr="3" data-width="10" data-min="6">S3</td><td data-id="c11" data-type="blp" data-pr="1" data-width="13" data-min="7">Melhor V.</td><td data-id="c12" data-type="gap" data-pr="4" data-width="9" data-min="7">Diferença</td><td data-id="c13" data-type="tlp" data-pr="5" data-width="5" data-min="4">Voltas</td></tr></tbody>
 msg||
