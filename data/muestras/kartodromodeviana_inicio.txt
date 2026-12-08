@@ -595,3 +595,17 @@ r28c2|sr| ⏎ r28c7|tn|1:06.875 ⏎ r28c13|in|11 ⏎ r28|*|66675| ⏎
 r28c2|in| ⏎ 
 dyn1|countdown|103654 ⏎ 
 r30c2|sr| ⏎ 
+r30c7|tn|1:04.360 ⏎ r30c13|in|12 ⏎ r30|*|64349| ⏎ 
+dyn1|countdown|73483 ⏎ 
+r27c2|sr| ⏎ 
+r27c7|tn|1:13.083 ⏎ r27c13|in|11 ⏎ r27|*|73051| ⏎ 
+r30c2|in| ⏎ 
+r27c2|in| ⏎ 
+r28c2|sr| ⏎ 
+r28c7|tn|1:08.272 ⏎ r28c13|in|12 ⏎ r28|*|66762| ⏎ 
+r29c2|sr| ⏎ 
+r29c7|tn|1:21.439 ⏎ r29c13|in|10 ⏎ r29|*|78527| ⏎ 
+dyn1|countdown|43539 ⏎ 
+ ⏎ 
+ ⏎ 
+dyn1|text| ⏎ light|lf| ⏎ com||<p><b>18:04</b><span data-flag="chequered"></span>Final</p><p><b>17:47</b><span data-flag="green"></span>Partida</p> ⏎ r30c2|sf| ⏎ r30c7|tn|1:09.453 ⏎ r30c13|in|14 ⏎ r28c2|sf| ⏎ r28c7|tn|1:08.815 ⏎ r28c13|in|13 ⏎ r27c2|sf| ⏎ r27c7|tn|1:09.523 ⏎ r27c13|in|13 ⏎ r29c2|sf| ⏎ r29c7|tn|1:42.474 ⏎ r29c13|in|11 ⏎ r27|*|| ⏎ r28|*|| ⏎ r29|*|| ⏎ r30|*|| ⏎ 
