@@ -1673,3 +1673,8 @@ init|p| ⏎ best|hide| ⏎ css|no1|border-bottom-color:#FF8484 !important; color
  ⏎ 
  ⏎ 
  ⏎ 
+ ⏎ 
+ ⏎ 
+r76|*|| ⏎ 
+dyn1|countdown|556107 ⏎ 
+dyn1|text|Vuelta 0/8 ⏎ 
