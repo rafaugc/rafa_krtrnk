@@ -1061,3 +1061,20 @@ light|lg| ⏎
 com||<p><b>13:59</b><span data-flag="green"></span>Start</p><p><b>13:58</b><span data-flag="green"></span>Start</p> ⏎ dyn1|countdown|600814 ⏎ 
 dyn1|countdown|570693 ⏎ 
 dyn1|countdown|540662 ⏎ 
+r44c2|sr| ⏎ r44|*|| ⏎ 
+r43c2|sr| ⏎ r43|*|| ⏎ 
+dyn1|countdown|510608 ⏎ 
+r44c2|in| ⏎ 
+r46c2|sr| ⏎ r46|*|| ⏎ 
+r42c2|sr| ⏎ 
+r42|*|| ⏎ r43c2|in| ⏎ 
+r45c2|sr| ⏎ 
+r45|*|| ⏎ 
+r46c2|in| ⏎ 
+r42c2|in| ⏎ 
+r45c2|in| ⏎ 
+dyn1|countdown|480589 ⏎ 
+dyn1|countdown|450534 ⏎ 
+r44c1|gs| ⏎ r44c2|su| ⏎ r44c3||1 ⏎ r44c6|tb|1:26.192 ⏎ r44c7|ib|1:26.192 ⏎ r44c10|in|1 ⏎ r42|#|2 ⏎ r43|#|3 ⏎ r44|*|86192| ⏎ r44|#|1 ⏎ 
+r43c1|gs| ⏎ r43c2|su| ⏎ r43c3||2 ⏎ r43c6|ti|1:29.221 ⏎ r43c7|ib|1:29.221 ⏎ r43c8|in|3.029 ⏎ r43c9|in|3.029 ⏎ r43c10|in|1 ⏎ r42|#|3 ⏎ r43|*|89221| ⏎ r43|#|2 ⏎ 
+dyn1|countdown|420422 ⏎ 
