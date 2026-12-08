@@ -610,3 +610,12 @@ r10c1|gs| ⏎ r10c2|ss| ⏎ r10c7|ib|1 Vuelta ⏎ r10c8|in|1 Vuelta ⏎ r17c7|ib
 r17c2|ss| ⏎ 
 r4c2|ss| ⏎ 
 r5c2|ss| ⏎ r5c8|in|1 Vuelta ⏎ 
+r8c2|ss| ⏎ 
+r14c2|ss| ⏎ 
+r7c2|ss| ⏎ 
+r16c2|ss| ⏎ 
+r12c2|ss| ⏎ 
+r15c2|ss| ⏎ 
+r13c2|ss| ⏎ 
+r2c2|ss| ⏎ 
+ ⏎ 
