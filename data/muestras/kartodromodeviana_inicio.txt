@@ -1424,3 +1424,18 @@ r1c2|in| ⏎
 r6c2|sr| ⏎ r6c7|tn|1:07.693 ⏎ r6c13|in|13 ⏎ r6|*|65128| ⏎ 
 dyn1|countdown|9461 ⏎ 
 r5c2|sr| ⏎ r5c7|tn|1:08.191 ⏎ r5c13|in|13 ⏎ r5|*|64514| ⏎ 
+r6c2|in| ⏎ 
+light|lf| ⏎ com||<p><b>12:07</b><span data-flag="chequered"></span>Final</p><p><b>11:52</b><span data-flag="green"></span>Partida</p> ⏎ dyn1|text| ⏎ 
+r5c2|in| ⏎ 
+r3c2|sf| ⏎ 
+r3c7|tn|1:02.754 ⏎ r3c13|in|14 ⏎ r3|*|| ⏎ 
+r4c2|sf| ⏎ r4c7|tb|1:01.727 ⏎ r4c11|ib|1:01.727 ⏎ r4c13|in|14 ⏎ r3c1|gl| ⏎ r3c12|in|0.818 ⏎ r2c1|gf| ⏎ r2c12|in|1.243 ⏎ r5c1|gm| ⏎ r5c12|in|1.390 ⏎ r1c12|in|1.482 ⏎ r8c12|in|2.671 ⏎ r6c12|in|3.401 ⏎ r7c12|in|5.423 ⏎ r4|*|| ⏎ 
+r2c2|sf| ⏎ 
+r2c7|tn|1:03.283 ⏎ r2c13|in|14 ⏎ r2|*|| ⏎ 
+r8c2|sf| ⏎ r8c7|tn|1:04.522 ⏎ r8c13|in|13 ⏎ r8|*|| ⏎ 
+r1c2|sf| ⏎ 
+r1c7|tn|1:05.642 ⏎ r1c13|in|14 ⏎ r1|*|| ⏎ r7c2|sf| ⏎ 
+r7c7|ti|1:06.755 ⏎ r7c11|ib|1:06.755 ⏎ r7c12|in|5.028 ⏎ r7c13|in|13 ⏎ r7|*|| ⏎ 
+r6c2|sf| ⏎ 
+r6c7|tn|1:05.971 ⏎ r6c13|in|14 ⏎ r6|*|| ⏎ 
+r5c2|sf| ⏎ r5c7|tn|1:10.665 ⏎ r5c13|in|14 ⏎ r5|*|| ⏎ 
