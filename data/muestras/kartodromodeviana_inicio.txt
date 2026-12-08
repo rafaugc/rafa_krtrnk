@@ -1597,3 +1597,20 @@ init|p| ⏎ best|hide| ⏎ css|no2|border-bottom-color:#FF0000 !important; color
 r12c2|in| ⏎ 
 r13c2|in| ⏎ 
 r14c2|in| ⏎ 
+dyn1|countdown|863438 ⏎ 
+dyn1|countdown|833421 ⏎ 
+r12c1|gs| ⏎ r12c2|su| ⏎ r12c3||1 ⏎ r12c7|tb|1:09.032 ⏎ r12c11|ib|1:09.032 ⏎ r12c13|in|1 ⏎ r12|*|69032| ⏎ 
+r14c1|gs| ⏎ 
+r14c2|su| ⏎ r14c3||1 ⏎ r14c7|tb|1:07.854 ⏎ r14c11|ib|1:07.854 ⏎ r14c13|in|1 ⏎ r12c2|sr| ⏎ r12c3||2 ⏎ r12c7|ti|1:09.032 ⏎ r12c12|in|1.178 ⏎ r12|#|2 ⏎ r13|#|3 ⏎ r14|*|67854| ⏎ r14|#|1 ⏎ 
+r12c1|gf| ⏎ r13c1|gl| ⏎ r13c2|su| ⏎ r13c3||3 ⏎ r13c7|ti|1:09.679 ⏎ r13c11|ib|1:09.679 ⏎ r13c12|in|1.825 ⏎ r13c13|in|1 ⏎ r13|*|69679| ⏎ 
+r12c2|in| ⏎ 
+r14c2|in| ⏎ 
+r13c2|in| ⏎ 
+dyn1|countdown|803254 ⏎ 
+dyn1|countdown|773281 ⏎ 
+r14c2|sr| ⏎ r14c7|tb|1:03.279 ⏎ r14c11|ib|1:03.279 ⏎ r14c13|in|2 ⏎ r12c1|gs| ⏎ r12c12|in|5.753 ⏎ r13c1|gs| ⏎ r13c12|in|6.400 ⏎ r14|*|63279| ⏎ 
+r12c2|sr| ⏎ 
+r12c7|ti|1:04.540 ⏎ r12c11|ib|1:04.540 ⏎ r12c12|in|1.261 ⏎ r12c13|in|2 ⏎ r12|*|64540| ⏎ 
+r13c2|sr| ⏎ r13c7|ti|1:06.596 ⏎ r13c11|ib|1:06.596 ⏎ r13c12|in|3.317 ⏎ r13c13|in|2 ⏎ r13|*|66596| ⏎ 
+r14c2|in| ⏎ 
+r12c2|in| ⏎ 
