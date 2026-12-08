@@ -1234,3 +1234,34 @@ r45c2|ss| ⏎
  ⏎ 
  ⏎ 
  ⏎ 
+ ⏎ 
+ ⏎ 
+light|lg| ⏎ com||<p><b>15:31</b><span data-flag="green"></span>Start</p> ⏎ r60c2|so| ⏎ r60|*out|0 ⏎ 
+dyn1|countdown|900290 ⏎ 
+r61c2|so| ⏎ 
+r61|*out|0 ⏎ 
+r62c2|so| ⏎ r62|*out|0 ⏎ 
+r63c2|so| ⏎ 
+r63|*out|0 ⏎ 
+r70c2|so| ⏎ r70|*out|0 ⏎ 
+r64c2|so| ⏎ r64|*out|0 ⏎ 
+dyn1|countdown|870208 ⏎ 
+r65c2|so| ⏎ 
+r65|*out|0 ⏎ 
+r50c2|so| ⏎ 
+r50|*out|0 ⏎ 
+r51c2|so| ⏎ r51|*out|0 ⏎ 
+r52c2|so| ⏎ r52|*out|0 ⏎ 
+r71c2|so| ⏎ r71|*out|0 ⏎ 
+r53c2|so| ⏎ r53|*out|0 ⏎ 
+r72c2|so| ⏎ r72|*out|0 ⏎ 
+r54c2|so| ⏎ r54|*out|0 ⏎ 
+r55c2|so| ⏎ r55|*out|0 ⏎ 
+dyn1|countdown|840084 ⏎ 
+r73c2|so| ⏎ r73|*out|0 ⏎ 
+r56c2|so| ⏎ r56|*out|0 ⏎ 
+r74c2|so| ⏎ r74|*out|0 ⏎ 
+r57c2|so| ⏎ r57|*out|0 ⏎ 
+r58c2|so| ⏎ 
+r58|*out|0 ⏎ 
+dyn1|countdown|810020 ⏎ 
