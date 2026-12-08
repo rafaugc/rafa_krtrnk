@@ -1699,3 +1699,24 @@ dyn1|countdown|202099 ⏎
 r13c2|sr| ⏎ r13c7|ti|1:02.652 ⏎ r13c11|ib|1:02.652 ⏎ r13c12|in|2.914 ⏎ r13c13|in|11 ⏎ r13|*|62652| ⏎ 
 r13c2|in| ⏎ 
 dyn1|countdown|171989 ⏎ 
+r14c2|sr| ⏎ 
+r14c7|tn|1:02.810 ⏎ r14c13|in|12 ⏎ r14|*|61824| ⏎ 
+r12c2|sr| ⏎ 
+r12c7|tn|1:02.668 ⏎ r12c13|in|12 ⏎ r12|*|61554| ⏎ 
+dyn1|countdown|141980 ⏎ 
+r14c2|in| ⏎ 
+r12c2|in| ⏎ 
+r13c2|sr| ⏎ 
+r13c7|tn|1:03.714 ⏎ r13c13|in|12 ⏎ r13|*|62652| ⏎ 
+dyn1|countdown|111884 ⏎ 
+r13c2|in| ⏎ 
+r12c2|sr| ⏎ 
+r12c7|tn|1:01.462 ⏎ r12c13|in|13 ⏎ r12|*|61171| ⏎ 
+r14c2|sr| ⏎ r14c7|tn|1:02.190 ⏎ r14c13|in|13 ⏎ r14|*|61950| ⏎ 
+dyn1|countdown|81913 ⏎ 
+r12c2|in| ⏎ 
+r14c2|in| ⏎ 
+r13c2|sr| ⏎ 
+r13c7|tn|1:04.249 ⏎ r13c13|in|13 ⏎ r13|*|63187| ⏎ 
+dyn1|countdown|51824 ⏎ 
+r13c2|in| ⏎ 
