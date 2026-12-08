@@ -1720,3 +1720,11 @@ r13c2|sr| ⏎
 r13c7|tn|1:04.249 ⏎ r13c13|in|13 ⏎ r13|*|63187| ⏎ 
 dyn1|countdown|51824 ⏎ 
 r13c2|in| ⏎ 
+r12c2|sr| ⏎ 
+r12c7|tn|1:01.340 ⏎ r12c13|in|14 ⏎ r14c2|sr| ⏎ r14c7|tn|1:00.896 ⏎ r14c13|in|14 ⏎ r12|*|61248| ⏎ r14|*|60896| ⏎ 
+dyn1|countdown|21789 ⏎ 
+r12c2|in| ⏎ 
+r14c2|in| ⏎ 
+light|lf| ⏎ com||<p><b>13:04</b><span data-flag="chequered"></span>Final</p><p><b>12:49</b><span data-flag="green"></span>Partida</p> ⏎ dyn1|text| ⏎ 
+r13c2|sf| ⏎ r13c7|tn|1:03.463 ⏎ r13c13|in|14 ⏎ r13|*|| ⏎ 
+r12c2|sf| ⏎ r12c7|tn|1:01.076 ⏎ r12c13|in|15 ⏎ r14c2|sf| ⏎ r14c7|tn|1:01.253 ⏎ r14c13|in|15 ⏎ r12|*|| ⏎ r14|*|| ⏎ 
