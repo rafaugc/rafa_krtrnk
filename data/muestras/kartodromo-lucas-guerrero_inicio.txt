@@ -619,3 +619,5 @@ r15c2|ss| ⏎
 r13c2|ss| ⏎ 
 r2c2|ss| ⏎ 
  ⏎ 
+light|lf| ⏎ com||<p><b>12:20</b><span data-flag="chequered"></span>Llegada</p> ⏎ r9c2|sf| ⏎ r19c2|sf| ⏎ r18c2|sf| ⏎ r4c2|sf| ⏎ r8c2|sf| ⏎ r14c2|sf| ⏎ r7c2|sf| ⏎ r16c2|sf| ⏎ r12c2|sf| ⏎ r15c2|sf| ⏎ r2c2|sf| ⏎ r10c2|sf| ⏎ r17c2|sf| ⏎ r13c2|sf| ⏎ r5c2|sf| ⏎ 
+ ⏎ 
