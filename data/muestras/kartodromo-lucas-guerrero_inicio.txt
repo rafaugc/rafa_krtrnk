@@ -1016,3 +1016,14 @@ r36c2|in| ⏎
 dyn1|countdown|207316 ⏎ 
 r36c2|sr| ⏎ r36c6|ti|52.390 ⏎ r36c7|ib|52.390 ⏎ r36c8|in|6.516 ⏎ r36c9|in|6.516 ⏎ r36c10|in|14 ⏎ r36|*|52390| ⏎ 
 r36c2|in| ⏎ 
+dyn1|countdown|177389 ⏎ 
+dyn1|countdown|147206 ⏎ 
+r36c2|sr| ⏎ 
+r36c6|tn|55.354 ⏎ r36c10|in|15 ⏎ r36|*|52390| ⏎ 
+r36c2|in| ⏎ 
+dyn1|countdown|117120 ⏎ 
+dyn1|countdown|87122 ⏎ 
+r36c2|sr| ⏎ 
+r36c6|tn|56.566 ⏎ r36c10|in|16 ⏎ r36|*|53883| ⏎ 
+r36c2|in| ⏎ 
+dyn1|countdown|57041 ⏎ 
