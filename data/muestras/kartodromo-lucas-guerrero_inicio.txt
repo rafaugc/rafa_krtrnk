@@ -1641,3 +1641,19 @@ r63c1|gs| ⏎ r63c6|tn|1:35.655 ⏎ r63c7|ib|1:09.896 ⏎ r63c8|in|3.227 ⏎ r63
 r64c2|sr| ⏎ r63c2|sr| ⏎ 
 r70c2|ss| ⏎ 
 r66c2|su| ⏎ r66c3||1 ⏎ r66c7|in|Vuelta 8 ⏎ r66c8|in| ⏎ r76c2|su| ⏎ r76c3||2 ⏎ r76c7|ib|0.017 ⏎ r69c2|su| ⏎ r69c3||3 ⏎ r69c7|ib|0.586 ⏎ r67c2|su| ⏎ r67c3||4 ⏎ r67c7|ib|16.396 ⏎ r68c2|su| ⏎ r68c3||5 ⏎ r68c7|ib|16.531 ⏎ r62c2|su| ⏎ r62c3||6 ⏎ r62c7|ib|19.935 ⏎ r60c2|su| ⏎ r60c3||7 ⏎ r60c7|ib|38.581 ⏎ r75c2|su| ⏎ r75c3||8 ⏎ r75c7|ib|46.172 ⏎ r64c2|su| ⏎ r64c3||9 ⏎ r64c7|ib|1:03.437 ⏎ r63c2|su| ⏎ r63c3||10 ⏎ r63c7|ib|1:06.664 ⏎ r70c3||11 ⏎ r70c7|ib|1 Vuelta ⏎ r70c8|in|1 Vuelta ⏎ r70c10|in|7 ⏎ r65c7|ib|17.000 ⏎ r65c8|in|17.000 ⏎ r61c7|ib|45.588 ⏎ r62|#|6 ⏎ r67|#|4 ⏎ r60|#|7 ⏎ r69|#|3 ⏎ r76|#|2 ⏎ r68|#|5 ⏎ r66|#|1 ⏎ r75|#|8 ⏎ r70|*|59436| ⏎ r70|#|11 ⏎ r64|#|9 ⏎ r63|#|10 ⏎ 
+r66c2|ss| ⏎ 
+r76c2|ss| ⏎ r69c2|ss| ⏎ 
+r65c2|su| ⏎ 
+r65c3||11 ⏎ r65c7|ib|1 Vuelta ⏎ r65c8|in|42.759 ⏎ r61c2|su| ⏎ r61c3||12 ⏎ r61c7|ib|28.588 ⏎ r70c3||13 ⏎ r70c7|ib|2 Vueltas ⏎ r70c10|in|6 ⏎ r70|*|59436| ⏎ r70|#|13 ⏎ r65|#|11 ⏎ r61|#|12 ⏎ 
+r67c2|sr| ⏎ r68c2|sr| ⏎ r62c2|sr| ⏎ r60c2|sr| ⏎ r75c2|sr| ⏎ r64c2|sr| ⏎ r63c2|sr| ⏎ 
+light|lf| ⏎ com||<p><b>17:05</b><span data-flag="chequered"></span>Llegada</p> ⏎ r66c2|sf| ⏎ r76c2|sf| ⏎ r69c2|sf| ⏎ r70c2|sf| ⏎ 
+r67c2|sf| ⏎ r68c2|sf| ⏎ 
+r65c2|sr| ⏎ r61c2|sr| ⏎ 
+com||<p><b>17:05</b><span data-flag="penalty"></span><span class="com_no no1">16</span>Penalización - 1 Vuelta</p><p><b>17:05</b><span data-flag="penalty"></span><span class="com_no no1">16</span>Penalización - 1 Vuelta</p><p><b>17:05</b><span data-flag="chequered"></span>Llegada</p> ⏎ 
+r62c2|sf| ⏎ 
+r65c2|sf| ⏎ r65c8|in|1 Vuelta ⏎ 
+r60c2|sf| ⏎ 
+r75c2|sf| ⏎ 
+r63c2|sf| ⏎ 
+r61c2|sf| ⏎ 
+r64c2|sf| ⏎ 
