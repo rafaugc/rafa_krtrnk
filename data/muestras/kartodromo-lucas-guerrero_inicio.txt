@@ -1758,3 +1758,6 @@ r78c2|ss| ⏎
 r78c8|in|1 Vuelta ⏎ 
 r77c2|ss| ⏎ 
 r81c2|ss| ⏎ 
+ ⏎ 
+light|lf| ⏎ com||<p><b>17:41</b><span data-flag="chequered"></span>Llegada</p><p><b>17:25</b><span data-flag="green"></span>Start</p> ⏎ r76c2|sf| ⏎ r81c2|sf| ⏎ r80c2|sf| ⏎ r79c2|sf| ⏎ r77c2|sf| ⏎ r78c2|sf| ⏎ 
+ ⏎ 
