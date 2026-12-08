@@ -425,7 +425,6 @@ r12c2|ss| ⏎
  ⏎ 
  ⏎ 
  ⏎ 
- ⏎ 
 r4c2|so| ⏎ 
 r4c6|tn|23:10.313 ⏎ r4c10|in|12 ⏎ r4|*out|0 ⏎ 
 r17c2|so| ⏎ r17c6|tn|23:23.879 ⏎ r17c10|in|7 ⏎ r17|*out|0 ⏎ 
@@ -439,3 +438,13 @@ r12c2|so| ⏎
 r12c6|tn|23:11.427 ⏎ r12c10|in|8 ⏎ r12|*out|0 ⏎ 
 r13c2|so| ⏎ 
 r13c6|tn|26:14.406 ⏎ r13c10|in|5 ⏎ r13|*out|0 ⏎ 
+ ⏎ 
+r19c2|sr| ⏎ 
+r19c6|tn|1:42.983 ⏎ r19c10|in|10 ⏎ r19|*|81252| ⏎ 
+r19c2|in| ⏎ 
+light|lf| ⏎ 
+com||<p><b>12:03</b><span data-flag="chequered"></span>Llegada</p> ⏎ r11c2|sf| ⏎ dyn1|text| ⏎ 
+r16c2|sf| ⏎ 
+r9c2|sf| ⏎ 
+r14c2|sf| ⏎ 
+r10c2|sf| ⏎ 
