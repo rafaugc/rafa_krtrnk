@@ -689,3 +689,13 @@ r31c1|gf| ⏎ r31c2|su| ⏎ r31c3||1 ⏎ r31c7|tb|1:03.894 ⏎ r31c11|ib|1:03.89
 r32c2|sr| ⏎ r32c7|tn|1:09.553 ⏎ r32c13|in|10 ⏎ r32|*|64155| ⏎ 
 r31c2|in| ⏎ 
 r32c2|in| ⏎ 
+dyn1|countdown|203980 ⏎ 
+dyn1|countdown|173832 ⏎ 
+r31c2|sr| ⏎ r31c7|tn|1:05.519 ⏎ r31c13|in|11 ⏎ r31|*|63894| ⏎ 
+r32c2|sr| ⏎ r32c7|tn|1:04.532 ⏎ r32c13|in|11 ⏎ r32|*|64345| ⏎ 
+r31c2|in| ⏎ 
+dyn1|countdown|143782 ⏎ 
+r32c2|in| ⏎ 
+dyn1|countdown|113710 ⏎ 
+r32c2|sr| ⏎ r32c7|tn|1:05.165 ⏎ r32c13|in|12 ⏎ r32|*|64426| ⏎ 
+dyn1|countdown|83510 ⏎ 
