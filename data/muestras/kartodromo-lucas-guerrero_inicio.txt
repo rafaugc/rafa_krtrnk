@@ -1678,3 +1678,19 @@ init|p| ⏎ best|hide| ⏎ css|no1|border-bottom-color:#FF8484 !important; color
 r76|*|| ⏎ 
 dyn1|countdown|556107 ⏎ 
 dyn1|text|Vuelta 0/8 ⏎ 
+ ⏎ 
+dyn1|text|Vuelta 1/8 ⏎ r76c1|gs| ⏎ r76c2|sr| ⏎ r76c3||1 ⏎ r76c6|tb|1:24.544 ⏎ r76c7|in|Vuelta 1 ⏎ r76c9|tb|1:24.544 ⏎ r76c10|in|1 ⏎ r76|*|84544| ⏎ msg||Mejor vuelta : NOHITBOX_KT - 1:24.544 (60.81 Km/h) ⏎ 
+r77c1|gs| ⏎ 
+r77c2|sr| ⏎ r77c3||2 ⏎ r77c6|ti|1:42.116 ⏎ r77c7|ib|4.226 ⏎ r77c8|in|4.226 ⏎ r77c9|in|1:42.116 ⏎ r77c10|in|1 ⏎ r77|*|102116| ⏎ 
+r79c1|gs| ⏎ 
+r79c2|su| ⏎ r79c3||3 ⏎ r79c6|ti|1:44.585 ⏎ r79c7|ib|7.027 ⏎ r79c8|in|2.801 ⏎ r79c9|in|1:44.585 ⏎ r79c10|in|1 ⏎ r78|#|4 ⏎ r79|*|104585| ⏎ r79|#|3 ⏎ 
+r80c1|gs| ⏎ r80c2|su| ⏎ r80c3||4 ⏎ r80c6|ti|1:45.532 ⏎ r80c7|ib|10.017 ⏎ r80c8|in|2.990 ⏎ r80c9|in|1:45.532 ⏎ r80c10|in|1 ⏎ r78|#|5 ⏎ r80|*|105532| ⏎ r80|#|4 ⏎ 
+r80c1|gf| ⏎ r78c1|gl| ⏎ r78c2|sd| ⏎ r78c3||5 ⏎ r78c6|ti|1:45.734 ⏎ r78c7|ib|10.295 ⏎ r78c8|in|0.278 ⏎ r78c9|in|1:45.734 ⏎ r78c10|in|1 ⏎ r78|*|105734| ⏎ 
+r81c1|gs| ⏎ 
+r81c2|sr| ⏎ r81c3||6 ⏎ r81c6|ti|1:47.436 ⏎ r81c7|ib|12.754 ⏎ r81c8|in|2.459 ⏎ r81c9|in|1:47.436 ⏎ r81c10|in|1 ⏎ r81|*|107436| ⏎ 
+r79c2|sr| ⏎ 
+r80c2|sr| ⏎ 
+r78c2|sr| ⏎ 
+dyn1|text|Vuelta 2/8 ⏎ 
+r76c6|tb|1:23.055 ⏎ r76c7|in|Vuelta 2 ⏎ r76c9|tb|1:23.055 ⏎ r76c10|in|2 ⏎ r77c2|in| ⏎ r79c2|in| ⏎ r80c2|in| ⏎ r78c2|in| ⏎ r81c2|in| ⏎ r76|*|83055| ⏎ msg||Mejor vuelta : NOHITBOX_KT - 1:23.055 (61.90 Km/h) ⏎ 
+r80c2|su| ⏎ 
