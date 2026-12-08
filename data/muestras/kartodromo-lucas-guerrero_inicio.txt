@@ -836,3 +836,13 @@ r28c2|in| ⏎
 r25c2|in| ⏎ 
 r21c2|ss| ⏎ 
 r35c2|ss| ⏎ 
+r22c2|ss| ⏎ 
+r30c2|ss| ⏎ 
+r32c2|ss| ⏎ 
+r33c2|ss| ⏎ 
+r27c2|ss| ⏎ 
+r26c2|ss| ⏎ 
+r20c2|ss| ⏎ 
+r34c2|ss| ⏎ 
+r23c2|ss| ⏎ 
+r28c2|ss| ⏎ r29c2|ss| ⏎ 
