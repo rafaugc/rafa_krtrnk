@@ -178,6 +178,60 @@
     return out;
   }
 
+
+  // ---------- láminas del resumen general de la carrera ----------
+  function raceSlides(D, H) {
+    const { R, G, f3, sg, secs, ord } = D, E = R.entries, defs = [], out = [];
+    const short = (n, k) => n.length > (k || 22) ? n.slice(0, (k || 22) - 1) + '…' : n;
+    // 1 · portada con el podio
+    defs.push(['', '', (x, y0, y1, sq) => {
+      let y = sq ? 190 : 236; font(x, 600, 30, FB); x.fillStyle = Y; x.textAlign = 'left'; x.fillText('R E S U M E N   D E   C A R R E R A', P, y);
+      const tl = D.title.toUpperCase(); font(x, 700, sq ? 76 : 96, FB); let ls = wrap(x, tl, W - 2 * P); if (ls.length > 2) { fit(x, tl, 700, FB, 70, 44, (W - 2 * P) * 1.9); ls = wrap(x, tl, W - 2 * P).slice(0, 2); }
+      const lh = parseInt(x.font.match(/(\d+)px/)[1], 10); x.fillStyle = TXT; ls.forEach(l => { y += lh * 0.98; x.fillText(clip(x, l, W - 2 * P), P, y); });
+      font(x, 500, 28, FI); x.fillStyle = MUTE; y += 44; x.fillText(`${R.n} participantes · ${Math.max(...E.map(e => e.laps.length))} vueltas`, P, y); y += sq ? 26 : 40;
+      const pod = G.race ? [G.win, G.sec, G.thr].filter(Boolean) : G.P.slice(0, 3), gaps = G.race ? ['', G.hw ? '+' + secs(G.hw.final) : '', G.h3 ? '+' + secs(G.h3.final) : ''] : pod.map((e, i) => i ? '+' + secs(e.pace - pod[0].pace) : f3(e.pace));
+      const h1 = sq ? 150 : 190, h2 = sq ? 104 : 128;
+      pod.forEach((e, i) => { const hh = i ? h2 : h1; rr(x, P, y, W - 2 * P, hh, 26);
+        if (!i) { const g = x.createLinearGradient(P, y, W - P, y + hh); g.addColorStop(0, Y); g.addColorStop(1, '#b8d400'); x.fillStyle = g; x.fill(); } else { x.fillStyle = PANEL; x.fill(); x.strokeStyle = LINE; x.lineWidth = 1.5; x.stroke(); }
+        const ink = i ? TXT : '#0a1020', by = y + hh / 2; x.fillStyle = i ? Y : ink; x.textAlign = 'left'; font(x, 700, i ? 76 : 120, FB); x.fillText((i + 1) + 'º', P + 28, by + (i ? 26 : 42));
+        const nx = P + (i ? 150 : 210); fit(x, e.name, 700, FB, i ? 54 : 78, 30, W - P - 40 - nx - (i ? 190 : 0)); x.fillStyle = ink; x.fillText(e.name, nx, by + (i ? 6 : 8));
+        font(x, 500, i ? 21 : 24, FI); x.fillStyle = i ? MUTE : '#27300a'; x.fillText(`ritmo ${f3(e.pace)} · vuelta rápida ${f3(e.best)}`, nx, by + (i ? 38 : 48));
+        if (i && gaps[i]) { x.textAlign = 'right'; font(x, 500, 30, FM); x.fillStyle = TXT; x.fillText(gaps[i], W - P - 28, by + 12); }
+        y += hh + 16; });
+      if (G.mvp && y + 120 < y1) { y += 10; rr(x, P, y, W - 2 * P, 112, 22); x.fillStyle = 'rgba(0,150,255,.16)'; x.fill(); x.strokeStyle = 'rgba(0,150,255,.5)'; x.lineWidth = 1.5; x.stroke();
+        x.textAlign = 'left'; font(x, 600, 19, FI); x.fillStyle = MUTE; x.fillText('PILOTO DE LA CARRERA', P + 28, y + 38); fit(x, G.mvp.name, 700, FB, 50, 30, 520); x.fillStyle = Y; x.fillText(G.mvp.name, P + 28, y + 88);
+        font(x, 400, 21, FI); x.fillStyle = TXT; para(x, `${G.mvpN} distinci${G.mvpN > 1 ? 'ones' : 'ón'}: ${G.awOf(G.mvp).map(a => a.t.toLowerCase()).join(', ')}`, P + 580, y + 44, W - 2 * P - 600, 28, 3); }
+    }]);
+    // 2 · distinciones
+    if (G.aw.length) defs.push(['Distinciones', 'Los que lo han merecido', (x, y0, y1, sq) => {
+      const list = G.aw.slice(0, sq ? 6 : 10), cols = 2, rows = Math.ceil(list.length / cols), gap = 16, cw = (W - 2 * P - gap) / 2, chh = Math.min(210, (y1 - y0 - 6 - gap * (rows - 1)) / rows);
+      list.forEach((a, i) => { const ax = P + (i % 2) * (cw + gap), ay = y0 + Math.floor(i / 2) * (chh + gap); panel(x, ax, ay, cw, chh); x.fillStyle = Y; rr(x, ax, ay + 22, 6, 30, 3); x.fill();
+        x.textAlign = 'left'; font(x, 600, 19, FI); x.fillStyle = MUTE; x.fillText(a.t.toUpperCase(), ax + 24, ay + 44);
+        const vw = (font(x, 500, 24, FM), x.measureText(strip(a.val)).width); x.textAlign = 'right'; x.fillStyle = Y; x.fillText(strip(a.val), ax + cw - 22, ay + 46);
+        x.textAlign = 'left'; fit(x, a.who, 700, FB, 46, 26, cw - 48); x.fillStyle = TXT; x.fillText(a.who, ax + 24, ay + 96);
+        if (chh > 150) { font(x, 400, 19, FI); x.fillStyle = '#c9d0e0'; para(x, strip(a.why), ax + 24, ay + 128, cw - 48, 25, Math.max(1, Math.floor((chh - 128) / 25))); } });
+    }]);
+    // 3 · titulares
+    if (G.ins.length) defs.push(['Titulares', 'Las claves de la carrera', (x, y0, y1, sq) => {
+      let y = y0 + 26; const size = sq ? 23 : 26, lh = sq ? 32 : 37; x.textAlign = 'left';
+      G.ins.forEach(t => { const txt = strip(t), i = txt.indexOf(':'), head = i > 0 ? txt.slice(0, i) : '', body0 = i > 0 ? txt.slice(i + 1).trim() : txt, body = body0.charAt(0).toUpperCase() + body0.slice(1); const room = Math.floor((y1 - y - 30) / lh); if (room < 2) return;
+        x.fillStyle = Y; font(x, 700, 28, FB); x.fillText(head.toUpperCase(), P, y); y += lh; font(x, 400, size, FI); x.fillStyle = '#e3e7f2'; y = para(x, body, P, y, W - 2 * P, lh, Math.min(4, room)) + (sq ? 12 : 20); });
+    }]);
+    // 4 · los mejores por ritmo
+    defs.push(['Ritmo de carrera', G.race ? 'Los mejores, por orden de llegada' : 'Los mejores por ritmo', (x, y0, y1, sq) => {
+      const rows = G.top.slice(0, sq ? 7 : 10), hh = 40, rh = Math.min(92, (y1 - y0 - hh - 60) / rows.length), cR = W - P - 20, cB = cR - 170, cV = cB - 250, cN = P + 96;
+      font(x, 600, 17, FI); x.fillStyle = MUTE; x.textAlign = 'left'; x.fillText('POS', P + 20, y0 + 24); x.fillText('PILOTO', cN, y0 + 24); x.textAlign = 'right'; x.fillText('V. RÁPIDA', cV, y0 + 24); x.fillText('RITMO', cB, y0 + 24); x.fillText('AL MEJOR', cR, y0 + 24);
+      let y = y0 + hh; rows.forEach(e => { const first = e.rk.pace === 1; rr(x, P, y, W - 2 * P, rh - 8, 14); x.fillStyle = PANEL; x.fill();
+        const by = y + (rh - 8) / 2 + 4, d = e.pace - G.bestPace; x.textAlign = 'left'; font(x, 700, Math.min(36, rh * 0.46), FB); x.fillStyle = e.pos === 1 ? Y : TXT; x.fillText(e.pos != null ? e.pos + 'º' : '', P + 20, by + 6);
+        font(x, 600, Math.min(25, rh * 0.32), FI); x.fillStyle = TXT; x.fillText(clip(x, e.name, cV - 150 - cN), cN, by - 4);
+        const bw = cV - 150 - cN; x.fillStyle = 'rgba(255,255,255,.10)'; rr(x, cN, by + 12, bw, 8, 4); x.fill(); x.fillStyle = first ? Y : '#338ced'; rr(x, cN, by + 12, Math.max(8, bw * (1 - (G.maxGap ? d / G.maxGap : 0) * 0.85)), 8, 4); x.fill();
+        x.textAlign = 'right'; font(x, 500, Math.min(23, rh * 0.3), FM); x.fillStyle = e.rk.best === 1 ? '#b38cff' : TXT; x.fillText(f3(e.best), cV, by + 8); x.fillStyle = TXT; x.fillText(f3(e.pace), cB, by + 8); x.fillStyle = first ? Y : MUTE; x.fillText(first ? 'el mejor' : '+' + d.toFixed(3).replace('.', ','), cR, by + 8); y += rh; });
+      font(x, 400, 20, FI); x.fillStyle = MUTE; x.textAlign = 'left'; para(x, 'Ritmo = la vuelta «normal» de cada piloto, sin contar salida, paradas ni vueltas con fallos. La barra es más larga cuanto mejor es el ritmo. En morado, la vuelta rápida de la sesión.', P, y + 20, W - 2 * P, 27, 2);
+    }]);
+    defs.forEach((d, i) => out.push(frame(D, H, i, defs.length, d[0], d[1], d[2])));
+    return out;
+  }
+
   // ---------- PDF con las láminas (una por página) ----------
   function makePdf(jpgs, wPt, hPt) {
     const enc = new TextEncoder(), parts = [], offs = []; let len = 0;
@@ -208,20 +262,20 @@
     const box = modal.box; cur = { D, fmt: (cur && cur.fmt) || 'post' };
     const base = ('kr_' + D.name + '_' + D.dateIso).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/-+$/, '');
     const paint = async () => {
-      box.innerHTML = `<div class="mhead"><div><div class="mtitle">📤 Exportar el análisis</div><div class="mini">${D.esc(D.name)} · ${D.esc(D.title)}</div></div><button class="mclose" data-close>✕</button></div><div class="empty">Preparando las láminas…</div>`;
+      box.innerHTML = `<div class="mhead"><div><div class="mtitle">📤 ${D.kind === 'race' ? 'Exportar el resumen de la carrera' : 'Exportar el análisis'}</div><div class="mini">${D.kind === 'race' ? '' : D.esc(D.name) + ' · '}${D.esc(D.title)}</div></div><button class="mclose" data-close>✕</button></div><div class="empty">Preparando las láminas…</div>`;
       modal.show(); await ready();
       urls.forEach(u => URL.revokeObjectURL(u)); urls = [];
-      const H = FORMATS[cur.fmt].h, cvs = slides(D, H), blobs = await Promise.all(cvs.map(c => toBlob(c, 'image/png')));
+      const H = FORMATS[cur.fmt].h, cvs = (D.kind === 'race' ? raceSlides : slides)(D, H), blobs = await Promise.all(cvs.map(c => toBlob(c, 'image/png')));
       const files = blobs.map((b, i) => new File([b], `${base}_${i + 1}.png`, { type: 'image/png' }));
       const canShare = !!(navigator.canShare && navigator.canShare({ files }));
-      box.innerHTML = `<div class="mhead"><div><div class="mtitle">📤 Exportar el análisis</div><div class="mini">${D.esc(D.name)} · ${D.esc(D.title)} · ${cvs.length} láminas de ${W} × ${H} px</div></div><button class="mclose" data-close>✕</button></div>
+      box.innerHTML = `<div class="mhead"><div><div class="mtitle">📤 ${D.kind === 'race' ? 'Exportar el resumen de la carrera' : 'Exportar el análisis'}</div><div class="mini">${D.kind === 'race' ? '' : D.esc(D.name) + ' · '}${D.esc(D.title)} · ${cvs.length} láminas de ${W} × ${H} px</div></div><button class="mclose" data-close>✕</button></div>
         <div class="row" style="margin-bottom:10px"><span class="mini">Formato:</span><span class="seg" id="exFmt">${Object.entries(FORMATS).map(([k, f]) => `<button data-f="${k}" class="${k === cur.fmt ? 'on' : ''}">${f.name}</button>`).join('')}</span></div>
         <div class="row" style="margin-bottom:6px">${canShare ? '<button class="btn" id="exShare">Compartir / guardar en Fotos</button>' : ''}<button class="btn ${canShare ? 'ghost' : ''}" id="exAll">⬇️ Descargar las ${cvs.length} imágenes</button><button class="btn ghost" id="exPdf">📄 Descargar en PDF</button></div>
         <div class="mini" style="margin-bottom:10px;white-space:normal">Para Instagram: en el móvil pulsa «Compartir / guardar en Fotos» y súbelas como carrusel (publicación) o de una en una (historia). También puedes descargar cada lámina por separado con su botón.</div>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px">${blobs.map((b, i) => { const u = URL.createObjectURL(b); urls.push(u); return `<div><img src="${u}" alt="Lámina ${i + 1}" style="width:100%;border-radius:10px;border:1px solid var(--line);display:block"><a class="back" href="${u}" download="${base}_${i + 1}.png" style="display:block;text-align:center;margin-top:6px;text-decoration:none">⬇️ Lámina ${i + 1}</a></div>`; }).join('')}</div>`;
       box.querySelectorAll('#exFmt button').forEach(b => b.onclick = () => { cur.fmt = b.dataset.f; paint(); });
       box.querySelector('#exAll').onclick = async () => { for (let i = 0; i < blobs.length; i++) { save(blobs[i], `${base}_${i + 1}.png`); await new Promise(r => setTimeout(r, 350)); } };
-      if (canShare) box.querySelector('#exShare').onclick = () => navigator.share({ files, title: 'Análisis de carrera · ' + D.name }).catch(() => {});
+      if (canShare) box.querySelector('#exShare').onclick = () => navigator.share({ files, title: (D.kind === 'race' ? 'Resumen de carrera · ' + D.title : 'Análisis de carrera · ' + D.name) }).catch(() => {});
       box.querySelector('#exPdf').onclick = async () => { const jp = []; for (const c of cvs) { const b = await toBlob(c, 'image/jpeg', 0.93); jp.push({ bytes: new Uint8Array(await b.arrayBuffer()), w: c.width, h: c.height }); } save(makePdf(jp, W / 2, H / 2), base + '.pdf'); };
     };
     await paint();

@@ -40,6 +40,15 @@
   .an .pc .pk{font:700 24px/1.15 "Barlow Condensed";margin-bottom:4px}
   .an .pc ul{margin:0;padding-left:17px;line-height:1.5;white-space:normal;font-size:13px}.an .pc li{margin:3px 0}
   .an .note{margin-top:8px;padding:8px 11px;border-left:3px solid var(--acc-line);background:var(--panel2);border-radius:0 8px 8px 0;font-size:13px;line-height:1.55;white-space:normal}
+  .an .aw{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+  .an .aw>div{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-width:0;white-space:normal}
+  .an .aw .at{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+  .an .aw .an1{font:700 23px/1.15 "Barlow Condensed";margin:2px 0;overflow-wrap:anywhere}
+  .an .aw .av{font-family:"JetBrains Mono",monospace;color:var(--acc-txt);font-size:14px}
+  .an .aw .ay{font-size:12px;color:var(--mute);margin-top:3px;line-height:1.45}
+  .an .mvp{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--acc-bg);border:1px solid var(--acc-line);border-radius:12px;padding:10px 14px;margin:10px 0;white-space:normal}
+  .an .mvp b{font:700 26px "Barlow Condensed";color:var(--acc-txt)}
+  .an .pbar{height:8px;border-radius:4px;background:var(--acc-txt);min-width:3px}
   .an .vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:8px;margin-top:10px}
   .an .vs>div{text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13px;line-height:1.5;white-space:normal}
   `;
@@ -119,6 +128,48 @@
   const legend = items => `<div class="leg">${items.map(i => `<span><span class="key ${i.dash ? 'd' : ''}" style="border-top-color:${i.color}"></span>${ctx.esc(i.name)}</span>`).join('')}${''}</div>`;
   const chartBox = (c, legItems, title, sub, note) => { charts.push(c); S.notes[c.id] = note || ''; return `<div class="card"><h3>${title}</h3><div class="lead">${sub}</div>${legend(legItems)}<div class="cw" data-ch="${c.id}"></div>${note ? `<div class="note"><b>Qué dicen los datos:</b> ${note}</div>` : ''}</div>`; };
 
+
+  // ---------- la carrera en general: titulares, distinciones y mejores pilotos ----------
+  function raceOverview(R, s) {
+    const c = ctx, E = R.entries, N = E.length, e2 = x => c.esc(x.name), ok = E.filter(e => e.pace != null);
+    if (ok.length < 3) return null;
+    const maxL = Math.max(...E.map(e => e.laps.length)), full = ok.filter(e => e.laps.length >= maxL * 0.8), by = (a, f) => a.filter(e => f(e) != null && isFinite(f(e))).slice().sort((x, y) => f(x) - f(y));
+    const halves = e => { const d = e.laps.filter(l => l.kind === 'clean' && l.d != null); if (d.length < 10) return null; const h = d.length >> 1; return A.median(d.slice(h).map(l => l.d)) - A.median(d.slice(0, h).map(l => l.d)); };
+    const aw = [], add = (id, ico, t, e, val, why) => { if (e) aw.push({ id, ico, t, e, who: e.name, val, why }); };
+    const P = by(ok, e => e.pace), B = by(ok, e => e.best), SDs = by(full, e => e.sd), B5 = by(ok, e => e.b5), race = R.isRace && E.some(e => e.pos != null);
+    const win = race ? E.find(e => e.pos === 1) : null, sec = race ? E.find(e => e.pos === 2) : null, thr = race ? E.find(e => e.pos === 3) : null;
+    // si los tiempos grabados no cuadran con la clasificación de Apex (vueltas que faltan), no se dan distancias
+    const okH = h => h && h.final > 0 ? h : null, hw = okH(win && sec ? A.h2h(win, sec) : null), h3 = okH(win && thr ? A.h2h(win, thr) : null);
+    if (win) add('win', '🏆', 'Ganador', win, hw ? '+' + secs(hw.final) : '', hw ? `Gana con ${secs(hw.final)} sobre ${e2(sec)}${win.posStart && win.posStart > 1 ? `, saliendo ${win.posStart}º de la primera vuelta` : ''}.` : 'Primero en la clasificación final.');
+    if (B.length) add('best', '⚡', 'Vuelta rápida', B[0], f3(B[0].best), B[1] ? `${secs(B[1].best - B[0].best)} mejor que la de ${e2(B[1])}.` : '');
+    if (P.length) add('pace', '🏁', 'Mejor ritmo', P[0], f3(P[0].pace), P[1] ? `Le saca ${secs(P[1].pace - P[0].pace)} por vuelta a ${e2(P[1])}.` : '');
+    if (SDs.length) add('sd', '🎯', 'El más regular', SDs[0], '±' + secs(SDs[0].sd), `Sus vueltas limpias casi no varían${SDs[1] ? ` (el siguiente, ${e2(SDs[1])}: ±${secs(SDs[1].sd)})` : ''}.`);
+    if (race) { const g = E.filter(e => e.posStart && e.posEnd && e.posStart - e.posEnd > 0).sort((a, b) => (b.posStart - b.posEnd) - (a.posStart - a.posEnd))[0]; if (g) add('up', '🚀', 'Mejor remontada', g, '+' + (g.posStart - g.posEnd), `De ${g.posStart}º al final de la primera vuelta a ${g.posEnd}º en meta.`); }
+    if (B5.length && B5[0].b5 != null) add('b5', '🔥', 'Mejor racha de 5 vueltas', B5[0], f3(B5[0].b5), 'La media de sus cinco mejores vueltas seguidas.');
+    if (R.hasPits) { const cnt = {}; E.forEach(e => { cnt[e.pits.length] = (cnt[e.pits.length] || 0) + 1; }); const mode = +Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0], pp = by(E.filter(e => e.pits.length === mode && mode > 0 && e.pits.every(p => p.loss != null && R.pitLossMed != null && p.loss >= 0.7 * R.pitLossMed)), e => e.pitLoss); // sin paradas «raras» (pasos por boxes sin parar, fallos del contador)
+      if (pp.length >= 2) add('pit', '🔧', 'El mejor en boxes', pp[0], secs(pp[0].pitLoss), `Lo que menos tiempo perdió en sus ${mode} parada${mode > 1 ? 's' : ''}: ${secs(pp[pp.length - 1].pitLoss - pp[0].pitLoss)} menos que el que más.`); }
+    { const cl = by(full, e => e.incLoss); if (cl.length >= 2) add('clean', '🧼', 'Carrera más limpia', cl[0], cl[0].nInc ? secs(cl[0].incLoss) : '0 fallos', cl[0].nInc ? `Solo ${cl[0].nInc} vuelta${cl[0].nInc > 1 ? 's' : ''} lenta${cl[0].nInc > 1 ? 's' : ''} en toda la sesión.` : 'Ni una sola vuelta lenta.'); }
+    { const hv = full.map(e => ({ e, v: halves(e) })).filter(x => x.v != null && x.v < -0.1).sort((a, b) => a.v - b.v)[0]; if (hv) add('grow', '📈', 'De menos a más', hv.e, sg(hv.v) + ' s', `Mejoró ${secs(hv.v)} por vuelta frente al resto de la primera mitad a la segunda.`); }
+    if (race) { const un = ok.filter(e => e.pos != null && e.pos - e.rk.pace >= 2).sort((a, b) => (b.pos - b.rk.pace) - (a.pos - a.rk.pace))[0]; if (un) add('merit', '💎', 'Mereció más', un, ord(un.rk.pace) + ' en ritmo', `Tuvo el ${ord(un.rk.pace)} mejor ritmo pero acabó ${un.pos}º${un.incLoss > 15 ? `: perdió ${secs(un.incLoss)} en vueltas lentas` : ''}.`); }
+    // piloto de la carrera: el que más distinciones reúne (a igualdad, el de mejor ritmo)
+    const cnt = {}; aw.forEach(a => { cnt[a.who] = (cnt[a.who] || 0) + 1; });
+    const mvpN = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a] || (E.find(e => e.name === a).rk.pace || 99) - (E.find(e => e.name === b).rk.pace || 99))[0], mvp = E.find(e => e.name === mvpN);
+    // titulares
+    const ins = [], med = A.median(ok.map(e => e.pace));
+    if (hw) { const parts = [['la salida', hw.comp.start], ['el ritmo en pista', hw.comp.pace], ['los errores y vueltas lentas', hw.comp.inc], ['las paradas', hw.comp.pits]].sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+      ins.push(`<b>Cómo se decidió:</b> ${e2(win)} ganó a ${e2(sec)} por ${secs(hw.final)}. Lo que más pesó fue ${parts[0][0]} (${sg(parts[0][1], 1)} s)${Math.abs(parts[1][1]) >= 1 ? ` y después ${parts[1][0]} (${sg(parts[1][1], 1)} s)` : ''}; vuelta a vuelta quedaron ${hw.won}–${hw.lost}.`); }
+    if (P.length >= 3) ins.push(`<b>Igualdad:</b> los tres mejores ritmos (${P.slice(0, 3).map(e2).join(', ')}) caben en ${secs(P[2].pace - P[0].pace)} por vuelta. Del más rápido al piloto medio hay ${secs(med - P[0].pace)} y al más lento ${secs(P[P.length - 1].pace - P[0].pace)}.`);
+    if (race && P.length >= 3) { const pod = [win, sec, thr].filter(Boolean).map(e => e.name), pp = P.slice(0, 3).map(e => e.name), same = pod.every(n => pp.includes(n)), out = P.slice(0, 3).filter(e => !pod.includes(e.name)), inn = [win, sec, thr].filter(e => e && !pp.includes(e.name));
+      ins.push(same ? '<b>Podio merecido:</b> los tres del podio fueron también los tres con mejor ritmo.' : `<b>Podio frente a ritmo:</b> ${out.map(e => `${e2(e)} tuvo el ${ord(e.rk.pace)} mejor ritmo y acabó ${e.pos != null ? e.pos + 'º' : 'fuera'}`).join('; ')}${inn.length ? `; ${inn.map(e => `${e2(e)} subió al podio con el ${ord(e.rk.pace)} ritmo`).join('; ')}` : ''}.`); }
+    if (race) { const led = {}; E.forEach(e => { const n = e.laps.filter(l => l.pos === 1).length; if (n) led[e.name] = n; }); const L = Object.entries(led).sort((a, b) => b[1] - a[1]); if (L.length) ins.push(L.length === 1 ? `<b>Liderato:</b> ${c.esc(L[0][0])} lideró de principio a fin.` : `<b>Liderato:</b> ${L.length} pilotos pasaron primeros por meta en algún momento: ${L.slice(0, 5).map(([n, v]) => `${c.esc(n)} (${v} vuelta${v > 1 ? 's' : ''})`).join(', ')}.`); }
+    { const F = R.field, ns = Object.keys(F.ref).map(Number).sort((a, b) => a - b); if (ns.length >= 12) { const t = Math.floor(ns.length / 3), a = A.median(ns.slice(0, t).map(n => F.ref[n])), b = A.median(ns.slice(-t).map(n => F.ref[n])), d = b - a; ins.push(Math.abs(d) < 0.1 ? '<b>Pista:</b> se mantuvo igual de rápida de principio a fin.' : `<b>Pista:</b> fue ${d < 0 ? 'a más' : 'a menos'}: la parrilla rodó ${secs(d)} por vuelta ${d < 0 ? 'más rápido' : 'más lento'} en el último tercio que en el primero.`); } }
+    if (R.hasPits && R.pitLossMed != null) { const pl = E.filter(e => e.pits.length).map(e => e.pitLoss / e.pits.length); ins.push(`<b>Paradas:</b> cada parada costó unos ${secs(R.pitLossMed)} de mediana; entre el más rápido y el más lento en boxes hay ${secs(Math.max(...pl) - Math.min(...pl))} por parada.`); }
+    { const tot = E.reduce((x, e) => x + (e.nInc || 0), 0), w = by(full, e => -e.incLoss)[0]; if (tot) ins.push(`<b>Errores:</b> ${tot} vueltas lentas en toda la parrilla (trompos, tráfico, adelantamientos)${w && w.incLoss > 5 ? `. Quien más tiempo se dejó fue ${e2(w)}: ${secs(w.incLoss)}` : ''}.`); }
+    if (race) { let bestD = null; for (let i = 0; i + 1 < E.length; i++) { if (E[i].pos == null || E[i + 1].pos == null || E[i].laps.length !== E[i + 1].laps.length) continue; const h = A.h2h(E[i], E[i + 1]); if (h && h.final >= 0 && (!bestD || h.final < bestD.h.final)) bestD = { a: E[i], b: E[i + 1], h }; }
+      if (bestD && bestD.a !== win) ins.push(`<b>Duelo más apretado:</b> ${e2(bestD.a)} y ${e2(bestD.b)} por el ${bestD.a.pos}º puesto, separados por ${secs(bestD.h.final)} en meta.`); }
+    const top = (race ? E.filter(e => e.pace != null) : P).slice(0, 10), awOf = e => aw.filter(a => a.who === e.name);
+    return { aw, ins, mvp, mvpN: cnt[mvpN] || 0, top, P, win, sec, thr, hw, h3, race, awOf, bestPace: P[0].pace, maxGap: Math.max(...top.map(e => e.pace)) - P[0].pace };
+  }
   // ---------- pantalla ----------
   function render(el, c) {
     ctx = c; host = el; charts = []; S.notes = {};
@@ -151,6 +202,18 @@
       <div class="row"><b style="font-size:13px">Rivales (hasta 4):</b>${E.filter(e => e !== me).map(e => `<span class="chipd ${rivals.includes(e) ? 'on' : ''}" data-r="${c.esc(e.name)}">${rivals.includes(e) ? `<span class="key" style="border-top-color:${colOf(e)}"></span>` : ''}${e.pos != null ? e.pos + 'º ' : ''}${lbl(e)}</span>`).join('')}</div>
       <div class="mini" style="margin-top:8px;white-space:normal">El titular es el piloto que se analiza y con el que se compara a todos los demás; se recuerda para la próxima vez. Los rivales marcados son los que se dibujan en las gráficas. Todo se calcula con las vueltas «limpias»: sin la salida, sin las vueltas de box y sin las que son más de un ${String(c.cutPct).replace('.', ',')} % más lentas que la mejor de su relevo (trompos, tráfico…).</div>
     </div>`;
+
+    // ---- la carrera en general ----
+    const G = raceOverview(R, s);
+    if (G) {
+      h += `<div class="card"><h3>🏁 La carrera, en general · ${c.esc(s.title || s.type || '')}</h3><div class="lead">Lo más destacado de toda la parrilla, sin mirar a ningún piloto en particular: quién se llevó cada distinción, los titulares de la carrera y los mejores por ritmo.</div>
+        ${root.AnaExport ? '<div class="row" style="margin-bottom:6px"><button class="btn" id="anExpG">📤 Exportar el resumen de la carrera</button><span class="mini">Para Instagram o en PDF, igual que el análisis del piloto.</span></div>' : ''}
+        ${G.mvp ? `<div class="mvp"><span style="font-size:26px">⭐</span><div><div class="mini">Piloto de la carrera</div><b>${c.esc(G.mvp.name)}</b></div><div style="flex:1;min-width:200px">${G.mvpN} distinci${G.mvpN > 1 ? 'ones' : 'ón'}: ${G.awOf(G.mvp).map(a => a.t.toLowerCase()).join(', ')}.</div></div>` : ''}
+        <h4 style="margin:12px 0 6px">Distinciones</h4><div class="aw">${G.aw.map(a => `<div><div class="at">${a.ico} ${a.t}</div><div class="an1">${c.esc(a.who)}</div><div class="av">${a.val}</div><div class="ay">${a.why}</div></div>`).join('')}</div>
+        <h4 style="margin:14px 0 4px">Titulares de la carrera</h4><ul class="read">${G.ins.map(x => `<li>${x}</li>`).join('')}</ul>
+        <h4 style="margin:14px 0 4px">Los mejores${G.race ? ', por orden de llegada' : ', por ritmo'}</h4><div class="scroll"><table><thead><tr><th class="l">Pos</th><th class="l">Piloto</th><th>Vuelta rápida</th><th>Ritmo</th><th class="l" title="Barra más larga = mejor ritmo">Al mejor ritmo</th><th>Regularidad</th><th>Vueltas lentas</th><th class="l">Distinciones</th></tr></thead><tbody>
+        ${G.top.map(e => `<tr><td class="l">${e.pos ?? ''}</td><td class="l"><b>${c.esc(e.name)}</b></td><td class="num ${e.rk.best === 1 ? 'purple' : ''}">${f3(e.best)} <span class="mini">${ord(e.rk.best)}</span></td><td class="num">${f3(e.pace)} <span class="mini">${ord(e.rk.pace)}</span></td><td class="l"><div style="display:flex;align-items:center;gap:8px"><div class="pbar" style="width:${Math.round(114 * (1 - 0.85 * (G.maxGap ? (e.pace - G.bestPace) / G.maxGap : 0)))}px"></div><span class="num mini">${e.pace - G.bestPace < 0.0005 ? 'el mejor' : '+' + (e.pace - G.bestPace).toFixed(3).replace('.', ',')}</span></div></td><td class="num">${e.sd != null ? '±' + secs(e.sd) : '–'} <span class="mini">${ord(e.rk.sd)}</span></td><td class="num">${e.nInc || 0}</td><td class="l">${G.awOf(e).map(a => `<span title="${a.t}">${a.ico}</span>`).join(' ')}</td></tr>`).join('')}</tbody></table></div></div>`;
+    }
 
     // ---- cifras, explicación en texto y tarjetas de rendimiento ----
     const others = E.filter(e => e !== me && e.pace != null), nextPace = others.slice().sort((a, b) => a.pace - b.pace)[0];
@@ -337,6 +400,9 @@
     el.querySelectorAll('.yn[data-pit] button').forEach(b => b.onclick = () => { const k = +b.parentNode.dataset.pit, v = +b.dataset.c, own = mE[k] ? mE[k][0] : null; setMark(s, ed, k, own === v ? null : v); c.rerender(); });
     el.querySelectorAll('input[data-kn]').forEach(i => i.onchange = () => { setMark(s, ed, +i.dataset.kn, undefined, i.value.trim().slice(0, 4)); c.rerender(); });
     el.querySelectorAll('#anAll button').forEach(b => b.onclick = () => { ctx.marksSet(s, '*', b.dataset.a === '' ? null : +b.dataset.a); c.rerender(); });
+    const exg = el.querySelector('#anExpG');
+    if (exg && G) exg.onclick = () => root.AnaExport.open({ kind: 'race', name: 'carrera ' + (s.title || s.type || ''), title: s.title || s.type || '', circuit: s.circuit || c.circuit || '', date: s.date.split('-').reverse().join('/'), dateIso: s.date, time: s.time || '', esc: c.esc, fmtT: c.fmtT, f3, sg, secs, ord, R, G },
+      { box: document.getElementById('kmbox'), show: () => { document.getElementById('kmodal').hidden = false; } });
     const exb = el.querySelector('#anExp');
     if (exb) exb.onclick = () => {
       const hl = [];
