@@ -21,8 +21,9 @@ try{const t=JSON.parse(localStorage.getItem('blr_tema')||'null')||{},h=document.
 <script src="ingeniero.js?v=20261202f"></script>
 <script src="ingeniero-ui.js?v=20261202f"></script>
 <script src="racebox.js?v=20261128a"></script>
-<script src="analisis.js?v=20261209b"></script>
-<script src="analisis-ui.js?v=20261209b"></script>
+<script src="analisis.js?v=20261209c"></script>
+<script src="analisis-ui.js?v=20261209c"></script>
+<script src="analisis-export.js?v=20261209c"></script>
 <link rel="stylesheet" href="tema.css?v=1">
 <style>
 .tema{position:relative}.tema>button{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;cursor:pointer;color:var(--mute);font-size:12px;display:inline-flex;gap:6px;align-items:center}
@@ -1650,7 +1651,7 @@ function renderAna(force) {
   const sig = all.map(s => sid(s) + ':' + s.stints.reduce((x, t) => x + t.laps.length, 0)).join('|') + JSON.stringify(PADM.karts || {}) + opts.cutPct + [...DAYS].join() + Object.keys(PADM.unir).length + (A ? A.karts.length : 0);
   if (!force && sig === anaSig) return; anaSig = sig;
   const keff = {}; (A ? A.karts : []).forEach(k => keff[String(k.kart)] = k.effect);
-  AnaUI.render(el, { sessions: all, sid, esc, fmtT, fmt, canon, store, cutPct: opts.cutPct, days: ALLDAYS, daysOn: DAYS, fmtD, keff, namesKey: Object.keys(PADM.unir).length,
+  AnaUI.render(el, { sessions: all, sid, esc, fmtT, fmt, canon, store, cutPct: opts.cutPct, days: ALLDAYS, daysOn: DAYS, fmtD, keff, circuit: C.nombre, namesKey: Object.keys(PADM.unir).length,
     toggleDay: d => { if (DAYS.has(d) && DAYS.size > 1) DAYS.delete(d); else DAYS.add(d); loadDays(); refreshRecorded(); },
     marksGet: s => (PADM.karts || {})[sk(s)] || {},
     marksSet: (s, e, v) => { const k = sk(s); ajDo([{ o: 'k', k, e, v }], true); const loc = store.get('anaMarks', {}); loc[k + '¦' + e] = { v, t: Date.now() }; store.set('anaMarks', loc); },

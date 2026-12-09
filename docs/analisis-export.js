@@ -1,0 +1,230 @@
+// ===== Análisis de carrera: exportar a imágenes (formato Instagram) y a PDF =====
+// Dibuja unas láminas en un lienzo con la identidad KR (azules + amarillo flúor) a partir de lo que ya calcula el análisis.
+// Sin librerías: el PDF se monta aquí mismo con las láminas en JPEG.
+(function (root) {
+  const Y = '#e8ff00', TXT = '#f3f5fa', MUTE = '#9aa6bd', DIM = '#66728a', GOOD = '#3ddc84', BAD = '#ff6b6b', PANEL = 'rgba(255,255,255,.06)', LINE = 'rgba(255,255,255,.13)';
+  const RIV = ['#338ced', '#e76624', '#00a888', '#d28e05'];
+  const FB = '"Barlow Condensed","Arial Narrow",Arial,sans-serif', FI = 'Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif', FM = '"JetBrains Mono",ui-monospace,Menlo,monospace';
+  const W = 1080, CH = 1350, P = 64;
+  const FORMATS = { post: { h: 1350, name: 'Publicación 4:5' }, story: { h: 1920, name: 'Historia 9:16' }, square: { h: 1080, name: 'Cuadrado 1:1' } };
+  const strip = h => String(h == null ? '' : h).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  let LOGO = null;
+  const SHORT = { 'Velocidad a una vuelta': 'A una vuelta', 'Regularidad y errores': 'Regularidad', 'Evolución durante la carrera': 'Evolución', 'Posición y tráfico': 'Posición' };
+
+  // ---------- utilidades de dibujo ----------
+  const font = (x, w, px, fam) => { x.font = `${w} ${px}px ${fam}`; };
+  function rr(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
+  function panel(x, a, b, w, h, r, fill) { rr(x, a, b, w, h, r == null ? 22 : r); x.fillStyle = fill || PANEL; x.fill(); x.strokeStyle = LINE; x.lineWidth = 1.5; x.stroke(); }
+  function wrap(x, text, maxW) { const out = []; let line = ''; String(text).split(' ').forEach(wd => { const t = line ? line + ' ' + wd : wd; if (x.measureText(t).width > maxW && line) { out.push(line); line = wd; } else line = t; }); if (line) out.push(line); return out; }
+  function clip(x, text, maxW) { text = String(text); if (x.measureText(text).width <= maxW) return text; while (text.length > 2 && x.measureText(text + '…').width > maxW) text = text.slice(0, -1); return text.trimEnd() + '…'; }
+  function fit(x, text, w, fam, max, min, maxW) { let px = max; do { font(x, w, px, fam); if (x.measureText(text).width <= maxW) break; px -= 4; } while (px > min); return px; }
+  // párrafo con salto de línea; devuelve la y final. maxLines corta con puntos suspensivos
+  function para(x, text, a, b, maxW, lh, maxLines) { let ls = wrap(x, text, maxW); if (maxLines && ls.length > maxLines) { ls = ls.slice(0, maxLines); ls[maxLines - 1] = clip(x, ls[maxLines - 1] + ' …', maxW); } ls.forEach((l, i) => x.fillText(l, a, b + i * lh)); return b + ls.length * lh; }
+  const colSign = (v, inv) => v == null || Math.abs(v) < 0.005 ? TXT : (inv ? v > 0 : v < 0) ? GOOD : BAD;
+
+  function background(x, H) {
+    const g = x.createLinearGradient(0, 0, W * 0.4, H); g.addColorStop(0, '#050a17'); g.addColorStop(0.55, '#0a1630'); g.addColorStop(1, '#0c2152'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const r = x.createRadialGradient(W * 0.95, H * 0.05, 0, W * 0.95, H * 0.05, W * 0.9); r.addColorStop(0, 'rgba(0,150,255,.30)'); r.addColorStop(1, 'rgba(0,150,255,0)'); x.fillStyle = r; x.fillRect(0, 0, W, H);
+    const r2 = x.createRadialGradient(0, H, 0, 0, H, W * 0.8); r2.addColorStop(0, 'rgba(232,255,0,.10)'); r2.addColorStop(1, 'rgba(232,255,0,0)'); x.fillStyle = r2; x.fillRect(0, 0, W, H);
+    // rayas en diagonal, como las del logo
+    x.save(); x.globalAlpha = 0.9; [[W - 250, 34, Y], [W - 190, 22, Y], [W - 142, 12, '#ffffff']].forEach(([a, w, c], i) => { x.fillStyle = c; x.globalAlpha = i === 2 ? 0.5 : 0.92; x.beginPath(); x.moveTo(a + 150, 0); x.lineTo(a + 150 + w, 0); x.lineTo(a + w + 62, 150); x.lineTo(a + 62, 150); x.closePath(); x.fill(); }); x.restore();
+    x.save(); x.globalAlpha = 0.05; x.strokeStyle = '#fff'; x.lineWidth = 1; for (let i = -H; i < W; i += 46) { x.beginPath(); x.moveTo(i, H); x.lineTo(i + H * 0.55, 0); x.stroke(); } x.restore();
+  }
+  function frame(D, H, i, n, kicker, title, draw) {
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d'); x.textBaseline = 'alphabetic';
+    background(x, H);
+    const sq = H < CH, ch = sq ? H : CH, top = Math.round((H - ch) / 2);
+    x.save(); x.translate(0, top);
+    // cabecera
+    if (LOGO) x.drawImage(LOGO, P, 44, 232 * 0.78, 96 * 0.78); else { font(x, 700, 64, FB); x.fillStyle = Y; x.fillText('KR', P, 108); }
+    font(x, 600, 24, FI); x.fillStyle = TXT; x.textAlign = 'left'; x.fillText(clip(x, D.circuit, 420), P + 210, 82);
+    font(x, 400, 22, FI); x.fillStyle = MUTE; x.fillText(D.date + ' · ' + D.time, P + 210, 112);
+    let y0 = 150;
+    if (title) { font(x, 600, 26, FB); x.fillStyle = Y; x.fillText(kicker.toUpperCase().split('').join(' '), P, sq ? 186 : 204); const px = fit(x, title, 700, FB, sq ? 62 : 74, 40, W - 2 * P); x.fillStyle = TXT; x.fillText(title, P, sq ? 244 : 272); y0 = sq ? 268 : 300; }
+    const y1 = ch - 84;
+    draw(x, y0, y1, sq);
+    // pie
+    x.strokeStyle = LINE; x.lineWidth = 1.5; x.beginPath(); x.moveTo(P, ch - 62); x.lineTo(W - P, ch - 62); x.stroke();
+    font(x, 500, 21, FI); x.fillStyle = MUTE; x.textAlign = 'left'; x.fillText('KartRank · análisis de carrera · datos de Apex Timing', P, ch - 28);
+    for (let k = 0; k < n; k++) { x.beginPath(); x.arc(W - P - (n - 1 - k) * 22 - 6, ch - 35, k === i ? 7 : 5, 0, 7); x.fillStyle = k === i ? Y : 'rgba(255,255,255,.28)'; x.fill(); }
+    x.restore();
+    return cv;
+  }
+  function stat(x, a, b, w, h, label, value, sub, big) {
+    panel(x, a, b, w, h);
+    font(x, 600, 19, FI); x.fillStyle = MUTE; x.textAlign = 'left'; x.fillText(label.toUpperCase(), a + 22, b + 36);
+    const px = fit(x, value, 700, FB, Math.min(big || 62, h - (sub ? 88 : 56)), 26, w - 44); x.fillStyle = TXT; x.fillText(value, a + 22, sub ? b + h - 50 : b + h - 24);
+    if (sub) { font(x, 400, 20, FI); x.fillStyle = MUTE; x.fillText(clip(x, sub, w - 44), a + 22, b + h - 20); }
+  }
+
+  // gráfica de líneas en el lienzo
+  function chart(x, bx, by, bw, bh, o) {
+    const ml = 78, mb = 34, xs = o.series.flatMap(s => s.pts.map(p => p[0])); if (!xs.length) return;
+    const x0 = Math.min(...xs), x1 = Math.max(...xs, x0 + 1), X = v => bx + ml + (v - x0) / (x1 - x0) * (bw - ml - 8), Yv = v => o.invert ? by + (v - o.y0) / (o.y1 - o.y0) * (bh - mb) : by + (o.y1 - v) / (o.y1 - o.y0) * (bh - mb);
+    const span = o.y1 - o.y0, st0 = span / 4, mag = Math.pow(10, Math.floor(Math.log10(st0))), q = st0 / mag, step = (q < 1.5 ? 1 : q < 3.5 ? 2 : q < 7.5 ? 5 : 10) * mag;
+    font(x, 500, 19, FM); x.textAlign = 'right';
+    for (let v = Math.ceil(o.y0 / step - 1e-9) * step; v <= o.y1 + 1e-9; v += step) { x.strokeStyle = 'rgba(255,255,255,.10)'; x.lineWidth = 1; x.beginPath(); x.moveTo(bx + ml, Yv(v)); x.lineTo(bx + bw - 8, Yv(v)); x.stroke(); x.fillStyle = MUTE; x.fillText(o.yFmt(Math.round(v / step) * step), bx + ml - 10, Yv(v) + 7); }
+    x.textAlign = 'center'; const xstep = Math.max(1, Math.ceil((x1 - x0) / 8 / 5) * 5); for (let v = Math.ceil(x0 / xstep) * xstep; v <= x1; v += xstep) if (v >= x0) x.fillText(String(v), X(v), by + bh - 6);
+    (o.marks || []).forEach(m => { const a = X(Math.max(x0, m.x0 - 0.5)), b = X(Math.min(x1, m.x1 + 0.5)); x.fillStyle = 'rgba(255,255,255,.12)'; x.fillRect(a, by, Math.max(4, b - a), bh - mb); font(x, 600, 17, FI); x.fillStyle = MUTE; x.textAlign = 'center'; x.fillText(m.label, (a + b) / 2, by - 8); });
+    x.save(); x.beginPath(); x.rect(bx + ml, by - 2, bw - ml - 8, bh - mb + 4); x.clip();
+    if (o.band && o.band.length > 1) { x.beginPath(); o.band.forEach((p, i) => i ? x.lineTo(X(p[0]), Yv(p[2])) : x.moveTo(X(p[0]), Yv(p[2]))); o.band.slice().reverse().forEach(p => x.lineTo(X(p[0]), Yv(p[1]))); x.closePath(); x.fillStyle = 'rgba(255,255,255,.08)'; x.fill(); }
+    if (o.zero != null) { x.setLineDash([8, 8]); x.strokeStyle = MUTE; x.lineWidth = 2; x.beginPath(); x.moveTo(bx + ml, Yv(o.zero)); x.lineTo(bx + bw - 8, Yv(o.zero)); x.stroke(); x.setLineDash([]); }
+    o.series.forEach(s => { x.strokeStyle = s.color; x.lineWidth = s.w || 3; x.lineJoin = 'round'; x.lineCap = 'round'; x.setLineDash(s.dash ? [9, 8] : []); x.beginPath(); let pen = false;
+      s.pts.forEach((p, i) => { const brk = i && (p[0] - s.pts[i - 1][0] > (s.gapMax || 1.5) || p[3] !== s.pts[i - 1][3]); if (!pen || brk) { x.moveTo(X(p[0]), Yv(p[1])); pen = true; } else x.lineTo(X(p[0]), Yv(p[1])); }); x.stroke(); });
+    x.restore(); x.setLineDash([]);
+  }
+  function legendRow(x, a, b, items) { font(x, 500, 21, FI); x.textAlign = 'left'; let cx = a; items.forEach(it => { const w = x.measureText(it.name).width; if (cx + 44 + w > W - P) return; x.strokeStyle = it.color; x.lineWidth = 5; x.setLineDash(it.dash ? [7, 6] : []); x.beginPath(); x.moveTo(cx, b - 7); x.lineTo(cx + 30, b - 7); x.stroke(); x.setLineDash([]); x.fillStyle = TXT; x.fillText(it.name, cx + 40, b); cx += 40 + w + 30; }); }
+
+  // ---------- láminas ----------
+  function slides(D, H) {
+    const { me, R, rivals, HA, f3, sg, secs, ord } = D, A = root.Analisis, colOf = e => e === me ? '#ffffff' : RIV[rivals.indexOf(e)] || MUTE, out = [];
+    const short = n => n.length > 22 ? n.slice(0, 21) + '…' : n;
+    const pitMarks = me.pits.map((p, k) => ({ x0: me.laps[p.a].n, x1: me.laps[p.b].n, label: 'P' + (k + 1) }));
+    const defs = [];
+    // 1 · portada
+    defs.push(['', '', (x, y0, y1, sq) => {
+      let y = sq ? 190 : 236;
+      font(x, 600, 30, FB); x.fillStyle = Y; x.textAlign = 'left'; x.fillText('A N Á L I S I S   D E   C A R R E R A', P, y);
+      const px = fit(x, D.name, 700, FB, sq ? 120 : 168, 60, W - 2 * P); x.fillStyle = TXT; y += px * 0.92 + 8; x.fillText(D.name, P, y);
+      font(x, 500, 30, FI); x.fillStyle = MUTE; y += 46; x.fillText(clip(x, D.title, W - 2 * P), P, y);
+      y += sq ? 26 : 44;
+      const bh = sq ? 250 : 320, lw = 420;
+      rr(x, P, y, lw, bh, 28); const g = x.createLinearGradient(P, y, P + lw, y + bh); g.addColorStop(0, Y); g.addColorStop(1, '#b8d400'); x.fillStyle = g; x.fill();
+      x.fillStyle = '#0a1020'; font(x, 600, 24, FI); x.fillText('POSICIÓN FINAL', P + 28, y + 46);
+      const ptxt = me.pos != null ? me.pos + 'º' : '–'; const pp = fit(x, ptxt, 700, FB, sq ? 170 : 210, 90, lw - 56); x.fillText(ptxt, P + 24, y + 46 + pp * 0.88);
+      font(x, 600, 24, FI); x.fillText(`de ${R.n} · ${me.laps.length} vueltas`, P + 28, y + bh - 26);
+      const rw = W - 2 * P - lw - 20, th = (bh - 20) / 2;
+      stat(x, P + lw + 20, y, rw, th, 'Vuelta rápida', f3(me.best), ord(me.rk.best) + ' de ' + R.n, sq ? 54 : 66);
+      stat(x, P + lw + 20, y + th + 20, rw, th, 'Ritmo de carrera', f3(me.pace), ord(me.rk.pace) + ' de ' + R.n, sq ? 54 : 66);
+      y += bh + 20;
+      const tw = (W - 2 * P - 40) / 3, t3 = sq ? 132 : 158;
+      stat(x, P, y, tw, t3, 'Mejor 5 vueltas', f3(me.b5), ord(me.rk.b5) + ' de ' + R.n, 52);
+      stat(x, P + tw + 20, y, tw, t3, 'Regularidad', me.sd != null ? '±' + secs(me.sd) : '–', ord(me.rk.sd) + ' más regular', 52);
+      stat(x, P + 2 * tw + 40, y, tw, t3, 'Frente al resto', me.dField != null ? sg(me.dField) + ' s' : '–', 'por vuelta', 52);
+      y += t3 + 58;
+      const hl = D.highlights.slice(0, sq ? 2 : 4); font(x, 500, 27, FI);
+      hl.forEach(t => { if (y > y1 - 40) return; x.fillStyle = Y; x.fillRect(P, y - 22, 6, 28); x.fillStyle = TXT; font(x, 500, 27, FI); y = para(x, t, P + 24, y, W - 2 * P - 24, 38, 2) + 14; });
+    }]);
+    // 2 · tarjetas
+    if (D.cards.length) defs.push(['Rendimiento', D.name, (x, y0, y1, sq) => {
+      const cs = D.cards.slice(0, sq ? 4 : 6), rows = Math.ceil(cs.length / 2), gap = 20, cw = (W - 2 * P - gap) / 2, chh = (y1 - y0 - 10 - gap * (rows - 1)) / rows;
+      cs.forEach((c, i) => { const a = P + (i % 2) * (cw + gap), b = y0 + Math.floor(i / 2) * (chh + gap); panel(x, a, b, cw, chh);
+        x.fillStyle = Y; rr(x, a, b + 24, 6, 34, 3); x.fill();
+        let lw2 = 0; if (c.lv) { font(x, 600, 17, FI); lw2 = x.measureText(c.lv[1]).width + 26; const col = c.lv[0] === 'g' ? GOOD : c.lv[0] === 'b' ? '#ffa24c' : MUTE; rr(x, a + cw - lw2 - 18, b + 22, lw2, 32, 16); x.strokeStyle = col; x.lineWidth = 2; x.stroke(); x.fillStyle = col; x.textAlign = 'center'; x.fillText(c.lv[1], a + cw - lw2 / 2 - 18, b + 44); x.textAlign = 'left'; }
+        font(x, 700, 30, FB); x.fillStyle = TXT; x.fillText(clip(x, (SHORT[c.t] || c.t).toUpperCase(), cw - 60 - lw2), a + 24, b + 50);
+        const kp = fit(x, c.key, 700, FB, 54, 34, cw - 48); x.fillStyle = Y; x.fillText(c.key, a + 24, b + 60 + kp * 0.9);
+        let y = b + 60 + kp * 0.9 + 36; font(x, 400, 20, FI);
+        c.items.forEach(t => { if (y + 4 > b + chh - 14) return; const room = Math.floor((b + chh - 14 - y) / 27) + 1; x.fillStyle = Y; x.beginPath(); x.arc(a + 30, y - 7, 4, 0, 7); x.fill(); x.fillStyle = '#d7dcea'; y = para(x, strip(t), a + 46, y, cw - 70, 27, Math.min(4, room)) + 7; }); });
+    }]);
+    // 3 · gráficas
+    const vis = e => e.laps.filter(l => l.kind === 'clean' || l.kind === 'inc' || l.kind === 'start'), shown = [me].concat(rivals), F = R.field;
+    const cl = shown.flatMap(e => e.laps.filter(l => l.kind === 'clean').map(l => l.t));
+    if (cl.length > 3) defs.push(['Vuelta a vuelta', 'Ritmo frente a los rivales', (x, y0, y1, sq) => {
+      const lo = Math.min(...cl), hi = Math.max(A.quant(cl, 0.98), A.quant(vis(me).map(l => l.t), 0.92), lo * 1.02), pad = (hi - lo) * 0.12, fr = Object.keys(F.ref).map(Number).sort((a, b) => a - b);
+      legendRow(x, P, y0 + 22, [{ name: short(me.name), color: '#fff' }].concat(rivals.map(e => ({ name: short(e.name), color: colOf(e) })), [{ name: 'Parrilla', color: MUTE, dash: 1 }]));
+      const rol = shown.map(e => ({ e, r: A.rolling(e, 5) })), vals = rol.flatMap(z => z.r.map(p => p.v)), two = !sq && vals.length > 3;
+      const noteH = D.notes.laps ? (sq ? 96 : 150) : 0, avail = y1 - y0 - (two ? 124 : 70) - noteH, h1 = two ? avail * 0.52 : avail;
+      panel(x, P - 14, y0 + 50, W - 2 * P + 28, h1 + 36, 20, 'rgba(0,0,0,.22)');
+      chart(x, P, y0 + 78, W - 2 * P, h1, { y0: lo - pad, y1: hi + pad * 2, yFmt: v => D.fmtT(v).replace(/,(\d)\d\d$/, ',$1'), band: fr.map(n => [n, F.p25[n], F.p75[n]]), marks: pitMarks,
+        series: [{ color: MUTE, dash: 1, w: 2, pts: fr.map(n => [n, F.ref[n]]), gapMax: 3 }].concat(rivals.map(e => ({ color: colOf(e), w: 2.5, pts: vis(e).map(l => [l.n, l.t, '', l.st]) })), [{ color: '#fff', w: 4.5, pts: vis(me).map(l => [l.n, l.t, '', l.st]) }]) });
+      let y = y0 + 78 + h1 + 30;
+      if (two) { const a = Math.max(0.3, Math.max(...vals.map(Math.abs)) * 1.1), h2 = avail - h1 - 70;
+        font(x, 600, 22, FB); x.fillStyle = Y; x.textAlign = 'left'; x.fillText('R I T M O   F R E N T E   A   L A   P A R R I L L A   ·   A R R I B A  =  M Á S   R Á P I D O', P, y + 26);
+        panel(x, P - 14, y + 40, W - 2 * P + 28, h2 + 30, 20, 'rgba(0,0,0,.22)');
+        chart(x, P, y + 62, W - 2 * P, h2, { y0: -a, y1: a, invert: true, zero: 0, yFmt: v => (v < 0 ? '−' : v > 0 ? '+' : '±') + Math.abs(v).toFixed(1).replace('.', ','), marks: pitMarks.map(m => ({ x0: m.x0, x1: m.x1, label: '' })),
+          series: rol.filter(z => z.e !== me).map(z => ({ color: colOf(z.e), w: 2.5, pts: z.r.map(p => [p.n, p.v, '', p.st]), gapMax: 4 })).concat([{ color: '#fff', w: 4.5, pts: rol[0].r.map(p => [p.n, p.v, '', p.st]), gapMax: 4 }]) });
+        y += 62 + h2 + 18; }
+      if (D.notes.laps) { font(x, 400, 23, FI); x.fillStyle = '#d7dcea'; x.textAlign = 'left'; x.fillStyle = Y; x.fillRect(P, y + 8, 6, noteH - 30); x.fillStyle = '#d7dcea'; para(x, strip(D.notes.laps), P + 22, y + 32, W - 2 * P - 22, 33, sq ? 2 : 4); }
+    }]);
+    // 4 · relevos y karts
+    if (me.stints.length > 1) defs.push(['Relevos y karts', `${me.stints.length} relevos · ${me.pits.length} parada${me.pits.length > 1 ? 's' : ''}`, (x, y0, y1) => {
+      const items = []; me.stints.forEach(s => items.push({ t: 's', i: s.i0, s })); me.pits.forEach((p, k) => items.push({ t: 'p', i: p.a, p, k })); items.sort((a, b) => a.i - b.i);
+      const ns = me.stints.length, np = me.pits.length, avail = y1 - y0 - 10; let ph = 78, sh = Math.min(190, (avail - np * (ph + 12)) / ns - 12);
+      let list = items; if (sh < 84) { sh = 96; const max = Math.floor(avail / ((sh + ph) / 2 + 12)); list = items.slice(0, max); }
+      let y = y0;
+      list.forEach(o => {
+        if (o.t === 's') { const s = o.s, k = D.kk[s.idx]; panel(x, P, y, W - 2 * P, sh);
+          rr(x, P + 20, y + sh / 2 - 34, 150, 68, 14); x.fillStyle = Y; x.fill(); x.fillStyle = '#0a1020'; font(x, 600, 15, FI); x.textAlign = 'center'; x.fillText('KART', P + 95, y + sh / 2 - 12); const kt = String(k.kart) + (k.sure ? '' : '?'); if (/kart/.test(kt)) { rr(x, P + 20, y + sh / 2 - 34, 150, 68, 14); x.fillStyle = Y; x.fill(); x.fillStyle = '#0a1020'; } fit(x, kt, 700, FB, 40, 22, 130); x.fillText(kt, P + 95, y + sh / 2 + 24);
+          x.textAlign = 'left'; font(x, 700, 34, FB); x.fillStyle = TXT; x.fillText('RELEVO ' + (s.idx + 1), P + 194, y + sh / 2 - 6); font(x, 400, 20, FI); x.fillStyle = MUTE; x.fillText(clip(x, `vueltas ${s.n0}–${s.n1}${me.team && s.drivers.length ? ' · ' + s.drivers.join(', ') : ''}`, 250), P + 194, y + sh / 2 + 24);
+          const cols = [['MEJOR', f3(s.best), TXT], ['RITMO', f3(s.pace), TXT], ['VS. RESTO', s.dField != null ? sg(s.dField) : '–', colSign(s.dField)]], cx0 = P + 460, cwid = (W - P - 20 - cx0) / 3;
+          cols.forEach(([l, v, c], i) => { x.textAlign = 'right'; font(x, 600, 16, FI); x.fillStyle = MUTE; x.fillText(l, cx0 + (i + 1) * cwid, y + sh / 2 - 20); fit(x, v, 500, FM, 30, 20, cwid - 14); x.fillStyle = c; x.fillText(v, cx0 + (i + 1) * cwid, y + sh / 2 + 22); });
+          y += sh + 12; }
+        else { const p = o.p, pe = D.PE[o.k], ch = pe.changed; rr(x, P + 40, y, W - 2 * P - 80, ph, 16); x.fillStyle = 'rgba(0,150,255,.14)'; x.fill(); x.strokeStyle = 'rgba(0,150,255,.45)'; x.lineWidth = 1.5; x.stroke();
+          x.textAlign = 'left'; font(x, 600, 22, FI); x.fillStyle = TXT; x.fillText(`PARADA ${o.k + 1} · vuelta ${p.lap} · ${secs(p.loss)} perdidos`, P + 64, y + 32);
+          font(x, 400, 21, FI); x.fillStyle = pe.delta == null ? MUTE : colSign(pe.delta);
+          x.fillText(clip(x, (ch === true ? 'Cambio de kart' : ch === false ? 'Mismo kart' : 'Kart sin marcar') + (pe.delta != null ? ` → después ${sg(pe.delta)} s por vuelta frente al resto` + (ch === true ? (pe.clear ? (pe.delta < 0 ? ' · kart mejor' : ' · kart peor') : ' · karts parecidos') : '') : ''), W - 2 * P - 130), P + 64, y + 62);
+          y += ph + 12; }
+      });
+      if (list.length < items.length) { font(x, 400, 21, FI); x.fillStyle = MUTE; x.textAlign = 'center'; x.fillText('… el resto de relevos está en la app', W / 2, y + 22); }
+    }]);
+    // 5 · frente a la parrilla
+    if (HA.length) defs.push(['Frente a la parrilla', `Todos contra ${short(D.name)}`, (x, y0, y1, sq) => {
+      const rows = HA.slice(0, sq ? 9 : 14), hh = 44, rh = Math.min(88, (y1 - y0 - hh - 70) / (rows.length + 1));
+      const cols = [[P + 20, 'left', 'POS'], [P + 96, 'left', 'PILOTO'], [W - P - 480, 'right', 'EN META'], [W - P - 300, 'right', 'RITMO'], [W - P - 150, 'right', 'V. RÁPIDA'], [W - P - 20, 'right', 'VUELTAS']];
+      font(x, 600, 17, FI); x.fillStyle = MUTE; cols.forEach(([cx, al, t]) => { x.textAlign = al; x.fillText(t, cx, y0 + 26); });
+      let y = y0 + hh; const row = (pos, name, cells, hi) => { rr(x, P, y, W - 2 * P, rh - 8, 14); x.fillStyle = hi ? 'rgba(232,255,0,.16)' : PANEL; x.fill(); if (hi) { x.strokeStyle = Y; x.lineWidth = 2; x.stroke(); }
+        const by = y + (rh - 8) / 2 + 10; x.textAlign = 'left'; font(x, 700, Math.min(34, rh * 0.5), FB); x.fillStyle = hi ? Y : TXT; x.fillText(pos, cols[0][0], by); font(x, 600, Math.min(25, rh * 0.38), FI); x.fillStyle = TXT; x.fillText(clip(x, name, W - P - 480 - 190 - cols[1][0]), cols[1][0], by - 1);
+        cells.forEach(([t, c], i) => { x.textAlign = 'right'; font(x, 500, Math.min(23, rh * 0.36), FM); x.fillStyle = c; x.fillText(t, cols[i + 2][0], by - 1); }); y += rh; };
+      row(me.pos != null ? me.pos + 'º' : '', D.name, [['titular', Y], [f3(me.pace), TXT], [f3(me.best), TXT], [String(me.laps.length), TXT]], true);
+      rows.forEach(h => row(h.rival.pos != null ? h.rival.pos + 'º' : '', h.rival.name, [[(h.final >= 0 ? '+' : '−') + secs(h.final).replace(' s', '') + ' s', colSign(h.final, true)], [sg(h.paceDiff, 3), colSign(h.paceDiff)], [sg(h.bestDiff, 3), colSign(h.bestDiff)], [h.won + '–' + h.lost, TXT]]));
+      font(x, 400, 20, FI); x.fillStyle = MUTE; x.textAlign = 'left'; para(x, `En meta: segundos que ${short(D.name)} le sacó (+) o cedió (−). Ritmo y v. rápida: su tiempo menos el del rival (verde = más rápido). Vueltas: en cuántas fue más rápido cada uno.`, P, y + 22, W - 2 * P, 28, 2);
+    }]);
+    // 6 · en palabras
+    if (D.story.length) defs.push(['Resumen', 'Qué pasó en la carrera', (x, y0, y1, sq) => {
+      let y = y0 + 28; const size = sq ? 24 : 27, lh = sq ? 34 : 39; x.textAlign = 'left';
+      D.story.forEach(t => { const room = Math.floor((y1 - y) / lh); if (room < 2) return; x.fillStyle = Y; x.fillRect(P, y - 22, 6, 26); font(x, 400, size, FI); x.fillStyle = '#e3e7f2'; y = para(x, strip(t), P + 24, y, W - 2 * P - 24, lh, room) + 26; });
+    }]);
+    defs.forEach((d, i) => out.push(frame(D, H, i, defs.length, d[0], d[1], d[2])));
+    return out;
+  }
+
+  // ---------- PDF con las láminas (una por página) ----------
+  function makePdf(jpgs, wPt, hPt) {
+    const enc = new TextEncoder(), parts = [], offs = []; let len = 0;
+    const push = d => { const b = typeof d === 'string' ? enc.encode(d) : d; parts.push(b); len += b.length; };
+    const obj = (n, body) => { offs[n] = len; push(`${n} 0 obj\n`); body(); push('\nendobj\n'); };
+    push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+    const n = jpgs.length, kids = jpgs.map((_, i) => `${3 + i * 3} 0 R`).join(' ');
+    obj(1, () => push('<< /Type /Catalog /Pages 2 0 R >>'));
+    obj(2, () => push(`<< /Type /Pages /Kids [${kids}] /Count ${n} >>`));
+    jpgs.forEach((j, i) => { const p = 3 + i * 3, c = p + 1, im = p + 2, stream = `q ${wPt} 0 0 ${hPt} 0 0 cm /Im0 Do Q`;
+      obj(p, () => push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${wPt} ${hPt}] /Resources << /XObject << /Im0 ${im} 0 R >> >> /Contents ${c} 0 R >>`));
+      obj(c, () => push(`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`));
+      obj(im, () => { push(`<< /Type /XObject /Subtype /Image /Width ${j.w} /Height ${j.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${j.bytes.length} >>\nstream\n`); push(j.bytes); push('\nendstream'); }); });
+    const xref = len, total = 3 + n * 3;
+    push(`xref\n0 ${total}\n0000000000 65535 f \n`); for (let i = 1; i < total; i++) push(String(offs[i]).padStart(10, '0') + ' 00000 n \n');
+    push(`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+    return new Blob(parts, { type: 'application/pdf' });
+  }
+  const toBlob = (cv, type, q) => new Promise(ok => cv.toBlob(ok, type, q));
+  const save = (blob, name) => { const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 20000); };
+
+  async function ready() {
+    try { await Promise.all(['700 80px "Barlow Condensed"', '600 30px "Barlow Condensed"', '400 24px Inter', '500 24px Inter', '600 24px Inter', '500 24px "JetBrains Mono"'].map(f => document.fonts.load(f))); } catch (e) {}
+    if (!LOGO) LOGO = await new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = 'logo-oscuro.png'; });
+  }
+  let cur = null, urls = [];
+  async function open(D, modal) {
+    const box = modal.box; cur = { D, fmt: (cur && cur.fmt) || 'post' };
+    const base = ('kr_' + D.name + '_' + D.dateIso).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/-+$/, '');
+    const paint = async () => {
+      box.innerHTML = `<div class="mhead"><div><div class="mtitle">📤 Exportar el análisis</div><div class="mini">${D.esc(D.name)} · ${D.esc(D.title)}</div></div><button class="mclose" data-close>✕</button></div><div class="empty">Preparando las láminas…</div>`;
+      modal.show(); await ready();
+      urls.forEach(u => URL.revokeObjectURL(u)); urls = [];
+      const H = FORMATS[cur.fmt].h, cvs = slides(D, H), blobs = await Promise.all(cvs.map(c => toBlob(c, 'image/png')));
+      const files = blobs.map((b, i) => new File([b], `${base}_${i + 1}.png`, { type: 'image/png' }));
+      const canShare = !!(navigator.canShare && navigator.canShare({ files }));
+      box.innerHTML = `<div class="mhead"><div><div class="mtitle">📤 Exportar el análisis</div><div class="mini">${D.esc(D.name)} · ${D.esc(D.title)} · ${cvs.length} láminas de ${W} × ${H} px</div></div><button class="mclose" data-close>✕</button></div>
+        <div class="row" style="margin-bottom:10px"><span class="mini">Formato:</span><span class="seg" id="exFmt">${Object.entries(FORMATS).map(([k, f]) => `<button data-f="${k}" class="${k === cur.fmt ? 'on' : ''}">${f.name}</button>`).join('')}</span></div>
+        <div class="row" style="margin-bottom:6px">${canShare ? '<button class="btn" id="exShare">Compartir / guardar en Fotos</button>' : ''}<button class="btn ${canShare ? 'ghost' : ''}" id="exAll">⬇️ Descargar las ${cvs.length} imágenes</button><button class="btn ghost" id="exPdf">📄 Descargar en PDF</button></div>
+        <div class="mini" style="margin-bottom:10px;white-space:normal">Para Instagram: en el móvil pulsa «Compartir / guardar en Fotos» y súbelas como carrusel (publicación) o de una en una (historia). También puedes descargar cada lámina por separado con su botón.</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px">${blobs.map((b, i) => { const u = URL.createObjectURL(b); urls.push(u); return `<div><img src="${u}" alt="Lámina ${i + 1}" style="width:100%;border-radius:10px;border:1px solid var(--line);display:block"><a class="back" href="${u}" download="${base}_${i + 1}.png" style="display:block;text-align:center;margin-top:6px;text-decoration:none">⬇️ Lámina ${i + 1}</a></div>`; }).join('')}</div>`;
+      box.querySelectorAll('#exFmt button').forEach(b => b.onclick = () => { cur.fmt = b.dataset.f; paint(); });
+      box.querySelector('#exAll').onclick = async () => { for (let i = 0; i < blobs.length; i++) { save(blobs[i], `${base}_${i + 1}.png`); await new Promise(r => setTimeout(r, 350)); } };
+      if (canShare) box.querySelector('#exShare').onclick = () => navigator.share({ files, title: 'Análisis de carrera · ' + D.name }).catch(() => {});
+      box.querySelector('#exPdf').onclick = async () => { const jp = []; for (const c of cvs) { const b = await toBlob(c, 'image/jpeg', 0.93); jp.push({ bytes: new Uint8Array(await b.arrayBuffer()), w: c.width, h: c.height }); } save(makePdf(jp, W / 2, H / 2), base + '.pdf'); };
+    };
+    await paint();
+  }
+  root.AnaExport = { open, slides, makePdf, ready, FORMATS };
+})(typeof window !== 'undefined' ? window : globalThis);

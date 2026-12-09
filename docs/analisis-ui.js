@@ -60,12 +60,12 @@
   // m = { '*': 1|0|null (toda la carrera), NOMBRE: [[cambio 1|0|null, nº de kart|null], …] una por parada }
   function changedOf(m, e) { const a = m[e.name] || [], d = m['*']; return e.pits.map((p, k) => { const v = a[k] ? a[k][0] : null; return v != null ? !!v : d != null ? !!d : null; }); }
   function kartsOf(m, e) {
-    const ch = changedOf(m, e), a = m[e.name] || [], out = {}; let cur = String(e.kart), sure = true;
+    const ch = changedOf(m, e), a = m[e.name] || [], out = {}; let cur = String(e.kart), sure = true; let nth = 1;
     const order = [];
     e.stints.forEach(st => order.push({ t: 's', i: st.i0, st })); e.pits.forEach((p, k) => order.push({ t: 'p', i: p.a, k }));
     order.sort((x, y) => x.i - y.i).forEach(o => {
       if (o.t === 's') out[o.st.idx] = { kart: cur, sure };
-      else if (ch[o.k] === true) { const k = a[o.k] && a[o.k][1]; cur = k ? String(k) : 'nuevo'; sure = !!k; }
+      else if (ch[o.k] === true) { const k = a[o.k] && a[o.k][1]; nth++; cur = k ? String(k) : nth + 'º kart'; sure = true; } // sin número: «2º kart», «3º kart»…
       else if (ch[o.k] == null) sure = false;
     });
     return out;
@@ -117,11 +117,11 @@
     hit.addEventListener('pointerleave', () => { tip.hidden = true; cx.setAttribute('opacity', '0'); });
   }
   const legend = items => `<div class="leg">${items.map(i => `<span><span class="key ${i.dash ? 'd' : ''}" style="border-top-color:${i.color}"></span>${ctx.esc(i.name)}</span>`).join('')}${''}</div>`;
-  const chartBox = (c, legItems, title, sub, note) => { charts.push(c); return `<div class="card"><h3>${title}</h3><div class="lead">${sub}</div>${legend(legItems)}<div class="cw" data-ch="${c.id}"></div>${note ? `<div class="note"><b>Qué dicen los datos:</b> ${note}</div>` : ''}</div>`; };
+  const chartBox = (c, legItems, title, sub, note) => { charts.push(c); S.notes[c.id] = note || ''; return `<div class="card"><h3>${title}</h3><div class="lead">${sub}</div>${legend(legItems)}<div class="cw" data-ch="${c.id}"></div>${note ? `<div class="note"><b>Qué dicen los datos:</b> ${note}</div>` : ''}</div>`; };
 
   // ---------- pantalla ----------
   function render(el, c) {
-    ctx = c; host = el; charts = [];
+    ctx = c; host = el; charts = []; S.notes = {};
     if (!el.classList.contains('an')) el.classList.add('an');
     const all = c.sessions.filter(s => s.stints && s.stints.some(t => t.laps && t.laps.length >= 2)).slice().sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
     const daysRow = `<div class="row" style="margin-bottom:8px"><b style="font-size:13px">Días:</b>${c.days.slice(0, 30).map(d => `<span class="chipd ${c.daysOn.has(d) ? 'on' : ''}" data-d="${d}">${c.fmtD(d)}</span>`).join('')}</div>`;
@@ -156,6 +156,7 @@
     const others = E.filter(e => e !== me && e.pace != null), nextPace = others.slice().sort((a, b) => a.pace - b.pace)[0];
     const HA = E.filter(e => e !== me).map(r => A.h2h(me, r)).filter(Boolean);
     const N = R.n, kk = kartsOf(M, me), nm = c.esc(me.name);
+    const kn = k => /kart/.test(k) ? c.esc(k) : 'kart ' + c.esc(k);
     const lvl = (rk, inv) => rk == null ? ['', 'Sin datos'] : rk === 1 ? ['g', 'El mejor'] : rk <= Math.max(2, Math.ceil(N / 3)) ? ['g', 'Entre los mejores'] : rk <= Math.ceil(N * 2 / 3) ? ['', 'En la media'] : ['b', 'A mejorar'];
     const per = x => secs(x) + ' por vuelta';
     const bo = others.filter(e => e.best != null).sort((a, b) => a.best - b.best)[0];
@@ -178,7 +179,7 @@
       if (bo) p1 += `A una vuelta marcó ${f3(me.best)} (${ord(me.rk.best)})${me.rk.best === 1 ? ', la mejor de la sesión' : `, a ${secs(me.best - bo.best)} de la mejor (${c.esc(bo.name)})`}.`;
       story.push(p1);
       let p2 = '';
-      if (stO.length >= 2) p2 += `La carrera tuvo ${me.stints.length} relevos. El más fuerte fue el ${stO[0].idx + 1}º (kart ${c.esc(kk[stO[0].idx].kart)}), con ${sg(stO[0].dField)} s por vuelta frente al resto, y el más flojo el ${stO[stO.length - 1].idx + 1}º (kart ${c.esc(kk[stO[stO.length - 1].idx].kart)}), con ${sg(stO[stO.length - 1].dField)} s. `;
+      if (stO.length >= 2) p2 += `La carrera tuvo ${me.stints.length} relevos. El más fuerte fue el ${stO[0].idx + 1}º (${kn(kk[stO[0].idx].kart)}), con ${sg(stO[0].dField)} s por vuelta frente al resto, y el más flojo el ${stO[stO.length - 1].idx + 1}º (${kn(kk[stO[stO.length - 1].idx].kart)}), con ${sg(stO[stO.length - 1].dField)} s. `;
       PE.map(peTxt).filter(Boolean).forEach(t => { p2 += t + ' '; });
       if (h1 != null) p2 += Math.abs(h2 - h1) < 0.08 ? `El nivel se mantuvo de principio a fin (${sg(h1)} s frente al resto en la primera mitad y ${sg(h2)} s en la segunda). ` : `Fue ${h2 < h1 ? 'de menos a más' : 'de más a menos'}: ${sg(h1)} s frente al resto en la primera mitad y ${sg(h2)} s en la segunda. `;
       if (p2) story.push(p2);
@@ -192,11 +193,11 @@
       story.push(p3);
     }
     // -- tarjetas --
-    const cards = [], card = (ico, t, lv, key, items) => { items = items.filter(Boolean); if (items.length) cards.push(`<div class="pc"><div class="ph"><span class="pt">${ico} ${t}</span>${lv ? `<span class="lv ${lv[0]}">${lv[1]}</span>` : ''}</div><div class="pk num">${key}</div><ul>${items.map(x => `<li>${x}</li>`).join('')}</ul></div>`); };
+    const cards = [], cardsD = [], card = (ico, t, lv, key, items) => { items = items.filter(Boolean); if (items.length) cardsD.push({ t, lv, key, items }); if (items.length) cards.push(`<div class="pc"><div class="ph"><span class="pt">${ico} ${t}</span>${lv ? `<span class="lv ${lv[0]}">${lv[1]}</span>` : ''}</div><div class="pk num">${key}</div><ul>${items.map(x => `<li>${x}</li>`).join('')}</ul></div>`); };
     if (me.pace != null) {
       card('⚡', 'Velocidad a una vuelta', lvl(me.rk.best), f3(me.best), [
         `${ord(me.rk.best)} mejor vuelta de ${N}${bo ? (me.rk.best === 1 ? `, ${secs(bo.best - me.best)} mejor que la de ${c.esc(bo.name)}` : `, a ${secs(me.best - bo.best)} de ${c.esc(bo.name)}`) : ''}.`,
-        bestLap ? `La hizo en la vuelta ${bestLap.n}${me.stints.length > 1 && bestLap.st >= 0 ? `, en el relevo ${bestLap.st + 1} (kart ${c.esc(kk[bestLap.st].kart)})` : ''}.` : '',
+        bestLap ? `La hizo en la vuelta ${bestLap.n}${me.stints.length > 1 && bestLap.st >= 0 ? `, en el relevo ${bestLap.st + 1} (${kn(kk[bestLap.st].kart)})` : ''}.` : '',
         me.b3 != null ? `Mejor racha de 3 vueltas seguidas: ${f3(me.b3)} (${ord(me.rk.b3)}).` : '',
         gapOwn != null && gapFld != null ? `Entre su vuelta rápida y su ritmo hay ${secs(gapOwn)}; en la parrilla lo normal son ${secs(gapFld)}. ${gapOwn < gapFld - 0.05 ? 'Rueda muy cerca de su límite toda la carrera.' : gapOwn > gapFld + 0.05 ? 'Tiene más velocidad de la que mantiene: hay margen en ritmo.' : 'Proporción normal.'}` : '']);
       card('🏁', 'Ritmo de carrera', lvl(me.rk.pace), f3(me.pace), [
@@ -210,7 +211,7 @@
         me.nInc ? `${me.nInc} vuelta${me.nInc > 1 ? 's' : ''} lenta${me.nInc > 1 ? 's' : ''}, ${secs(me.incLoss)} perdidos en total (${secs(me.incLoss / me.nInc)} cada una de media).` : 'Ninguna vuelta lenta en toda la sesión.',
         worst ? `La peor: vuelta ${worst.n}, ${f3(worst.t)} (${secs(worst.t - me.pace)} más que su ritmo).` : '',
         (() => { const o = E.filter(e => e !== me).map(e => e.incLoss).filter(x => x != null), m = A.median(o); return m != null ? `El resto perdió ${secs(m)} de mediana en vueltas lentas: ${me.incLoss < m - 0.5 ? 'comete menos errores que la mayoría' : me.incLoss > m + 0.5 ? 'pierde más que la mayoría por errores o tráfico' : 'en la media'}.` : ''; })()]);
-      if (me.stints.length > 1) card('🔄', 'Relevos y karts', null, me.stints.length + ' relevos', me.stints.map(x => x.pace == null ? '' : `Relevo ${x.idx + 1} (kart ${c.esc(kk[x.idx].kart)}, ${x.n} v): ritmo ${f3(x.pace)}${x.dField != null ? `, ${sg(x.dField)} s frente al resto` : ''}.`).slice(0, 6).concat(PE.map(peTxt)));
+      if (me.stints.length > 1) card('🔄', 'Relevos y karts', null, me.stints.length + ' relevos', me.stints.map(x => x.pace == null ? '' : `Relevo ${x.idx + 1} (${kn(kk[x.idx].kart)}, ${x.n} v): ritmo ${f3(x.pace)}${x.dField != null ? `, ${sg(x.dField)} s frente al resto` : ''}.`).slice(0, 6).concat(PE.map(peTxt)));
       if (me.pits.length) card('🔧', 'Paradas', pitD == null ? null : pitD < -0.5 ? ['g', 'Gana tiempo'] : pitD > 0.5 ? ['b', 'Pierde tiempo'] : ['', 'En la media'], secs(me.pitLoss), me.pits.map(p => `Parada ${p.idx + 1} en la vuelta ${p.lap}: ${secs(p.loss)} perdidos${R.pitLossMed != null && p.loss != null ? ` (${sg(p.loss - R.pitLossMed, 1)} s frente a la media)` : ''}.`).slice(0, 5)
         .concat([pitD != null ? `En total, ${Math.abs(pitD) < 0.5 ? 'igual que la media del resto' : `${secs(pitD)} ${pitD < 0 ? 'menos' : 'más'} que la media del resto`}.` : '', `Tiempo total en vueltas de parada: ${clock(me.pits.reduce((x, p) => x + p.time, 0))}.`]));
       card('📈', 'Evolución durante la carrera', h1 == null ? null : Math.abs(h2 - h1) < 0.08 ? ['', 'Estable'] : h2 < h1 ? ['g', 'De menos a más'] : ['b', 'De más a menos'], h1 != null ? sg(h2 - h1) + ' s' : '–', [
@@ -224,6 +225,7 @@
     }
     const tile = (l, v, s2) => `<div class="tile"><div class="l">${l}</div><div class="v num">${v}</div><div class="s">${s2 || ''}</div></div>`;
     h += `<div class="card"><h3>${c.esc(me.name)} · ${c.esc(s.title || s.type || '')}</h3><div class="lead">${c.fmtD(s.date)} ${c.esc(s.time)} · ${R.n} participantes${me.team && me.drivers.length ? ' · pilotos: ' + me.drivers.map(c.esc).join(', ') : ''}</div>
+      ${root.AnaExport && me.pace != null ? '<div class="row" style="margin-bottom:10px"><button class="btn" id="anExp">📤 Exportar para Instagram o en PDF</button><span class="mini">Láminas con el resumen, las tarjetas, las gráficas y la comparación con los rivales.</span></div>' : ''}
       <div class="tiles">${tile('Posición', me.pos != null ? me.pos + 'º' : '–', `de ${R.n} · ${me.laps.length} vueltas${me.posStart && me.posEnd ? ` · de ${me.posStart}º a ${me.posEnd}º` : ''}`)}
       ${tile('Vuelta rápida', f3(me.best), ord(me.rk.best) + ' de ' + R.n)}${tile('Ritmo (mediana)', f3(me.pace), ord(me.rk.pace) + ' de ' + R.n)}
       ${tile('Mejor ritmo 5 v', f3(me.b5), ord(me.rk.b5) + ' de ' + R.n + ' · 3 v: ' + f3(me.b3))}${tile('Frente al resto', me.dField != null ? sg(me.dField) + ' s' : '–', 'por vuelta, contra la parrilla')}
@@ -335,6 +337,16 @@
     el.querySelectorAll('.yn[data-pit] button').forEach(b => b.onclick = () => { const k = +b.parentNode.dataset.pit, v = +b.dataset.c, own = mE[k] ? mE[k][0] : null; setMark(s, ed, k, own === v ? null : v); c.rerender(); });
     el.querySelectorAll('input[data-kn]').forEach(i => i.onchange = () => { setMark(s, ed, +i.dataset.kn, undefined, i.value.trim().slice(0, 4)); c.rerender(); });
     el.querySelectorAll('#anAll button').forEach(b => b.onclick = () => { ctx.marksSet(s, '*', b.dataset.a === '' ? null : +b.dataset.a); c.rerender(); });
+    const exb = el.querySelector('#anExp');
+    if (exb) exb.onclick = () => {
+      const hl = [];
+      if (me.pace != null) hl.push(`${ord(me.rk.pace)} mejor ritmo de ${R.n}${me.dField != null ? `: ${secs(me.dField)} por vuelta ${me.dField < 0 ? 'más rápido' : 'más lento'} que la parrilla` : ''}.`);
+      PE.map(peTxt).filter(Boolean).slice(0, 1).forEach(t => hl.push(t));
+      if (h1 != null) hl.push(Math.abs(h2 - h1) < 0.08 ? 'Mismo nivel de principio a fin de la carrera.' : h2 < h1 ? `De menos a más: ${secs(h2 - h1)} por vuelta mejor en la segunda mitad.` : `De más a menos: ${secs(h2 - h1)} por vuelta peor en la segunda mitad.`);
+      if (me.sd != null) hl.push(`${ord(me.rk.sd)} más regular: vueltas limpias en ±${secs(me.sd)}${me.nInc ? `, con ${me.nInc} vuelta${me.nInc > 1 ? 's' : ''} lenta${me.nInc > 1 ? 's' : ''}` : ' y ninguna vuelta lenta'}.`);
+      root.AnaExport.open({ name: me.name, title: s.title || s.type || '', circuit: s.circuit || c.circuit || '', date: s.date.split('-').reverse().join('/'), dateIso: s.date, time: s.time || '', esc: c.esc, fmtT: c.fmtT, f3, sg, secs, ord,
+        me, R, rivals, HA, cards: cardsD, story, notes: Object.assign({}, S.notes), kk, PE, highlights: hl }, { box: document.getElementById('kmbox'), show: () => { document.getElementById('kmodal').hidden = false; } });
+    };
     if (c.sortable) { c.sortable(el.querySelector('#anField'), 'anField'); c.sortable(el.querySelector('#anVs'), 'anVs'); }
     charts.forEach(drawChart);
     if (!rsz) { rsz = true; let t = null, w = root.innerWidth; root.addEventListener('resize', () => { if (root.innerWidth === w) return; w = root.innerWidth; clearTimeout(t); t = setTimeout(() => { if (host && host.offsetParent) charts.forEach(drawChart); }, 200); }); }
