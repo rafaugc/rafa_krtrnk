@@ -146,6 +146,11 @@
   "PEDRO|PEDRO ANTONIO VAZQUEZ GUTIERREZ",
   "VICTOR PAVON|VICTOR PLAZA PAVON"
  ],
+ "karts": {
+  "henakart|2026-12-09|12:20": {
+   "*": 1
+  }
+ },
  "tema": {
   "f": "azul",
   "r": "amarillof"
