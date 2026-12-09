@@ -130,66 +130,6 @@
  ⏎ 
  ⏎ 
  ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
 init|p| ⏎ best|hide| ⏎ css|no1|border-bottom-color:#000000 !important; color:#FFFFFF !important; ⏎ css|pena1|color:#f00; font-size:11px; font-weight: bold; text-align:center; ⏎ effects||Mostrar Efectos ⏎ comments||Comentarios ⏎ title1||INDIVIDUAL 1H ⏎ title2||CRONOS ⏎ dyn1|text|00:10:00 ⏎ light|lr| ⏎ wth1|| ⏎ wth2|| ⏎ wth3|| ⏎ track||Pista Principal (590m) ⏎ com|| ⏎ grid||<tbody><tr data-id="r0" class="head" data-pos="0"><td data-id="c1" data-type="" data-pr="6" data-width="6">Club</td><td data-id="c2" data-type="nat" data-pr="5" data-width="6">Nación</td><td data-id="c3" data-type="sta" data-pr="1"></td><td data-id="c4" data-type="rk" data-pr="1">Clasif.</td><td data-id="c5" data-type="no" data-pr="1">Kart</td><td data-id="c6" data-type="dr" data-pr="1" data-width="20" data-min="16">Equipo</td><td data-id="c7" data-type="" data-pr="6" data-width="8" data-min="7">Categoría</td><td data-id="c8" data-type="llp" data-pr="2" data-width="11" data-min="7">Última vuelta</td><td data-id="c9" data-type="" data-pr="6" data-width="6" data-min="6">Vueltas</td><td data-id="c10" data-type="blp" data-pr="1" data-width="11" data-min="7">Mejor vuelta</td><td data-id="c11" data-type="gap" data-pr="4" data-width="8" data-min="7">Gap</td><td data-id="c12" data-type="tlp" data-pr="5" data-width="4" data-min="4">Vueltas</td><td data-id="c13" data-type="otr" data-pr="2" data-width="8" data-min="4">Tiempo en PIT</td><td data-id="c14" data-type="pit" data-pr="2" data-width="5" data-min="7">Pits</td></tr></tbody> ⏎ msg|| ⏎ 
  ⏎ 
  ⏎ 
@@ -262,3 +202,27 @@ r9800c3|so| ⏎ r9800c13|to|42. ⏎ r9800|*out|0 ⏎
 dyn1|countdown|540818 ⏎ 
 r9794c3|sr| ⏎ 
 r9794c8|tn|37.834 ⏎ r9794c9|in|1 ⏎ r9794c13|in|0:00 ⏎ r9794|*|| ⏎ 
+r9802c3|sr| ⏎ r9802c8|tn|38.818 ⏎ r9802c9|in|1 ⏎ r9802c13|in|0:00 ⏎ r9802|*|| ⏎ 
+r9795c3|sr| ⏎ 
+r9795c8|tn|38.148 ⏎ r9795c9|in|1 ⏎ r9795c13|in|0:00 ⏎ r9795|*|| ⏎ 
+r9801c3|sr| ⏎ r9801c8|tn|39.242 ⏎ r9801c9|in|1 ⏎ r9801c13|in|0:00 ⏎ r9801|*|| ⏎ 
+r9798c3|sr| ⏎ r9798c8|tn|38.208 ⏎ r9798c9|in|1 ⏎ r9798c13|in|0:00 ⏎ r9798|*|| ⏎ 
+r9796c3|sr| ⏎ r9796c8|tn|38.141 ⏎ r9796c9|in|1 ⏎ r9796c13|in|0:00 ⏎ r9796|*|| ⏎ 
+r9793c3|sr| ⏎ 
+r9793c8|tn|38.157 ⏎ r9793c9|in|1 ⏎ r9793c13|in|0:00 ⏎ r9793|*|| ⏎ 
+r9799c3|sr| ⏎ 
+r9799c8|tn|39.196 ⏎ r9799c9|in|1 ⏎ r9799c13|in|0:00 ⏎ r9799|*|| ⏎ 
+r9794c3|in| ⏎ 
+r9802c3|in| ⏎ 
+r9797c3|sr| ⏎ r9797c8|tn|38.488 ⏎ r9797c9|in|1 ⏎ r9797c13|in|0:00 ⏎ r9797|*|| ⏎ 
+r9800c3|sr| ⏎ r9800c8|tn|38.795 ⏎ r9800c9|in|1 ⏎ r9800c13|in|0:00 ⏎ r9800|*|| ⏎ 
+r9795c3|in| ⏎ 
+r9801c3|in| ⏎ 
+r9798c3|in| ⏎ 
+r9796c3|in| ⏎ 
+r9793c3|in| ⏎ 
+r9799c3|in| ⏎ 
+r9797c3|in| ⏎ 
+r9800c3|in| ⏎ 
+r9802c13|in|0:01 ⏎ 
+r9794c13|in|0:01 ⏎ 
