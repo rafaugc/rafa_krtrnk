@@ -30,6 +30,18 @@
   .an .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:900px){.an .two{grid-template-columns:1fr}}
   .an .bar{display:flex;height:16px;border-radius:4px;overflow:hidden;background:var(--panel2);min-width:120px}
   .an td.wrapc{white-space:normal;text-align:left}
+  .an .story p{margin:0 0 8px;line-height:1.6;white-space:normal;font-size:14px}
+  .an .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px}
+  .an .pc{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+  .an .pc .ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px}
+  .an .pc .pt{font:700 17px "Barlow Condensed";letter-spacing:.3px}
+  .an .pc .lv{font-size:11px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:2px 9px;white-space:nowrap;color:var(--mute)}
+  .an .pc .lv.g{color:var(--fast);border-color:var(--fast)}.an .pc .lv.b{color:var(--slow);border-color:var(--slow)}
+  .an .pc .pk{font:700 24px/1.15 "Barlow Condensed";margin-bottom:4px}
+  .an .pc ul{margin:0;padding-left:17px;line-height:1.5;white-space:normal;font-size:13px}.an .pc li{margin:3px 0}
+  .an .note{margin-top:8px;padding:8px 11px;border-left:3px solid var(--acc-line);background:var(--panel2);border-radius:0 8px 8px 0;font-size:13px;line-height:1.55;white-space:normal}
+  .an .vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:8px;margin-top:10px}
+  .an .vs>div{text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13px;line-height:1.5;white-space:normal}
   `;
   const RIV = ['var(--an1)', 'var(--an2)', 'var(--an3)', 'var(--an4)'];
   const S = { ses: null, who: null, riv: {}, edit: null, cache: null };
@@ -105,7 +117,7 @@
     hit.addEventListener('pointerleave', () => { tip.hidden = true; cx.setAttribute('opacity', '0'); });
   }
   const legend = items => `<div class="leg">${items.map(i => `<span><span class="key ${i.dash ? 'd' : ''}" style="border-top-color:${i.color}"></span>${ctx.esc(i.name)}</span>`).join('')}${''}</div>`;
-  const chartBox = (c, legItems, title, sub) => { charts.push(c); return `<div class="card"><h3>${title}</h3><div class="lead">${sub}</div>${legend(legItems)}<div class="cw" data-ch="${c.id}"></div></div>`; };
+  const chartBox = (c, legItems, title, sub, note) => { charts.push(c); return `<div class="card"><h3>${title}</h3><div class="lead">${sub}</div>${legend(legItems)}<div class="cw" data-ch="${c.id}"></div>${note ? `<div class="note"><b>Qué dicen los datos:</b> ${note}</div>` : ''}</div>`; };
 
   // ---------- pantalla ----------
   function render(el, c) {
@@ -135,31 +147,80 @@
     const lbl = e => c.esc(e.name);
 
     let h = `<div class="card">${daysRow}${sesRow}
-      <div class="row" style="margin-bottom:8px"><b style="font-size:13px">Piloto a analizar:</b>${E.map(e => `<span class="chipd ${e === me ? 'on' : ''}" data-w="${c.esc(e.name)}">${e.pos != null ? e.pos + 'º ' : ''}${lbl(e)}</span>`).join('')}</div>
+      <div class="row" style="margin-bottom:8px"><b style="font-size:13px">Piloto titular:</b>${E.map(e => `<span class="chipd ${e === me ? 'on' : ''}" data-w="${c.esc(e.name)}">${e.pos != null ? e.pos + 'º ' : ''}${lbl(e)}</span>`).join('')}</div>
       <div class="row"><b style="font-size:13px">Rivales (hasta 4):</b>${E.filter(e => e !== me).map(e => `<span class="chipd ${rivals.includes(e) ? 'on' : ''}" data-r="${c.esc(e.name)}">${rivals.includes(e) ? `<span class="key" style="border-top-color:${colOf(e)}"></span>` : ''}${e.pos != null ? e.pos + 'º ' : ''}${lbl(e)}</span>`).join('')}</div>
-      <div class="mini" style="margin-top:8px;white-space:normal">El piloto que elijas se recuerda para la próxima vez. Todo se calcula con las vueltas «limpias»: sin la salida, sin las vueltas de box y sin las que son más de un ${String(c.cutPct).replace('.', ',')} % más lentas que la mejor de su relevo (trompos, tráfico…).</div>
+      <div class="mini" style="margin-top:8px;white-space:normal">El titular es el piloto que se analiza y con el que se compara a todos los demás; se recuerda para la próxima vez. Los rivales marcados son los que se dibujan en las gráficas. Todo se calcula con las vueltas «limpias»: sin la salida, sin las vueltas de box y sin las que son más de un ${String(c.cutPct).replace('.', ',')} % más lentas que la mejor de su relevo (trompos, tráfico…).</div>
     </div>`;
 
-    // ---- lectura rápida + cifras ----
+    // ---- cifras, explicación en texto y tarjetas de rendimiento ----
     const others = E.filter(e => e !== me && e.pace != null), nextPace = others.slice().sort((a, b) => a.pace - b.pace)[0];
-    const read = [];
+    const HA = E.filter(e => e !== me).map(r => A.h2h(me, r)).filter(Boolean);
+    const N = R.n, kk = kartsOf(M, me), nm = c.esc(me.name);
+    const lvl = (rk, inv) => rk == null ? ['', 'Sin datos'] : rk === 1 ? ['g', 'El mejor'] : rk <= Math.max(2, Math.ceil(N / 3)) ? ['g', 'Entre los mejores'] : rk <= Math.ceil(N * 2 / 3) ? ['', 'En la media'] : ['b', 'A mejorar'];
+    const per = x => secs(x) + ' por vuelta';
+    const bo = others.filter(e => e.best != null).sort((a, b) => a.best - b.best)[0];
+    const bestLap = me.laps.filter(l => l.kind === 'clean').sort((a, b) => a.t - b.t)[0];
+    const sts = me.stints.filter(x => x.dField != null && x.nClean >= 4), stO = sts.slice().sort((a, b) => a.dField - b.dField);
+    const dl = me.laps.filter(l => l.kind === 'clean' && l.d != null), hf = dl.length >> 1, h1 = dl.length >= 10 ? A.median(dl.slice(0, hf).map(l => l.d)) : null, h2 = dl.length >= 10 ? A.median(dl.slice(hf).map(l => l.d)) : null;
+    const worst = me.laps.filter(l => l.kind === 'inc').sort((a, b) => b.t - a.t)[0];
+    const gapOwn = me.best != null && me.pace != null ? me.pace - me.best : null, gapFld = A.median(others.filter(e => e.best != null).map(e => e.pace - e.best));
+    const pitD = me.pits.length && R.pitLossMed != null ? me.pitLoss - R.pitLossMed * me.pits.length : null;
+    const peTxt = p => { if (p.delta == null) return null; const t = `${per(p.delta)} ${p.delta < 0 ? 'más rápido' : 'más lento'} frente al resto`;
+      return p.changed === true ? (p.clear ? `Parada ${p.idx + 1}, con cambio de kart: después rodó ${t}. Lo más probable es que el kart nuevo fuera ${p.delta < 0 ? 'mejor' : 'peor'}.` : `Parada ${p.idx + 1}, con cambio de kart: el ritmo frente al resto casi no cambió (${sg(p.delta)} s): los dos karts eran parecidos.`)
+        : p.changed === false ? (p.clear ? `Parada ${p.idx + 1}, mismo kart: después rodó ${t}. Al no cambiar de kart, es cosa del piloto, las gomas o el tráfico.` : `Parada ${p.idx + 1}, mismo kart: el ritmo frente al resto no cambió (${sg(p.delta)} s).`)
+        : `Parada ${p.idx + 1}: después rodó ${t}. Marca si hubo cambio de kart para saber si fue el kart o el piloto.`; };
+    // -- texto corrido --
+    const story = [];
     if (me.pace != null) {
-      read.push(`<b>Ritmo:</b> ${f3(me.pace)} de mediana, ${ord(me.rk.pace)} de ${R.n}${me.dField != null ? ` · ${secs(me.dField)} por vuelta ${me.dField < 0 ? 'más rápido' : 'más lento'} que el conjunto de la parrilla` : ''}${nextPace ? (me.rk.pace === 1 ? ` · le sacas ${secs(nextPace.pace - me.pace)} por vuelta al siguiente (${c.esc(nextPace.name)})` : ` · a ${secs(me.pace - nextPace.pace)} por vuelta del más rápido (${c.esc(nextPace.name)})`) : ''}.`);
-      const bo = others.filter(e => e.best != null).sort((a, b) => a.best - b.best)[0];
-      if (bo) read.push(`<b>Vuelta rápida:</b> ${f3(me.best)}, ${ord(me.rk.best)} de ${R.n}${me.rk.best === 1 ? ` · ${secs(bo.best - me.best)} mejor que la de ${c.esc(bo.name)}` : ` · a ${secs(me.best - bo.best)} de la de ${c.esc(bo.name)}`}.`);
-      const sts = me.stints.filter(x => x.dField != null && x.nClean >= 4);
-      if (sts.length >= 2) { const o = sts.slice().sort((a, b) => a.dField - b.dField), kk = kartsOf(M, me); read.push(`<b>Relevos:</b> el mejor fue el ${o[0].idx + 1}º (kart ${c.esc(kk[o[0].idx].kart)}, ${sg(o[0].dField)} s por vuelta frente al resto) y el más flojo el ${o[o.length - 1].idx + 1}º (kart ${c.esc(kk[o[o.length - 1].idx].kart)}, ${sg(o[o.length - 1].dField)} s).`); }
-      PE.forEach(p => { if (p.delta == null) return;
-        const t = `${secs(p.delta)} por vuelta ${p.delta < 0 ? 'más rápido' : 'más lento'} frente al resto`;
-        if (p.changed === true) read.push(`<b>Parada ${p.idx + 1} (cambio de kart):</b> ${p.clear ? `con el kart nuevo fuiste ${t}. Lo más probable es que el kart nuevo fuera ${p.delta < 0 ? 'mejor' : 'peor'}.` : `con el kart nuevo rodaste prácticamente igual frente al resto (${sg(p.delta)} s): los dos karts eran parecidos.`}`);
-        else if (p.changed === false) read.push(`<b>Parada ${p.idx + 1} (mismo kart):</b> ${p.clear ? `después fuiste ${t} con el mismo kart: es cosa tuya, de las gomas o del tráfico, no del kart.` : `tu ritmo frente al resto no cambió (${sg(p.delta)} s).`}`);
-        else read.push(`<b>Parada ${p.idx + 1}:</b> después fuiste ${t}. Marca más abajo si cambiaste de kart para saber si fue el kart o fuiste tú.`); });
-      me.stints.forEach(x => { if (x.slopeField == null || x.nField < 8) return; const tot = x.slopeField * (x.n1 - x.n0); if (Math.abs(tot) >= 0.15) read.push(`<b>Tendencia en el relevo ${x.idx + 1}:</b> fuiste ${tot < 0 ? 'a más' : 'a menos'}: ${tot < 0 ? 'ganaste' : 'perdiste'} unos ${secs(tot)} por vuelta frente al resto entre el principio y el final del relevo.`); });
-      if (me.sd != null) read.push(`<b>Regularidad:</b> tus vueltas limpias varían ±${secs(me.sd)} (${ord(me.rk.sd)} más regular de ${R.n})${me.nInc ? ` · ${me.nInc} vuelta${me.nInc > 1 ? 's' : ''} lenta${me.nInc > 1 ? 's' : ''} te costaron ${secs(me.incLoss)} en total` : ' · ninguna vuelta lenta'}.`);
-      if (me.pits.length && R.pitLossMed != null) { const d = me.pitLoss - R.pitLossMed * me.pits.length; read.push(`<b>Paradas:</b> ${me.pits.length}, con ${secs(me.pitLoss)} perdidos en total · ${Math.abs(d) < 0.5 ? 'igual que la media del resto' : `${secs(d)} ${d < 0 ? 'menos' : 'más'} que la media del resto`}.`); }
-      if (me.traffic && me.traffic.dIn != null && me.traffic.dFree != null) read.push(`<b>Tráfico:</b> rodaste pegado a otro kart (a menos de 0,6 s) en el ${Math.round(me.traffic.share * 100)} % de las vueltas; ahí fuiste ${secs(me.traffic.dIn - me.traffic.dFree)} por vuelta ${me.traffic.dIn > me.traffic.dFree ? 'más lento' : 'más rápido'} que con pista libre.`);
-      H.slice(0, 2).forEach(x => { const parts = [['la salida', x.comp.start], ['el ritmo en pista', x.comp.pace], ['las vueltas lentas', x.comp.inc], ['las paradas', x.comp.pits]].sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
-        read.push(`<b>Frente a ${c.esc(x.rival.name)}:</b> acabaste ${secs(x.final)} ${x.final >= 0 ? 'por delante' : 'por detrás'}${x.lapDiff ? ` (en la última vuelta que disteis los dos)` : ''}. Lo que más pesó fue ${parts[0][0]} (${sg(parts[0][1], 1)} s para ti)${Math.abs(parts[1][1]) >= 1 ? ` y después ${parts[1][0]} (${sg(parts[1][1], 1)} s)` : ''}. Vueltas en las que fuiste más rápido: ${x.won}; él: ${x.lost}.`); });
+      let p1 = `<b>${nm}</b> ${me.pos != null ? `terminó <b>${me.pos}º de ${N}</b>` : `rodó con otros ${N - 1} participantes`} tras ${me.laps.length} vueltas${me.posStart && me.posEnd && me.posStart !== me.posEnd ? `, después de pasar ${me.posStart}º al final de la primera vuelta` : ''}. `;
+      p1 += `Su ritmo de carrera (la vuelta «normal» que repite, sin contar salida, paradas ni vueltas con fallos) fue de <b>${f3(me.pace)}</b>, el ${ord(me.rk.pace)} mejor de la parrilla${me.dField != null ? `: ${per(me.dField)} ${me.dField < 0 ? 'más rápido' : 'más lento'} que lo que rodaba el conjunto en esas mismas vueltas` : ''}. `;
+      if (nextPace) p1 += me.rk.pace === 1 ? `Nadie rodó más rápido: al siguiente, ${c.esc(nextPace.name)}, le sacó ${per(nextPace.pace - me.pace)}, que en ${me.laps.length} vueltas son unos ${secs((nextPace.pace - me.pace) * me.laps.length)}. ` : `El más rápido fue ${c.esc(nextPace.name)}, ${per(me.pace - nextPace.pace)} mejor: en ${me.laps.length} vueltas eso son unos ${secs((me.pace - nextPace.pace) * me.laps.length)}. `;
+      if (bo) p1 += `A una vuelta marcó ${f3(me.best)} (${ord(me.rk.best)})${me.rk.best === 1 ? ', la mejor de la sesión' : `, a ${secs(me.best - bo.best)} de la mejor (${c.esc(bo.name)})`}.`;
+      story.push(p1);
+      let p2 = '';
+      if (stO.length >= 2) p2 += `La carrera tuvo ${me.stints.length} relevos. El más fuerte fue el ${stO[0].idx + 1}º (kart ${c.esc(kk[stO[0].idx].kart)}), con ${sg(stO[0].dField)} s por vuelta frente al resto, y el más flojo el ${stO[stO.length - 1].idx + 1}º (kart ${c.esc(kk[stO[stO.length - 1].idx].kart)}), con ${sg(stO[stO.length - 1].dField)} s. `;
+      PE.map(peTxt).filter(Boolean).forEach(t => { p2 += t + ' '; });
+      if (h1 != null) p2 += Math.abs(h2 - h1) < 0.08 ? `El nivel se mantuvo de principio a fin (${sg(h1)} s frente al resto en la primera mitad y ${sg(h2)} s en la segunda). ` : `Fue ${h2 < h1 ? 'de menos a más' : 'de más a menos'}: ${sg(h1)} s frente al resto en la primera mitad y ${sg(h2)} s en la segunda. `;
+      if (p2) story.push(p2);
+      let p3 = '';
+      if (me.sd != null) p3 += `En regularidad fue el ${ord(me.rk.sd)} de ${N}: sus vueltas limpias se mueven ±${secs(me.sd)} alrededor de su ritmo. `;
+      p3 += me.nInc ? `Tuvo ${me.nInc} vuelta${me.nInc > 1 ? 's' : ''} lenta${me.nInc > 1 ? 's' : ''} (errores, tráfico o adelantamientos) que le costaron ${secs(me.incLoss)} en total${worst ? `; la peor, la vuelta ${worst.n} (${f3(worst.t)})` : ''}. ` : 'No tuvo ninguna vuelta lenta. ';
+      if (pitD != null) p3 += `En las ${me.pits.length} parada${me.pits.length > 1 ? 's' : ''} perdió ${secs(me.pitLoss)}, ${Math.abs(pitD) < 0.5 ? 'lo mismo que la media' : `${secs(pitD)} ${pitD < 0 ? 'menos' : 'más'} que la media`}. `;
+      const near = HA.slice().sort((a, b) => Math.abs(a.final) - Math.abs(b.final))[0];
+      if (near) { const parts = [['la salida', near.comp.start], ['el ritmo en pista', near.comp.pace], ['las vueltas lentas', near.comp.inc], ['las paradas', near.comp.pits]].sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+        p3 += `Su rival más cercano en meta fue ${c.esc(near.rival.name)}, que acabó ${secs(near.final)} ${near.final >= 0 ? 'por detrás' : 'por delante'}; la diferencia se explica sobre todo por ${parts[0][0]} (${sg(parts[0][1], 1)} s).`; }
+      story.push(p3);
+    }
+    // -- tarjetas --
+    const cards = [], card = (ico, t, lv, key, items) => { items = items.filter(Boolean); if (items.length) cards.push(`<div class="pc"><div class="ph"><span class="pt">${ico} ${t}</span>${lv ? `<span class="lv ${lv[0]}">${lv[1]}</span>` : ''}</div><div class="pk num">${key}</div><ul>${items.map(x => `<li>${x}</li>`).join('')}</ul></div>`); };
+    if (me.pace != null) {
+      card('⚡', 'Velocidad a una vuelta', lvl(me.rk.best), f3(me.best), [
+        `${ord(me.rk.best)} mejor vuelta de ${N}${bo ? (me.rk.best === 1 ? `, ${secs(bo.best - me.best)} mejor que la de ${c.esc(bo.name)}` : `, a ${secs(me.best - bo.best)} de ${c.esc(bo.name)}`) : ''}.`,
+        bestLap ? `La hizo en la vuelta ${bestLap.n}${me.stints.length > 1 && bestLap.st >= 0 ? `, en el relevo ${bestLap.st + 1} (kart ${c.esc(kk[bestLap.st].kart)})` : ''}.` : '',
+        me.b3 != null ? `Mejor racha de 3 vueltas seguidas: ${f3(me.b3)} (${ord(me.rk.b3)}).` : '',
+        gapOwn != null && gapFld != null ? `Entre su vuelta rápida y su ritmo hay ${secs(gapOwn)}; en la parrilla lo normal son ${secs(gapFld)}. ${gapOwn < gapFld - 0.05 ? 'Rueda muy cerca de su límite toda la carrera.' : gapOwn > gapFld + 0.05 ? 'Tiene más velocidad de la que mantiene: hay margen en ritmo.' : 'Proporción normal.'}` : '']);
+      card('🏁', 'Ritmo de carrera', lvl(me.rk.pace), f3(me.pace), [
+        `${ord(me.rk.pace)} mejor ritmo de ${N}${me.dField != null ? `: ${per(me.dField)} ${me.dField < 0 ? 'más rápido' : 'más lento'} que el conjunto` : ''}.`,
+        nextPace ? (me.rk.pace === 1 ? `Le saca ${per(nextPace.pace - me.pace)} al siguiente (${c.esc(nextPace.name)}).` : `A ${per(me.pace - nextPace.pace)} del más rápido (${c.esc(nextPace.name)}).`) : '',
+        me.b5 != null ? `Mejor racha de 5 vueltas seguidas: ${f3(me.b5)} (${ord(me.rk.b5)}).` : '',
+        `${me.nClean} de ${me.laps.length} vueltas fueron limpias (${Math.round(me.nClean / me.laps.length * 100)} %).`,
+        dl.length ? `Más rápido que la mediana de la parrilla en ${dl.filter(l => l.d < 0).length} de ${dl.length} vueltas limpias.` : '']);
+      card('🎯', 'Regularidad y errores', lvl(me.rk.sd), me.sd != null ? '±' + secs(me.sd) : '–', [
+        me.sd != null ? `${ord(me.rk.sd)} más regular de ${N}: así de poco varían sus vueltas limpias.` : '',
+        me.nInc ? `${me.nInc} vuelta${me.nInc > 1 ? 's' : ''} lenta${me.nInc > 1 ? 's' : ''}, ${secs(me.incLoss)} perdidos en total (${secs(me.incLoss / me.nInc)} cada una de media).` : 'Ninguna vuelta lenta en toda la sesión.',
+        worst ? `La peor: vuelta ${worst.n}, ${f3(worst.t)} (${secs(worst.t - me.pace)} más que su ritmo).` : '',
+        (() => { const o = E.filter(e => e !== me).map(e => e.incLoss).filter(x => x != null), m = A.median(o); return m != null ? `El resto perdió ${secs(m)} de mediana en vueltas lentas: ${me.incLoss < m - 0.5 ? 'comete menos errores que la mayoría' : me.incLoss > m + 0.5 ? 'pierde más que la mayoría por errores o tráfico' : 'en la media'}.` : ''; })()]);
+      if (me.stints.length > 1) card('🔄', 'Relevos y karts', null, me.stints.length + ' relevos', me.stints.map(x => x.pace == null ? '' : `Relevo ${x.idx + 1} (kart ${c.esc(kk[x.idx].kart)}, ${x.n} v): ritmo ${f3(x.pace)}${x.dField != null ? `, ${sg(x.dField)} s frente al resto` : ''}.`).slice(0, 6).concat(PE.map(peTxt)));
+      if (me.pits.length) card('🔧', 'Paradas', pitD == null ? null : pitD < -0.5 ? ['g', 'Gana tiempo'] : pitD > 0.5 ? ['b', 'Pierde tiempo'] : ['', 'En la media'], secs(me.pitLoss), me.pits.map(p => `Parada ${p.idx + 1} en la vuelta ${p.lap}: ${secs(p.loss)} perdidos${R.pitLossMed != null && p.loss != null ? ` (${sg(p.loss - R.pitLossMed, 1)} s frente a la media)` : ''}.`).slice(0, 5)
+        .concat([pitD != null ? `En total, ${Math.abs(pitD) < 0.5 ? 'igual que la media del resto' : `${secs(pitD)} ${pitD < 0 ? 'menos' : 'más'} que la media del resto`}.` : '', `Tiempo total en vueltas de parada: ${clock(me.pits.reduce((x, p) => x + p.time, 0))}.`]));
+      card('📈', 'Evolución durante la carrera', h1 == null ? null : Math.abs(h2 - h1) < 0.08 ? ['', 'Estable'] : h2 < h1 ? ['g', 'De menos a más'] : ['b', 'De más a menos'], h1 != null ? sg(h2 - h1) + ' s' : '–', [
+        h1 != null ? `Primera mitad: ${sg(h1)} s por vuelta frente al resto · segunda mitad: ${sg(h2)} s.` : 'Pocas vueltas para medir la evolución.']
+        .concat(me.stints.map(x => { if (x.slopeField == null || x.nField < 6) return ''; const tot = x.slopeField * (x.n1 - x.n0); return `Relevo ${x.idx + 1}: ${Math.abs(tot) < 0.1 ? 'ritmo estable de principio a fin' : tot < 0 ? `a más, ganó ${secs(tot)} por vuelta frente al resto durante el relevo` : `a menos, perdió ${secs(tot)} por vuelta frente al resto durante el relevo`}.`; }).slice(0, 5)));
+      if (!me.pits.length) card('🚦', 'Posición y tráfico', null, me.posEnd ? me.posEnd + 'º' : (me.pos != null ? me.pos + 'º' : '–'), [
+        me.posStart && me.posEnd ? `${me.posStart}º al final de la primera vuelta y ${me.posEnd}º en meta${me.posBest ? ` · mejor posición: ${me.posBest}º` : ''}.` : '',
+        me.traffic ? `Pegado a otro kart (a menos de 0,6 s) en el ${Math.round(me.traffic.share * 100)} % de las vueltas medidas.` : '',
+        me.traffic && me.traffic.dIn != null && me.traffic.dFree != null ? `En tráfico rodó ${per(me.traffic.dIn - me.traffic.dFree)} ${me.traffic.dIn > me.traffic.dFree ? 'más lento' : 'más rápido'} que con pista libre.` : '',
+        HA.length ? `Acabó por delante de ${HA.filter(x => x.final > 0).length} de ${HA.length} pilotos, y fue más rápido en ritmo que ${others.filter(e => e.pace > me.pace).length}.` : '']);
     }
     const tile = (l, v, s2) => `<div class="tile"><div class="l">${l}</div><div class="v num">${v}</div><div class="s">${s2 || ''}</div></div>`;
     h += `<div class="card"><h3>${c.esc(me.name)} · ${c.esc(s.title || s.type || '')}</h3><div class="lead">${c.fmtD(s.date)} ${c.esc(s.time)} · ${R.n} participantes${me.team && me.drivers.length ? ' · pilotos: ' + me.drivers.map(c.esc).join(', ') : ''}</div>
@@ -167,7 +228,8 @@
       ${tile('Vuelta rápida', f3(me.best), ord(me.rk.best) + ' de ' + R.n)}${tile('Ritmo (mediana)', f3(me.pace), ord(me.rk.pace) + ' de ' + R.n)}
       ${tile('Mejor ritmo 5 v', f3(me.b5), ord(me.rk.b5) + ' de ' + R.n + ' · 3 v: ' + f3(me.b3))}${tile('Frente al resto', me.dField != null ? sg(me.dField) + ' s' : '–', 'por vuelta, contra la parrilla')}
       ${tile('Regularidad', me.sd != null ? '±' + secs(me.sd) : '–', ord(me.rk.sd) + ' más regular')}${me.pits.length ? tile('En paradas', clock(me.pits.reduce((x, p) => x + p.time, 0)), `${me.pits.length} parada${me.pits.length > 1 ? 's' : ''} · ${secs(me.pitLoss)} perdidos`) : ''}</div>
-      ${read.length ? `<h4 style="margin:14px 0 4px">Lectura rápida</h4><ul class="read">${read.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}</div>`;
+      ${story.length ? `<h4 style="margin:14px 0 6px">Qué pasó, explicado</h4><div class="story">${story.map(x => `<p>${x}</p>`).join('')}</div>` : ''}</div>`;
+    if (cards.length) h += `<div class="card"><h3>Rendimiento de ${nm}, en ${cards.length} tarjetas</h3><div class="lead">Cada tarjeta resume un aspecto. La etiqueta de arriba a la derecha lo sitúa dentro de la parrilla de esta sesión.</div><div class="cards">${cards.join('')}</div></div>`;
 
     // ---- relevos, paradas y cambio de kart ----
     const ed = [me].concat(rivals).find(e => e.name === S.edit) || me, chE = changedOf(M, ed), peE = A.pitEffects(ed, chE), kE = kartsOf(M, ed), mE = M[ed.name] || [];
@@ -203,7 +265,8 @@
       h += chartBox({ id: 'laps', title: 'Vuelta a vuelta', series: ser, y0, y1, yFmt: v => ctx.fmtT(v).replace(/,(\d)\d\d$/, ',$1'), tipFmt: f3, band: fr.map(n => [n, F.p25[n], F.p75[n]]),
         marks: me.pits.map((p, k) => ({ x0: me.laps[p.a].n, x1: me.laps[p.b].n, label: 'P' + (k + 1) + (ch[k] === true ? ' · kart nuevo' : ch[k] === false ? ' · mismo kart' : '') })) },
         [{ name: me.name, color: 'var(--text)' }].concat(rivals.map(e => ({ name: e.name, color: colOf(e) })), [{ name: 'Mediana de la parrilla (franja = mitad central)', color: 'var(--mute)', dash: 1 }]),
-        'Vuelta a vuelta', 'Tiempo de cada vuelta. Las franjas grises verticales son tus paradas; un triángulo arriba marca una vuelta tuya que se sale de la escala. Pasa el dedo o el ratón para leer los tiempos.');
+        'Vuelta a vuelta', 'Tiempo de cada vuelta. Las franjas grises verticales son las paradas del titular; un triángulo arriba marca una vuelta suya que se sale de la escala. Pasa el dedo o el ratón para leer los tiempos.',
+        (() => { const below = dl.filter(l => l.d < 0).length; return `${nm} rodó por debajo de la mediana de la parrilla en ${below} de ${dl.length} vueltas limpias (${dl.length ? Math.round(below / dl.length * 100) : 0} %)${bestLap ? `. Su mejor vuelta fue la ${bestLap.n} (${f3(bestLap.t)})` : ''}${worst ? ` y la más lenta sin contar paradas, la ${worst.n} (${f3(worst.t)})` : ''}. ` + rivals.map(r => { const mm = new Map(me.laps.map(l => [l.n, l])); let w = 0, t = 0; r.laps.forEach(l => { const a = mm.get(l.n); if (a && a.kind === 'clean' && l.kind === 'clean') { t++; if (a.t < l.t) w++; } }); return t ? `Frente a ${c.esc(r.name)} fue más rápido en ${w} de ${t} vueltas comparables` : ''; }).filter(Boolean).join('; ') + '.'; })());
       // ---- gráfica 2: tendencia frente al resto ----
       const rol = shown.map(e => ({ e, r: A.rolling(e, 5) })), vals = rol.flatMap(x => x.r.map(p => p.v));
       if (vals.length > 3) { const a = Math.max(0.3, Math.max(...vals.map(Math.abs)) * 1.1);
@@ -211,23 +274,38 @@
           series: rol.filter(x => x.e !== me).map(x => ({ name: x.e.name, color: colOf(x.e), w: 1.6, pts: x.r.map(p => [p.n, p.v, '', p.st]), gapMax: 4 })).concat([{ name: me.name, color: 'var(--text)', w: 2.6, pts: rol[0].r.map(p => [p.n, p.v, '', p.st]), gapMax: 4 }]),
           marks: me.pits.map((p, k) => ({ x0: me.laps[p.a].n, x1: me.laps[p.b].n, label: 'P' + (k + 1) })) },
           [{ name: me.name, color: 'var(--text)' }].concat(rivals.map(e => ({ name: e.name, color: colOf(e) })), [{ name: 'Parrilla (línea de 0)', color: 'var(--mute)', dash: 1 }]),
-          'Tendencia: ritmo frente al resto', 'Segundos por vuelta de diferencia con la mediana de la parrilla, suavizado con 5 vueltas limpias. <b>Hacia arriba = más rápido que el resto.</b> Como todos ruedan con la misma pista, aquí no engaña que la pista mejore o empeore: si tu línea sube, estás yendo a más de verdad.');
+          'Tendencia: ritmo frente al resto', 'Segundos por vuelta de diferencia con la mediana de la parrilla, suavizado con 5 vueltas limpias. <b>Hacia arriba = más rápido que el resto.</b> Como todos ruedan con la misma pista, aquí no engaña que la pista mejore o empeore: si tu línea sube, estás yendo a más de verdad.',
+          (() => { const r0 = rol[0].r; if (!r0.length) return ''; const bst = r0.slice().sort((a, b) => a.v - b.v)[0], wst = r0.slice().sort((a, b) => b.v - a.v)[0]; return `el mejor momento de ${nm} fue alrededor de la vuelta ${bst.n} (${sg(bst.v)} s frente al resto) y el más flojo alrededor de la ${wst.n} (${sg(wst.v)} s). ` + (sts.length > 1 ? 'Por relevos: ' + sts.map(x => `${x.idx + 1}º ${sg(x.dField)} s`).join(' · ') + '. ' : '') + (h1 != null ? (Math.abs(h2 - h1) < 0.08 ? 'El nivel se mantuvo igual en las dos mitades.' : h2 < h1 ? `Fue de menos a más: mejoró ${secs(h2 - h1)} por vuelta de la primera mitad a la segunda.` : `Fue de más a menos: cedió ${secs(h2 - h1)} por vuelta de la primera mitad a la segunda.`) : ''); })());
       }
     }
 
-    // ---- rivales ----
-    if (H.length) {
-      const ga = H.flatMap(x => x.gapAdj.map(p => Math.abs(p[1]))), lim = Math.max(3, Math.min(Math.max(...ga) * 1.1, A.quant(ga, 0.97) * 1.3));
-      h += `<div class="card scroll"><h3>Cara a cara con tus rivales</h3><div class="lead">Diferencias contadas como «tú menos él» en los tiempos (verde = a tu favor). «De dónde sale la diferencia» reparte la distancia final en cuatro trozos, en segundos a tu favor (+) o en contra (−): la suma es la distancia final.</div>
-      <table><thead><tr><th class="l">Rival</th><th>Pos</th><th>Distancia final</th><th>Ritmo</th><th>Vuelta rápida</th><th>Mejor 5 v</th><th>Regularidad</th><th>Vueltas ganadas</th><th>Salida</th><th>Ritmo en pista</th><th>Vueltas lentas</th><th>Paradas</th></tr></thead><tbody>
-      ${H.map(x => `<tr><td class="l"><span class="key" style="border-top-color:${colOf(x.rival)}"></span><b>${c.esc(x.rival.name)}</b></td><td class="num">${ord(x.rival.pos)}</td><td class="num ${cG(x.final)}">${x.final >= 0 ? 'delante ' : 'detrás '}${secs(x.final)}${x.lapDiff ? `<div class="mini">${x.lapDiff > 0 ? '+' : '−'}${Math.abs(x.lapDiff)} v</div>` : ''}</td>
+    // ---- todos los pilotos frente al titular ----
+    if (HA.length) {
+      const vsTxt = x => { const r = x.rival, parts = [['la salida', x.comp.start], ['el ritmo en pista', x.comp.pace], ['las vueltas lentas', x.comp.inc], ['las paradas', x.comp.pits]].sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+        const win = [], lose = []; [['ritmo', x.paceDiff, 0.02], ['vuelta rápida', x.bestDiff, 0.02], ['mejor racha de 5 vueltas', x.b5Diff, 0.02], ['regularidad', x.sdDiff, 0.015]].forEach(([n, v, th]) => { if (v == null) return; if (v < -th) win.push(n); else if (v > th) lose.push(n); });
+        if (x.comp.pits > 1) win.push('paradas'); else if (x.comp.pits < -1) lose.push('paradas');
+        return `<div><span class="key" style="border-top-color:${colOf(r)}"></span><b>${r.pos != null ? r.pos + 'º ' : ''}${c.esc(r.name)}</b> · acabó <b class="${cG(x.final)}">${secs(x.final)} ${x.final >= 0 ? 'por detrás' : 'por delante'}</b> de ${nm}${x.lapDiff ? ` (${Math.abs(x.lapDiff)} vuelta${Math.abs(x.lapDiff) > 1 ? 's' : ''} ${x.lapDiff > 0 ? 'menos' : 'más'})` : ''}. ` +
+          (x.paceDiff != null ? `En ritmo, ${nm} fue ${Math.abs(x.paceDiff) < 0.02 ? 'igual de rápido' : per(x.paceDiff) + (x.paceDiff < 0 ? ' más rápido' : ' más lento')}${x.bestDiff != null ? ` y a una vuelta ${Math.abs(x.bestDiff) < 0.02 ? 'igual' : secs(x.bestDiff) + (x.bestDiff < 0 ? ' más rápido' : ' más lento')}` : ''}. ` : '') +
+          `Lo que más pesó: ${parts[0][0]} (${sg(parts[0][1], 1)} s)${Math.abs(parts[1][1]) >= 1 ? ` y ${parts[1][0]} (${sg(parts[1][1], 1)} s)` : ''}. ` +
+          `Vuelta a vuelta: ${x.won}–${x.lost}. ${lose.length ? `<span class="neg">${c.esc(r.name)} fue mejor en: ${lose.join(', ')}.</span>` : `<span class="pos">${nm} fue mejor en todo lo medido.</span>`}${win.length && lose.length ? ` ${nm} fue mejor en: ${win.join(', ')}.` : ''}</div>`; };
+      const ahead = HA.filter(x => x.final < 0).length, faster = HA.filter(x => x.paceDiff != null && x.paceDiff > 0).length;
+      h += `<div class="card scroll"><h3>Todos los pilotos frente a ${nm}</h3><div class="lead">Cada fila compara a un piloto con el titular. En los tiempos, la cifra es «titular menos él» (verde = a favor del titular). Las cuatro últimas columnas reparten la distancia final en segundos a favor (+) o en contra (−) del titular: salida, ritmo en pista, vueltas lentas y paradas; la suma es la distancia final. Las filas con una rayita de color son los rivales de las gráficas.</div>
+      <div class="note" style="margin:0 0 10px"><b>Qué dicen los datos:</b> ${nm} acabó por delante de ${HA.length - ahead} de ${HA.length} pilotos y ${faster ? `${faster} rodaron con mejor ritmo que él` : 'nadie rodó con mejor ritmo'}. ${(() => { const b = HA.filter(x => x.final < 0 && x.paceDiff != null && x.paceDiff < 0); return b.length ? `Ojo: ${b.map(x => c.esc(x.rival.name)).join(', ')} acab${b.length > 1 ? 'aron' : 'ó'} por delante con peor ritmo; ahí la diferencia no estuvo en la velocidad sino en la salida, los errores o las paradas.` : ''; })()} ${(() => { const b = HA.filter(x => x.final > 0 && x.paceDiff != null && x.paceDiff > 0.02); return b.length ? `${b.map(x => c.esc(x.rival.name)).join(', ')} ${b.length > 1 ? 'fueron' : 'fue'} más rápido${b.length > 1 ? 's' : ''} en ritmo y aun así acab${b.length > 1 ? 'aron' : 'ó'} por detrás.` : ''; })()}</div>
+      <table id="anVs"><thead><tr><th class="l">Pos</th><th class="l">Piloto</th><th>Distancia final</th><th>Ritmo</th><th>Vuelta rápida</th><th>Mejor 5 v</th><th>Regularidad</th><th>Vueltas ganadas</th><th>Salida</th><th>Ritmo en pista</th><th>Vueltas lentas</th><th>Paradas</th></tr></thead><tbody>
+      ${HA.map(x => `<tr><td class="l">${x.rival.pos ?? ''}</td><td class="l">${rivals.includes(x.rival) ? `<span class="key" style="border-top-color:${colOf(x.rival)}"></span>` : ''}<b>${c.esc(x.rival.name)}</b></td><td class="num ${cG(x.final)}">${x.final >= 0 ? 'detrás ' : 'delante '}${secs(x.final)}${x.lapDiff ? ` <span class="mini">${x.lapDiff > 0 ? '−' : '+'}${Math.abs(x.lapDiff)} v</span>` : ''}</td>
         <td class="num ${cT(x.paceDiff)}">${sg(x.paceDiff, 3)}</td><td class="num ${cT(x.bestDiff)}">${sg(x.bestDiff, 3)}</td><td class="num ${cT(x.b5Diff)}">${sg(x.b5Diff, 3)}</td><td class="num ${cT(x.sdDiff)}">${sg(x.sdDiff, 3)}</td><td class="num">${x.won}–${x.lost}</td>
         <td class="num ${cG(x.comp.start)}">${sg(x.comp.start, 1)}</td><td class="num ${cG(x.comp.pace)}">${sg(x.comp.pace, 1)}</td><td class="num ${cG(x.comp.inc)}">${sg(x.comp.inc, 1)}</td><td class="num ${cG(x.comp.pits)}">${sg(x.comp.pits, 1)}</td></tr>`).join('')}</tbody></table>
-      ${H.some(x => !x.useTs) ? '<div class="mini" style="margin-top:6px">En las sesiones sin la hora de cada paso por meta (PDF), la distancia se calcula sumando vueltas desde la primera, sin contar la parrilla de salida.</div>' : ''}</div>`;
+      ${HA.some(x => !x.useTs) ? '<div class="mini" style="margin-top:6px">En las sesiones sin la hora de cada paso por meta (PDF), la distancia se calcula sumando vueltas desde la primera, sin contar la parrilla de salida.</div>' : ''}
+      <h4 style="margin:14px 0 0">Piloto a piloto, en palabras</h4><div class="vs">${HA.map(vsTxt).join('')}</div></div>`;
+    }
+    if (H.length) {
+      const ga = H.flatMap(x => x.gapAdj.map(p => Math.abs(p[1]))), lim = Math.max(3, Math.min(Math.max(...ga) * 1.1, A.quant(ga, 0.97) * 1.3));
+      const thirds = x => { const g = x.gapAdj, n = g.length, a = g[Math.floor(n / 3)][1], b = g[Math.floor(2 * n / 3)][1], e = g[n - 1][1]; return `frente a ${c.esc(x.rival.name)}, ${sg(a - g[0][1], 1)} s en el primer tercio, ${sg(b - a, 1)} s en el segundo y ${sg(e - b, 1)} s en el último`; };
       h += chartBox({ id: 'gap', title: 'Distancia con cada rival', zero: 0, y0: -lim, y1: lim, yFmt: v => ctx.fmt(v, 0), tipFmt: v => (v >= 0 ? 'delante ' : 'detrás ') + secs(v),
         series: H.map(x => ({ name: x.rival.name, color: colOf(x.rival), w: 2, pts: x.gapAdj.map(p => [p[0], Math.max(-lim * 1.5, Math.min(lim * 1.5, p[1]))]), gapMax: 99 })),
         marks: me.pits.map((p, k) => ({ x0: me.laps[p.a].n, x1: me.laps[p.b].n, label: 'P' + (k + 1) })) },
-        H.map(x => ({ name: x.rival.name, color: colOf(x.rival) })), 'Distancia con cada rival, vuelta a vuelta (sin contar las paradas)', 'Segundos entre tú y cada rival al pasar por meta, descontando lo que cada uno pierde en sus paradas para que no haya saltos cuando uno ha parado y el otro no. <b>Por encima de 0 vas por delante</b>; cuando la línea sube le estás ganando tiempo rodando.');
+        H.map(x => ({ name: x.rival.name, color: colOf(x.rival) })), 'Distancia con cada rival, vuelta a vuelta (sin contar las paradas)', 'Segundos entre tú y cada rival al pasar por meta, descontando lo que cada uno pierde en sus paradas para que no haya saltos cuando uno ha parado y el otro no. <b>Por encima de 0 vas por delante</b>; cuando la línea sube le estás ganando tiempo rodando.',
+        'tiempo ganado (+) o perdido (−) rodando, por tercios de carrera: ' + H.map(thirds).join('; ') + '.');
     }
     // ---- posiciones ----
     const posS = shown.filter(e => e.laps.some(l => l.pos));
@@ -235,7 +313,8 @@
       h += chartBox({ id: 'pos', title: 'Posición vuelta a vuelta', invert: true, y0: 0.5, y1: mx + 0.5, h: Math.min(280, 90 + mx * 16), yTicks: Array.from({ length: mx }, (_, i) => i + 1).filter(v => mx <= 12 || v === 1 || v % 2 === 0), yFmt: v => v + 'º',
         series: posS.filter(e => e !== me).map(e => ({ name: e.name, color: colOf(e), w: 1.6, pts: e.laps.filter(l => l.pos).map(l => [l.n, l.pos]), gapMax: 99 })).concat(posS.includes(me) ? [{ name: me.name, color: 'var(--text)', w: 2.6, pts: me.laps.filter(l => l.pos).map(l => [l.n, l.pos]), gapMax: 99 }] : []),
         marks: me.pits.map((p, k) => ({ x0: me.laps[p.a].n, x1: me.laps[p.b].n, label: 'P' + (k + 1) })) },
-        shown.filter(e => posS.includes(e)).map(e => ({ name: e.name, color: colOf(e) })), 'Posición vuelta a vuelta', 'La posición que marcaba Apex en cada paso por meta. Al parar se pierden puestos que luego se recuperan cuando paran los demás.'); }
+        shown.filter(e => posS.includes(e)).map(e => ({ name: e.name, color: colOf(e) })), 'Posición vuelta a vuelta', 'La posición que marcaba Apex en cada paso por meta. Al parar se pierden puestos que luego se recuperan cuando paran los demás.',
+        me.posStart && me.posEnd ? `${nm} pasó ${me.posStart}º al final de la primera vuelta, llegó a ir ${me.posBest}º y acabó ${me.posEnd}º: ${me.posStart > me.posEnd ? 'ganó ' + (me.posStart - me.posEnd) : me.posStart < me.posEnd ? 'perdió ' + (me.posEnd - me.posStart) : 'ni ganó ni perdió'} ${Math.abs(me.posStart - me.posEnd) === 1 ? 'puesto' : 'puestos'} desde la primera vuelta.` : ''); }
 
     // ---- toda la parrilla ----
     h += `<div class="card scroll"><h3>Ritmo de toda la parrilla</h3><div class="lead">Ordenable pulsando en cada título. «Dif.» = su ritmo menos el tuyo.</div>
@@ -256,7 +335,7 @@
     el.querySelectorAll('.yn[data-pit] button').forEach(b => b.onclick = () => { const k = +b.parentNode.dataset.pit, v = +b.dataset.c, own = mE[k] ? mE[k][0] : null; setMark(s, ed, k, own === v ? null : v); c.rerender(); });
     el.querySelectorAll('input[data-kn]').forEach(i => i.onchange = () => { setMark(s, ed, +i.dataset.kn, undefined, i.value.trim().slice(0, 4)); c.rerender(); });
     el.querySelectorAll('#anAll button').forEach(b => b.onclick = () => { ctx.marksSet(s, '*', b.dataset.a === '' ? null : +b.dataset.a); c.rerender(); });
-    if (c.sortable) c.sortable(el.querySelector('#anField'), 'anField');
+    if (c.sortable) { c.sortable(el.querySelector('#anField'), 'anField'); c.sortable(el.querySelector('#anVs'), 'anVs'); }
     charts.forEach(drawChart);
     if (!rsz) { rsz = true; let t = null, w = root.innerWidth; root.addEventListener('resize', () => { if (root.innerWidth === w) return; w = root.innerWidth; clearTimeout(t); t = setTimeout(() => { if (host && host.offsetParent) charts.forEach(drawChart); }, 200); }); }
   }

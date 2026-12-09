@@ -73,7 +73,11 @@
       blocks.forEach((bl, k) => { // vuelta(s) de salida de box: siguen siendo claramente lentas
         const stop = k + 1 < blocks.length ? blocks[k + 1].a : L.length;
         let ext = 0; while (bl.b + 1 < stop && ext < 2 && L[bl.b + 1].t > 1.06 * m) { bl.b++; ext++; }
-        for (let i = bl.a; i <= bl.b; i++) L[i].kind = L[i].kind === 'x' ? 'x' : 'pit';
+        for (let i = bl.a; i <= bl.b; i++) {
+          L[i].kind = L[i].kind === 'x' ? 'x' : 'pit';
+          // en la vuelta de box, Apex a veces da menos tiempo del que pasó de verdad (no cuenta parte del pit lane): manda el reloj
+          if (i > 0 && L[i].ts && L[i - 1].ts) { const real = L[i].ts - L[i - 1].ts; if (real > L[i].t + 3 && real < L[i].t + 600) L[i].t = Math.round(real * 1000) / 1000; }
+        }
       });
       e.pits = blocks.map((bl, k) => ({ idx: k, a: bl.a, b: bl.b, lap: L[bl.a].n, auto: bl.auto, time: L.slice(bl.a, bl.b + 1).reduce((x, l) => x + l.t, 0), nl: bl.b - bl.a + 1 }));
       e.hasPc = hasPc;
