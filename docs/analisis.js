@@ -1,0 +1,222 @@
+// ===== Análisis de carrera: relevos, paradas, ritmo frente al resto, tendencias y cara a cara con rivales =====
+// Solo cálculo (sin pantalla). Lo usa analisis-ui.js. Funciona también en Node para las pruebas.
+(function (root) {
+  const mean = a => a.reduce((s, x) => s + x, 0) / (a.length || 1);
+  const median = a => { if (!a.length) return null; const b = a.slice().sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
+  const quant = (a, q) => { if (!a.length) return null; const b = a.slice().sort((x, y) => x - y), p = (b.length - 1) * q, i = Math.floor(p); return b[i] + (b[Math.min(i + 1, b.length - 1)] - b[i]) * (p - i); };
+  const sd = a => { if (a.length < 2) return null; const m = mean(a); return Math.sqrt(a.reduce((s, x) => s + (x - m) * (x - m), 0) / (a.length - 1)); };
+  // pendiente robusta (Theil–Sen): cuánto cambia y por cada unidad de x, sin que una vuelta rara la tuerza
+  function slope(pts) {
+    const n = pts.length; if (n < 4) return null;
+    if (n > 160) { const mx = mean(pts.map(p => p[0])), my = mean(pts.map(p => p[1])); let a = 0, b = 0; pts.forEach(p => { a += (p[0] - mx) * (p[1] - my); b += (p[0] - mx) * (p[0] - mx); }); return b ? a / b : null; }
+    const s = []; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (pts[j][0] !== pts[i][0]) s.push((pts[j][1] - pts[i][1]) / (pts[j][0] - pts[i][0]));
+    return median(s);
+  }
+  // mejor media de k vueltas seguidas
+  function bestRun(ts, k) { let best = null; for (let i = 0; i + k <= ts.length; i++) { let s = 0, ok = true; for (let j = i; j < i + k; j++) { if (ts[j] == null) { ok = false; break; } s += ts[j]; } if (ok && (best == null || s / k < best)) best = s / k; } return best; }
+  const pitNum = v => { v = String(v == null ? '' : v).trim(); return /^\d{1,3}$/.test(v) ? +v : null; };
+  const junk = n => !n || /^KART\s*\d+$/i.test(n);
+
+  // ---------- 1. Participantes de una sesión: cada piloto (o equipo) con todas sus vueltas en orden ----------
+  function entries(s, canon) {
+    canon = canon || (x => String(x || '').trim().toUpperCase());
+    const by = new Map(); let anon = 0;
+    (s.stints || []).forEach((t, si) => {
+      if (!t.laps || !t.laps.length) return;
+      const drv = canon(t.driver), team = String(t.team || '').trim().toUpperCase();
+      const name = team || (junk(drv) ? '' : drv);
+      const key = name || ('KART ' + t.kart + '#' + (anon++));
+      let e = by.get(key);
+      if (!e) by.set(key, e = { key, name: name || ('KART ' + t.kart), kart: t.kart, pos: t.pos ?? null, team: !!team && team !== drv, raw: [], drivers: [] });
+      if (t.pos != null && (e.pos == null || t.pos < e.pos)) e.pos = t.pos;
+      if (drv && !junk(drv) && !e.drivers.includes(drv)) e.drivers.push(drv);
+      const hasTs = t.ts && t.ts.length === t.laps.length;
+      t.laps.forEach((x, i) => e.raw.push({ t: x, ts: hasTs && t.ts[i] ? t.ts[i] : null, drv, pc: pitNum(t.pitsv && t.pitsv[i]), pos: t.posv && t.posv[i] ? +t.posv[i] : null,
+        gap: t.gaps && t.gaps[i] != null ? t.gaps[i] : null, si, i, v0: t.v0 ?? null }));
+    });
+    const out = [...by.values()];
+    out.forEach(e => {
+      if (e.raw.every(l => l.ts)) e.raw.sort((a, b) => a.ts - b.ts || a.si - b.si || a.i - b.i); else e.raw.forEach(l => { l.ts = null; });
+      const n0 = e.raw[0].v0 || 1;
+      e.laps = e.raw.map((l, i) => ({ n: n0 + i, t: l.t, ts: l.ts, drv: l.drv, pc: l.pc, pos: l.pos, gap: l.gap }));
+      e.hasTs = e.laps.every(l => l.ts);
+      delete e.raw;
+    });
+    return out;
+  }
+
+  // ---------- 2. Paradas y relevos ----------
+  function findPits(E, isRace) {
+    const med = e => median(e.laps.map(l => l.t));
+    const hasPc = E.some(e => { let m = e.laps[0].pc ?? 0; return e.laps.some(l => l.pc != null && l.pc > m); });
+    const longLap = (e, l, m) => l.t > Math.max(1.5 * m, m + 20);
+    // sin contador de paradas (PDF): solo se dan por paradas las vueltas muy largas si las tiene buena parte de la parrilla
+    const share = hasPc || !isRace ? 0 : E.filter(e => { const m = med(e); return e.laps.some((l, i) => i > 0 && longLap(e, l, m)); }).length / (E.length || 1);
+    // vueltas imposibles: muy por debajo de lo que rueda el más rápido (atajos, fallos del cronometraje)
+    const allT = E.flatMap(e => e.laps.map(l => l.t)), floor = allT.length >= 20 ? quant(allT, 0.03) * 0.97 : 0;
+    E.forEach(e => {
+      const m = med(e), L = e.laps, ev = [];
+      L.forEach(l => { l.kind = l.t < 0.6 * m || l.t < floor ? 'x' : 'ok'; });
+      if (hasPc) { let run = L[0].pc ?? 0; L.forEach((l, i) => { if (i > 0 && l.pc != null) { if (l.pc > run) ev.push(i); run = l.pc; } }); } // si el contador baja (fallo de Apex), se sigue desde ahí
+      else if (share >= 0.4 && E.length >= 3) L.forEach((l, i) => { if (i > 0 && longLap(e, l, m)) ev.push(i); });
+      const blocks = [];
+      ev.forEach(i => {
+        let a = i, b = i;
+        if (hasPc && L[i].t < 1.3 * m && i > 0 && L[i - 1].t > 1.3 * m) a = i - 1;          // el contador llegó una vuelta tarde
+        if (hasPc && L[i].t < 1.3 * m && i + 1 < L.length && L[i + 1].t > 1.3 * m) b = i + 1; // o una vuelta pronto
+        const last = blocks[blocks.length - 1];
+        if (last && a <= last.b + 2) { last.b = Math.max(last.b, b); return; }
+        blocks.push({ a, b, auto: !hasPc });
+      });
+      // un salto del contador sin tiempo perdido no es una parada (fallo del cronometraje)
+      for (let k = blocks.length - 1; k >= 0; k--) { const bl = blocks[k]; let s = 0; for (let i = bl.a; i <= bl.b; i++) s += L[i].t; if (s < 1.15 * m * (bl.b - bl.a + 1)) blocks.splice(k, 1); }
+      blocks.forEach((bl, k) => { // vuelta(s) de salida de box: siguen siendo claramente lentas
+        const stop = k + 1 < blocks.length ? blocks[k + 1].a : L.length;
+        let ext = 0; while (bl.b + 1 < stop && ext < 2 && L[bl.b + 1].t > 1.06 * m) { bl.b++; ext++; }
+        for (let i = bl.a; i <= bl.b; i++) L[i].kind = L[i].kind === 'x' ? 'x' : 'pit';
+      });
+      e.pits = blocks.map((bl, k) => ({ idx: k, a: bl.a, b: bl.b, lap: L[bl.a].n, auto: bl.auto, time: L.slice(bl.a, bl.b + 1).reduce((x, l) => x + l.t, 0), nl: bl.b - bl.a + 1 }));
+      e.hasPc = hasPc;
+    });
+  }
+
+  function buildStints(E, cutPct) {
+    const cut = 1 + (cutPct || 3) / 100;
+    E.forEach(e => {
+      const L = e.laps, segs = []; let a = 0;
+      e.pits.forEach(p => { if (p.a > a) segs.push([a, p.a - 1]); a = p.b + 1; });
+      if (a < L.length) segs.push([a, L.length - 1]);
+      e.stints = segs.map(([i0, i1], k) => {
+        const ls = L.slice(i0, i1 + 1);
+        ls.forEach(l => { l.st = k; if (l.kind === 'ok' && l.n === 1) l.kind = 'start'; });
+        const cand = ls.filter(l => l.kind === 'ok');
+        const best = cand.length ? Math.min(...cand.map(l => l.t)) : null;
+        cand.forEach(l => { if (l.t > best * cut) l.kind = 'inc'; else l.kind = 'clean'; });
+        return { idx: k, i0, i1, n0: L[i0].n, n1: L[i1].n, laps: ls };
+      });
+      L.forEach(l => { if (l.st == null) l.st = -1; });
+      const clean = L.filter(l => l.kind === 'clean').map(l => l.t);
+      e.pace = median(clean); e.best = clean.length ? Math.min(...clean) : null; e.nClean = clean.length;
+    });
+  }
+
+  // ---------- 3. Referencia de la parrilla: lo que rodaba "el resto" en cada vuelta ----------
+  function fieldRef(E) {
+    const pool = {}; let lo = Infinity, hi = -Infinity;
+    E.forEach(e => e.laps.forEach(l => { if (l.kind === 'clean') { (pool[l.n] = pool[l.n] || []).push(l.t); lo = Math.min(lo, l.n); hi = Math.max(hi, l.n); } }));
+    const ref = {}, p25 = {}, p75 = {}, all = E.flatMap(e => e.laps.filter(l => l.kind === 'clean').map(l => l.t)), gm = median(all);
+    for (let n = lo; n <= hi; n++) {
+      let v = []; for (let d = -2; d <= 2; d++) if (pool[n + d]) v = v.concat(pool[n + d]);
+      if (v.length >= 5) { ref[n] = median(v); p25[n] = quant(v, 0.25); p75[n] = quant(v, 0.75); }
+    }
+    return { ref, p25, p75, median: gm, lo, hi };
+  }
+
+  function stintStats(E, F) {
+    E.forEach(e => {
+      e.laps.forEach(l => { const r = F.ref[l.n]; l.d = r != null && (l.kind === 'clean' || l.kind === 'inc') ? l.t - r : null; });
+      e.stints.forEach(st => {
+        const cl = st.laps.filter(l => l.kind === 'clean'), ts = cl.map(l => l.t), dl = cl.filter(l => l.d != null);
+        const seq = st.laps.map(l => (l.kind === 'clean' || l.kind === 'inc') ? l.t : null);
+        Object.assign(st, { n: st.laps.length, nClean: cl.length, best: ts.length ? Math.min(...ts) : null, pace: median(ts), mean: ts.length ? mean(ts) : null, sd: sd(ts),
+          b3: bestRun(seq, 3), b5: bestRun(seq, 5), slope: slope(cl.map(l => [l.n, l.t])), dField: dl.length >= 3 ? median(dl.map(l => l.d)) : null, sdField: sd(dl.map(l => l.d)), nField: dl.length,
+          slopeField: slope(dl.map(l => [l.n, l.d])), inc: st.laps.filter(l => l.kind === 'inc').length,
+          drivers: [...new Set(st.laps.map(l => l.drv).filter(d => d && !junk(d)))] });
+        // primera mitad frente a segunda mitad del relevo (con la pista descontada si se puede)
+        if (dl.length >= 8) { const h = dl.length >> 1; st.half = median(dl.slice(h).map(l => l.d)) - median(dl.slice(0, h).map(l => l.d)); } else st.half = null;
+      });
+      // regularidad: cuánto bailan sus vueltas limpias alrededor del ritmo de cada relevo
+      const res = e.stints.flatMap(st => st.laps.filter(l => l.kind === 'clean').map(l => l.t - st.pace));
+      e.sd = sd(res);
+      const seqAll = e.laps.map(l => (l.kind === 'clean' || l.kind === 'inc') ? l.t : null);
+      e.b3 = bestRun(seqAll, 3); e.b5 = bestRun(seqAll, 5);
+      const dAll = e.laps.filter(l => l.kind === 'clean' && l.d != null).map(l => l.d);
+      e.dField = dAll.length >= 3 ? median(dAll) : null;
+      e.pits.forEach(p => { p.loss = e.pace != null ? p.time - p.nl * e.pace : null; });
+      e.pitLoss = e.pits.reduce((x, p) => x + (p.loss || 0), 0);
+      e.incLoss = e.laps.filter(l => l.kind === 'inc').reduce((x, l) => x + (l.t - (e.stints[l.st] && e.stints[l.st].pace != null ? e.stints[l.st].pace : e.pace)), 0);
+      e.nInc = e.laps.filter(l => l.kind === 'inc').length;
+      e.total = e.laps.reduce((x, l) => x + l.t, 0);
+      // tráfico: vueltas pegado al de delante
+      const tr = e.laps.filter(l => l.kind === 'clean' && l.gap != null && l.d != null);
+      const inT = tr.filter(l => l.gap < 0.6), free = tr.filter(l => l.gap >= 1.5);
+      e.traffic = tr.length >= 8 ? { n: tr.length, nIn: inT.length, share: inT.length / tr.length, dIn: inT.length >= 3 ? median(inT.map(l => l.d)) : null, dFree: free.length >= 3 ? median(free.map(l => l.d)) : null } : null;
+      // posiciones
+      const ps = e.laps.filter(l => l.pos).map(l => l.pos);
+      e.posStart = ps.length ? ps[0] : null; e.posEnd = ps.length ? ps[ps.length - 1] : null; e.posBest = ps.length ? Math.min(...ps) : null;
+    });
+  }
+  const rankOf = (E, e, f, desc) => { const v = f(e); if (v == null) return null; const o = E.map(f).filter(x => x != null); return o.filter(x => desc ? x > v + 1e-9 : x < v - 1e-9).length + 1; };
+
+  // ---------- 4. La sesión completa ----------
+  function session(s, o) {
+    o = o || {};
+    const isRace = o.isRace != null ? o.isRace : !/CRONO|QUALI|CLASIF|ENTREN|PRACT|LIBRE/i.test((s.type || '') + ' ' + (s.title || ''));
+    const E = entries(s, o.canon).filter(e => e.laps.length >= 2);
+    findPits(E, isRace); buildStints(E, o.cutPct);
+    const F = fieldRef(E); stintStats(E, F);
+    E.sort((a, b) => (a.pos ?? 999) - (b.pos ?? 999) || (a.pace ?? 999) - (b.pace ?? 999));
+    const pl = E.flatMap(e => e.pits.map(p => p.loss)).filter(x => x != null);
+    E.forEach(e => { e.rk = { best: rankOf(E, e, x => x.best), pace: rankOf(E, e, x => x.pace), b5: rankOf(E, e, x => x.b5), sd: rankOf(E, e, x => x.sd), b3: rankOf(E, e, x => x.b3) }; });
+    return { entries: E, field: F, isRace, hasPits: E.some(e => e.pits.length), pitLossMed: median(pl), n: E.length };
+  }
+
+  // ---------- 5. Efecto de cada parada: qué cambió en el ritmo frente al resto, antes y después ----------
+  // changed[k] = true (cambió de kart) / false (mismo kart) / null (sin marcar)
+  function pitEffects(e, changed) {
+    return e.pits.map((p, k) => {
+      const a = e.stints.filter(st => st.i1 < p.a).pop(), b = e.stints.find(st => st.i0 > p.b), ch = changed ? changed[k] : null;
+      const r = { idx: k, lap: p.lap, loss: p.loss, changed: ch == null ? null : !!ch, before: a || null, after: b || null, delta: null, se: null, raw: null };
+      if (a && b && a.pace != null && b.pace != null) r.raw = b.pace - a.pace;
+      if (a && b && a.dField != null && b.dField != null) { r.delta = b.dField - a.dField; r.se = Math.sqrt((a.sdField || 0) ** 2 / a.nField + (b.sdField || 0) ** 2 / b.nField); }
+      r.clear = r.delta != null && Math.abs(r.delta) > Math.max(0.05, 2 * (r.se || 0));
+      return r;
+    });
+  }
+
+  // ---------- 6. Cara a cara con un rival ----------
+  function h2h(e, r) {
+    const me = new Map(e.laps.map(l => [l.n, l])), common = r.laps.filter(l => me.has(l.n)).map(l => l.n);
+    if (common.length < 2) return null;
+    const n1 = common[0], N = common[common.length - 1], useTs = e.hasTs && r.hasTs;
+    const rv = new Map(r.laps.map(l => [l.n, l]));
+    // distancia vuelta a vuelta: positivo = voy por delante
+    const gap = []; let ce = 0, cr = 0;
+    common.forEach(n => { const a = me.get(n), b = rv.get(n); if (useTs) gap.push([n, b.ts - a.ts]); else { ce += a.t; cr += b.t; gap.push([n, cr - ce]); } });
+    const final = gap[gap.length - 1][1];
+    // la misma distancia descontando lo perdido en las paradas de cada uno: queda solo lo ganado o perdido rodando
+    const exc = x => { const m = new Map(); let c = 0; x.laps.forEach(l => { if (l.kind === 'pit') c += l.t - x.pace; m.set(l.n, c); }); return m; };
+    const xe = exc(e), xr = exc(r), gapAdj = gap.map(([n, g]) => [n, g + (xe.get(n) || 0) - (xr.get(n) || 0)]);
+    const within = (x, l) => l.n > n1 && l.n <= N;
+    const part = x => { const L = x.laps.filter(l => within(x, l)); const pace = x.pace;
+      const pit = L.filter(l => l.kind === 'pit').reduce((s, l) => s + l.t - pace, 0), inc = L.filter(l => l.kind === 'inc' || l.kind === 'x' || l.kind === 'start').reduce((s, l) => s + l.t - pace, 0);
+      return { pit, inc, npit: new Set(x.pits.filter(p => x.laps[p.a].n > n1 && x.laps[p.a].n <= N).map(p => p.idx)).size }; };
+    const pe = part(e), pr = part(r), start = gap[0][1];
+    // todo en "segundos a mi favor" (positivo = gano yo)
+    const comp = { start, pits: pr.pit - pe.pit, inc: pr.inc - pe.inc }; comp.pace = final - comp.start - comp.pits - comp.inc;
+    let won = 0, lost = 0; common.forEach(n => { const a = me.get(n), b = rv.get(n); if (a.kind === 'clean' && b.kind === 'clean') { if (a.t < b.t - 0.0005) won++; else if (b.t < a.t - 0.0005) lost++; } });
+    return { rival: r, n1, N, useTs, gap, gapAdj, final, comp, won, lost, laps: N - n1, paceDiff: e.pace != null && r.pace != null ? e.pace - r.pace : null, bestDiff: e.best != null && r.best != null ? e.best - r.best : null,
+      b5Diff: e.b5 != null && r.b5 != null ? e.b5 - r.b5 : null, sdDiff: e.sd != null && r.sd != null ? e.sd - r.sd : null, lapDiff: e.laps.length - r.laps.length };
+  }
+
+  // media móvil de la diferencia con la parrilla (para ver la tendencia sin el ruido de cada vuelta)
+  function rolling(e, w) {
+    w = w || 5; const pts = e.laps.filter(l => l.kind === 'clean' && l.d != null), out = [];
+    pts.forEach((l, i) => { const a = Math.max(0, i - (w >> 1)), b = Math.min(pts.length, a + w), seg = pts.slice(Math.max(0, b - w), b).filter(x => x.st === l.st); if (seg.length >= Math.min(3, w)) out.push({ n: l.n, v: mean(seg.map(x => x.d)), st: l.st }); });
+    return out;
+  }
+
+  // el día sesión a sesión de un piloto
+  function dayTrend(sessions, name, o) {
+    const out = [];
+    sessions.slice().sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)).forEach(s => {
+      let R; try { R = session(s, o); } catch (err) { return; }
+      const e = R.entries.find(x => x.name === name || x.drivers.includes(name)); if (!e || e.pace == null) return;
+      const paces = R.entries.map(x => x.pace).filter(x => x != null), bests = R.entries.map(x => x.best).filter(x => x != null);
+      out.push({ s, kart: e.kart, pos: e.pos, n: R.n, laps: e.laps.length, best: e.best, bestRk: e.rk.best, pace: e.pace, paceRk: e.rk.pace, vsMed: e.pace - median(paces), vsBest: e.best - Math.min(...bests), sd: e.sd, pits: e.pits.length, isRace: R.isRace });
+    });
+    return out;
+  }
+
+  root.Analisis = { session, pitEffects, h2h, rolling, dayTrend, entries, median, mean, sd, quant, slope };
+})(typeof window !== 'undefined' ? window : globalThis);

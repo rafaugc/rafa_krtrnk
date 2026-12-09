@@ -16,6 +16,9 @@ Cambios ("ops"), los mismos que entiende la página:
   {"o":"t","f":FONDO,"r":RESALTE}  colores de la app (igual en todos los dispositivos)
   {"o":"v","c":CIRCUITO,"v":[SEGUNDOS,…]|null}   vueltas normales del circuito (en seco, a 85 kg; una por trazado)
   {"o":"l","c":CIRCUITO,"v":SEGUNDOS|null}   lastre del circuito: segundos por vuelta que cuestan 10 kg
+  {"o":"k","k":"circuito|día|hora","e":PILOTO|"*","v":[[1|0|null, KART|null],…]|1|0|null}
+                                   cambios de kart en las paradas de una carrera (Análisis de carrera): una pareja por parada
+                                   (¿cambió?, nº del kart nuevo); con "e":"*", la regla de toda la carrera (1 todos cambian, 0 nadie)
 """
 from __future__ import annotations
 
@@ -46,7 +49,7 @@ def load() -> dict:
         d = json.loads(PIL.read_text())
     except Exception:
         d = {}
-    for k, v in (('unir', {}), ('quitar', []), ('mojado', {}), ('distintos', []), ('lastre', {}), ('vref', {})):
+    for k, v in (('unir', {}), ('quitar', []), ('mojado', {}), ('distintos', []), ('lastre', {}), ('vref', {}), ('karts', {})):
         d.setdefault(k, v)
     return d
 
@@ -109,6 +112,28 @@ def apply_op(d: dict, o: dict) -> None:
                 d['lastre'][c] = round(float(v), 3)
             else:
                 d['lastre'].pop(c, None)
+    elif t == 'k':
+        k, e, v = str(o.get('k') or ''), re.sub(r'\s+', ' ', str(o.get('e') or '')).strip()[:80], o.get('v')
+        if MOJ_RE.match(k) and e:
+            g = d['karts'].setdefault(k, {})
+            if e == '*':
+                new = v if v in (0, 1) and not isinstance(v, bool) else None
+            elif isinstance(v, list):
+                new = []
+                for it in v[:80]:
+                    c, kn = (it + [None, None])[:2] if isinstance(it, list) else (None, None)
+                    kn = re.sub(r'[^\w-]', '', str(kn))[:4] if kn not in (None, '') else None
+                    new.append([c if c in (0, 1) and not isinstance(c, bool) else None, kn or None])
+                if not any(c is not None or kn for c, kn in new):
+                    new = None
+            else:
+                new = None
+            if new is None:
+                g.pop(e, None)
+            else:
+                g[e] = new
+            if not g:
+                d['karts'].pop(k, None)
     elif t == 't':
         if o.get('f') in TEMA_F and o.get('r') in TEMA_R:
             d['tema'] = {'f': o['f'], 'r': o['r']}
@@ -131,6 +156,8 @@ def dump(d: dict) -> str:
         out['vref'] = dict(sorted(d['vref'].items()))
     if d.get('lastre'):
         out['lastre'] = dict(sorted(d['lastre'].items()))
+    if d.get('karts'):
+        out['karts'] = {k: dict(sorted(v.items())) for k, v in sorted(d['karts'].items())}
     if d.get('tema'):
         out['tema'] = d['tema']
     if d.get('_ultimo'):

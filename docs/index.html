@@ -21,6 +21,8 @@ try{const t=JSON.parse(localStorage.getItem('blr_tema')||'null')||{},h=document.
 <script src="ingeniero.js?v=20261202f"></script>
 <script src="ingeniero-ui.js?v=20261202f"></script>
 <script src="racebox.js?v=20261128a"></script>
+<script src="analisis.js?v=20261209a"></script>
+<script src="analisis-ui.js?v=20261209a"></script>
 <link rel="stylesheet" href="tema.css?v=1">
 <style>
 .tema{position:relative}.tema>button{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;cursor:pointer;color:var(--mute);font-size:12px;display:inline-flex;gap:6px;align-items:center}
@@ -152,6 +154,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--hover)}
     <a data-v="ranking" class="on">Karts del día</a>
     <a data-v="pilotos">Pilotos</a>
     <a data-v="score">Score pilotos</a>
+    <a data-v="ana">📊 Análisis de carrera</a>
     <a data-v="pista">En pista ahora</a>
     <a data-v="ing">Estrategia</a>
     <a data-v="sesiones">Sesiones</a>
@@ -182,6 +185,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--hover)}
   </section>
   <section class="view" id="v-pilotos"><div id="pilOut"></div></section>
   <section class="view" id="v-score"><div id="scoreOut"></div></section>
+  <section class="view" id="v-ana"><div id="anaOut"></div></section>
   <section class="view" id="v-pista"><div id="pistaOut"></div></section>
   <section class="view" id="v-ing"><div id="ingOut"></div></section>
   <section class="view" id="v-sesiones"><div id="sesOut"></div></section>
@@ -222,7 +226,7 @@ const excluded = new Set(); // sesiones quitadas a mano de la selección
 let clock = null;       // cuenta atrás de la sesión en directo
 let openSes = null, subTab = 'clas';
 const openTeams = new Set(), openDetTeams = new Set();
-document.head.insertAdjacentHTML('beforeend', '<style>' + IngUI.CSS + '</style>');
+document.head.insertAdjacentHTML('beforeend', '<style>' + IngUI.CSS + AnaUI.CSS + '</style>');
 $('kmodal').onclick = e => { if (e.target.id === 'kmodal' || e.target.closest('[data-close]')) $('kmodal').hidden = true; };
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $('kmodal').hidden = true; });
 const opts = { method: 'model', noTraffic: false, cutPct: 3, cond: store.get('cond', 'auto'), evo: store.get('evo', true) };
@@ -238,6 +242,7 @@ document.querySelectorAll('#tabs a').forEach(a => a.onclick = () => {
   if (a.dataset.v === 'piloto') { pilotReady = false; renderPilot(true); }
   if (a.dataset.v === 'circuitos') renderCircs();
   if (a.dataset.v === 'score') renderScore();
+  if (a.dataset.v === 'ana') renderAna(true);
   if (a.dataset.v === 'capturas') renderCapturas();
   if (a.dataset.v === 'pdf') renderPdf();
 });
@@ -561,7 +566,7 @@ function render() {
   const ses = prepSes(filterCond(all.filter(x => !selOff(x)), opts.cond));
   const prior = $('useScore').checked && opts.method === 'model' && SC.res ? SC.res.priorPct : null;
   A = ses.length ? KartCore.analyze(ses, { method: opts.method, noTraffic: opts.noTraffic, cutPct: opts.cutPct, dropFirst: true, priorPct: prior, evo: opts.evo, w10: lastreOf(C.slug) ?? undefined, refNormal: vrefOf(C.slug) ?? undefined }) : null;
-  renderSel(all); renderRanking(ses); renderPilotos(ses); renderPista(); renderSes(all); renderIng();
+  renderSel(all); renderRanking(ses); renderPilotos(ses); renderPista(); renderSes(all); renderIng(); renderAna();
 }
 function renderSel(all) {
   const el = $('selOut');
@@ -672,12 +677,13 @@ function ajApply(P, o) {
   else if (o.o === 'v') { P.vref = P.vref || {}; const l = o.v == null ? [] : [].concat(o.v).map(Number).filter(v => v >= 15 && v <= 300); if (!l.length) delete P.vref[o.c]; else P.vref[o.c] = l; }
   else if (o.o === 'l') { P.lastre = P.lastre || {}; if (o.v == null || !isFinite(o.v)) delete P.lastre[o.c]; else P.lastre[o.c] = +o.v; }
   else if (o.o === 't') { if (TEMA_F[o.f] && TEMA_R[o.r]) P.tema = { f: o.f, r: o.r }; }
+  else if (o.o === 'k') { P.karts = P.karts || {}; const g = P.karts[o.k] = P.karts[o.k] || {}; if (o.v == null) delete g[o.e]; else g[o.e] = o.v; if (!Object.keys(g).length) delete P.karts[o.k]; } // cambios de kart en las paradas (Análisis de carrera)
 }
 async function loadPilAdmin() {
   let R = null;
   try { const r = await fetch(RAW + 'data/pilotos.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) R = await r.json(); } catch {}
   PADM_REMOTE = Object.assign({ unir: {}, quitar: [], mojado: {}, distintos: [] }, R || {});
-  const P = { unir: Object.assign({}, PADM_REMOTE.unir), quitar: PADM_REMOTE.quitar.slice(), mojado: Object.assign({}, PADM_REMOTE.mojado), distintos: PADM_REMOTE.distintos.slice(), borrar: [], tema: PADM_REMOTE.tema || null, lastre: Object.assign({}, PADM_REMOTE.lastre || {}), vref: Object.assign({}, PADM_REMOTE.vref || {}) };
+  const P = { unir: Object.assign({}, PADM_REMOTE.unir), quitar: PADM_REMOTE.quitar.slice(), mojado: Object.assign({}, PADM_REMOTE.mojado), distintos: PADM_REMOTE.distintos.slice(), borrar: [], tema: PADM_REMOTE.tema || null, lastre: Object.assign({}, PADM_REMOTE.lastre || {}), vref: Object.assign({}, PADM_REMOTE.vref || {}), karts: JSON.parse(JSON.stringify(PADM_REMOTE.karts || {})) };
   // lo enviado desde cualquier dispositivo que el grabador aún no ha guardado en el archivo
   try {
     const t = await (await fetch(`https://ntfy.sh/${AJ_TOPIC}/json?poll=1&since=${PADM_REMOTE._ultimo || '12h'}`, { cache: 'no-store' })).text();
@@ -696,6 +702,8 @@ async function loadPilAdmin() {
   }
   store.get('pilNo', []).forEach(p => { p = p.split('|').sort().join('|'); if (!PADM.distintos.includes(p)) ops.push({ o: 'd', p }); });
   store.set('pilAdmin', null); store.set('pilNo', []);
+  // cambios de kart marcados en este dispositivo en los 2 últimos días que aún no han llegado al archivo: se reenvían
+  { const loc = store.get('anaMarks', {}), keep = {}; Object.entries(loc).forEach(([id, x]) => { if (!x || Date.now() - x.t > 48 * 3600e3) return; keep[id] = x; const [k, e] = id.split('¦'); if (x.v != null && ((PADM.karts || {})[k] || {})[e] === undefined) ops.push({ o: 'k', k, e, v: x.v }); }); store.set('anaMarks', keep); }
   if (ops.length) ajDo(ops, true);
   ajFlush(); ajListen();
 }
@@ -1631,6 +1639,22 @@ function renderDetail(el, s) {
   if ($('delS')) $('delS').onclick = () => { if (confirm(`¿Borrar la sesión ${s.time} ${s.title || s.type}?\nDeja de contar en todos los rankings.`)) delSessions([s]); };
   el.querySelectorAll('.sub button').forEach(b => b.onclick = () => { subTab = b.dataset.t; renderDetail(el, s); });
   el.querySelectorAll('tr.team[data-team]').forEach(tr => tr.onclick = () => { const k = tr.dataset.team; openDetTeams.has(k) ? openDetTeams.delete(k) : openDetTeams.add(k); renderDetail(el, s); });
+}
+// ================= ANÁLISIS DE CARRERA =================
+// Ritmo de un piloto frente al resto, relevos, paradas (con o sin cambio de kart), tendencias y cara a cara con rivales.
+// El cálculo está en analisis.js y la pantalla en analisis-ui.js. Las marcas de cambio de kart se guardan solas como el resto de ajustes.
+let anaSig = '';
+function renderAna(force) {
+  const el = $('anaOut'); if (!el || !C || !$('v-ana').classList.contains('on')) return;
+  const all = sessionsToday();
+  const sig = all.map(s => sid(s) + ':' + s.stints.reduce((x, t) => x + t.laps.length, 0)).join('|') + JSON.stringify(PADM.karts || {}) + opts.cutPct + [...DAYS].join() + Object.keys(PADM.unir).length + (A ? A.karts.length : 0);
+  if (!force && sig === anaSig) return; anaSig = sig;
+  const keff = {}; (A ? A.karts : []).forEach(k => keff[String(k.kart)] = k.effect);
+  AnaUI.render(el, { sessions: all, sid, esc, fmtT, fmt, canon, store, cutPct: opts.cutPct, days: ALLDAYS, daysOn: DAYS, fmtD, keff, namesKey: Object.keys(PADM.unir).length,
+    toggleDay: d => { if (DAYS.has(d) && DAYS.size > 1) DAYS.delete(d); else DAYS.add(d); loadDays(); refreshRecorded(); },
+    marksGet: s => (PADM.karts || {})[sk(s)] || {},
+    marksSet: (s, e, v) => { const k = sk(s); ajDo([{ o: 'k', k, e, v }], true); const loc = store.get('anaMarks', {}); loc[k + '¦' + e] = { v, t: Date.now() }; store.set('anaMarks', loc); },
+    syncTxt: ajStatusTxt, sortable: makeSortable, rerender: () => renderAna(true) });
 }
 // ================= VISTA PILOTO =================
 let pilotKart = store.get('pilotKart', '');
