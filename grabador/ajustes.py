@@ -18,7 +18,8 @@ Cambios ("ops"), los mismos que entiende la página:
   {"o":"l","c":CIRCUITO,"v":SEGUNDOS|null}   lastre del circuito: segundos por vuelta que cuestan 10 kg
   {"o":"k","k":"circuito|día|hora","e":PILOTO|"*","v":[[1|0|null, KART|null],…]|1|0|null}
                                    cambios de kart en las paradas de una carrera (Análisis de carrera): una pareja por parada
-                                   (¿cambió?, nº del kart nuevo); con "e":"*", la regla de toda la carrera (1 todos cambian, 0 nadie)
+                                   (¿cambió?, nº del kart nuevo); con "e":"*", la regla de toda la carrera (1 todos cambian, 0 nadie,
+                                   2 se marca parada a parada). Sin esa respuesta la app no enseña el análisis.
 """
 from __future__ import annotations
 
@@ -117,7 +118,7 @@ def apply_op(d: dict, o: dict) -> None:
         if MOJ_RE.match(k) and e:
             g = d['karts'].setdefault(k, {})
             if e == '*':
-                new = v if v in (0, 1) and not isinstance(v, bool) else None
+                new = v if v in (0, 1, 2) and not isinstance(v, bool) else None   # 2 = se marca parada a parada
             elif isinstance(v, list):
                 new = []
                 for it in v[:80]:

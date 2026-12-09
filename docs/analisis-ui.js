@@ -67,7 +67,7 @@
 
   // ---------- marcas de cambio de kart ----------
   // m = { '*': 1|0|null (toda la carrera), NOMBRE: [[cambio 1|0|null, nº de kart|null], …] una por parada }
-  function changedOf(m, e) { const a = m[e.name] || [], d = m['*']; return e.pits.map((p, k) => { const v = a[k] ? a[k][0] : null; return v != null ? !!v : d != null ? !!d : null; }); }
+  function changedOf(m, e) { const a = m[e.name] || [], d = m['*']; return e.pits.map((p, k) => { const v = a[k] ? a[k][0] : null; return v != null ? !!v : d === 1 ? true : d === 0 ? false : null; }); } // '*': 1 todos cambian · 0 nadie · 2 parada a parada
   function kartsOf(m, e) {
     const ch = changedOf(m, e), a = m[e.name] || [], out = {}; let cur = String(e.kart), sure = true; let nth = 1;
     const order = [];
@@ -203,6 +203,31 @@
       <div class="mini" style="margin-top:8px;white-space:normal">El titular es el piloto que se analiza y con el que se compara a todos los demás; se recuerda para la próxima vez. Los rivales marcados son los que se dibujan en las gráficas. Todo se calcula con las vueltas «limpias»: sin la salida, sin las vueltas de box y sin las que son más de un ${String(c.cutPct).replace('.', ',')} % más lentas que la mejor de su relevo (trompos, tráfico…).</div>
     </div>`;
 
+    // ---- antes de nada: ¿se cambia de kart en las paradas? Sin esa respuesta no se enseña ningún análisis ----
+    const rule = M['*'], own = M[me.name] || [], needRule = R.hasPits && rule == null, needOwn = R.hasPits && rule === 2 && me.pits.length > 0 && ch.some(v => v == null), gated = needRule || needOwn;
+    const bindTop = () => {
+      bindDays(el); bindSes(el);
+      el.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { S.who = b.dataset.w; S.edit = null; c.store.set('anaYo', S.who); c.rerender(); });
+      el.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { const a = S.riv[rk], n = b.dataset.r, i = a.indexOf(n); if (i >= 0) a.splice(i, 1); else { a.push(n); if (a.length > 4) a.shift(); } c.rerender(); });
+      el.querySelectorAll('#anAll button').forEach(b => b.onclick = () => { ctx.marksSet(s, '*', +b.dataset.a); c.rerender(); });
+      el.querySelectorAll('.yn[data-gp] button').forEach(b => b.onclick = () => { const k = +b.parentNode.dataset.gp, v = +b.dataset.c, o = own[k] ? own[k][0] : null; setMark(s, me, k, o === v ? null : v); c.rerender(); });
+      el.querySelectorAll('input[data-gk]').forEach(i => i.onchange = () => { setMark(s, me, +i.dataset.gk, undefined, i.value.trim().slice(0, 4)); c.rerender(); });
+    };
+    if (R.hasPits) {
+      const npit = A.median(E.filter(e => e.pits.length).map(e => e.pits.length));
+      h += `<div class="card" style="${gated ? 'border-color:var(--acc-line);box-shadow:0 0 0 1px var(--acc-line) inset' : ''}">
+        <h3>${gated ? '① Antes de analizar: ' : ''}¿Se cambia de kart en las paradas?</h3>
+        <div class="lead">Esta carrera tiene paradas (lo normal, ${npit} por piloto). Que se cambie o no de kart cambia la lectura de todo: con cambio, una subida o bajada de ritmo tras la parada se apunta al kart; sin cambio, al piloto, las gomas o el tráfico. ${gated ? '<b>Hasta que no lo marques no se enseña ningún análisis.</b>' : 'Puedes cambiarlo cuando quieras; el análisis se rehace solo.'}</div>
+        <div class="row"><span class="yn" id="anAll"><button data-a="1" class="${rule === 1 ? 'on' : ''}">Sí, todos cambian de kart en cada parada</button><button data-a="0" class="${rule === 0 ? 'on' : ''}">No, nadie cambia de kart</button><button data-a="2" class="${rule === 2 ? 'on' : ''}">Depende: lo marco parada a parada</button></span><span class="mini" data-ajst>${c.syncTxt()}</span></div>
+        ${rule === 2 && me.pits.length ? `<div style="margin-top:12px"><b>Paradas de ${c.esc(me.name)}</b> <span class="mini">${needOwn ? '· marca todas para ver el análisis' : '· las de los rivales se marcan más abajo, en «Relevos»'}</span>
+          ${me.pits.map((p, k) => { const o = own[k] ? own[k][0] : null; return `<div class="row" style="margin-top:8px">🔧 <b>Parada ${k + 1}</b> <span class="mini">vuelta ${p.lap}</span> <span class="yn" data-gp="${k}"><button data-c="1" class="${o === 1 ? 'on' : ''}">Cambió de kart</button><button data-c="0" class="${o === 0 ? 'on' : ''}">Mismo kart</button></span>${o === 1 ? ` <span class="mini">Kart nuevo nº</span> <input type="text" class="kn" inputmode="numeric" data-gk="${k}" value="${c.esc(own[k] && own[k][1] || '')}" placeholder="¿?">` : ''}</div>`; }).join('')}</div>` : ''}
+      </div>`;
+    }
+    if (gated) {
+      h += `<div class="card empty" style="white-space:normal">${needRule ? 'Responde arriba si en esta carrera se cambia de kart en las paradas y aparecerá el análisis completo.' : `Marca arriba, parada a parada, si ${c.esc(me.name)} cambió de kart y aparecerá el análisis completo.`}</div>`;
+      el.innerHTML = h; bindTop(); return;
+    }
+
     // ---- la carrera en general ----
     const G = raceOverview(R, s);
     if (G) {
@@ -307,12 +332,11 @@
       else { const p = o.p, k = o.k, own = mE[k] ? mE[k][0] : null, pe = peE[k], cur = chE[k];
         const eff = pe.delta == null ? '' : ` · <b>después: <span class="${cT(pe.delta)}">${sg(pe.delta)} s por vuelta</span> frente al resto</b>${cur === true ? (pe.clear ? ` → kart nuevo ${pe.delta < 0 ? 'mejor' : 'peor'}` : ' → karts parecidos') : cur === false ? (pe.clear ? ' → con el mismo kart: piloto, gomas o tráfico' : ' → sin cambios') : ''}`;
         rowsS.push(`<tr class="pit"><td colspan="${ed.team ? 11 : 10}"><div class="pitin">🔧 <b>Parada ${k + 1}</b> · vuelta ${p.lap} · ${secs(p.loss)} perdidos${R.pitLossMed != null && p.loss != null ? ` (${sg(p.loss - R.pitLossMed, 1)} s frente a la media)` : ''}${p.auto ? ' · detectada por el tiempo de vuelta' : ''}
-          &nbsp; <b>¿Cambio de kart?</b> <span class="yn" data-pit="${k}"><button data-c="1" class="${own === 1 ? 'on' : ''}">Sí</button><button data-c="0" class="${own === 0 ? 'on' : ''}">No</button></span>${own == null && M['*'] != null ? ` <span class="mini">(${M['*'] ? 'sí' : 'no'}, por la regla de la carrera)</span>` : ''}
+          &nbsp; <b>¿Cambio de kart?</b> <span class="yn" data-pit="${k}"><button data-c="1" class="${own === 1 ? 'on' : ''}">Sí</button><button data-c="0" class="${own === 0 ? 'on' : ''}">No</button></span>${own == null && (M['*'] === 1 || M['*'] === 0) ? ` <span class="mini">(${M['*'] === 1 ? 'sí' : 'no'}, por la regla de la carrera)</span>` : ''}
           ${cur === true ? ` &nbsp;Kart nuevo nº <input type="text" class="kn" inputmode="numeric" data-kn="${k}" value="${c.esc(mE[k] && mE[k][1] || '')}" placeholder="¿?">` : ''}${eff}</div></td></tr>`); }
     });
     h += `<div class="card scroll"><h3>Relevos, paradas y cambio de kart</h3>
       <div class="lead">Cada parada parte la carrera en relevos. Marca en cada parada si hubo cambio de kart: así el análisis sabe si una mejora o una caída de ritmo viene del kart o del piloto. «Frente al resto» = tus vueltas comparadas con lo que rodaba la parrilla en esas mismas vueltas (negativo = más rápido), para que no influya cómo cambia la pista.</div>
-      ${R.hasPits ? `<div class="row" style="margin-bottom:8px"><span class="mini">Regla de esta carrera, en cada parada:</span><span class="yn" id="anAll"><button data-a="1" class="${M['*'] === 1 ? 'on' : ''}">Todos cambian de kart</button><button data-a="0" class="${M['*'] === 0 ? 'on' : ''}">Nadie cambia</button><button data-a="" class="${M['*'] == null ? 'on' : ''}">Marcar uno a uno</button></span><span class="mini" data-ajst>${c.syncTxt()}</span></div>` : ''}
       <div class="row" style="margin-bottom:8px"><span class="mini">Relevos de:</span>${[me].concat(rivals).map(e => `<span class="chipd ${e === ed ? 'on' : ''}" data-e="${c.esc(e.name)}">${e === me ? '' : `<span class="key" style="border-top-color:${colOf(e)}"></span>`}${c.esc(e.name)}</span>`).join('')}</div>
       <table><thead><tr><th class="l">Relevo</th><th>Vueltas</th><th style="text-align:center">Kart</th>${ed.team ? '<th class="l">Piloto</th>' : ''}<th>Mejor</th><th>Ritmo</th><th>Mejor 5 v</th><th>Frente al resto</th><th class="l">Tendencia</th><th>Regularidad</th><th>Lentas</th></tr></thead><tbody>${rowsS.join('')}</tbody></table>
       ${!ed.pits.length ? `<div class="mini" style="margin-top:6px">${R.hasPits ? 'Este piloto no tiene paradas registradas.' : 'En esta sesión no hay paradas: es un único relevo.'}</div>` : ''}</div>`;
@@ -393,13 +417,10 @@
       ${DT.map(d => `<tr class="click ${c.sid(d.s) === S.ses ? 'me' : ''}" data-s="${c.esc(c.sid(d.s))}"><td class="l">${c.daysOn.size > 1 ? c.fmtD(d.s.date) + ' ' : ''}${c.esc(d.s.time)} ${c.esc((d.s.title || '').slice(0, 30))}</td><td class="k" title="${c.keff[d.kart] != null ? 'Calidad en el ranking del día: ' + sg(c.keff[d.kart]) + ' s' : ''}">${c.esc(d.kart)}</td><td class="num">${d.pos ?? ''}<span class="mini">/${d.n}</span></td><td class="num">${d.laps}</td><td class="num">${f3(d.best)} <span class="mini">${ord(d.bestRk)}</span></td><td class="num">${sg(d.vsBest, 3)}</td><td class="num">${f3(d.pace)} <span class="mini">${ord(d.paceRk)}</span></td><td class="num ${cT(d.vsMed)}">${sg(d.vsMed)} s</td><td class="num">${d.sd != null ? '±' + secs(d.sd) : '–'}</td></tr>`).join('')}</tbody></table></div>`;
 
     el.innerHTML = h;
-    bindDays(el); bindSes(el);
-    el.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { S.who = b.dataset.w; S.edit = null; c.store.set('anaYo', S.who); c.rerender(); });
-    el.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { const a = S.riv[rk], n = b.dataset.r, i = a.indexOf(n); if (i >= 0) a.splice(i, 1); else { a.push(n); if (a.length > 4) a.shift(); } c.rerender(); });
+    bindTop();
     el.querySelectorAll('[data-e]').forEach(b => b.onclick = () => { S.edit = b.dataset.e; c.rerender(); });
     el.querySelectorAll('.yn[data-pit] button').forEach(b => b.onclick = () => { const k = +b.parentNode.dataset.pit, v = +b.dataset.c, own = mE[k] ? mE[k][0] : null; setMark(s, ed, k, own === v ? null : v); c.rerender(); });
     el.querySelectorAll('input[data-kn]').forEach(i => i.onchange = () => { setMark(s, ed, +i.dataset.kn, undefined, i.value.trim().slice(0, 4)); c.rerender(); });
-    el.querySelectorAll('#anAll button').forEach(b => b.onclick = () => { ctx.marksSet(s, '*', b.dataset.a === '' ? null : +b.dataset.a); c.rerender(); });
     const exg = el.querySelector('#anExpG');
     if (exg && G) exg.onclick = () => root.AnaExport.open({ kind: 'race', name: 'carrera ' + (s.title || s.type || ''), title: s.title || s.type || '', circuit: s.circuit || c.circuit || '', date: s.date.split('-').reverse().join('/'), dateIso: s.date, time: s.time || '', esc: c.esc, fmtT: c.fmtT, f3, sg, secs, ord, R, G },
       { box: document.getElementById('kmbox'), show: () => { document.getElementById('kmodal').hidden = false; } });
