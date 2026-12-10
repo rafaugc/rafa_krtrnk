@@ -222,5 +222,38 @@
     return out;
   }
 
-  root.Analisis = { session, pitEffects, h2h, rolling, dayTrend, entries, median, mean, sd, quant, slope };
+
+  // ---------- 7. Vuelta a vuelta a fondo: rachas rápidas, tramos regulares, reparto de tiempos ----------
+  // tramos de vueltas seguidas de verdad: se cortan en la salida, las paradas y las vueltas imposibles
+  function segments(e) { const out = []; let cur = []; e.laps.forEach(l => { if (l.kind === 'clean' || l.kind === 'inc') cur.push(l); else { if (cur.length) out.push(cur); cur = []; } }); if (cur.length) out.push(cur); return out; }
+  const runInfo = ls => { const t = ls.map(l => l.t); return { n: ls.length, n0: ls[0].n, n1: ls[ls.length - 1].n, min: Math.min(...t), max: Math.max(...t), avg: mean(t), range: Math.max(...t) - Math.min(...t) }; };
+  const better = (a, b) => !b || a.n > b.n || (a.n === b.n && a.avg < b.avg);
+  // racha más larga de vueltas seguidas en o por debajo de un tiempo
+  function runBelow(e, thr) { let best = null, count = 0; segments(e).forEach(sg => { let cur = []; const close = () => { if (cur.length) { const r = runInfo(cur); if (better(r, best)) best = r; } cur = []; }; sg.forEach(l => { if (l.t <= thr + 1e-9) { cur.push(l); count++; } else close(); }); close(); }); return { best, count }; }
+  // tramo más largo de vueltas seguidas que caben en un arco (máxima − mínima ≤ arco)
+  function runWithin(e, arc) { let best = null; segments(e).forEach(sg => { let a = 0; for (let b = 0; b < sg.length; b++) { for (;;) { let mn = Infinity, mx = -Infinity; for (let i = a; i <= b; i++) { if (sg[i].t < mn) mn = sg[i].t; if (sg[i].t > mx) mx = sg[i].t; } if (mx - mn <= arc + 1e-9) break; a++; } if (b - a + 1 >= 2) { const r = runInfo(sg.slice(a, b + 1)); if (better(r, best)) best = r; } } }); return best; }
+  // las k vueltas seguidas más clavadas (menor diferencia entre la más rápida y la más lenta)
+  function tightest(e, k) { let best = null; segments(e).forEach(sg => { for (let i = 0; i + k <= sg.length; i++) { const r = runInfo(sg.slice(i, i + k)); if (!best || r.range < best.range - 1e-9 || (Math.abs(r.range - best.range) < 1e-9 && r.avg < best.avg)) best = r; } }); return best; }
+  function lapDeep(e, o) {
+    o = o || {}; const margin = o.margin == null ? 0.3 : o.margin, arc = o.arc == null ? 0.2 : o.arc, segs = segments(e), all = segs.flat(); if (all.length < 4 || e.best == null) return null;
+    const thr = o.thr != null ? o.thr : e.best + margin, fast = runBelow(e, thr), reg = runWithin(e, arc);
+    // escalera de tiempos: cuántas vueltas y qué racha por debajo de cada marca
+    const step = e.best > 80 ? 0.2 : 0.1, base = Math.ceil((e.best + 1e-9) / step) * step, ladder = [];
+    for (let i = 0; i < 7; i++) { const t = Math.round((base + i * step) * 1000) / 1000, r = runBelow(e, t - 0.0005); ladder.push({ t, count: r.count, run: r.best }); }
+    const arcs = [0.1, 0.15, 0.2, 0.3, 0.5].map(a => ({ arc: a, run: runWithin(e, a) }));
+    // reparto de tiempos en tramos de una décima (o dos)
+    const b0 = Math.floor(e.best / step) * step, hist = []; for (let i = 0; i < 12; i++) hist.push({ a: b0 + i * step, b: b0 + (i + 1) * step, n: 0 }); let over = 0;
+    all.forEach(l => { const i = Math.floor((l.t - b0) / step + 1e-9); if (i >= 0 && i < hist.length) hist[i].n++; else over++; });
+    while (hist.length > 4 && hist[hist.length - 1].n === 0) hist.pop();
+    // de una vuelta a la siguiente
+    const jumps = []; segs.forEach(sg => { for (let i = 1; i < sg.length; i++) jumps.push({ n: sg[i].n, d: sg[i].t - sg[i - 1].t }); });
+    const cleanJ = jumps.filter(j => Math.abs(j.d) < e.best * 0.03).map(j => Math.abs(j.d));
+    // bloques de 5 vueltas
+    const blocks = []; segs.forEach(sg => { for (let i = 0; i + 3 <= sg.length; i += 5) { const part = sg.slice(i, i + 5).filter(l => l.kind === 'clean'); if (part.length >= 3) blocks.push({ n0: sg[i].n, n1: sg[Math.min(i + 4, sg.length - 1)].n, avg: mean(part.map(l => l.t)), n: part.length }); } });
+    const within = d => all.filter(l => l.t <= e.best + d + 1e-9).length;
+    return { n: all.length, thr, margin, arc, fast, reg, ladder, arcs, hist, over, step, t5: tightest(e, 5), t10: tightest(e, 10), jumpMed: median(cleanJ), jumpMax: jumps.slice().sort((a, b) => Math.abs(b.d) - Math.abs(a.d))[0] || null,
+      blocks, w02: within(0.2), w05: within(0.5), w10: within(1), segs };
+  }
+
+  root.Analisis = { lapDeep, runBelow, runWithin, tightest, session, pitEffects, h2h, rolling, dayTrend, entries, median, mean, sd, quant, slope };
 })(typeof window !== 'undefined' ? window : globalThis);

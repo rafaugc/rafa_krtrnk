@@ -49,6 +49,16 @@
   .an .mvp{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--acc-bg);border:1px solid var(--acc-line);border-radius:12px;padding:10px 14px;margin:10px 0;white-space:normal}
   .an .mvp b{font:700 26px "Barlow Condensed";color:var(--acc-txt)}
   .an .pbar{height:8px;border-radius:4px;background:var(--acc-txt);min-width:3px}
+  .an .hb{display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;align-items:center;font-size:12px}
+  .an .hb .hl{font-family:"JetBrains Mono",monospace;color:var(--mute);white-space:nowrap}
+  .an .hb .ht{height:14px;border-radius:3px;background:var(--panel2);overflow:hidden}.an .hb .ht>i{display:block;height:100%;border-radius:3px;background:var(--acc-txt);min-width:2px}
+  .an .hb .ht>i.o{background:var(--mute)}.an .hb .ht>i.g{background:var(--fast)}.an .hb .ht>i.r{background:var(--slow)}
+  .an .hb .hv{font-family:"JetBrains Mono",monospace;white-space:nowrap}
+  .an .lapg{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:4px;margin-top:8px}
+  .an .lapg>div{border:1px solid var(--line);border-radius:6px;padding:3px 5px;font-size:11px;line-height:1.3;background:var(--panel2)}
+  .an .lapg .ln{color:var(--mute);font-size:10px}.an .lapg .lt{font-family:"JetBrains Mono",monospace}
+  .an .lapg .f{border-color:var(--fast);background:color-mix(in srgb,var(--fast) 14%,transparent)}.an .lapg .rg{box-shadow:0 0 0 2px var(--acc-line) inset}
+  .an .lapg .sl{opacity:.75;border-color:var(--slow)}.an .lapg .pt{opacity:.5;border-style:dashed}.an .lapg .bst{border-color:var(--purple);background:color-mix(in srgb,var(--purple) 22%,transparent)}
   .an .vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:8px;margin-top:10px}
   .an .vs>div{text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13px;line-height:1.5;white-space:normal}
   `;
@@ -368,6 +378,59 @@
       }
     }
 
+    // ---- vuelta a vuelta a fondo ----
+    const mg = +c.store.get('anaMargin', 0.3), arc = +c.store.get('anaArc', 0.2), LD = me.best != null ? A.lapDeep(me, { margin: mg, arc }) : null;
+    if (LD) {
+      const d2 = x => x.toFixed(2).replace('.', ','), rng = r => r ? `${r.n0}–${r.n1}` : '–', pct = n => Math.round(n / LD.n * 100);
+      const runTxt = r => r ? `<b>${r.n} vueltas</b> seguidas (de la ${r.n0} a la ${r.n1}), media ${f3(r.avg)}, entre ${f3(r.min)} y ${f3(r.max)}` : 'ninguna';
+      const maxLad = Math.max(1, ...LD.ladder.map(x => x.count)), maxH = Math.max(1, ...LD.hist.map(x => x.n), LD.over), maxArc = Math.max(1, ...LD.arcs.map(x => x.run ? x.run.n : 0));
+      const bl = LD.blocks, bMin = bl.length ? Math.min(...bl.map(b => b.avg)) : 0, bMax = bl.length ? Math.max(...bl.map(b => b.avg)) : 1;
+      const inRun = (l, r) => r && l.n >= r.n0 && l.n <= r.n1;
+      // lo mismo para toda la parrilla, con la misma vara de medir
+      const cmp = E.filter(e => e.best != null).map(e => ({ e, own: A.lapDeep(e, { margin: mg, arc }), abs: A.runBelow(e, LD.thr) })).filter(x => x.own);
+      const rkOf = (f, desc) => { const v = f(cmp.find(x => x.e === me)); return v == null ? null : cmp.filter(x => { const o = f(x); return o != null && (desc ? o > v : o < v); }).length + 1; };
+      const rkFast = rkOf(x => x.own.fast.best ? x.own.fast.best.n : 0, true), rkReg = rkOf(x => x.own.reg ? x.own.reg.n : 0, true), rkT5 = rkOf(x => x.own.t5 ? x.own.t5.range : null, false);
+      const note = [
+        `La racha rápida más larga de ${nm}: ${runTxt(LD.fast.best)}, todas a menos de ${d2(mg)} s de su mejor vuelta (${f3(me.best)})${rkFast ? `; es la ${ord(rkFast)} más larga de la parrilla, cada uno medido contra su propia mejor vuelta` : ''}. En total rodó ${LD.fast.count} de ${LD.n} vueltas (${pct(LD.fast.count)} %) en ese margen.`,
+        LD.reg ? `Su tramo más regular: ${runTxt(LD.reg)}: ${LD.reg.n} vueltas en un arco de solo ${f3(LD.reg.range).replace(/^0:/, '')} s${rkReg ? ` (${ord(rkReg)} de la parrilla con un arco de ${d2(arc)} s)` : ''}.` : '',
+        LD.t5 ? `Sus 5 vueltas seguidas más clavadas fueron de la ${LD.t5.n0} a la ${LD.t5.n1}: solo ${d2(LD.t5.range)} s entre la más rápida y la más lenta${rkT5 ? ` (${ord(rkT5)} de la parrilla)` : ''}${LD.t10 ? `; y las 10 más clavadas, de la ${LD.t10.n0} a la ${LD.t10.n1}, en ${d2(LD.t10.range)} s` : ''}.` : '',
+        LD.jumpMed != null ? `De una vuelta a la siguiente suele variar ${d2(LD.jumpMed)} s${LD.jumpMax ? `; el salto más grande fue en la vuelta ${LD.jumpMax.n} (${sg(LD.jumpMax.d)} s respecto a la anterior)` : ''}.` : '',
+        bl.length >= 3 ? (() => { const b = bl.slice().sort((x, y) => x.avg - y.avg); return `Por bloques de 5 vueltas, el mejor fue el de las vueltas ${b[0].n0}–${b[0].n1} (${f3(b[0].avg)}) y el más lento el de las ${b[b.length - 1].n0}–${b[b.length - 1].n1} (${f3(b[b.length - 1].avg)}): ${d2(b[b.length - 1].avg - b[0].avg)} s de diferencia.`; })() : ''].filter(Boolean);
+      h += `<div class="card"><h3>🔬 Vuelta a vuelta a fondo · ${nm}</h3>
+        <div class="lead">Las vueltas del titular, una a una: sus rachas rápidas, sus tramos más regulares y cómo se reparten sus tiempos. Solo cuentan vueltas seguidas de verdad: una parada, la salida o una vuelta imposible cortan la racha.</div>
+        <div class="row" style="margin-bottom:6px"><span class="mini">Racha rápida = vueltas seguidas a menos de</span><span class="yn" id="anMg">${[0.2, 0.3, 0.5, 0.75].map(v => `<button data-v="${v}" class="${v === mg ? 'on' : ''}">${d2(v)} s</button>`).join('')}</span><span class="mini">de su mejor vuelta</span></div>
+        <div class="row" style="margin-bottom:10px"><span class="mini">Tramo regular = vueltas seguidas dentro de un arco de</span><span class="yn" id="anArc">${[0.1, 0.15, 0.2, 0.3, 0.5].map(v => `<button data-v="${v}" class="${v === arc ? 'on' : ''}">${d2(v)} s</button>`).join('')}</span></div>
+        <div class="tiles">
+          ${tile('Racha rápida más larga', LD.fast.best ? LD.fast.best.n + ' v' : '–', LD.fast.best ? `vueltas ${rng(LD.fast.best)} · media ${f3(LD.fast.best.avg)}` : 'ninguna vuelta en ese margen')}
+          ${tile('Vueltas en ese margen', LD.fast.count + ' de ' + LD.n, pct(LD.fast.count) + ' % · por debajo de ' + f3(LD.thr))}
+          ${tile('Tramo regular más largo', LD.reg ? LD.reg.n + ' v' : '–', LD.reg ? `vueltas ${rng(LD.reg)} · arco real ${d2(LD.reg.range)} s` : '')}
+          ${tile('5 vueltas más clavadas', LD.t5 ? d2(LD.t5.range) + ' s' : '–', LD.t5 ? `vueltas ${rng(LD.t5)} · media ${f3(LD.t5.avg)}` : '')}
+          ${tile('10 vueltas más clavadas', LD.t10 ? d2(LD.t10.range) + ' s' : '–', LD.t10 ? `vueltas ${rng(LD.t10)} · media ${f3(LD.t10.avg)}` : 'no hay 10 seguidas')}
+          ${tile('De una vuelta a otra', LD.jumpMed != null ? '±' + d2(LD.jumpMed) + ' s' : '–', 'variación habitual entre vueltas seguidas')}
+        </div>
+        <div class="note"><b>Qué dicen los datos:</b><ul class="read" style="margin-top:4px">${note.map(x => `<li>${x}</li>`).join('')}</ul></div>
+        <div class="two" style="margin-top:14px">
+          <div><h4 style="margin:0 0 6px">Escalera de tiempos</h4><div class="mini" style="white-space:normal;margin-bottom:6px">Cuántas vueltas hizo por debajo de cada marca, y la racha más larga de vueltas seguidas por debajo de ella.</div>
+            <div class="hb">${LD.ladder.map(x => `<span class="hl">&lt; ${f3(x.t).replace(/,(\d)00$/, ',$1')}</span><span class="ht"><i style="width:${x.count / maxLad * 100}%"></i></span><span class="hv">${x.count} v <span class="mini">· racha ${x.run ? x.run.n + ' (' + rng(x.run) + ')' : '0'}</span></span>`).join('')}</div></div>
+          <div><h4 style="margin:0 0 6px">Tramos regulares según el arco</h4><div class="mini" style="white-space:normal;margin-bottom:6px">El mayor número de vueltas seguidas que caben en cada arco (diferencia entre la más rápida y la más lenta del tramo).</div>
+            <div class="hb">${LD.arcs.map(x => `<span class="hl">≤ ${d2(x.arc)} s</span><span class="ht"><i class="g" style="width:${(x.run ? x.run.n : 0) / maxArc * 100}%"></i></span><span class="hv">${x.run ? x.run.n + ' v <span class="mini">· ' + rng(x.run) + ' · media ' + f3(x.run.avg) + '</span>' : '–'}</span>`).join('')}</div></div>
+        </div>
+        <div class="two" style="margin-top:14px">
+          <div><h4 style="margin:0 0 6px">Dónde caen sus vueltas</h4><div class="mini" style="white-space:normal;margin-bottom:6px">Número de vueltas en cada tramo de ${LD.step === 0.1 ? 'una décima' : 'dos décimas'}. A ${d2(0.2)} s de su mejor: ${LD.w02} (${pct(LD.w02)} %) · a 0,50 s: ${LD.w05} (${pct(LD.w05)} %) · a 1,00 s: ${LD.w10} (${pct(LD.w10)} %).</div>
+            <div class="hb">${LD.hist.map(x => `<span class="hl">${f3(x.a).replace(/,(\d)\d\d$/, ',$1')}–${f3(x.b).replace(/,(\d)\d\d$/, ',$1').replace(/^\d+:/, '')}</span><span class="ht"><i style="width:${x.n / maxH * 100}%"></i></span><span class="hv">${x.n}</span>`).join('')}${LD.over ? `<span class="hl">más lentas</span><span class="ht"><i class="o" style="width:${LD.over / maxH * 100}%"></i></span><span class="hv">${LD.over}</span>` : ''}</div></div>
+          <div><h4 style="margin:0 0 6px">Bloques de 5 vueltas</h4><div class="mini" style="white-space:normal;margin-bottom:6px">Media de las vueltas limpias de cada bloque. Barra más larga = bloque más rápido.</div>
+            <div class="hb">${bl.map(b => `<span class="hl">${b.n0}–${b.n1}</span><span class="ht"><i class="${b.avg === bMin ? 'g' : b.avg === bMax ? 'r' : ''}" style="width:${Math.round(100 - 75 * (bMax > bMin ? (b.avg - bMin) / (bMax - bMin) : 0))}%"></i></span><span class="hv">${f3(b.avg)} <span class="mini">${b.avg === bMin ? 'el mejor' : '+' + d2(b.avg - bMin)}</span></span>`).join('')}</div></div>
+        </div>
+        <h4 style="margin:16px 0 2px">Todas sus vueltas</h4><div class="mini" style="white-space:normal">Verde = dentro de la racha rápida más larga · borde amarillo = tramo regular más largo · morado = su mejor vuelta · naranja = vuelta lenta · discontinuo = box o salida. Debajo de cada tiempo, la diferencia con la vuelta anterior.</div>
+        <div class="lapg">${me.laps.map((l, i) => { const prev = i && (me.laps[i - 1].kind === 'clean' || me.laps[i - 1].kind === 'inc') && (l.kind === 'clean' || l.kind === 'inc') ? l.t - me.laps[i - 1].t : null, run = l.kind === 'clean' || l.kind === 'inc';
+          const cls = [l.kind === 'pit' || l.kind === 'start' || l.kind === 'x' ? 'pt' : '', l.kind === 'inc' ? 'sl' : '', run && inRun(l, LD.fast.best) ? 'f' : '', run && inRun(l, LD.reg) ? 'rg' : '', bestLap && l === bestLap ? 'bst' : ''].join(' ');
+          return `<div class="${cls}"><div class="ln">V${l.n}${l.kind === 'pit' ? ' · box' : l.kind === 'start' ? ' · salida' : ''}</div><div class="lt">${f3(l.t)}</div><div class="ln ${prev == null ? '' : prev < -0.005 ? 'pos' : prev > 0.005 ? 'neg' : ''}">${prev == null ? '&nbsp;' : sg(prev)}</div></div>`; }).join('')}</div>
+      </div>`;
+      h += `<div class="card scroll"><h3>Rachas y regularidad de toda la parrilla</h3><div class="lead">Las mismas medidas para todos, con los ajustes de arriba. «Racha rápida propia» mide a cada uno contra su mejor vuelta; «por debajo de ${f3(LD.thr)}» usa la misma marca para todos (la mejor vuelta de ${nm} + ${d2(mg)} s), así que ahí manda quién es más rápido de verdad.</div>
+        <table id="anRuns"><thead><tr><th class="l">Pos</th><th class="l">Piloto</th><th>Mejor vuelta</th><th>Racha rápida propia</th><th>Vueltas en margen</th><th>Racha por debajo de ${f3(LD.thr)}</th><th>Vueltas por debajo</th><th>Tramo regular (${d2(arc)} s)</th><th>5 más clavadas</th><th>10 más clavadas</th><th>Entre vueltas</th></tr></thead><tbody>
+        ${cmp.map(x => { const o = x.own; return `<tr class="${x.e === me ? 'me' : ''}"><td class="l">${x.e.pos ?? ''}</td><td class="l">${x.e === me ? '<b>' : ''}${c.esc(x.e.name)}${x.e === me ? '</b>' : ''}</td><td class="num">${f3(x.e.best)}</td><td class="num">${o.fast.best ? o.fast.best.n + ' <span class="mini">' + rng(o.fast.best) + '</span>' : '0'}</td><td class="num">${o.fast.count} <span class="mini">${Math.round(o.fast.count / o.n * 100)} %</span></td><td class="num">${x.abs.best ? x.abs.best.n + ' <span class="mini">' + rng(x.abs.best) + '</span>' : '0'}</td><td class="num">${x.abs.count}</td><td class="num">${o.reg ? o.reg.n + ' <span class="mini">' + rng(o.reg) + '</span>' : '–'}</td><td class="num">${o.t5 ? d2(o.t5.range) : '–'}</td><td class="num">${o.t10 ? d2(o.t10.range) : '–'}</td><td class="num">${o.jumpMed != null ? '±' + d2(o.jumpMed) : '–'}</td></tr>`; }).join('')}</tbody></table></div>`;
+    }
+
     // ---- todos los pilotos frente al titular ----
     if (HA.length) {
       const vsTxt = x => { const r = x.rival, parts = [['la salida', x.comp.start], ['el ritmo en pista', x.comp.pace], ['las vueltas lentas', x.comp.inc], ['las paradas', x.comp.pits]].sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
@@ -434,7 +497,9 @@
       root.AnaExport.open({ name: me.name, title: s.title || s.type || '', circuit: s.circuit || c.circuit || '', date: s.date.split('-').reverse().join('/'), dateIso: s.date, time: s.time || '', esc: c.esc, fmtT: c.fmtT, f3, sg, secs, ord,
         me, R, rivals, HA, cards: cardsD, story, notes: Object.assign({}, S.notes), kk, PE, highlights: hl }, { box: document.getElementById('kmbox'), show: () => { document.getElementById('kmodal').hidden = false; } });
     };
-    if (c.sortable) { c.sortable(el.querySelector('#anField'), 'anField'); c.sortable(el.querySelector('#anVs'), 'anVs'); }
+    el.querySelectorAll('#anMg button').forEach(b => b.onclick = () => { c.store.set('anaMargin', +b.dataset.v); c.rerender(); });
+    el.querySelectorAll('#anArc button').forEach(b => b.onclick = () => { c.store.set('anaArc', +b.dataset.v); c.rerender(); });
+    if (c.sortable) { c.sortable(el.querySelector('#anRuns'), 'anRuns'); c.sortable(el.querySelector('#anField'), 'anField'); c.sortable(el.querySelector('#anVs'), 'anVs'); }
     charts.forEach(drawChart);
     if (!rsz) { rsz = true; let t = null, w = root.innerWidth; root.addEventListener('resize', () => { if (root.innerWidth === w) return; w = root.innerWidth; clearTimeout(t); t = setTimeout(() => { if (host && host.offsetParent) charts.forEach(drawChart); }, 200); }); }
   }
