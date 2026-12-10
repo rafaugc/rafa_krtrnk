@@ -148,6 +148,20 @@
  ],
  "karts": {
   "henakart|2026-12-09|12:20": {
+   "#box": [
+    [
+     1,
+     "2"
+    ],
+    [
+     null,
+     null
+    ],
+    [
+     null,
+     null
+    ]
+   ],
    "*": 1
   }
  },
@@ -155,5 +169,5 @@
   "f": "azul",
   "r": "amarillof"
  },
- "_ultimo": "fhGD7Trdwxrg"
+ "_ultimo": "Q9wcrJZWw836"
 }
