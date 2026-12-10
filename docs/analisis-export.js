@@ -376,17 +376,46 @@
     return defs;
   }
 
+
+  // ---------- láminas de la fila de box: rendimiento de cada kart y qué kart llevó cada uno ----------
+  function kartDefs(D) {
+    const B = D.bx, KM = B.model, { sg, ord, R } = D, defs = [], kq = {}; KM.karts.forEach(k => { kq[k.kart] = k; });
+    const kcol = k => { const q = kq[k]; return !q ? MUTE : q.effect < -0.08 ? GOOD : q.effect > 0.08 ? '#ffa24c' : TXT; };
+    defs.push(['Karts de la carrera', 'Rendimiento de cada kart', (x, y0, y1, sq) => {
+      const rows = KM.karts.slice(0, sq ? 9 : 16), hh = 36, rh = Math.min(74, (y1 - y0 - hh - 62) / rows.length), maxK = Math.max(0.05, ...KM.karts.map(k => Math.abs(k.effect))), bx = P + 300, bw = 300, mid = bx + bw / 2;
+      font(x, 600, 17, FI); x.fillStyle = MUTE; x.textAlign = 'left'; x.fillText('KART', P + 20, y0 + 22); x.fillText('S POR VUELTA', P + 120, y0 + 22); x.fillText('LO LLEVARON', bx + bw + 30, y0 + 22); let y = y0 + hh;
+      rows.forEach(k => { rr(x, P, y, W - 2 * P, rh - 6, 12); x.fillStyle = PANEL; x.fill(); const by = y + (rh - 6) / 2 + 9;
+        x.textAlign = 'left'; font(x, 700, Math.min(36, rh * 0.5), FB); x.fillStyle = kcol(k.kart); x.fillText(k.kart, P + 20, by + 2);
+        font(x, 500, Math.min(24, rh * 0.36), FM); x.fillStyle = k.effect < -0.03 ? GOOD : k.effect > 0.03 ? '#ffa24c' : TXT; x.fillText(sg(k.effect), P + 120, by);
+        x.fillStyle = 'rgba(255,255,255,.08)'; rr(x, bx, by - 14, bw, 12, 6); x.fill(); x.fillStyle = k.effect < 0 ? GOOD : '#ffa24c'; const wv = Math.abs(k.effect) / maxK * (bw / 2 - 4); rr(x, k.effect < 0 ? mid - wv : mid, by - 14, Math.max(3, wv), 12, 6); x.fill(); x.fillStyle = MUTE; x.fillRect(mid - 1, by - 20, 2, 24);
+        font(x, 400, Math.min(20, rh * 0.3), FI); x.fillStyle = '#c9d0e0'; x.fillText(clip(x, k.drivers.join(', ') + ' · ' + k.laps + ' v', W - P - 20 - (bx + bw + 30)), bx + bw + 30, by); y += rh; });
+      font(x, 400, 20, FI); x.fillStyle = MUTE; x.textAlign = 'left'; para(x, `Segundos por vuelta frente al kart medio, descontando el nivel de quien lo llevó (barra a la izquierda = más rápido). Karts reconstruidos con la fila de box: ${B.n} de reserva.`, P, y + 22, W - 2 * P, 27, 2);
+    }]);
+    defs.push(['Karts de la carrera', 'Qué kart llevó cada piloto', (x, y0, y1, sq) => {
+      const rows = R.entries.filter(e => KM.drivers.some(d => d.e === e)).slice(0, sq ? 8 : 12), hh = 36, rh = Math.min(82, (y1 - y0 - hh - 62) / rows.length), cR = W - P - 20, cL = cR - 170, cN = P + 92, cK = P + 360;
+      font(x, 600, 17, FI); x.fillStyle = MUTE; x.textAlign = 'left'; x.fillText('POS', P + 20, y0 + 22); x.fillText('PILOTO', cN, y0 + 22); x.fillText('KARTS', cK, y0 + 22); x.textAlign = 'right'; x.fillText('SUERTE', cL, y0 + 22); x.fillText('SIN EL KART', cR, y0 + 22); let y = y0 + hh;
+      rows.forEach(e => { const d = KM.drivers.find(v => v.e === e), mine = e === D.me; rr(x, P, y, W - 2 * P, rh - 6, 12); x.fillStyle = mine ? 'rgba(232,255,0,.15)' : PANEL; x.fill(); if (mine) { x.strokeStyle = Y; x.lineWidth = 2; x.stroke(); }
+        const by = y + (rh - 6) / 2 + 9; x.textAlign = 'left'; font(x, 700, Math.min(34, rh * 0.44), FB); x.fillStyle = mine ? Y : TXT; x.fillText(e.pos != null ? e.pos + 'º' : '', P + 20, by + 1);
+        font(x, 600, Math.min(24, rh * 0.32), FI); x.fillStyle = TXT; x.fillText(clip(x, e.name, cK - cN - 16), cN, by);
+        let kx = cK; e.stints.map(st => B.karts.get(e)[st.idx]).filter(v => v != null).slice(0, 5).forEach((k, i) => { font(x, 700, Math.min(28, rh * 0.38), FB); if (i) { x.fillStyle = MUTE; x.fillText('›', kx, by); kx += 22; } x.fillStyle = kcol(k); x.fillText(k, kx, by); kx += x.measureText(k).width + 12; });
+        x.textAlign = 'right'; font(x, 500, Math.min(23, rh * 0.32), FM); x.fillStyle = d.luck < -0.03 ? GOOD : d.luck > 0.03 ? '#ffa24c' : TXT; x.fillText(sg(d.luck), cL, by); x.fillStyle = TXT; x.fillText(sg(d.level) + '  ' + ord(KM.drivers.indexOf(d) + 1), cR, by); y += rh; });
+      font(x, 400, 20, FI); x.fillStyle = MUTE; x.textAlign = 'left'; para(x, 'Suerte = calidad media de los karts que le tocaron (negativo = mejores). Sin el kart = su ritmo frente al resto con un kart medio, y su puesto. Verde = kart bueno; naranja = kart malo.', P, y + 22, W - 2 * P, 27, 2);
+    }]);
+    return defs;
+  }
+
   // ---------- qué se exporta: bloques que se pueden combinar ----------
-  const GROUPS = [['carrera', 'Resumen de la carrera', D => !!D.G], ['piloto', 'Análisis del piloto', D => !!D.me], ['cara', 'Cara a cara con rivales', D => !!D.me && D.HA && D.HA.length > 0], ['vueltas', 'Vuelta a vuelta y tandas', D => !!D.lapx], ['aprende', 'Aprendizajes', D => !!D.learn], ['ayuda', 'Ayuda: cómo se calcula', () => true]];
-  const HELP_KEYS = { carrera: ['ritmo', 'ataque', 'confort', 'vr', 'b3', 'regularidad', 'paradas', 'dist'], piloto: ['ritmo', 'vr', 'b3', 'ataque', 'confort', 'resto', 'regularidad', 'paradas'], cara: ['ritmo', 'ataque', 'confort', 'margen', 'distancia'], vueltas: ['ritmo', 'ataque', 'confort', 'b3', 'franja', 'racha', 'regular', 'clavadas', 'tanda'], aprende: ['ritmo', 'ataque', 'confort', 'margen', 'lentas', 'paradas', 'regularidad'] };
+  const GROUPS = [['carrera', 'Resumen de la carrera', D => !!D.G], ['piloto', 'Análisis del piloto', D => !!D.me], ['cara', 'Cara a cara con rivales', D => !!D.me && D.HA && D.HA.length > 0], ['vueltas', 'Vuelta a vuelta y tandas', D => !!D.lapx], ['aprende', 'Aprendizajes', D => !!D.learn], ['karts', 'Karts de la carrera', D => !!D.bx], ['ayuda', 'Ayuda: cómo se calcula', () => true]];
+  const HELP_KEYS = { carrera: ['ritmo', 'ataque', 'confort', 'vr', 'b3', 'regularidad', 'paradas', 'dist'], piloto: ['ritmo', 'vr', 'b3', 'ataque', 'confort', 'resto', 'regularidad', 'paradas'], cara: ['ritmo', 'ataque', 'confort', 'margen', 'distancia'], vueltas: ['ritmo', 'ataque', 'confort', 'b3', 'franja', 'racha', 'regular', 'clavadas', 'tanda'], aprende: ['ritmo', 'ataque', 'confort', 'margen', 'lentas', 'paradas', 'regularidad'], karts: ['fila', 'kartq', 'suerte', 'sinkart', 'resto'] };
   function build(D, sel, H) {
     let defs = [];
     if (sel.carrera && D.G) defs = defs.concat(raceDefs(D));
     if (D.me && (sel.piloto || sel.cara)) pilotDefs(D).forEach(d => { const g = d[0] === 'Cara a cara' || d[0] === 'Frente a la parrilla' ? 'cara' : 'piloto'; if (sel[g]) defs.push(d); });
     if (sel.vueltas && D.lapx) defs = defs.concat(lapDefs(D));
     if (sel.aprende && D.learn) defs = defs.concat(learnDefs(D));
-    if (sel.ayuda && defs.length) { const keys = []; ['carrera', 'piloto', 'cara', 'vueltas', 'aprende'].forEach(g => { if (sel[g]) HELP_KEYS[g].forEach(k => { if (!keys.includes(k)) keys.push(k); }); });
-      const onlyRace = sel.carrera && !sel.piloto && !sel.cara && !sel.vueltas && !sel.aprende; defs = defs.concat(helpDefs(onlyRace ? Object.assign({}, D, { used: null }) : D, keys)); }
+    if (sel.karts && D.bx) defs = defs.concat(kartDefs(D));
+    if (sel.ayuda && defs.length) { const keys = []; ['carrera', 'piloto', 'cara', 'vueltas', 'aprende', 'karts'].forEach(g => { if (sel[g]) HELP_KEYS[g].forEach(k => { if (!keys.includes(k)) keys.push(k); }); });
+      const onlyRace = !sel.piloto && !sel.cara && !sel.vueltas && !sel.aprende; defs = defs.concat(helpDefs(onlyRace ? Object.assign({}, D, { used: null }) : D, keys)); }
     return defs.map((d, i) => frame(D, H, i, defs.length, d[0], d[1], d[2]));
   }
   let cur = null, urls = [];

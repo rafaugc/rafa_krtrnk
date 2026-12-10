@@ -277,5 +277,41 @@
   function bestRunAt(e, k) { let best = null; segments(e).forEach(sg => { for (let i = 0; i + k <= sg.length; i++) { const r = runInfo(sg.slice(i, i + k)); if (!best || r.avg < best.avg) best = r; } }); return best; }
   // qué vueltas se usan y cuáles se descartan de un piloto
   function lapUse(e) { const c = { total: e.laps.length, clean: 0, inc: 0, pit: 0, start: 0, x: 0 }; e.laps.forEach(l => { c[l.kind] = (c[l.kind] || 0) + 1; }); c.seq = c.clean + c.inc; return c; }
-  root.Analisis = { bestRunAt, lapUse, paceProfile, tandas, lapDeep, runBelow, runWithin, tightest, session, pitEffects, h2h, rolling, dayTrend, entries, median, mean, sd, quant, slope };
+
+  // ---------- 8. Fila de box: qué kart físico llevó cada uno ----------
+  // En el box esperan N karts de reserva en fila. Quien para coge el primero de la fila y deja el suyo al final (el dorsal viaja con el piloto).
+  // reserves = nombres de los karts de reserva, en orden de fila. override(e, k) = nº de kart que se sabe que cogió en esa parada (o null).
+  function boxQueue(E, reserves, override) {
+    const ev = []; E.forEach(e => { let cum = 0; const at = e.laps.map(l => (cum += l.t)); e.pits.forEach((p, k) => { const prev = e.laps[p.a - 1]; ev.push({ e, k, lap: p.lap, t: prev ? (prev.ts != null ? prev.ts : at[p.a - 1]) : 0, clock: !!(prev && prev.ts != null) }); }); });
+    ev.sort((a, b) => a.t - b.t);
+    const queue = reserves.slice(), cur = new Map(E.map(e => [e, String(e.kart)])), karts = new Map(E.map(e => [e, {}]));
+    // el kart de cada relevo: se recorre la carrera de cada uno en orden
+    const stintOf = (e, p) => e.stints.find(st => st.i0 > e.pits[p].b), first = e => e.stints.find(st => !e.pits.length || st.i1 < e.pits[0].a);
+    E.forEach(e => { const f = first(e); if (f) karts.get(e)[f.idx] = cur.get(e); });
+    ev.forEach((x, i) => { const left = cur.get(x.e), ov = override ? override(x.e, x.k) : null; let took;
+      if (ov) { took = String(ov); const qi = queue.indexOf(took); if (qi >= 0) queue.splice(qi, 1); else if (queue.length) queue.shift(); x.manual = true; }
+      else if (queue.length) took = queue.shift(); else took = left; // sin karts esperando: sigue con el suyo
+      if (took !== left) queue.push(left);
+      x.left = left; x.took = took; x.queue = queue.slice(); x.close = i > 0 && Math.abs(x.t - ev[i - 1].t) < 6;
+      if (x.close) ev[i - 1].close = true;
+      cur.set(x.e, took); const st = stintOf(x.e, x.k); if (st) karts.get(x.e)[st.idx] = took; });
+    return { events: ev, karts, queueEnd: queue, reserves: reserves.slice() };
+  }
+  // Rendimiento de cada kart físico y de cada piloto, separados: ritmo del relevo frente al resto = nivel del piloto + kart.
+  // Se resuelve cruzando los relevos (cada piloto lleva varios karts y cada kart lo llevan varios pilotos), con prudencia cuando hay pocas vueltas.
+  function kartModel(E, karts) {
+    const obs = []; E.forEach(e => e.stints.forEach(st => { const k = karts.get(e) && karts.get(e)[st.idx]; if (k != null && st.dField != null && st.nField >= 3) obs.push({ e, k, y: st.dField, w: st.nField, st }); }));
+    const K = {}, D = new Map(); obs.forEach(o => { K[o.k] = 0; D.set(o.e, 0); });
+    for (let it = 0; it < 60; it++) {
+      D.forEach((_, e) => { let a = 0, b = 0; obs.forEach(o => { if (o.e === e) { a += o.w * (o.y - K[o.k]); b += o.w; } }); D.set(e, a / (b + 1)); });
+      Object.keys(K).forEach(k => { let a = 0, b = 0; obs.forEach(o => { if (o.k === k) { a += o.w * (o.y - D.get(o.e)); b += o.w; } }); K[k] = a / (b + 8); });
+      const m = mean(Object.values(K)); Object.keys(K).forEach(k => { K[k] -= m; }); D.forEach((v, e) => D.set(e, v + m));
+    }
+    const kl = Object.keys(K).map(k => { const o = obs.filter(x => x.k === k), laps = o.reduce((x, y) => x + y.w, 0), drv = [...new Set(o.map(x => x.e.name))];
+      return { kart: k, effect: K[k], laps, stints: o.map(x => ({ name: x.e.name, n0: x.st.n0, n1: x.st.n1, pace: x.st.pace, d: x.y, resid: x.y - D.get(x.e) })), drivers: drv, conf: laps >= 25 && drv.length >= 2 ? 'buena' : laps >= 12 ? 'media' : 'baja' }; }).sort((a, b) => a.effect - b.effect);
+    const dl = [...D.keys()].map(e => { const o = obs.filter(x => x.e === e), w = o.reduce((x, y) => x + y.w, 0); return { e, level: D.get(e), raw: e.dField, luck: w ? o.reduce((x, y) => x + y.w * K[y.k], 0) / w : 0, karts: o.map(x => x.k) }; }).sort((a, b) => a.level - b.level);
+    return { karts: kl, drivers: dl, n: obs.length };
+  }
+
+  root.Analisis = { boxQueue, kartModel, bestRunAt, lapUse, paceProfile, tandas, lapDeep, runBelow, runWithin, tightest, session, pitEffects, h2h, rolling, dayTrend, entries, median, mean, sd, quant, slope };
 })(typeof window !== 'undefined' ? window : globalThis);
