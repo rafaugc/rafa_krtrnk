@@ -336,22 +336,63 @@
     try { await Promise.all(['700 80px "Barlow Condensed"', '600 30px "Barlow Condensed"', '400 24px Inter', '500 24px Inter', '600 24px Inter', '500 24px "JetBrains Mono"'].map(f => document.fonts.load(f))); } catch (e) {}
     if (!LOGO) LOGO = await new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = 'logo-oscuro.png'; });
   }
+
+  // ---------- láminas de aprendizajes ----------
+  function learnDefs(D) {
+    const L = D.learn, { secs } = D, defs = [], short = (n, k) => n.length > (k || 18) ? n.slice(0, (k || 18) - 1) + '…' : n;
+    defs.push(['Aprendizajes · ' + short(D.name), 'Plan para la próxima carrera', (x, y0, y1, sq) => {
+      let y = y0 + 6; x.textAlign = 'left';
+      const plan = L.plan.length ? L.plan : [{ n: 1, title: 'Subir el techo', gain: null, how: 'No perdió tiempo claro frente a la parrilla: lo que queda es ganar velocidad a una vuelta.' }];
+      plan.forEach(p => { font(x, 400, sq ? 22 : 25, FI); const ls = wrap(x, strip(p.how), W - 2 * P - 130), hh = 74 + ls.length * (sq ? 30 : 34) + 18; if (y + hh > y1) return;
+        rr(x, P, y, W - 2 * P, hh, 20); x.fillStyle = 'rgba(232,255,0,.13)'; x.fill(); x.strokeStyle = Y; x.lineWidth = 2; x.stroke();
+        font(x, 700, 84, FB); x.fillStyle = Y; x.fillText(String(p.n), P + 26, y + 84);
+        font(x, 700, 36, FB); x.fillStyle = TXT; x.fillText(clip(x, strip(p.title).toUpperCase(), W - 2 * P - 330), P + 106, y + 50);
+        if (p.gain != null) { x.textAlign = 'right'; font(x, 500, 24, FM); x.fillStyle = Y; x.fillText('≈ ' + secs(p.gain), W - P - 24, y + 48); x.textAlign = 'left'; }
+        font(x, 400, sq ? 22 : 25, FI); x.fillStyle = '#e3e7f2'; ls.forEach((l, i) => x.fillText(l, P + 106, y + 90 + i * (sq ? 30 : 34))); y += hh + 16; });
+      if (L.total > 0.5 && y + 50 < y1) { font(x, 500, 24, FI); x.fillStyle = MUTE; x.fillText(`En total, unos ${secs(L.total)} sobre la mesa en una carrera como esta.`, P, y + 26); y += 56; }
+      if (L.str.length && y + 120 < y1) { font(x, 600, 24, FB); x.fillStyle = GOOD; x.fillText('P U N T O S   F U E R T E S :   M A N T E N E R', P, y + 26); y += 50;
+        L.str.forEach(st => { if (y + 60 > y1) return; x.fillStyle = GOOD; x.fillRect(P, y - 4, 6, 44); font(x, 600, 23, FI); x.fillStyle = TXT; x.fillText(strip(st[0]), P + 22, y + 16); font(x, 400, 20, FI); x.fillStyle = MUTE; x.fillText(clip(x, strip(st[1]), W - 2 * P - 22), P + 22, y + 42); y += 62; }); }
+    }]);
+    if (L.imp.length) defs.push(['Aprendizajes · ' + short(D.name), 'Qué mejorar y cómo', (x, y0, y1, sq) => {
+      const items = L.imp.slice(0, sq ? 2 : 4); let size = 23; x.textAlign = 'left';
+      const hOf = (it, sz) => { font(x, 400, sz, FI); return 62 + (wrap(x, strip(it.what), W - 2 * P - 48).length + wrap(x, strip(it.how), W - 2 * P - 48).length) * sz * 1.36 + 64; };
+      while (size > 16 && items.reduce((h, it) => h + hOf(it, size) + 14, 0) > y1 - y0) size--;
+      let y = y0; items.forEach(it => { const hh = hOf(it, size); if (y + hh > y1 + 4) return; panel(x, P, y, W - 2 * P, hh); x.fillStyle = '#ffa24c'; rr(x, P, y + 18, 7, hh - 36, 3); x.fill();
+        font(x, 700, 32, FB); x.fillStyle = TXT; x.fillText(strip(it.title).toUpperCase(), P + 26, y + 46); x.textAlign = 'right'; font(x, 500, 24, FM); x.fillStyle = Y; x.fillText('≈ ' + secs(it.gain), W - P - 22, y + 44); x.textAlign = 'left';
+        let yy = y + 78; font(x, 600, 16, FI); x.fillStyle = MUTE; x.fillText('QUÉ PASÓ', P + 26, yy); yy += size * 1.3; font(x, 400, size, FI); x.fillStyle = '#dfe4f0'; yy = para(x, strip(it.what), P + 26, yy, W - 2 * P - 48, size * 1.36) + 6;
+        font(x, 600, 16, FI); x.fillStyle = Y; x.fillText('CÓMO MEJORARLO', P + 26, yy); yy += size * 1.3; font(x, 400, size, FI); x.fillStyle = TXT; para(x, strip(it.how), P + 26, yy, W - 2 * P - 48, size * 1.36);
+        y += hh + 14; });
+    }]);
+    if (L.beaten.length || L.ahead.length) defs.push(['Aprendizajes · ' + short(D.name), 'En qué le han ganado', (x, y0, y1, sq) => {
+      let y = y0; x.textAlign = 'left';
+      L.ahead.slice(0, sq ? 1 : 2).forEach(a => { font(x, 400, 22, FI); const ls = wrap(x, strip(a.txt), W - 2 * P - 44), hh = ls.length * 30 + 30; if (y + hh > y1) return; rr(x, P, y, W - 2 * P, hh, 16); x.fillStyle = 'rgba(0,150,255,.14)'; x.fill(); x.strokeStyle = 'rgba(0,150,255,.45)'; x.lineWidth = 1.5; x.stroke(); x.fillStyle = '#e3e7f2'; ls.forEach((l, i) => x.fillText(l, P + 22, y + 36 + i * 30)); y += hh + 14; });
+      const rows = L.beaten.slice(0, sq ? 5 : 10); if (!rows.length) return; const cD = W - P - 20, cB = cD - 150, cM = cB - 330;
+      font(x, 600, 17, FI); x.fillStyle = MUTE; x.fillText('MEDIDA', P + 20, y + 24); x.textAlign = 'right'; x.fillText(short(D.name, 12).toUpperCase(), cM, y + 24); x.fillText('EL MEJOR', cB, y + 24); x.fillText('DIF.', cD, y + 24); y += 38;
+      const rh = Math.min(78, (y1 - y) / rows.length);
+      rows.forEach(b => { rr(x, P, y, W - 2 * P, rh - 8, 12); x.fillStyle = PANEL; x.fill(); const by = y + (rh - 8) / 2 + 8; x.textAlign = 'left'; font(x, 600, Math.min(23, rh * 0.34), FI); x.fillStyle = TXT; x.fillText(clip(x, b.label, cM - 150 - P - 20), P + 20, by);
+        x.textAlign = 'right'; font(x, 500, Math.min(22, rh * 0.32), FM); x.fillStyle = TXT; x.fillText(strip(b.mine), cM, by); x.fillStyle = Y; x.fillText(strip(b.bestV), cB, by - (rh > 60 ? 8 : 0)); if (rh > 60) { font(x, 400, 16, FI); x.fillStyle = MUTE; x.fillText(clip(x, b.best, 300), cB, by + 14); }
+        font(x, 500, Math.min(22, rh * 0.32), FM); x.fillStyle = BAD; x.fillText(strip(b.diff), cD, by); y += rh; });
+    }]);
+    return defs;
+  }
+
   // ---------- qué se exporta: bloques que se pueden combinar ----------
-  const GROUPS = [['carrera', 'Resumen de la carrera', D => !!D.G], ['piloto', 'Análisis del piloto', D => !!D.me], ['cara', 'Cara a cara con rivales', D => !!D.me && D.HA && D.HA.length > 0], ['vueltas', 'Vuelta a vuelta y tandas', D => !!D.lapx], ['ayuda', 'Ayuda: cómo se calcula', () => true]];
-  const HELP_KEYS = { carrera: ['ritmo', 'ataque', 'confort', 'vr', 'b3', 'regularidad', 'paradas', 'dist'], piloto: ['ritmo', 'vr', 'b3', 'ataque', 'confort', 'resto', 'regularidad', 'paradas'], cara: ['ritmo', 'ataque', 'confort', 'margen', 'distancia'], vueltas: ['ritmo', 'ataque', 'confort', 'b3', 'franja', 'racha', 'regular', 'clavadas', 'tanda'] };
+  const GROUPS = [['carrera', 'Resumen de la carrera', D => !!D.G], ['piloto', 'Análisis del piloto', D => !!D.me], ['cara', 'Cara a cara con rivales', D => !!D.me && D.HA && D.HA.length > 0], ['vueltas', 'Vuelta a vuelta y tandas', D => !!D.lapx], ['aprende', 'Aprendizajes', D => !!D.learn], ['ayuda', 'Ayuda: cómo se calcula', () => true]];
+  const HELP_KEYS = { carrera: ['ritmo', 'ataque', 'confort', 'vr', 'b3', 'regularidad', 'paradas', 'dist'], piloto: ['ritmo', 'vr', 'b3', 'ataque', 'confort', 'resto', 'regularidad', 'paradas'], cara: ['ritmo', 'ataque', 'confort', 'margen', 'distancia'], vueltas: ['ritmo', 'ataque', 'confort', 'b3', 'franja', 'racha', 'regular', 'clavadas', 'tanda'], aprende: ['ritmo', 'ataque', 'confort', 'margen', 'lentas', 'paradas', 'regularidad'] };
   function build(D, sel, H) {
     let defs = [];
     if (sel.carrera && D.G) defs = defs.concat(raceDefs(D));
     if (D.me && (sel.piloto || sel.cara)) pilotDefs(D).forEach(d => { const g = d[0] === 'Cara a cara' || d[0] === 'Frente a la parrilla' ? 'cara' : 'piloto'; if (sel[g]) defs.push(d); });
     if (sel.vueltas && D.lapx) defs = defs.concat(lapDefs(D));
-    if (sel.ayuda && defs.length) { const keys = []; ['carrera', 'piloto', 'cara', 'vueltas'].forEach(g => { if (sel[g]) HELP_KEYS[g].forEach(k => { if (!keys.includes(k)) keys.push(k); }); });
-      const onlyRace = sel.carrera && !sel.piloto && !sel.cara && !sel.vueltas; defs = defs.concat(helpDefs(onlyRace ? Object.assign({}, D, { used: null }) : D, keys)); }
+    if (sel.aprende && D.learn) defs = defs.concat(learnDefs(D));
+    if (sel.ayuda && defs.length) { const keys = []; ['carrera', 'piloto', 'cara', 'vueltas', 'aprende'].forEach(g => { if (sel[g]) HELP_KEYS[g].forEach(k => { if (!keys.includes(k)) keys.push(k); }); });
+      const onlyRace = sel.carrera && !sel.piloto && !sel.cara && !sel.vueltas && !sel.aprende; defs = defs.concat(helpDefs(onlyRace ? Object.assign({}, D, { used: null }) : D, keys)); }
     return defs.map((d, i) => frame(D, H, i, defs.length, d[0], d[1], d[2]));
   }
   let cur = null, urls = [];
   // preset = lista de bloques marcados al abrir, p. ej. ['cara', 'ayuda']
   async function open(D, modal, preset) {
-    const box = modal.box, avail = GROUPS.filter(g => g[2](D)), sel = {}; avail.forEach(g => { sel[g[0]] = (preset || ['piloto', 'cara', 'vueltas', 'ayuda']).includes(g[0]); });
+    const box = modal.box, avail = GROUPS.filter(g => g[2](D)), sel = {}; avail.forEach(g => { sel[g[0]] = (preset || ['piloto', 'cara', 'vueltas', 'aprende', 'ayuda']).includes(g[0]); });
     cur = { D, fmt: (cur && cur.fmt) || 'post', sel };
     const slug = t => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
     const head = sub => `<div class="mhead"><div><div class="mtitle">📤 Exportar para Instagram o en PDF</div><div class="mini">${D.esc(D.title)}${D.me ? ' · piloto titular: ' + D.esc(D.name) : ''}${sub || ''}</div></div><button class="mclose" data-close>✕</button></div>`;
