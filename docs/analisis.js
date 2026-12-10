@@ -133,7 +133,7 @@
       const res = e.stints.flatMap(st => st.laps.filter(l => l.kind === 'clean').map(l => l.t - st.pace));
       e.sd = sd(res);
       const seqAll = e.laps.map(l => (l.kind === 'clean' || l.kind === 'inc') ? l.t : null);
-      e.b3 = bestRun(seqAll, 3); e.b5 = bestRun(seqAll, 5);
+      e.b3 = bestRun(seqAll, 3); e.b5 = bestRun(seqAll, 5); e.b10 = bestRun(seqAll, 10);
       const dAll = e.laps.filter(l => l.kind === 'clean' && l.d != null).map(l => l.d);
       e.dField = dAll.length >= 3 ? median(dAll) : null;
       e.pits.forEach(p => { p.loss = e.pace != null ? p.time - p.nl * e.pace : null; });
@@ -234,6 +234,22 @@
   function runWithin(e, arc) { let best = null; segments(e).forEach(sg => { let a = 0; for (let b = 0; b < sg.length; b++) { for (;;) { let mn = Infinity, mx = -Infinity; for (let i = a; i <= b; i++) { if (sg[i].t < mn) mn = sg[i].t; if (sg[i].t > mx) mx = sg[i].t; } if (mx - mn <= arc + 1e-9) break; a++; } if (b - a + 1 >= 2) { const r = runInfo(sg.slice(a, b + 1)); if (better(r, best)) best = r; } } }); return best; }
   // las k vueltas seguidas más clavadas (menor diferencia entre la más rápida y la más lenta)
   function tightest(e, k) { let best = null; segments(e).forEach(sg => { for (let i = 0; i + k <= sg.length; i++) { const r = runInfo(sg.slice(i, i + k)); if (!best || r.range < best.range - 1e-9 || (Math.abs(r.range - best.range) < 1e-9 && r.avg < best.avg)) best = r; } }); return best; }
+  // ritmo de ataque y de confort, y la franja de 0,15 s donde más vueltas repite
+  function paceProfile(e, bandW) {
+    const t = e.laps.filter(l => l.kind === 'clean').map(l => l.t).sort((a, b) => a - b); if (t.length < 4) return null;
+    const k = Math.max(3, Math.ceil(t.length * 0.2)), a = Math.floor(t.length * 0.25), b = Math.max(a + 1, Math.ceil(t.length * 0.75)), w = bandW || 0.15;
+    let band = null; for (let i = 0, j = 0; i < t.length; i++) { if (j < i) j = i; while (j + 1 < t.length && t[j + 1] - t[i] <= w + 1e-9) j++; const n = j - i + 1; if (!band || n > band.n) band = { n, lo: t[i], hi: t[j], avg: mean(t.slice(i, j + 1)) }; }
+    return { attack: mean(t.slice(0, k)), nAttack: k, comfort: mean(t.slice(a, b)), nComfort: b - a, band, bandW: w, n: t.length };
+  }
+  // tandas de ritmo: grupos de vueltas seguidas muy parecidas (caben en el arco) y de al menos minLen vueltas; sin solaparse, primero las más rápidas
+  function tandas(e, arc, minLen) {
+    const cands = []; segments(e).forEach(sg => { let a = 0; const st = [];
+      for (let b = 0; b < sg.length; b++) { for (;;) { let mn = Infinity, mx = -Infinity; for (let i = a; i <= b; i++) { if (sg[i].t < mn) mn = sg[i].t; if (sg[i].t > mx) mx = sg[i].t; } if (mx - mn <= arc + 1e-9) break; a++; } st[b] = a; }
+      for (let b = 0; b < sg.length; b++) if ((b === sg.length - 1 || st[b + 1] > st[b]) && b - st[b] + 1 >= minLen) cands.push(sg.slice(st[b], b + 1)); });
+    const runs = cands.map(ls => Object.assign(runInfo(ls), { sd: sd(ls.map(l => l.t)), laps: ls.map(l => l.t) })).sort((x, y) => x.avg - y.avg), out = [];
+    runs.forEach(r => { if (!out.some(o => !(r.n1 < o.n0 || r.n0 > o.n1))) out.push(r); });
+    return out;
+  }
   function lapDeep(e, o) {
     o = o || {}; const margin = o.margin == null ? 0.3 : o.margin, arc = o.arc == null ? 0.2 : o.arc, segs = segments(e), all = segs.flat(); if (all.length < 4 || e.best == null) return null;
     const thr = o.thr != null ? o.thr : e.best + margin, fast = runBelow(e, thr), reg = runWithin(e, arc);
@@ -252,8 +268,8 @@
     const blocks = []; segs.forEach(sg => { for (let i = 0; i + 3 <= sg.length; i += 5) { const part = sg.slice(i, i + 5).filter(l => l.kind === 'clean'); if (part.length >= 3) blocks.push({ n0: sg[i].n, n1: sg[Math.min(i + 4, sg.length - 1)].n, avg: mean(part.map(l => l.t)), n: part.length }); } });
     const within = d => all.filter(l => l.t <= e.best + d + 1e-9).length;
     return { n: all.length, thr, margin, arc, fast, reg, ladder, arcs, hist, over, step, t5: tightest(e, 5), t10: tightest(e, 10), jumpMed: median(cleanJ), jumpMax: jumps.slice().sort((a, b) => Math.abs(b.d) - Math.abs(a.d))[0] || null,
-      blocks, w02: within(0.2), w05: within(0.5), w10: within(1), segs };
+      blocks, w02: within(0.2), w05: within(0.5), w10: within(1), segs, prof: paceProfile(e), tandas: tandas(e, arc, o.minLen || 5), minLen: o.minLen || 5, b3: e.b3, b5: e.b5, b10: e.b10 };
   }
 
-  root.Analisis = { lapDeep, runBelow, runWithin, tightest, session, pitEffects, h2h, rolling, dayTrend, entries, median, mean, sd, quant, slope };
+  root.Analisis = { paceProfile, tandas, lapDeep, runBelow, runWithin, tightest, session, pitEffects, h2h, rolling, dayTrend, entries, median, mean, sd, quant, slope };
 })(typeof window !== 'undefined' ? window : globalThis);

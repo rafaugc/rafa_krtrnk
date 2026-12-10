@@ -46,7 +46,7 @@
     // pie
     x.strokeStyle = LINE; x.lineWidth = 1.5; x.beginPath(); x.moveTo(P, ch - 62); x.lineTo(W - P, ch - 62); x.stroke();
     font(x, 500, 21, FI); x.fillStyle = MUTE; x.textAlign = 'left'; x.fillText('KartRank · análisis de carrera · datos de Apex Timing', P, ch - 28);
-    for (let k = 0; k < n; k++) { x.beginPath(); x.arc(W - P - (n - 1 - k) * 22 - 6, ch - 35, k === i ? 7 : 5, 0, 7); x.fillStyle = k === i ? Y : 'rgba(255,255,255,.28)'; x.fill(); }
+    const ds = n > 8 ? 16 : 22; for (let k = 0; k < n; k++) { x.beginPath(); x.arc(W - P - (n - 1 - k) * ds - 6, ch - 35, k === i ? 7 : (n > 8 ? 4 : 5), 0, 7); x.fillStyle = k === i ? Y : 'rgba(255,255,255,.28)'; x.fill(); }
     x.restore();
     return cv;
   }
@@ -174,10 +174,75 @@
       let y = y0 + 28; const size = sq ? 24 : 27, lh = sq ? 34 : 39; x.textAlign = 'left';
       D.story.forEach(t => { const room = Math.floor((y1 - y) / lh); if (room < 2) return; x.fillStyle = Y; x.fillRect(P, y - 22, 6, 26); font(x, 400, size, FI); x.fillStyle = '#e3e7f2'; y = para(x, strip(t), P + 24, y, W - 2 * P - 24, lh, room) + 26; });
     }]);
+    if (D.lapx) lapDefs(D).forEach(d => defs.push(d));
+    defs.push(helpDef(D, D.lapx ? ['ritmo', 'vr', 'b3', 'resto', 'regularidad', 'paradas', 'ataque', 'confort', 'racha', 'regular', 'tanda'] : ['ritmo', 'vr', 'b3', 'resto', 'regularidad', 'paradas', 'distancia']));
     defs.forEach((d, i) => out.push(frame(D, H, i, defs.length, d[0], d[1], d[2])));
     return out;
   }
 
+
+
+  // ---------- láminas del módulo «Vuelta a vuelta a fondo» (sirven sueltas o dentro del análisis del piloto) ----------
+  function lapDefs(D) {
+    const { me, R, f3, sg, secs, ord } = D, X = D.lapx, LD = X.LD, PF = X.PF, defs = [], d2 = v => v.toFixed(2).replace('.', ','), short = (n, k) => n.length > (k || 20) ? n.slice(0, (k || 20) - 1) + '…' : n;
+    const rng = r => r ? `vueltas ${r.n0}–${r.n1}` : '';
+    // ritmos
+    defs.push(['Vuelta a vuelta · ' + short(D.name, 18), 'Ritmo de ataque y de confort', (x, y0, y1, sq) => {
+      const gap = 18, cw = (W - 2 * P - gap) / 2, th = sq ? 128 : 172; let y = y0;
+      const cells = [['Ritmo de ataque', PF ? f3(PF.attack) : '–', PF ? `sus ${PF.nAttack} vueltas más rápidas${X.rkAtk ? ' · ' + ord(X.rkAtk) + ' de ' + X.cmp.length : ''}` : ''], ['Ritmo de confort', PF ? f3(PF.comfort) : '–', PF ? `mitad central de sus vueltas${X.rkConf ? ' · ' + ord(X.rkConf) + ' de ' + X.cmp.length : ''}` : ''],
+        ['Mejor 3 v seguidas', f3(me.b3), ord(me.rk.b3) + ' de ' + R.n], ['Mejor 5 v seguidas', f3(me.b5), ord(me.rk.b5) + ' de ' + R.n], ['Mejor 10 v seguidas', f3(me.b10), 'media de 10 vueltas seguidas'], ['Franja de 0,15 s más repetida', PF ? PF.band.n + ' vueltas' : '–', PF ? 'media ' + f3(PF.band.avg) : '']];
+      cells.slice(0, sq ? 4 : 6).forEach((c, i) => stat(x, P + (i % 2) * (cw + gap), y + Math.floor(i / 2) * (th + gap), cw, th, c[0], c[1], c[2], i < 2 ? 76 : 64));
+      y += Math.ceil((sq ? 4 : 6) / 2) * (th + gap) + 34;
+      if (PF && y < y1 - 60) { x.textAlign = 'left'; x.fillStyle = Y; x.fillRect(P, y - 22, 6, 28); font(x, 500, 27, FI); x.fillStyle = TXT; y = para(x, `Cuando ataca va ${d2(PF.comfort - PF.attack)} s por vuelta más rápido que a su ritmo de confort.`, P + 24, y, W - 2 * P - 24, 38, 2) + 14;
+        if (y < y1 - 40) { x.fillStyle = Y; x.fillRect(P, y - 22, 6, 28); x.fillStyle = TXT; para(x, `Ritmo de carrera (mediana de vueltas limpias): ${f3(me.pace)}, ${ord(me.rk.pace)} de ${R.n}.`, P + 24, y, W - 2 * P - 24, 38, 2); } }
+    }]);
+    // rachas y regularidad
+    defs.push(['Vuelta a vuelta · ' + short(D.name, 18), 'Rachas y regularidad', (x, y0, y1, sq) => {
+      const gap = 18, cw = (W - 2 * P - gap) / 2, th = sq ? 124 : 158; let y = y0;
+      [['Racha rápida más larga', LD.fast.best ? LD.fast.best.n + ' vueltas' : '–', LD.fast.best ? `${rng(LD.fast.best)} · a < ${d2(X.mg)} s de su mejor` : ''], ['Tramo regular más largo', LD.reg ? LD.reg.n + ' vueltas' : '–', LD.reg ? `${rng(LD.reg)} · dentro de ${d2(LD.reg.range)} s` : ''],
+        ['5 vueltas más clavadas', LD.t5 ? d2(LD.t5.range) + ' s' : '–', LD.t5 ? `${rng(LD.t5)} · media ${f3(LD.t5.avg)}` : ''], ['10 vueltas más clavadas', LD.t10 ? d2(LD.t10.range) + ' s' : '–', LD.t10 ? `${rng(LD.t10)} · media ${f3(LD.t10.avg)}` : '']]
+        .forEach((c, i) => stat(x, P + (i % 2) * (cw + gap), y + Math.floor(i / 2) * (th + gap), cw, th, c[0], c[1], c[2], 60));
+      y += 2 * (th + gap) + 20; if (sq) return;
+      font(x, 600, 24, FB); x.fillStyle = Y; x.textAlign = 'left'; x.fillText('E S C A L E R A   D E   T I E M P O S', P, y + 20); y += 44;
+      const maxC = Math.max(1, ...LD.ladder.map(l => l.count)), rh = Math.min(62, (y1 - y - 10) / LD.ladder.length), bx = P + 170, bw = W - P - 330 - bx;
+      LD.ladder.forEach(l => { const by = y + rh / 2; x.textAlign = 'left'; font(x, 500, 24, FM); x.fillStyle = MUTE; x.fillText('< ' + f3(l.t).replace(/,(\d)00$/, ',$1'), P, by + 8);
+        x.fillStyle = 'rgba(255,255,255,.08)'; rr(x, bx, by - 10, bw, 20, 6); x.fill(); x.fillStyle = Y; rr(x, bx, by - 10, Math.max(6, bw * l.count / maxC), 20, 6); x.fill();
+        x.textAlign = 'right'; font(x, 500, 23, FM); x.fillStyle = TXT; x.fillText(l.count + ' v', W - P - 190, by + 8); font(x, 400, 20, FI); x.fillStyle = MUTE; x.fillText(l.run ? 'racha de ' + l.run.n : '', W - P, by + 7); y += rh; });
+    }]);
+    // tandas de ritmo
+    if (X.topT.length) defs.push(['Tandas de ritmo', `Las mejores de la parrilla (${X.minLen}+ vueltas en ${d2(X.arc)} s)`, (x, y0, y1, sq) => {
+      const rows = X.topT.slice(0, sq ? 5 : 8), rh = Math.min(118, (y1 - y0 - 6) / rows.length); let y = y0;
+      rows.forEach((t, i) => { const mine = t.e === me; rr(x, P, y, W - 2 * P, rh - 10, 16); x.fillStyle = mine ? 'rgba(232,255,0,.15)' : PANEL; x.fill(); if (mine) { x.strokeStyle = Y; x.lineWidth = 2; x.stroke(); }
+        const by = y + 44; x.textAlign = 'left'; font(x, 700, 38, FB); x.fillStyle = mine ? Y : MUTE; x.fillText(String(i + 1), P + 20, by + 4);
+        font(x, 600, 26, FI); x.fillStyle = TXT; const nmx = clip(x, t.e.name, 330); x.fillText(nmx, P + 76, by); const nw = x.measureText(nmx).width; font(x, 400, 20, FI); x.fillStyle = MUTE; x.fillText(`v. ${t.n0}–${t.n1} · ${t.n} vueltas`, P + 76 + nw + 14, by);
+        x.textAlign = 'right'; font(x, 500, 32, FM); x.fillStyle = Y; x.fillText(f3(t.avg), W - P - 20, by + 2);
+        font(x, 400, 19, FM); x.fillStyle = MUTE; x.fillText(`±${t.sd.toFixed(3).replace('.', ',')} · arco ${d2(t.range)} s`, W - P - 20, by + 32);
+        if (rh > 92) { x.textAlign = 'left'; font(x, 400, 18, FM); x.fillStyle = '#b9c2d6'; x.fillText(clip(x, t.laps.map(v => f3(v)).join(' · '), W - 2 * P - 380), P + 76, by + 32); }
+        y += rh; });
+    }]);
+    // ataque y confort de todos
+    defs.push(['Ataque y confort', 'La velocidad real de cada piloto', (x, y0, y1, sq) => {
+      const rows = X.cmp.filter(r => r.own.prof).slice(0, sq ? 8 : 12), hh = 40, rh = Math.min(80, (y1 - y0 - hh - 64) / rows.length), cR = W - P - 20, cC = cR - 150, cA = cC - 190, cT = cA - 190, cN = P + 92;
+      font(x, 600, 17, FI); x.fillStyle = MUTE; x.textAlign = 'left'; x.fillText('POS', P + 20, y0 + 24); x.fillText('PILOTO', cN, y0 + 24); x.textAlign = 'right'; x.fillText('ATAQUE', cT, y0 + 24); x.fillText('CONFORT', cA, y0 + 24); x.fillText('MEJOR 5 V', cC, y0 + 24); x.fillText('MARGEN', cR, y0 + 24);
+      const bestA = Math.min(...rows.map(r => r.own.prof.attack)), bestC = Math.min(...rows.map(r => r.own.prof.comfort)); let y = y0 + hh;
+      rows.forEach(r => { const mine = r.e === me, pf = r.own.prof; rr(x, P, y, W - 2 * P, rh - 8, 14); x.fillStyle = mine ? 'rgba(232,255,0,.15)' : PANEL; x.fill(); if (mine) { x.strokeStyle = Y; x.lineWidth = 2; x.stroke(); }
+        const by = y + (rh - 8) / 2 + 9; x.textAlign = 'left'; font(x, 700, Math.min(34, rh * 0.46), FB); x.fillStyle = mine ? Y : TXT; x.fillText(r.e.pos != null ? r.e.pos + 'º' : '', P + 20, by + 1);
+        font(x, 600, Math.min(25, rh * 0.34), FI); x.fillStyle = TXT; x.fillText(clip(x, r.e.name, cT - 150 - cN), cN, by);
+        x.textAlign = 'right'; font(x, 500, Math.min(24, rh * 0.33), FM); x.fillStyle = pf.attack === bestA ? Y : TXT; x.fillText(f3(pf.attack), cT, by); x.fillStyle = pf.comfort === bestC ? Y : TXT; x.fillText(f3(pf.comfort), cA, by); x.fillStyle = TXT; x.fillText(f3(r.e.b5), cC, by); x.fillStyle = MUTE; x.fillText(d2(pf.comfort - pf.attack), cR, by); y += rh; });
+      font(x, 400, 20, FI); x.fillStyle = MUTE; x.textAlign = 'left'; para(x, 'Ataque = media del 20 % de vueltas limpias más rápidas. Confort = media de la mitad central. Margen = lo que gana al atacar. En amarillo, el mejor de cada columna.', P, y + 22, W - 2 * P, 27, 2);
+    }]);
+    return defs;
+  }
+  // lámina final: cómo se calcula cada cifra
+  function helpDef(D, keys) {
+    return ['Ayuda', 'Cómo se calcula cada cifra', (x, y0, y1, sq) => {
+      const items = keys.map(k => D.HELP && D.HELP[k]).filter(Boolean); let size = sq ? 19 : 22; x.textAlign = 'left';
+      const height = sz => { font(x, 400, sz, FI); return items.reduce((h, it) => h + sz * 1.55 + wrap(x, it[1], W - 2 * P).length * sz * 1.36 + sz * 0.5, 0); };
+      while (size > 15 && height(size) > y1 - y0 - 10) size -= 1;
+      let y = y0 + size; items.forEach(it => { if (y > y1 - size * 2) return; font(x, 700, size * 1.22, FB); x.fillStyle = Y; x.fillText(it[0].toUpperCase(), P, y); y += size * 1.4; font(x, 400, size, FI); x.fillStyle = '#dfe4f0'; y = para(x, it[1], P, y, W - 2 * P, size * 1.36, Math.max(1, Math.floor((y1 - y) / (size * 1.36)))) + size * 0.65; });
+    }];
+  }
+  function lapSlides(D, H) { const defs = lapDefs(D).concat([helpDef(D, ['ritmo', 'ataque', 'confort', 'b3', 'franja', 'racha', 'regular', 'clavadas', 'tanda'])]); return defs.map((d, i) => frame(D, H, i, defs.length, d[0], d[1], d[2])); }
 
   // ---------- láminas del resumen general de la carrera ----------
   function raceSlides(D, H) {
@@ -228,6 +293,7 @@
         x.textAlign = 'right'; font(x, 500, Math.min(23, rh * 0.3), FM); x.fillStyle = e.rk.best === 1 ? '#b38cff' : TXT; x.fillText(f3(e.best), cV, by + 8); x.fillStyle = TXT; x.fillText(f3(e.pace), cB, by + 8); x.fillStyle = first ? Y : MUTE; x.fillText(first ? 'el mejor' : '+' + d.toFixed(3).replace('.', ','), cR, by + 8); y += rh; });
       font(x, 400, 20, FI); x.fillStyle = MUTE; x.textAlign = 'left'; para(x, 'Ritmo = la vuelta «normal» de cada piloto, sin contar salida, paradas ni vueltas con fallos. La barra es más larga cuanto mejor es el ritmo. En morado, la vuelta rápida de la sesión.', P, y + 20, W - 2 * P, 27, 2);
     }]);
+    defs.push(helpDef(D, ['ritmo', 'vr', 'regularidad', 'lentas', 'paradas', 'dist']));
     defs.forEach((d, i) => out.push(frame(D, H, i, defs.length, d[0], d[1], d[2])));
     return out;
   }
@@ -260,15 +326,15 @@
   let cur = null, urls = [];
   async function open(D, modal) {
     const box = modal.box; cur = { D, fmt: (cur && cur.fmt) || 'post' };
-    const base = ('kr_' + D.name + '_' + D.dateIso).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/-+$/, '');
+    const base = ('kr_' + (D.kind === 'laps' ? 'vueltas_' : '') + D.name + '_' + D.dateIso).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/-+$/, '');
     const paint = async () => {
-      box.innerHTML = `<div class="mhead"><div><div class="mtitle">📤 ${D.kind === 'race' ? 'Exportar el resumen de la carrera' : 'Exportar el análisis'}</div><div class="mini">${D.kind === 'race' ? '' : D.esc(D.name) + ' · '}${D.esc(D.title)}</div></div><button class="mclose" data-close>✕</button></div><div class="empty">Preparando las láminas…</div>`;
+      box.innerHTML = `<div class="mhead"><div><div class="mtitle">📤 ${D.kind === 'race' ? 'Exportar el resumen de la carrera' : D.kind === 'laps' ? 'Exportar «Vuelta a vuelta a fondo»' : 'Exportar el análisis'}</div><div class="mini">${D.kind === 'race' ? '' : D.esc(D.name) + ' · '}${D.esc(D.title)}</div></div><button class="mclose" data-close>✕</button></div><div class="empty">Preparando las láminas…</div>`;
       modal.show(); await ready();
       urls.forEach(u => URL.revokeObjectURL(u)); urls = [];
-      const H = FORMATS[cur.fmt].h, cvs = (D.kind === 'race' ? raceSlides : slides)(D, H), blobs = await Promise.all(cvs.map(c => toBlob(c, 'image/png')));
+      const H = FORMATS[cur.fmt].h, cvs = (D.kind === 'race' ? raceSlides : D.kind === 'laps' ? lapSlides : slides)(D, H), blobs = await Promise.all(cvs.map(c => toBlob(c, 'image/png')));
       const files = blobs.map((b, i) => new File([b], `${base}_${i + 1}.png`, { type: 'image/png' }));
       const canShare = !!(navigator.canShare && navigator.canShare({ files }));
-      box.innerHTML = `<div class="mhead"><div><div class="mtitle">📤 ${D.kind === 'race' ? 'Exportar el resumen de la carrera' : 'Exportar el análisis'}</div><div class="mini">${D.kind === 'race' ? '' : D.esc(D.name) + ' · '}${D.esc(D.title)} · ${cvs.length} láminas de ${W} × ${H} px</div></div><button class="mclose" data-close>✕</button></div>
+      box.innerHTML = `<div class="mhead"><div><div class="mtitle">📤 ${D.kind === 'race' ? 'Exportar el resumen de la carrera' : D.kind === 'laps' ? 'Exportar «Vuelta a vuelta a fondo»' : 'Exportar el análisis'}</div><div class="mini">${D.kind === 'race' ? '' : D.esc(D.name) + ' · '}${D.esc(D.title)} · ${cvs.length} láminas de ${W} × ${H} px</div></div><button class="mclose" data-close>✕</button></div>
         <div class="row" style="margin-bottom:10px"><span class="mini">Formato:</span><span class="seg" id="exFmt">${Object.entries(FORMATS).map(([k, f]) => `<button data-f="${k}" class="${k === cur.fmt ? 'on' : ''}">${f.name}</button>`).join('')}</span></div>
         <div class="row" style="margin-bottom:6px">${canShare ? '<button class="btn" id="exShare">Compartir / guardar en Fotos</button>' : ''}<button class="btn ${canShare ? 'ghost' : ''}" id="exAll">⬇️ Descargar las ${cvs.length} imágenes</button><button class="btn ghost" id="exPdf">📄 Descargar en PDF</button></div>
         <div class="mini" style="margin-bottom:10px;white-space:normal">Para Instagram: en el móvil pulsa «Compartir / guardar en Fotos» y súbelas como carrusel (publicación) o de una en una (historia). También puedes descargar cada lámina por separado con su botón.</div>
