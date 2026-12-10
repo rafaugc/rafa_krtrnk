@@ -76,7 +76,7 @@
   function legendRow(x, a, b, items) { font(x, 500, 21, FI); x.textAlign = 'left'; let cx = a; items.forEach(it => { const w = x.measureText(it.name).width; if (cx + 44 + w > W - P) return; x.strokeStyle = it.color; x.lineWidth = 5; x.setLineDash(it.dash ? [7, 6] : []); x.beginPath(); x.moveTo(cx, b - 7); x.lineTo(cx + 30, b - 7); x.stroke(); x.setLineDash([]); x.fillStyle = TXT; x.fillText(it.name, cx + 40, b); cx += 40 + w + 30; }); }
 
   // ---------- láminas ----------
-  function slides(D, H) {
+  function pilotDefs(D) {
     const { me, R, rivals, HA, f3, sg, secs, ord } = D, A = root.Analisis, colOf = e => e === me ? '#ffffff' : RIV[rivals.indexOf(e)] || MUTE, out = [];
     const short = n => n.length > 22 ? n.slice(0, 21) + '…' : n;
     const pitMarks = me.pits.map((p, k) => ({ x0: me.laps[p.a].n, x1: me.laps[p.b].n, label: 'P' + (k + 1) }));
@@ -187,10 +187,7 @@
       let y = y0 + 28; const size = sq ? 24 : 27, lh = sq ? 34 : 39; x.textAlign = 'left';
       D.story.forEach(t => { const room = Math.floor((y1 - y) / lh); if (room < 2) return; x.fillStyle = Y; x.fillRect(P, y - 22, 6, 26); font(x, 400, size, FI); x.fillStyle = '#e3e7f2'; y = para(x, strip(t), P + 24, y, W - 2 * P - 24, lh, room) + 26; });
     }]);
-    if (D.lapx) lapDefs(D).forEach(d => defs.push(d));
-    helpDefs(D, D.lapx ? ['ritmo', 'vr', 'b3', 'resto', 'regularidad', 'paradas', 'ataque', 'confort', 'racha', 'regular', 'tanda'] : ['ritmo', 'vr', 'b3', 'resto', 'regularidad', 'paradas', 'distancia']).forEach(d => defs.push(d));
-    defs.forEach((d, i) => out.push(frame(D, H, i, defs.length, d[0], d[1], d[2])));
-    return out;
+    return defs;
   }
 
 
@@ -261,10 +258,9 @@
       let y = y0 + size; items.forEach(it => { if (y > y1 - size * 2) return; font(x, 700, size * 1.22, FB); x.fillStyle = Y; x.fillText(it[0].toUpperCase(), P, y); y += size * 1.4; font(x, 400, size, FI); x.fillStyle = '#dfe4f0'; y = para(x, it[1], P, y, W - 2 * P, size * 1.36, Math.max(1, Math.floor((y1 - y) / (size * 1.36)))) + size * 0.65; });
     }]);
   }
-  function lapSlides(D, H) { const defs = lapDefs(D).concat(helpDefs(D, ['ritmo', 'ataque', 'confort', 'b3', 'franja', 'racha', 'regular', 'clavadas', 'tanda'])); return defs.map((d, i) => frame(D, H, i, defs.length, d[0], d[1], d[2])); }
 
   // ---------- láminas del resumen general de la carrera ----------
-  function raceSlides(D, H) {
+  function raceDefs(D) {
     const { R, G, f3, sg, secs, ord } = D, E = R.entries, defs = [], out = [];
     const short = (n, k) => n.length > (k || 22) ? n.slice(0, (k || 22) - 1) + '…' : n;
     // 1 · portada con el podio
@@ -312,9 +308,7 @@
         x.textAlign = 'right'; font(x, 500, Math.min(23, rh * 0.3), FM); x.fillStyle = first ? Y : TXT; x.fillText(f3(e.pace), cV, by + 8); x.fillStyle = e.rk.attack === 1 ? Y : TXT; x.fillText(f3(e.attack), cB, by + 8); x.fillStyle = e.rk.comfort === 1 ? Y : TXT; x.fillText(f3(e.comfort), cR, by + 8); y += rh; });
       font(x, 400, 20, FI); x.fillStyle = MUTE; x.textAlign = 'left'; para(x, 'Ritmo = mediana de las vueltas limpias. Ataque = media del 20 % más rápido. Confort = media de la mitad central. La barra es más larga cuanto mejor es el ritmo; en amarillo, el mejor de cada columna.', P, y + 20, W - 2 * P, 27, 2);
     }]);
-    helpDefs(D, ['ritmo', 'ataque', 'confort', 'vr', 'b3', 'regularidad', 'paradas', 'dist']).forEach(d => defs.push(d));
-    defs.forEach((d, i) => out.push(frame(D, H, i, defs.length, d[0], d[1], d[2])));
-    return out;
+    return defs;
   }
 
   // ---------- PDF con las láminas (una por página) ----------
@@ -342,28 +336,49 @@
     try { await Promise.all(['700 80px "Barlow Condensed"', '600 30px "Barlow Condensed"', '400 24px Inter', '500 24px Inter', '600 24px Inter', '500 24px "JetBrains Mono"'].map(f => document.fonts.load(f))); } catch (e) {}
     if (!LOGO) LOGO = await new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = 'logo-oscuro.png'; });
   }
+  // ---------- qué se exporta: bloques que se pueden combinar ----------
+  const GROUPS = [['carrera', 'Resumen de la carrera', D => !!D.G], ['piloto', 'Análisis del piloto', D => !!D.me], ['cara', 'Cara a cara con rivales', D => !!D.me && D.HA && D.HA.length > 0], ['vueltas', 'Vuelta a vuelta y tandas', D => !!D.lapx], ['ayuda', 'Ayuda: cómo se calcula', () => true]];
+  const HELP_KEYS = { carrera: ['ritmo', 'ataque', 'confort', 'vr', 'b3', 'regularidad', 'paradas', 'dist'], piloto: ['ritmo', 'vr', 'b3', 'ataque', 'confort', 'resto', 'regularidad', 'paradas'], cara: ['ritmo', 'ataque', 'confort', 'margen', 'distancia'], vueltas: ['ritmo', 'ataque', 'confort', 'b3', 'franja', 'racha', 'regular', 'clavadas', 'tanda'] };
+  function build(D, sel, H) {
+    let defs = [];
+    if (sel.carrera && D.G) defs = defs.concat(raceDefs(D));
+    if (D.me && (sel.piloto || sel.cara)) pilotDefs(D).forEach(d => { const g = d[0] === 'Cara a cara' || d[0] === 'Frente a la parrilla' ? 'cara' : 'piloto'; if (sel[g]) defs.push(d); });
+    if (sel.vueltas && D.lapx) defs = defs.concat(lapDefs(D));
+    if (sel.ayuda && defs.length) { const keys = []; ['carrera', 'piloto', 'cara', 'vueltas'].forEach(g => { if (sel[g]) HELP_KEYS[g].forEach(k => { if (!keys.includes(k)) keys.push(k); }); });
+      const onlyRace = sel.carrera && !sel.piloto && !sel.cara && !sel.vueltas; defs = defs.concat(helpDefs(onlyRace ? Object.assign({}, D, { used: null }) : D, keys)); }
+    return defs.map((d, i) => frame(D, H, i, defs.length, d[0], d[1], d[2]));
+  }
   let cur = null, urls = [];
-  async function open(D, modal) {
-    const box = modal.box; cur = { D, fmt: (cur && cur.fmt) || 'post' };
-    const base = ('kr_' + (D.kind === 'laps' ? 'vueltas_' : '') + D.name + '_' + D.dateIso).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/-+$/, '');
+  // preset = lista de bloques marcados al abrir, p. ej. ['cara', 'ayuda']
+  async function open(D, modal, preset) {
+    const box = modal.box, avail = GROUPS.filter(g => g[2](D)), sel = {}; avail.forEach(g => { sel[g[0]] = (preset || ['piloto', 'cara', 'vueltas', 'ayuda']).includes(g[0]); });
+    cur = { D, fmt: (cur && cur.fmt) || 'post', sel };
+    const slug = t => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    const head = sub => `<div class="mhead"><div><div class="mtitle">📤 Exportar para Instagram o en PDF</div><div class="mini">${D.esc(D.title)}${D.me ? ' · piloto titular: ' + D.esc(D.name) : ''}${sub || ''}</div></div><button class="mclose" data-close>✕</button></div>`;
+    const pick = () => `<div style="margin-bottom:10px"><div class="mini" style="margin-bottom:5px"><b style="color:var(--text)">1 · Qué quieres exportar</b> (puedes marcar varios bloques; las láminas salen en este orden)</div><div class="row" id="exSel">${avail.map(g => `<span class="chipd ${cur.sel[g[0]] ? 'on' : ''}" data-g="${g[0]}">${cur.sel[g[0]] ? '✓ ' : ''}${g[1]}</span>`).join('')}</div></div>
+      <div class="row" style="margin-bottom:10px"><span class="mini"><b style="color:var(--text)">2 · Formato</b></span><span class="seg" id="exFmt">${Object.entries(FORMATS).map(([k, f]) => `<button data-f="${k}" class="${k === cur.fmt ? 'on' : ''}">${f.name}</button>`).join('')}</span></div>`;
+    const bindPick = () => { box.querySelectorAll('#exSel [data-g]').forEach(b => b.onclick = () => { cur.sel[b.dataset.g] = !cur.sel[b.dataset.g]; paint(); }); box.querySelectorAll('#exFmt button').forEach(b => b.onclick = () => { cur.fmt = b.dataset.f; paint(); }); };
     const paint = async () => {
-      box.innerHTML = `<div class="mhead"><div><div class="mtitle">📤 ${D.kind === 'race' ? 'Exportar el resumen de la carrera' : D.kind === 'laps' ? 'Exportar «Vuelta a vuelta a fondo»' : 'Exportar el análisis'}</div><div class="mini">${D.kind === 'race' ? '' : D.esc(D.name) + ' · '}${D.esc(D.title)}</div></div><button class="mclose" data-close>✕</button></div><div class="empty">Preparando las láminas…</div>`;
+      box.innerHTML = head() + pick() + '<div class="empty">Preparando las láminas…</div>'; bindPick();
       modal.show(); await ready();
       urls.forEach(u => URL.revokeObjectURL(u)); urls = [];
-      const H = FORMATS[cur.fmt].h, cvs = (D.kind === 'race' ? raceSlides : D.kind === 'laps' ? lapSlides : slides)(D, H), blobs = await Promise.all(cvs.map(c => toBlob(c, 'image/png')));
+      const H = FORMATS[cur.fmt].h, cvs = build(D, cur.sel, H);
+      if (!cvs.length) { box.innerHTML = head() + pick() + '<div class="empty">Marca al menos un bloque arriba para ver sus láminas.</div>'; bindPick(); return; }
+      const on = avail.filter(g => cur.sel[g[0]] && g[0] !== 'ayuda').map(g => g[0]), base = slug('kr_' + (on.length === 1 && on[0] === 'carrera' ? 'carrera_' + D.title : (on.length === 1 ? on[0] + '_' : '') + (D.name || D.title)) + '_' + D.dateIso);
+      const blobs = await Promise.all(cvs.map(c => toBlob(c, 'image/png')));
       const files = blobs.map((b, i) => new File([b], `${base}_${i + 1}.png`, { type: 'image/png' }));
       const canShare = !!(navigator.canShare && navigator.canShare({ files }));
-      box.innerHTML = `<div class="mhead"><div><div class="mtitle">📤 ${D.kind === 'race' ? 'Exportar el resumen de la carrera' : D.kind === 'laps' ? 'Exportar «Vuelta a vuelta a fondo»' : 'Exportar el análisis'}</div><div class="mini">${D.kind === 'race' ? '' : D.esc(D.name) + ' · '}${D.esc(D.title)} · ${cvs.length} láminas de ${W} × ${H} px</div></div><button class="mclose" data-close>✕</button></div>
-        <div class="row" style="margin-bottom:10px"><span class="mini">Formato:</span><span class="seg" id="exFmt">${Object.entries(FORMATS).map(([k, f]) => `<button data-f="${k}" class="${k === cur.fmt ? 'on' : ''}">${f.name}</button>`).join('')}</span></div>
+      box.innerHTML = head(` · ${cvs.length} láminas de ${W} × ${H} px`) + pick() + `
+        <div class="mini" style="margin-bottom:5px"><b style="color:var(--text)">3 · Guardar</b></div>
         <div class="row" style="margin-bottom:6px">${canShare ? '<button class="btn" id="exShare">Compartir / guardar en Fotos</button>' : ''}<button class="btn ${canShare ? 'ghost' : ''}" id="exAll">⬇️ Descargar las ${cvs.length} imágenes</button><button class="btn ghost" id="exPdf">📄 Descargar en PDF</button></div>
         <div class="mini" style="margin-bottom:10px;white-space:normal">Para Instagram: en el móvil pulsa «Compartir / guardar en Fotos» y súbelas como carrusel (publicación) o de una en una (historia). También puedes descargar cada lámina por separado con su botón.</div>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px">${blobs.map((b, i) => { const u = URL.createObjectURL(b); urls.push(u); return `<div><img src="${u}" alt="Lámina ${i + 1}" style="width:100%;border-radius:10px;border:1px solid var(--line);display:block"><a class="back" href="${u}" download="${base}_${i + 1}.png" style="display:block;text-align:center;margin-top:6px;text-decoration:none">⬇️ Lámina ${i + 1}</a></div>`; }).join('')}</div>`;
-      box.querySelectorAll('#exFmt button').forEach(b => b.onclick = () => { cur.fmt = b.dataset.f; paint(); });
+      bindPick();
       box.querySelector('#exAll').onclick = async () => { for (let i = 0; i < blobs.length; i++) { save(blobs[i], `${base}_${i + 1}.png`); await new Promise(r => setTimeout(r, 350)); } };
-      if (canShare) box.querySelector('#exShare').onclick = () => navigator.share({ files, title: (D.kind === 'race' ? 'Resumen de carrera · ' + D.title : 'Análisis de carrera · ' + D.name) }).catch(() => {});
+      if (canShare) box.querySelector('#exShare').onclick = () => navigator.share({ files, title: 'KartRank · ' + D.title }).catch(() => {});
       box.querySelector('#exPdf').onclick = async () => { const jp = []; for (const c of cvs) { const b = await toBlob(c, 'image/jpeg', 0.93); jp.push({ bytes: new Uint8Array(await b.arrayBuffer()), w: c.width, h: c.height }); } save(makePdf(jp, W / 2, H / 2), base + '.pdf'); };
     };
     await paint();
   }
-  root.AnaExport = { open, slides, makePdf, ready, FORMATS };
+  root.AnaExport = { open, build, makePdf, ready, FORMATS };
 })(typeof window !== 'undefined' ? window : globalThis);

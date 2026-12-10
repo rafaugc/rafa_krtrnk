@@ -304,11 +304,12 @@
       el.innerHTML = h; bindTop(); return;
     }
 
+    if (root.AnaExport) h += `<div class="card" style="border-color:var(--acc-line)"><div class="row"><button class="btn" data-exp="">📤 Exportar (Instagram o PDF)</button><span style="white-space:normal;font-size:13px">Un único sitio para exportar: se abre una ventana donde <b>marcas qué bloques quieres</b> (resumen de la carrera, análisis del piloto, cara a cara con rivales, vuelta a vuelta y tandas, ayuda), eliges el formato y guardas. Los botones «Exportar este bloque» de más abajo abren esa misma ventana con su bloque ya marcado.</span></div></div>`;
     // ---- la carrera en general ----
     const G = raceOverview(R, s);
     if (G) {
       h += `<div class="card"><h3>🏁 La carrera, en general · ${c.esc(s.title || s.type || '')}</h3><div class="lead">Lo más destacado de toda la parrilla, sin mirar a ningún piloto en particular: quién se llevó cada distinción, los titulares de la carrera y los mejores por ritmo.</div>
-        ${root.AnaExport ? '<div class="row" style="margin-bottom:6px"><button class="btn" id="anExpG">📤 Exportar el resumen de la carrera</button><span class="mini">Para Instagram o en PDF, igual que el análisis del piloto.</span></div>' : ''}
+        ${root.AnaExport ? '<div class="row" style="margin-bottom:10px"><button class="btn" data-exp="carrera,ayuda">📤 Exportar este bloque</button><span class="mini">Se abre la ventana de exportar con «Resumen de la carrera» marcado; ahí puedes añadir más bloques.</span></div>' : ''}
         ${G.mvp ? `<div class="mvp"><span style="font-size:26px">⭐</span><div><div class="mini">Piloto de la carrera</div><b>${c.esc(G.mvp.name)}</b></div><div style="flex:1;min-width:200px">${G.mvpN} distinci${G.mvpN > 1 ? 'ones' : 'ón'}: ${G.awOf(G.mvp).map(a => a.t.toLowerCase()).join(', ')}.</div></div>` : ''}
         <h4 style="margin:12px 0 6px">Distinciones</h4><div class="aw">${G.aw.map(a => `<div><div class="at">${a.ico} ${a.t}</div><div class="an1">${c.esc(a.who)}</div><div class="av">${a.val}</div><div class="ay">${a.why}</div></div>`).join('')}</div>
         <h4 style="margin:14px 0 4px">Titulares de la carrera</h4><ul class="read">${G.ins.map(x => `<li>${x}</li>`).join('')}</ul>
@@ -390,7 +391,7 @@
     }
     const tile = (l, v, s2) => `<div class="tile"><div class="l">${l}</div><div class="v num">${v}</div><div class="s">${s2 || ''}</div></div>`;
     h += `<div class="card"><h3>${c.esc(me.name)} · ${c.esc(s.title || s.type || '')}</h3><div class="lead">${c.fmtD(s.date)} ${c.esc(s.time)} · ${R.n} participantes${me.team && me.drivers.length ? ' · pilotos: ' + me.drivers.map(c.esc).join(', ') : ''}</div>
-      ${root.AnaExport && me.pace != null ? '<div class="row" style="margin-bottom:10px"><button class="btn" id="anExp">📤 Exportar para Instagram o en PDF</button><span class="mini">Láminas con el resumen, las tarjetas, las gráficas y la comparación con los rivales.</span></div>' : ''}
+      ${root.AnaExport ? '<div class="row" style="margin-bottom:10px"><button class="btn" data-exp="piloto,cara,vueltas,ayuda">📤 Exportar el análisis del piloto</button><span class="mini">Completo: análisis, cara a cara y vuelta a vuelta. En la ventana puedes quitar o añadir bloques.</span></div>' : ''}
       <div class="tiles">${tile('Posición', me.pos != null ? me.pos + 'º' : '–', `de ${R.n} · ${me.laps.length} vueltas${me.posStart && me.posEnd ? ` · de ${me.posStart}º a ${me.posEnd}º` : ''}`)}
       ${tile('Vuelta rápida', f3(me.best), ord(me.rk.best) + ' de ' + R.n + (bestLap ? ' · vuelta ' + bestLap.n : ''))}${tile('Ritmo (mediana)', f3(me.pace), ord(me.rk.pace) + ' de ' + R.n + ' · ' + A.lapUse(me).clean + ' vueltas limpias de ' + me.laps.length)}
       ${tile('Mejor media 5 v', f3(me.b5), ord(me.rk.b5) + ' de ' + R.n + ' · ' + runAtTxt(me, 5) + ' · 3 v: ' + f3(me.b3))}${tile('Frente al resto', me.dField != null ? sg(me.dField) + ' s' : '–', 'por vuelta, contra la parrilla')}
@@ -474,7 +475,7 @@
         bl.length >= 3 ? (() => { const b = bl.slice().sort((x, y) => x.avg - y.avg); return `Por bloques de 5 vueltas, el mejor fue el de las vueltas ${b[0].n0}–${b[0].n1} (${f3(b[0].avg)}) y el más lento el de las ${b[b.length - 1].n0}–${b[b.length - 1].n1} (${f3(b[b.length - 1].avg)}): ${d2(b[b.length - 1].avg - b[0].avg)} s de diferencia.`; })() : ''].filter(Boolean);
       h += `<div class="card"><h3>🔬 Vuelta a vuelta a fondo · ${nm}</h3>
         <div class="lead">Las vueltas del titular, una a una: sus rachas rápidas, sus tramos más regulares, sus ritmos de ataque y de confort y cómo se reparten sus tiempos. Solo cuentan vueltas seguidas de verdad: una parada, la salida o una vuelta imposible cortan la racha.</div>
-        ${root.AnaExport ? '<div class="row" style="margin-bottom:10px"><button class="btn" id="anExpL">📤 Exportar solo este módulo</button><span class="mini">También va incluido en la exportación completa del piloto.</span></div>' : ''}
+        ${root.AnaExport ? '<div class="row" style="margin-bottom:10px"><button class="btn" data-exp="vueltas,ayuda">📤 Exportar este bloque</button><span class="mini">Se abre con «Vuelta a vuelta y tandas» marcado.</span></div>' : ''}
         <div class="row" style="margin-bottom:6px"><span class="mini">Racha rápida = vueltas seguidas a menos de</span><span class="yn" id="anMg">${[0.2, 0.3, 0.5, 0.75].map(v => `<button data-v="${v}" class="${v === mg ? 'on' : ''}">${d2(v)} s</button>`).join('')}</span><span class="mini">de su mejor vuelta</span></div>
         <div class="row" style="margin-bottom:10px"><span class="mini">Tramo regular = vueltas seguidas dentro de un arco de</span><span class="yn" id="anArc">${[0.1, 0.15, 0.2, 0.3, 0.5].map(v => `<button data-v="${v}" class="${v === arc ? 'on' : ''}">${d2(v)} s</button>`).join('')}</span></div>
         <div class="tiles">
@@ -529,6 +530,7 @@
       const dv = (v, ref) => v == null || ref == null ? '' : Math.abs(v - ref) < 0.0005 ? '<span class="fd mini">= titular</span>' : `<span class="fd ${v < ref ? 'neg' : 'pos'}">${sg(v - ref, 3)} s</span>`;
       const fa = grp.slice().sort((a, b) => a.attack - b.attack), fc = grp.slice().sort((a, b) => a.comfort - b.comfort);
       h += `<div class="card"><h3>⚔️ Cara a cara: ritmo de ataque y de confort</h3><div class="lead">${nm} frente a sus rivales marcados (hasta 4). Ataque = media del 20 % de vueltas limpias más rápidas; confort = media de la mitad central. Debajo de cada cifra, la diferencia con el titular (rojo = ese rival es más rápido). En amarillo, el mejor del grupo.</div>
+        ${root.AnaExport ? '<div class="row" style="margin-bottom:10px"><button class="btn" data-exp="cara,ayuda">📤 Exportar este bloque</button><span class="mini">Se abre con «Cara a cara con rivales» marcado.</span></div>' : ''}
         <div class="f2f">${grp.map(e => `<div class="${e === me ? 'me' : ''}" style="border-top-color:${e === me ? 'var(--text)' : colOf(e)}"><div class="fn">${e.pos != null ? e.pos + 'º ' : ''}${c.esc(e.name)}</div>
           <div class="fl">💥 Ataque</div><div class="fv num ${e.attack === bA ? 'top' : ''}">${f3(e.attack)}</div>${e === me ? '<span class="fd mini">titular</span>' : dv(e.attack, me.attack)}
           <div class="fl">🧘 Confort</div><div class="fv num ${e.comfort === bC ? 'top' : ''}">${f3(e.comfort)}</div>${e === me ? '<span class="fd mini">titular</span>' : dv(e.comfort, me.comfort)}
@@ -548,6 +550,7 @@
           `Vuelta a vuelta: ${x.won}–${x.lost}. ${lose.length ? `<span class="neg">${c.esc(r.name)} fue mejor en: ${lose.join(', ')}.</span>` : `<span class="pos">${nm} fue mejor en todo lo medido.</span>`}${win.length && lose.length ? ` ${nm} fue mejor en: ${win.join(', ')}.` : ''}</div>`; };
       const ahead = HA.filter(x => x.final < 0).length, faster = HA.filter(x => x.paceDiff != null && x.paceDiff > 0).length;
       h += `<div class="card scroll"><h3>Todos los pilotos frente a ${nm}</h3><div class="lead">Cada fila compara a un piloto con el titular. En los tiempos, la cifra es «titular menos él» (verde = a favor del titular). Las cuatro últimas columnas reparten la distancia final en segundos a favor (+) o en contra (−) del titular: salida, ritmo en pista, vueltas lentas y paradas; la suma es la distancia final. Las filas con una rayita de color son los rivales de las gráficas.</div>
+      ${root.AnaExport ? '<div class="row" style="margin-bottom:10px"><button class="btn" data-exp="cara,ayuda">📤 Exportar este bloque</button><span class="mini">Se abre con «Cara a cara con rivales» marcado.</span></div>' : ''}
       <div class="note" style="margin:0 0 10px"><b>Qué dicen los datos:</b> ${nm} acabó por delante de ${HA.length - ahead} de ${HA.length} pilotos y ${faster ? `${faster} rodaron con mejor ritmo que él` : 'nadie rodó con mejor ritmo'}. ${(() => { const b = HA.filter(x => x.final < 0 && x.paceDiff != null && x.paceDiff < 0); return b.length ? `Ojo: ${b.map(x => c.esc(x.rival.name)).join(', ')} acab${b.length > 1 ? 'aron' : 'ó'} por delante con peor ritmo; ahí la diferencia no estuvo en la velocidad sino en la salida, los errores o las paradas.` : ''; })()} ${(() => { const b = HA.filter(x => x.final > 0 && x.paceDiff != null && x.paceDiff > 0.02); return b.length ? `${b.map(x => c.esc(x.rival.name)).join(', ')} ${b.length > 1 ? 'fueron' : 'fue'} más rápido${b.length > 1 ? 's' : ''} en ritmo y aun así acab${b.length > 1 ? 'aron' : 'ó'} por detrás.` : ''; })()}</div>
       <table id="anVs"><thead><tr><th class="l">Pos</th><th class="l">Piloto</th><th>Distancia final</th><th>Ritmo</th><th>Ataque</th><th>Confort</th><th>Vuelta rápida</th><th>Mejor media 5 v</th><th>Regularidad</th><th>Vueltas ganadas</th><th>Salida</th><th>Ritmo en pista</th><th>Vueltas lentas</th><th>Paradas</th></tr></thead><tbody>
       ${HA.map(x => `<tr><td class="l">${x.rival.pos ?? ''}</td><td class="l">${rivals.includes(x.rival) ? `<span class="key" style="border-top-color:${colOf(x.rival)}"></span>` : ''}<b>${c.esc(x.rival.name)}</b></td><td class="num ${cG(x.final)}">${x.final >= 0 ? 'detrás ' : 'delante '}${secs(x.final)}${x.lapDiff ? ` <span class="mini">${x.lapDiff > 0 ? '−' : '+'}${Math.abs(x.lapDiff)} v</span>` : ''}</td>
@@ -590,22 +593,19 @@
     el.querySelectorAll('[data-e]').forEach(b => b.onclick = () => { S.edit = b.dataset.e; c.rerender(); });
     el.querySelectorAll('.yn[data-pit] button').forEach(b => b.onclick = () => { const k = +b.parentNode.dataset.pit, v = +b.dataset.c, own = mE[k] ? mE[k][0] : null; setMark(s, ed, k, own === v ? null : v); c.rerender(); });
     el.querySelectorAll('input[data-kn]').forEach(i => i.onchange = () => { setMark(s, ed, +i.dataset.kn, undefined, i.value.trim().slice(0, 4)); c.rerender(); });
-    const exg = el.querySelector('#anExpG');
-    if (exg && G) exg.onclick = () => root.AnaExport.open({ kind: 'race', name: 'carrera ' + (s.title || s.type || ''), title: s.title || s.type || '', circuit: s.circuit || c.circuit || '', date: s.date.split('-').reverse().join('/'), dateIso: s.date, time: s.time || '', esc: c.esc, fmtT: c.fmtT, f3, sg, secs, ord, R, G, HELP },
-      { box: document.getElementById('kmbox'), show: () => { document.getElementById('kmodal').hidden = false; } });
-    const expBase = () => ({ title: s.title || s.type || '', circuit: s.circuit || c.circuit || '', date: s.date.split('-').reverse().join('/'), dateIso: s.date, time: s.time || '', esc: c.esc, fmtT: c.fmtT, f3, sg, secs, ord, HELP, R }), expModal = { box: document.getElementById('kmbox'), show: () => { document.getElementById('kmodal').hidden = false; } };
-    const exl = el.querySelector('#anExpL');
-    if (exl && LX) exl.onclick = () => root.AnaExport.open(Object.assign(expBase(), { kind: 'laps', name: me.name, me, lapx: LX, used: `De ${me.name} se usan ${usedTxt(me)}. Para rachas, tandas y mejores medias cuentan sus ${A.lapUse(me).seq} vueltas en pista (limpias y lentas).` }), expModal);
-    const exb = el.querySelector('#anExp');
-    if (exb) exb.onclick = () => {
+    // exportar: una sola ventana para todo; cada botón la abre con su bloque ya marcado y ahí se puede cambiar
+    const openExport = preset => {
       const hl = [];
       if (me.pace != null) hl.push(`${ord(me.rk.pace)} mejor ritmo de ${R.n}${me.dField != null ? `: ${secs(me.dField)} por vuelta ${me.dField < 0 ? 'más rápido' : 'más lento'} que la parrilla` : ''}.`);
       PE.map(peTxt).filter(Boolean).slice(0, 1).forEach(t => hl.push(t));
       if (h1 != null) hl.push(Math.abs(h2 - h1) < 0.08 ? 'Mismo nivel de principio a fin de la carrera.' : h2 < h1 ? `De menos a más: ${secs(h2 - h1)} por vuelta mejor en la segunda mitad.` : `De más a menos: ${secs(h2 - h1)} por vuelta peor en la segunda mitad.`);
       if (me.sd != null) hl.push(`${ord(me.rk.sd)} más regular: vueltas limpias en ±${secs(me.sd)}${me.nInc ? `, con ${me.nInc} vuelta${me.nInc > 1 ? 's' : ''} lenta${me.nInc > 1 ? 's' : ''}` : ' y ninguna vuelta lenta'}.`);
-      root.AnaExport.open({ name: me.name, title: s.title || s.type || '', circuit: s.circuit || c.circuit || '', date: s.date.split('-').reverse().join('/'), dateIso: s.date, time: s.time || '', esc: c.esc, fmtT: c.fmtT, f3, sg, secs, ord,
-        me, R, rivals, HA, cards: cardsD, story, notes: Object.assign({}, S.notes), kk, PE, highlights: hl, lapx: LX, HELP, used: `De ${me.name} se usan ${usedTxt(me)}.` }, { box: document.getElementById('kmbox'), show: () => { document.getElementById('kmodal').hidden = false; } });
+      root.AnaExport.open({ name: me.name, title: s.title || s.type || '', circuit: s.circuit || c.circuit || '', date: s.date.split('-').reverse().join('/'), dateIso: s.date, time: s.time || '', esc: c.esc, fmtT: c.fmtT, f3, sg, secs, ord, HELP,
+        me: me.pace != null ? me : null, R, G, rivals, HA, cards: cardsD, story, notes: Object.assign({}, S.notes), kk, PE, highlights: hl, lapx: LX,
+        used: `De ${me.name} se usan ${usedTxt(me)}. Para rachas, tandas y mejores medias cuentan sus ${A.lapUse(me).seq} vueltas en pista (limpias y lentas).` },
+        { box: document.getElementById('kmbox'), show: () => { document.getElementById('kmodal').hidden = false; } }, preset);
     };
+    el.querySelectorAll('[data-exp]').forEach(b => b.onclick = () => openExport(b.dataset.exp ? b.dataset.exp.split(',') : null));
     el.querySelectorAll('#anMin button').forEach(b => b.onclick = () => { c.store.set('anaMinLen', +b.dataset.v); c.rerender(); });
     el.querySelectorAll('#anMg button').forEach(b => b.onclick = () => { c.store.set('anaMargin', +b.dataset.v); c.rerender(); });
     el.querySelectorAll('#anArc button').forEach(b => b.onclick = () => { c.store.set('anaArc', +b.dataset.v); c.rerender(); });
