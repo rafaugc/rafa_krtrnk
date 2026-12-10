@@ -161,7 +161,8 @@
     const F = fieldRef(E); stintStats(E, F);
     E.sort((a, b) => (a.pos ?? 999) - (b.pos ?? 999) || (a.pace ?? 999) - (b.pace ?? 999));
     const pl = E.flatMap(e => e.pits.map(p => p.loss)).filter(x => x != null);
-    E.forEach(e => { e.rk = { best: rankOf(E, e, x => x.best), pace: rankOf(E, e, x => x.pace), b5: rankOf(E, e, x => x.b5), sd: rankOf(E, e, x => x.sd), b3: rankOf(E, e, x => x.b3) }; });
+    E.forEach(e => { const pf = paceProfile(e); e.prof = pf; e.attack = pf ? pf.attack : null; e.comfort = pf ? pf.comfort : null; });
+    E.forEach(e => { e.rk = { attack: rankOf(E, e, x => x.attack), comfort: rankOf(E, e, x => x.comfort), best: rankOf(E, e, x => x.best), pace: rankOf(E, e, x => x.pace), b5: rankOf(E, e, x => x.b5), sd: rankOf(E, e, x => x.sd), b3: rankOf(E, e, x => x.b3) }; });
     return { entries: E, field: F, isRace, hasPits: E.some(e => e.pits.length), pitLossMed: median(pl), n: E.length };
   }
 
@@ -200,6 +201,7 @@
     const comp = { start, pits: pr.pit - pe.pit, inc: pr.inc - pe.inc }; comp.pace = final - comp.start - comp.pits - comp.inc;
     let won = 0, lost = 0; common.forEach(n => { const a = me.get(n), b = rv.get(n); if (a.kind === 'clean' && b.kind === 'clean') { if (a.t < b.t - 0.0005) won++; else if (b.t < a.t - 0.0005) lost++; } });
     return { rival: r, n1, N, useTs, gap, gapAdj, final, comp, won, lost, laps: N - n1, paceDiff: e.pace != null && r.pace != null ? e.pace - r.pace : null, bestDiff: e.best != null && r.best != null ? e.best - r.best : null,
+      atkDiff: e.attack != null && r.attack != null ? e.attack - r.attack : null, confDiff: e.comfort != null && r.comfort != null ? e.comfort - r.comfort : null,
       b5Diff: e.b5 != null && r.b5 != null ? e.b5 - r.b5 : null, sdDiff: e.sd != null && r.sd != null ? e.sd - r.sd : null, lapDiff: e.laps.length - r.laps.length };
   }
 

@@ -98,9 +98,9 @@
       stat(x, P + lw + 20, y + th + 20, rw, th, 'Ritmo de carrera', f3(me.pace), ord(me.rk.pace) + ' de ' + R.n, sq ? 54 : 66);
       y += bh + 20;
       const tw = (W - 2 * P - 40) / 3, t3 = sq ? 132 : 158;
-      stat(x, P, y, tw, t3, 'Mejor media 5 v', f3(me.b5), ord(me.rk.b5) + ' de ' + R.n, 52);
-      stat(x, P + tw + 20, y, tw, t3, 'Regularidad', me.sd != null ? '±' + secs(me.sd) : '–', ord(me.rk.sd) + ' más regular', 52);
-      stat(x, P + 2 * tw + 40, y, tw, t3, 'Frente al resto', me.dField != null ? sg(me.dField) + ' s' : '–', 'por vuelta', 52);
+      stat(x, P, y, tw, t3, 'Ritmo de ataque', f3(me.attack), ord(me.rk.attack) + ' de ' + R.n, 52);
+      stat(x, P + tw + 20, y, tw, t3, 'Ritmo de confort', f3(me.comfort), ord(me.rk.comfort) + ' de ' + R.n, 52);
+      stat(x, P + 2 * tw + 40, y, tw, t3, 'Mejor media 5 v', f3(me.b5), ord(me.rk.b5) + ' de ' + R.n, 52);
       y += t3 + 58;
       const hl = D.highlights.slice(0, sq ? 2 : 4); font(x, 500, 27, FI);
       hl.forEach(t => { if (y > y1 - 40) return; x.fillStyle = Y; x.fillRect(P, y - 22, 6, 28); x.fillStyle = TXT; font(x, 500, 27, FI); y = para(x, t, P + 24, y, W - 2 * P - 24, 38, 2) + 14; });
@@ -136,6 +136,19 @@
         y += 62 + h2 + 18; }
       if (D.notes.laps) { font(x, 400, 23, FI); x.fillStyle = '#d7dcea'; x.textAlign = 'left'; x.fillStyle = Y; x.fillRect(P, y + 8, 6, noteH - 30); x.fillStyle = '#d7dcea'; para(x, strip(D.notes.laps), P + 22, y + 32, W - 2 * P - 22, 33, sq ? 2 : 4); }
     }]);
+    // cara a cara: ataque y confort del titular y sus rivales
+    if (me.attack != null && rivals.some(r => r.attack != null)) defs.push(['Cara a cara', 'Ritmo de ataque y de confort', (x, y0, y1, sq) => {
+      const grp = [me].concat(rivals.filter(r => r.attack != null)).slice(0, 5), n = grp.length, gap = 14, rh = Math.min(sq ? 132 : (n <= 3 ? 250 : 190), (y1 - y0 - 70 - gap * (n - 1)) / n), bA = Math.min(...grp.map(e => e.attack)), bC = Math.min(...grp.map(e => e.comfort));
+      const cC = W - P - 28, cA = cC - 290; let y = y0 + 36; font(x, 600, 18, FI); x.fillStyle = MUTE; x.textAlign = 'right'; x.fillText('ATAQUE', cA, y0 + 22); x.fillText('CONFORT', cC, y0 + 22);
+      grp.forEach(e => { const mine = e === me; rr(x, P, y, W - 2 * P, rh, 20); x.fillStyle = mine ? 'rgba(232,255,0,.15)' : PANEL; x.fill(); x.strokeStyle = mine ? Y : LINE; x.lineWidth = mine ? 2 : 1.5; x.stroke();
+        x.fillStyle = mine ? '#fff' : colOf(e); rr(x, P, y + 18, 8, rh - 36, 4); x.fill();
+        const by = y + rh / 2; x.textAlign = 'left'; fit(x, e.name, 700, FB, Math.min(52, rh * 0.36), 26, cA - 250 - P - 30); x.fillStyle = TXT; x.fillText(e.name, P + 30, by - 2);
+        font(x, 400, 20, FI); x.fillStyle = MUTE; x.fillText(clip(x, `${e.pos != null ? e.pos + 'º · ' : ''}ritmo ${f3(e.pace)} · margen ${(e.comfort - e.attack).toFixed(2).replace('.', ',')} s`, cA - 250 - P - 30), P + 30, by + 30);
+        [[e.attack, cA, bA, me.attack], [e.comfort, cC, bC, me.comfort]].forEach(([v, cx, b, ref]) => { x.textAlign = 'right'; font(x, 700, Math.min(64, rh * 0.42), FB); x.fillStyle = v === b ? Y : TXT; x.fillText(f3(v), cx, by + 4);
+          font(x, 500, 19, FM); if (mine) { x.fillStyle = MUTE; x.fillText('titular', cx, by + 34); } else { const d = v - ref; x.fillStyle = Math.abs(d) < 0.0005 ? MUTE : d < 0 ? BAD : GOOD; x.fillText((d < 0 ? '−' : '+') + Math.abs(d).toFixed(3).replace('.', ',') + ' s', cx, by + 34); } });
+        y += rh + gap; });
+      font(x, 400, 20, FI); x.fillStyle = MUTE; x.textAlign = 'left'; para(x, `Ataque = media del 20 % de vueltas limpias más rápidas. Confort = media de la mitad central. Debajo, la diferencia con ${short(D.name)} (rojo = ese rival es más rápido). En amarillo, el mejor del grupo.`, P, Math.min(y + 14, y1 - 34), W - 2 * P, 27, 2);
+    }]);
     // 4 · relevos y karts
     if (me.stints.length > 1) defs.push(['Relevos y karts', `${me.stints.length} relevos · ${me.pits.length} parada${me.pits.length > 1 ? 's' : ''}`, (x, y0, y1) => {
       const items = []; me.stints.forEach(s => items.push({ t: 's', i: s.i0, s })); me.pits.forEach((p, k) => items.push({ t: 'p', i: p.a, p, k })); items.sort((a, b) => a.i - b.i);
@@ -160,14 +173,14 @@
     // 5 · frente a la parrilla
     if (HA.length) defs.push(['Frente a la parrilla', `Todos contra ${short(D.name)}`, (x, y0, y1, sq) => {
       const rows = HA.slice(0, sq ? 9 : 14), hh = 44, rh = Math.min(88, (y1 - y0 - hh - 70) / (rows.length + 1));
-      const cols = [[P + 20, 'left', 'POS'], [P + 96, 'left', 'PILOTO'], [W - P - 480, 'right', 'EN META'], [W - P - 300, 'right', 'RITMO'], [W - P - 150, 'right', 'V. RÁPIDA'], [W - P - 20, 'right', 'VUELTAS']];
+      const cols = [[P + 20, 'left', 'POS'], [P + 92, 'left', 'PILOTO'], [W - P - 470, 'right', 'EN META'], [W - P - 320, 'right', 'RITMO'], [W - P - 170, 'right', 'ATAQUE'], [W - P - 20, 'right', 'CONFORT']];
       font(x, 600, 17, FI); x.fillStyle = MUTE; cols.forEach(([cx, al, t]) => { x.textAlign = al; x.fillText(t, cx, y0 + 26); });
       let y = y0 + hh; const row = (pos, name, cells, hi) => { rr(x, P, y, W - 2 * P, rh - 8, 14); x.fillStyle = hi ? 'rgba(232,255,0,.16)' : PANEL; x.fill(); if (hi) { x.strokeStyle = Y; x.lineWidth = 2; x.stroke(); }
-        const by = y + (rh - 8) / 2 + 10; x.textAlign = 'left'; font(x, 700, Math.min(34, rh * 0.5), FB); x.fillStyle = hi ? Y : TXT; x.fillText(pos, cols[0][0], by); font(x, 600, Math.min(25, rh * 0.38), FI); x.fillStyle = TXT; x.fillText(clip(x, name, W - P - 480 - 190 - cols[1][0]), cols[1][0], by - 1);
+        const by = y + (rh - 8) / 2 + 10; x.textAlign = 'left'; font(x, 700, Math.min(34, rh * 0.5), FB); x.fillStyle = hi ? Y : TXT; x.fillText(pos, cols[0][0], by); font(x, 600, Math.min(25, rh * 0.38), FI); x.fillStyle = TXT; x.fillText(clip(x, name, W - P - 470 - 150 - cols[1][0]), cols[1][0], by - 1);
         cells.forEach(([t, c], i) => { x.textAlign = 'right'; font(x, 500, Math.min(23, rh * 0.36), FM); x.fillStyle = c; x.fillText(t, cols[i + 2][0], by - 1); }); y += rh; };
-      row(me.pos != null ? me.pos + 'º' : '', D.name, [['titular', Y], [f3(me.pace), TXT], [f3(me.best), TXT], [String(me.laps.length), TXT]], true);
-      rows.forEach(h => row(h.rival.pos != null ? h.rival.pos + 'º' : '', h.rival.name, [[(h.final >= 0 ? '+' : '−') + secs(h.final).replace(' s', '') + ' s', colSign(h.final, true)], [sg(h.paceDiff, 3), colSign(h.paceDiff)], [sg(h.bestDiff, 3), colSign(h.bestDiff)], [h.won + '–' + h.lost, TXT]]));
-      font(x, 400, 20, FI); x.fillStyle = MUTE; x.textAlign = 'left'; para(x, `En meta: segundos que ${short(D.name)} le sacó (+) o cedió (−). Ritmo y v. rápida: su tiempo menos el del rival (verde = más rápido). Vueltas: en cuántas fue más rápido cada uno.`, P, y + 22, W - 2 * P, 28, 2);
+      row(me.pos != null ? me.pos + 'º' : '', D.name, [['titular', Y], [f3(me.pace), TXT], [f3(me.attack), TXT], [f3(me.comfort), TXT]], true);
+      rows.forEach(h => row(h.rival.pos != null ? h.rival.pos + 'º' : '', h.rival.name, [[(h.final >= 0 ? '+' : '−') + secs(h.final).replace(' s', '') + ' s', colSign(h.final, true)], [sg(h.paceDiff, 3), colSign(h.paceDiff)], [sg(h.atkDiff, 3), colSign(h.atkDiff)], [sg(h.confDiff, 3), colSign(h.confDiff)]]));
+      font(x, 400, 20, FI); x.fillStyle = MUTE; x.textAlign = 'left'; para(x, `En meta: segundos que ${short(D.name)} le sacó (+) o cedió (−). Ritmo, ataque y confort: su tiempo menos el del rival (verde = ${short(D.name)} más rápido).`, P, y + 22, W - 2 * P, 28, 2);
     }]);
     // 6 · en palabras
     if (D.story.length) defs.push(['Resumen', 'Qué pasó en la carrera', (x, y0, y1, sq) => {
@@ -275,7 +288,7 @@
     }]);
     // 2 · distinciones
     if (G.aw.length) defs.push(['Distinciones', 'Los que lo han merecido', (x, y0, y1, sq) => {
-      const list = G.aw.slice(0, sq ? 6 : 10), cols = 2, rows = Math.ceil(list.length / cols), gap = 16, cw = (W - 2 * P - gap) / 2, chh = Math.min(210, (y1 - y0 - 6 - gap * (rows - 1)) / rows);
+      const list = G.aw.slice(0, sq ? 6 : 12), cols = 2, rows = Math.ceil(list.length / cols), gap = 16, cw = (W - 2 * P - gap) / 2, chh = Math.min(210, (y1 - y0 - 6 - gap * (rows - 1)) / rows);
       list.forEach((a, i) => { const ax = P + (i % 2) * (cw + gap), ay = y0 + Math.floor(i / 2) * (chh + gap); panel(x, ax, ay, cw, chh); x.fillStyle = Y; rr(x, ax, ay + 22, 6, 30, 3); x.fill();
         x.textAlign = 'left'; font(x, 600, 19, FI); x.fillStyle = MUTE; x.fillText(a.t.toUpperCase(), ax + 24, ay + 44);
         const vw = (font(x, 500, 24, FM), x.measureText(strip(a.val)).width); x.textAlign = 'right'; x.fillStyle = Y; x.fillText(strip(a.val), ax + cw - 22, ay + 46);
@@ -289,17 +302,17 @@
         x.fillStyle = Y; font(x, 700, 28, FB); x.fillText(head.toUpperCase(), P, y); y += lh; font(x, 400, size, FI); x.fillStyle = '#e3e7f2'; y = para(x, body, P, y, W - 2 * P, lh, Math.min(4, room)) + (sq ? 12 : 20); });
     }]);
     // 4 · los mejores por ritmo
-    defs.push(['Ritmo de carrera', G.race ? 'Los mejores, por orden de llegada' : 'Los mejores por ritmo', (x, y0, y1, sq) => {
-      const rows = G.top.slice(0, sq ? 7 : 10), hh = 40, rh = Math.min(92, (y1 - y0 - hh - 60) / rows.length), cR = W - P - 20, cB = cR - 170, cV = cB - 250, cN = P + 96;
-      font(x, 600, 17, FI); x.fillStyle = MUTE; x.textAlign = 'left'; x.fillText('POS', P + 20, y0 + 24); x.fillText('PILOTO', cN, y0 + 24); x.textAlign = 'right'; x.fillText('V. RÁPIDA', cV, y0 + 24); x.fillText('RITMO', cB, y0 + 24); x.fillText('AL MEJOR', cR, y0 + 24);
+    defs.push(['Ritmo, ataque y confort', G.race ? 'Los mejores, por orden de llegada' : 'Los mejores por ritmo', (x, y0, y1, sq) => {
+      const rows = G.top.slice(0, sq ? 7 : 10), hh = 40, rh = Math.min(92, (y1 - y0 - hh - 60) / rows.length), cR = W - P - 20, cB = cR - 165, cV = cB - 165, cN = P + 96;
+      font(x, 600, 17, FI); x.fillStyle = MUTE; x.textAlign = 'left'; x.fillText('POS', P + 20, y0 + 24); x.fillText('PILOTO', cN, y0 + 24); x.textAlign = 'right'; x.fillText('RITMO', cV, y0 + 24); x.fillText('ATAQUE', cB, y0 + 24); x.fillText('CONFORT', cR, y0 + 24);
       let y = y0 + hh; rows.forEach(e => { const first = e.rk.pace === 1; rr(x, P, y, W - 2 * P, rh - 8, 14); x.fillStyle = PANEL; x.fill();
         const by = y + (rh - 8) / 2 + 4, d = e.pace - G.bestPace; x.textAlign = 'left'; font(x, 700, Math.min(36, rh * 0.46), FB); x.fillStyle = e.pos === 1 ? Y : TXT; x.fillText(e.pos != null ? e.pos + 'º' : '', P + 20, by + 6);
         font(x, 600, Math.min(25, rh * 0.32), FI); x.fillStyle = TXT; x.fillText(clip(x, e.name, cV - 150 - cN), cN, by - 4);
         const bw = cV - 150 - cN; x.fillStyle = 'rgba(255,255,255,.10)'; rr(x, cN, by + 12, bw, 8, 4); x.fill(); x.fillStyle = first ? Y : '#338ced'; rr(x, cN, by + 12, Math.max(8, bw * (1 - (G.maxGap ? d / G.maxGap : 0) * 0.85)), 8, 4); x.fill();
-        x.textAlign = 'right'; font(x, 500, Math.min(23, rh * 0.3), FM); x.fillStyle = e.rk.best === 1 ? '#b38cff' : TXT; x.fillText(f3(e.best), cV, by + 8); x.fillStyle = TXT; x.fillText(f3(e.pace), cB, by + 8); x.fillStyle = first ? Y : MUTE; x.fillText(first ? 'el mejor' : '+' + d.toFixed(3).replace('.', ','), cR, by + 8); y += rh; });
-      font(x, 400, 20, FI); x.fillStyle = MUTE; x.textAlign = 'left'; para(x, 'Ritmo = la vuelta «normal» de cada piloto, sin contar salida, paradas ni vueltas con fallos. La barra es más larga cuanto mejor es el ritmo. En morado, la vuelta rápida de la sesión.', P, y + 20, W - 2 * P, 27, 2);
+        x.textAlign = 'right'; font(x, 500, Math.min(23, rh * 0.3), FM); x.fillStyle = first ? Y : TXT; x.fillText(f3(e.pace), cV, by + 8); x.fillStyle = e.rk.attack === 1 ? Y : TXT; x.fillText(f3(e.attack), cB, by + 8); x.fillStyle = e.rk.comfort === 1 ? Y : TXT; x.fillText(f3(e.comfort), cR, by + 8); y += rh; });
+      font(x, 400, 20, FI); x.fillStyle = MUTE; x.textAlign = 'left'; para(x, 'Ritmo = mediana de las vueltas limpias. Ataque = media del 20 % más rápido. Confort = media de la mitad central. La barra es más larga cuanto mejor es el ritmo; en amarillo, el mejor de cada columna.', P, y + 20, W - 2 * P, 27, 2);
     }]);
-    helpDefs(D, ['ritmo', 'vr', 'b3', 'regularidad', 'lentas', 'paradas', 'dist']).forEach(d => defs.push(d));
+    helpDefs(D, ['ritmo', 'ataque', 'confort', 'vr', 'b3', 'regularidad', 'paradas', 'dist']).forEach(d => defs.push(d));
     defs.forEach((d, i) => out.push(frame(D, H, i, defs.length, d[0], d[1], d[2])));
     return out;
   }
