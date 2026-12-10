@@ -271,5 +271,9 @@
       blocks, w02: within(0.2), w05: within(0.5), w10: within(1), segs, prof: paceProfile(e), tandas: tandas(e, arc, o.minLen || 5), minLen: o.minLen || 5, b3: e.b3, b5: e.b5, b10: e.b10 };
   }
 
-  root.Analisis = { paceProfile, tandas, lapDeep, runBelow, runWithin, tightest, session, pitEffects, h2h, rolling, dayTrend, entries, median, mean, sd, quant, slope };
+  // dónde está la mejor media de k vueltas seguidas (qué vueltas son)
+  function bestRunAt(e, k) { let best = null; segments(e).forEach(sg => { for (let i = 0; i + k <= sg.length; i++) { const r = runInfo(sg.slice(i, i + k)); if (!best || r.avg < best.avg) best = r; } }); return best; }
+  // qué vueltas se usan y cuáles se descartan de un piloto
+  function lapUse(e) { const c = { total: e.laps.length, clean: 0, inc: 0, pit: 0, start: 0, x: 0 }; e.laps.forEach(l => { c[l.kind] = (c[l.kind] || 0) + 1; }); c.seq = c.clean + c.inc; return c; }
+  root.Analisis = { bestRunAt, lapUse, paceProfile, tandas, lapDeep, runBelow, runWithin, tightest, session, pitEffects, h2h, rolling, dayTrend, entries, median, mean, sd, quant, slope };
 })(typeof window !== 'undefined' ? window : globalThis);

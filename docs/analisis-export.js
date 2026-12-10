@@ -98,7 +98,7 @@
       stat(x, P + lw + 20, y + th + 20, rw, th, 'Ritmo de carrera', f3(me.pace), ord(me.rk.pace) + ' de ' + R.n, sq ? 54 : 66);
       y += bh + 20;
       const tw = (W - 2 * P - 40) / 3, t3 = sq ? 132 : 158;
-      stat(x, P, y, tw, t3, 'Mejor 5 vueltas', f3(me.b5), ord(me.rk.b5) + ' de ' + R.n, 52);
+      stat(x, P, y, tw, t3, 'Mejor media 5 v', f3(me.b5), ord(me.rk.b5) + ' de ' + R.n, 52);
       stat(x, P + tw + 20, y, tw, t3, 'Regularidad', me.sd != null ? '±' + secs(me.sd) : '–', ord(me.rk.sd) + ' más regular', 52);
       stat(x, P + 2 * tw + 40, y, tw, t3, 'Frente al resto', me.dField != null ? sg(me.dField) + ' s' : '–', 'por vuelta', 52);
       y += t3 + 58;
@@ -175,7 +175,7 @@
       D.story.forEach(t => { const room = Math.floor((y1 - y) / lh); if (room < 2) return; x.fillStyle = Y; x.fillRect(P, y - 22, 6, 26); font(x, 400, size, FI); x.fillStyle = '#e3e7f2'; y = para(x, strip(t), P + 24, y, W - 2 * P - 24, lh, room) + 26; });
     }]);
     if (D.lapx) lapDefs(D).forEach(d => defs.push(d));
-    defs.push(helpDef(D, D.lapx ? ['ritmo', 'vr', 'b3', 'resto', 'regularidad', 'paradas', 'ataque', 'confort', 'racha', 'regular', 'tanda'] : ['ritmo', 'vr', 'b3', 'resto', 'regularidad', 'paradas', 'distancia']));
+    helpDefs(D, D.lapx ? ['ritmo', 'vr', 'b3', 'resto', 'regularidad', 'paradas', 'ataque', 'confort', 'racha', 'regular', 'tanda'] : ['ritmo', 'vr', 'b3', 'resto', 'regularidad', 'paradas', 'distancia']).forEach(d => defs.push(d));
     defs.forEach((d, i) => out.push(frame(D, H, i, defs.length, d[0], d[1], d[2])));
     return out;
   }
@@ -189,8 +189,8 @@
     // ritmos
     defs.push(['Vuelta a vuelta · ' + short(D.name, 18), 'Ritmo de ataque y de confort', (x, y0, y1, sq) => {
       const gap = 18, cw = (W - 2 * P - gap) / 2, th = sq ? 128 : 172; let y = y0;
-      const cells = [['Ritmo de ataque', PF ? f3(PF.attack) : '–', PF ? `sus ${PF.nAttack} vueltas más rápidas${X.rkAtk ? ' · ' + ord(X.rkAtk) + ' de ' + X.cmp.length : ''}` : ''], ['Ritmo de confort', PF ? f3(PF.comfort) : '–', PF ? `mitad central de sus vueltas${X.rkConf ? ' · ' + ord(X.rkConf) + ' de ' + X.cmp.length : ''}` : ''],
-        ['Mejor 3 v seguidas', f3(me.b3), ord(me.rk.b3) + ' de ' + R.n], ['Mejor 5 v seguidas', f3(me.b5), ord(me.rk.b5) + ' de ' + R.n], ['Mejor 10 v seguidas', f3(me.b10), 'media de 10 vueltas seguidas'], ['Franja de 0,15 s más repetida', PF ? PF.band.n + ' vueltas' : '–', PF ? 'media ' + f3(PF.band.avg) : '']];
+      const cells = [['Ritmo de ataque', PF ? f3(PF.attack) : '–', PF ? `sus ${PF.nAttack} más rápidas de ${PF.n} limpias${X.rkAtk ? ' · ' + ord(X.rkAtk) + ' de ' + X.cmp.length : ''}` : ''], ['Ritmo de confort', PF ? f3(PF.comfort) : '–', PF ? `${PF.nComfort} centrales de ${PF.n} limpias${X.rkConf ? ' · ' + ord(X.rkConf) + ' de ' + X.cmp.length : ''}` : ''],
+        ['Mejor media 3 v seguidas', f3(me.b3), ord(me.rk.b3) + ' de ' + R.n], ['Mejor media 5 v seguidas', f3(me.b5), ord(me.rk.b5) + ' de ' + R.n], ['Mejor media 10 v seguidas', f3(me.b10), 'media de 10 vueltas seguidas'], ['Franja de 0,15 s más repetida', PF ? PF.band.n + ' vueltas' : '–', PF ? 'media ' + f3(PF.band.avg) : '']];
       cells.slice(0, sq ? 4 : 6).forEach((c, i) => stat(x, P + (i % 2) * (cw + gap), y + Math.floor(i / 2) * (th + gap), cw, th, c[0], c[1], c[2], i < 2 ? 76 : 64));
       y += Math.ceil((sq ? 4 : 6) / 2) * (th + gap) + 34;
       if (PF && y < y1 - 60) { x.textAlign = 'left'; x.fillStyle = Y; x.fillRect(P, y - 22, 6, 28); font(x, 500, 27, FI); x.fillStyle = TXT; y = para(x, `Cuando ataca va ${d2(PF.comfort - PF.attack)} s por vuelta más rápido que a su ritmo de confort.`, P + 24, y, W - 2 * P - 24, 38, 2) + 14;
@@ -223,7 +223,7 @@
     // ataque y confort de todos
     defs.push(['Ataque y confort', 'La velocidad real de cada piloto', (x, y0, y1, sq) => {
       const rows = X.cmp.filter(r => r.own.prof).slice(0, sq ? 8 : 12), hh = 40, rh = Math.min(80, (y1 - y0 - hh - 64) / rows.length), cR = W - P - 20, cC = cR - 150, cA = cC - 190, cT = cA - 190, cN = P + 92;
-      font(x, 600, 17, FI); x.fillStyle = MUTE; x.textAlign = 'left'; x.fillText('POS', P + 20, y0 + 24); x.fillText('PILOTO', cN, y0 + 24); x.textAlign = 'right'; x.fillText('ATAQUE', cT, y0 + 24); x.fillText('CONFORT', cA, y0 + 24); x.fillText('MEJOR 5 V', cC, y0 + 24); x.fillText('MARGEN', cR, y0 + 24);
+      font(x, 600, 17, FI); x.fillStyle = MUTE; x.textAlign = 'left'; x.fillText('POS', P + 20, y0 + 24); x.fillText('PILOTO', cN, y0 + 24); x.textAlign = 'right'; x.fillText('ATAQUE', cT, y0 + 24); x.fillText('CONFORT', cA, y0 + 24); x.fillText('MEDIA 5 V', cC, y0 + 24); x.fillText('MARGEN', cR, y0 + 24);
       const bestA = Math.min(...rows.map(r => r.own.prof.attack)), bestC = Math.min(...rows.map(r => r.own.prof.comfort)); let y = y0 + hh;
       rows.forEach(r => { const mine = r.e === me, pf = r.own.prof; rr(x, P, y, W - 2 * P, rh - 8, 14); x.fillStyle = mine ? 'rgba(232,255,0,.15)' : PANEL; x.fill(); if (mine) { x.strokeStyle = Y; x.lineWidth = 2; x.stroke(); }
         const by = y + (rh - 8) / 2 + 9; x.textAlign = 'left'; font(x, 700, Math.min(34, rh * 0.46), FB); x.fillStyle = mine ? Y : TXT; x.fillText(r.e.pos != null ? r.e.pos + 'º' : '', P + 20, by + 1);
@@ -234,15 +234,21 @@
     return defs;
   }
   // lámina final: cómo se calcula cada cifra
-  function helpDef(D, keys) {
-    return ['Ayuda', 'Cómo se calcula cada cifra', (x, y0, y1, sq) => {
-      const items = keys.map(k => D.HELP && D.HELP[k]).filter(Boolean); let size = sq ? 19 : 22; x.textAlign = 'left';
-      const height = sz => { font(x, 400, sz, FI); return items.reduce((h, it) => h + sz * 1.55 + wrap(x, it[1], W - 2 * P).length * sz * 1.36 + sz * 0.5, 0); };
+  function helpDefs(D, keys) {
+    // la frase larga de qué se descarta solo va entera la primera vez; después, una referencia corta
+    let seenD = false, seenS = false; const H = D.HELP || {}, all = (D.used ? [['En esta sesión', D.used]] : []).concat(keys.map(k => H[k]).filter(Boolean).map(it => { let t = it[1];
+      if (H._desc && t.includes(H._desc)) { if (seenD) t = t.replace(H._desc, 'Se descartan las mismas vueltas que en el ritmo de carrera'); seenD = true; }
+      if (H._seq && t.includes(H._seq)) { if (seenS) t = t.replace(H._seq, 'Cuentan las mismas vueltas seguidas que en la mejor media'); seenS = true; }
+      return [it[0], t]; }));
+    const per = all.length > 7 ? Math.ceil(all.length / 2) : all.length, chunks = []; for (let i = 0; i < all.length; i += per) chunks.push(all.slice(i, i + per));
+    return chunks.map((items, ci) => ['Ayuda' + (chunks.length > 1 ? ` · ${ci + 1} de ${chunks.length}` : ''), 'Cómo se calcula cada cifra', (x, y0, y1, sq) => {
+      let size = sq ? 21 : 25; x.textAlign = 'left';
+      const height = sz => { font(x, 400, sz, FI); return items.reduce((h, it) => h + sz * 1.5 + wrap(x, it[1], W - 2 * P).length * sz * 1.36 + sz * 0.65, 0); };
       while (size > 15 && height(size) > y1 - y0 - 10) size -= 1;
       let y = y0 + size; items.forEach(it => { if (y > y1 - size * 2) return; font(x, 700, size * 1.22, FB); x.fillStyle = Y; x.fillText(it[0].toUpperCase(), P, y); y += size * 1.4; font(x, 400, size, FI); x.fillStyle = '#dfe4f0'; y = para(x, it[1], P, y, W - 2 * P, size * 1.36, Math.max(1, Math.floor((y1 - y) / (size * 1.36)))) + size * 0.65; });
-    }];
+    }]);
   }
-  function lapSlides(D, H) { const defs = lapDefs(D).concat([helpDef(D, ['ritmo', 'ataque', 'confort', 'b3', 'franja', 'racha', 'regular', 'clavadas', 'tanda'])]); return defs.map((d, i) => frame(D, H, i, defs.length, d[0], d[1], d[2])); }
+  function lapSlides(D, H) { const defs = lapDefs(D).concat(helpDefs(D, ['ritmo', 'ataque', 'confort', 'b3', 'franja', 'racha', 'regular', 'clavadas', 'tanda'])); return defs.map((d, i) => frame(D, H, i, defs.length, d[0], d[1], d[2])); }
 
   // ---------- láminas del resumen general de la carrera ----------
   function raceSlides(D, H) {
@@ -293,7 +299,7 @@
         x.textAlign = 'right'; font(x, 500, Math.min(23, rh * 0.3), FM); x.fillStyle = e.rk.best === 1 ? '#b38cff' : TXT; x.fillText(f3(e.best), cV, by + 8); x.fillStyle = TXT; x.fillText(f3(e.pace), cB, by + 8); x.fillStyle = first ? Y : MUTE; x.fillText(first ? 'el mejor' : '+' + d.toFixed(3).replace('.', ','), cR, by + 8); y += rh; });
       font(x, 400, 20, FI); x.fillStyle = MUTE; x.textAlign = 'left'; para(x, 'Ritmo = la vuelta «normal» de cada piloto, sin contar salida, paradas ni vueltas con fallos. La barra es más larga cuanto mejor es el ritmo. En morado, la vuelta rápida de la sesión.', P, y + 20, W - 2 * P, 27, 2);
     }]);
-    defs.push(helpDef(D, ['ritmo', 'vr', 'regularidad', 'lentas', 'paradas', 'dist']));
+    helpDefs(D, ['ritmo', 'vr', 'b3', 'regularidad', 'lentas', 'paradas', 'dist']).forEach(d => defs.push(d));
     defs.forEach((d, i) => out.push(frame(D, H, i, defs.length, d[0], d[1], d[2])));
     return out;
   }
