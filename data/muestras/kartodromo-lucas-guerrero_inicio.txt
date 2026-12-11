@@ -574,3 +574,8 @@ r4c1|gs| ⏎ r1c1|gs| ⏎ r1c6|tn|1:36.113 ⏎ r1c7|ib|9.734 ⏎ r1c8|in|6.749 �
 r2c2|sr| ⏎ r2c6|tn|1:30.171 ⏎ r2c7|ib|10.931 ⏎ r2c8|in|1.197 ⏎ r2c10|in|10 ⏎ r2|*|86395| ⏎ 
 r4c2|sr| ⏎ 
 r1c2|sr| ⏎ 
+ ⏎ 
+r5c2|ss| ⏎ 
+r3c2|ss| ⏎ 
+r4c2|ss| ⏎ 
+r1c2|ss| ⏎ r2c2|ss| ⏎ 
