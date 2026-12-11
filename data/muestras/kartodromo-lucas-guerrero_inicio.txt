@@ -518,3 +518,22 @@ r3|*|| ⏎
 r4|*|| ⏎ 
 r5|*|| ⏎ 
  ⏎ 
+dyn1|text|Vuelta 1/10 ⏎ r3c1|gs| ⏎ r3c2|su| ⏎ r3c3||1 ⏎ r3c6|tb|1:33.286 ⏎ r3c7|in|Vuelta 1 ⏎ r3c9|tb|1:33.286 ⏎ r3c10|in|1 ⏎ r2|#|2 ⏎ r1|#|3 ⏎ r3|*|93286| ⏎ r3|#|1 ⏎ msg||Mejor vuelta : DIEGO83 - 1:33.286 (55.11 Km/h) ⏎ 
+r3c1|gf| ⏎ r2c1|gl| ⏎ r2c2|sd| ⏎ r2c3||2 ⏎ r2c6|ti|1:34.865 ⏎ r2c7|ib|0.220 ⏎ r2c8|in|0.220 ⏎ r2c9|in|1:34.865 ⏎ r2c10|in|1 ⏎ r2|*|94865| ⏎ 
+r2c1|gm| ⏎ r1c1|gl| ⏎ r1c2|sd| ⏎ r1c3||3 ⏎ r1c6|ti|1:35.261 ⏎ r1c7|ib|0.671 ⏎ r1c8|in|0.451 ⏎ r1c9|in|1:35.261 ⏎ r1c10|in|1 ⏎ r1|*|95261| ⏎ 
+r1c1|gm| ⏎ r5c1|gl| ⏎ r5c2|su| ⏎ r5c3||4 ⏎ r5c6|ti|1:33.437 ⏎ r5c7|ib|1.113 ⏎ r5c8|in|0.442 ⏎ r5c9|in|1:33.437 ⏎ r5c10|in|1 ⏎ r4|#|5 ⏎ r5|*|93437| ⏎ r5|#|4 ⏎ 
+r4c1|gs| ⏎ r4c2|sd| ⏎ r4c3||5 ⏎ r4c6|ti|1:35.968 ⏎ r4c7|ib|2.811 ⏎ r4c8|in|1.698 ⏎ r4c9|in|1:35.968 ⏎ r4c10|in|1 ⏎ r4|*|95968| ⏎ 
+r3c2|sr| ⏎ 
+r2c2|sr| ⏎ 
+r1c2|sr| ⏎ 
+r5c2|sr| ⏎ 
+r4c2|sr| ⏎ 
+ ⏎ 
+dyn1|text|Vuelta 2/10 ⏎ 
+r2c1|gf| ⏎ r2c2|su| ⏎ r2c3||1 ⏎ r2c6|tb|1:27.767 ⏎ r2c7|in|Vuelta 2 ⏎ r2c8|in| ⏎ r2c9|tb|1:27.767 ⏎ r2c10|in|2 ⏎ r3c1|gm| ⏎ r3c2|sd| ⏎ r3c3||2 ⏎ r3c6|ti|1:33.286 ⏎ r3c7|ib| ⏎ r3c9|in|1:33.286 ⏎ r1c2|in| ⏎ r1c7|ib|0.451 ⏎ r1c8|in|0.671 ⏎ r5c2|in| ⏎ r5c7|ib|0.893 ⏎ r4c2|in| ⏎ r4c7|ib|2.591 ⏎ r2|*|87767| ⏎ r2|#|1 ⏎ r3|#|2 ⏎ msg||Mejor vuelta : JULIO MADRIGAL - 1:27.767 (58.57 Km/h) ⏎ r3c6|ti|1:28.215 ⏎ r3c7|ib|0.228 ⏎ r3c8|in|0.228 ⏎ r3c9|in|1:28.215 ⏎ r3c10|in|2 ⏎ r3|*|88215| ⏎ 
+r1c2|sr| ⏎ r1c6|ti|1:28.449 ⏎ r1c7|ib|1.133 ⏎ r1c8|in|0.905 ⏎ r1c9|in|1:28.449 ⏎ r1c10|in|2 ⏎ r1|*|88449| ⏎ 
+r1c1|gl| ⏎ r4c1|gf| ⏎ r4c2|su| ⏎ r4c3||4 ⏎ r4c6|ti|1:28.251 ⏎ r4c7|ib|3.075 ⏎ r4c8|in|1.942 ⏎ r4c9|in|1:28.251 ⏎ r4c10|in|2 ⏎ r5c2|sd| ⏎ r5c3||5 ⏎ r5c8|in| ⏎ r4|*|88251| ⏎ r4|#|4 ⏎ r5|#|5 ⏎ 
+r4c1|gs| ⏎ 
+r5c1|gs| ⏎ r5c6|ti|1:31.105 ⏎ r5c7|ib|4.231 ⏎ r5c8|in|1.156 ⏎ r5c9|in|1:31.105 ⏎ r5c10|in|2 ⏎ r5|*|91105| ⏎ 
+r2c2|sr| ⏎ 
+r3c2|sr| ⏎ 
