@@ -247,3 +247,8 @@ r2c2|sr| ⏎ r2c6|tn|1:00.832 ⏎ r2c9|in|30 ⏎ r2|*|60184| ⏎
 r2c2|in| ⏎ 
 dyn1|countdown|6434971 ⏎ 
 dyn1|countdown|6404912 ⏎ 
+dyn1|countdown|6374819 ⏎ 
+r2c2|ss| ⏎ 
+dyn1|countdown|6344733 ⏎ 
+dyn1|countdown|6314675 ⏎ 
+dyn1|countdown|6284630 ⏎ 
