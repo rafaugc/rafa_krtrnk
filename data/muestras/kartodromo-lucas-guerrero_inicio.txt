@@ -75,3 +75,8 @@ r5c2|ss| ⏎
  ⏎ 
  ⏎ 
  ⏎ 
+ ⏎ 
+light|lf| ⏎ 
+com||<p><b>12:15</b><span data-flag="chequered"></span>Llegada</p> ⏎ r2c2|sf| ⏎ r1c2|sf| ⏎ r3c2|sf| ⏎ r4c2|sf| ⏎ r5c2|sf| ⏎ 
+ ⏎ 
+ ⏎ 
