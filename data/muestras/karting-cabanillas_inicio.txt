@@ -201,3 +201,17 @@ r2c2|in| ⏎
 dyn1|countdown|7126189 ⏎ 
 dyn1|countdown|7096217 ⏎ 
 dyn1|countdown|7066123 ⏎ 
+r2c2|ss| ⏎ 
+dyn1|countdown|7036153 ⏎ 
+r2c2|sr| ⏎ 
+r2c6|tn|1:51.201 ⏎ r2c9|in|21 ⏎ r2|*|73085| ⏎ 
+r2c2|in| ⏎ 
+dyn1|countdown|7006138 ⏎ 
+dyn1|countdown|6976016 ⏎ 
+r2c2|sr| ⏎ 
+r2c6|tn|1:13.554 ⏎ r2c9|in|22 ⏎ r2|*|69455| ⏎ 
+dyn1|countdown|6946064 ⏎ 
+r2c2|in| ⏎ 
+dyn1|countdown|6916012 ⏎ 
+r2c2|sr| ⏎ r2c6|tn|1:00.841 ⏎ r2c9|in|23 ⏎ r2|*|60648| ⏎ 
+dyn1|countdown|6885871 ⏎ 
