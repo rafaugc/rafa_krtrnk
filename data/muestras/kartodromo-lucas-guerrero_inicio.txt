@@ -125,3 +125,14 @@ r29|*|| ⏎
 r27|*|| ⏎ 
  ⏎ 
 dyn1|text|Vuelta 1/8 ⏎ r27c1|gs| ⏎ r27c2|su| ⏎ r27c3||1 ⏎ r27c6|tb|1:30.865 ⏎ r27c7|in|Vuelta 1 ⏎ r27c9|tb|1:30.865 ⏎ r27c10|in|1 ⏎ r29|#|2 ⏎ r27|*|90865| ⏎ r27|#|1 ⏎ msg||Mejor vuelta : ALEXBULLTE - 1:30.865 (56.58 Km/h) ⏎ 
+r27c1|gf| ⏎ 
+r29c1|gl| ⏎ r29c2|sd| ⏎ r29c3||2 ⏎ r29c6|ti|1:32.446 ⏎ r29c7|ib|0.330 ⏎ r29c8|in|0.330 ⏎ r29c9|in|1:32.446 ⏎ r29c10|in|1 ⏎ r29|*|92446| ⏎ 
+r29c1|gm| ⏎ 
+r28c1|gl| ⏎ r28c2|sr| ⏎ r28c3||3 ⏎ r28c6|ti|1:33.454 ⏎ r28c7|ib|0.949 ⏎ r28c8|in|0.619 ⏎ r28c9|in|1:33.454 ⏎ r28c10|in|1 ⏎ r28|*|93454| ⏎ 
+r27c2|sr| ⏎ 
+r29c2|sr| ⏎ 
+ ⏎ 
+dyn1|text|Vuelta 2/8 ⏎ 
+r27c6|tb|1:24.886 ⏎ r27c7|in|Vuelta 2 ⏎ r27c9|tb|1:24.886 ⏎ r27c10|in|2 ⏎ r29c2|in| ⏎ r28c2|in| ⏎ r27|*|84886| ⏎ msg||Mejor vuelta : ALEXBULLTE - 1:24.886 (60.56 Km/h) ⏎ 
+r29c2|sr| ⏎ r29c6|ti|1:25.541 ⏎ r29c7|ib|0.985 ⏎ r29c8|in|0.985 ⏎ r29c9|in|1:25.541 ⏎ r29c10|in|2 ⏎ r29|*|85541| ⏎ 
+r28c2|sr| ⏎ r28c6|ti|1:25.235 ⏎ r28c7|ib|1.298 ⏎ r28c8|in|0.313 ⏎ r28c9|in|1:25.235 ⏎ r28c10|in|2 ⏎ r28|*|85235| ⏎ 
