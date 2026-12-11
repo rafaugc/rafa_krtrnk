@@ -50,6 +50,69 @@
  ⏎ 
  ⏎ 
  ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
+ ⏎ 
 init|r| ⏎ best|hide| ⏎ css|no1|border-bottom-color:#FF8484 !important; color:#000000 !important; ⏎ css|no2|border-bottom-color:#0080FF !important; color:#FFFFFF !important; ⏎ css|no3|border-bottom-color:#FF8000 !important; color:#FFFFFF !important; ⏎ css|no4|border-bottom-color:#FFFFFF !important; color:#000000 !important; ⏎ css|pena1|color:#f00; font-size:11px; font-weight: bold; text-align:center; ⏎ effects||Mostrar Efectos ⏎ comments||Comentarios ⏎ title1|| ⏎ title2||Carrera 2 ⏎ dyn1|text|Vuelta 6/8 ⏎ light|lg| ⏎ wth1|| ⏎ wth2|| ⏎ wth3|| ⏎ track||Pista Principal (1428m) ⏎ com|| ⏎ grid||<tbody><tr data-id="r0" class="head" data-pos="0"><td data-id="c1" data-type="grp" data-pr="6"></td><td data-id="c2" data-type="sta" data-pr="1"></td><td data-id="c3" data-type="rk" data-pr="1">Clasif.</td><td data-id="c4" data-type="no" data-pr="1">Kart</td><td data-id="c5" data-type="dr" data-pr="1" data-width="26" data-min="16">Piloto</td><td data-id="c6" data-type="llp" data-pr="2" data-width="18" data-min="7">Última vuelta</td><td data-id="c7" data-type="gap" data-pr="1" data-width="18" data-min="8">Gap</td><td data-id="c8" data-type="int" data-pr="5" data-width="13" data-min="7">Interv.</td><td data-id="c9" data-type="blp" data-pr="6" data-width="15" data-min="7">Mejor vuelta</td><td data-id="c10" data-type="tlp" data-pr="5" data-width="7" data-min="4">Vueltas</td></tr><tr data-id="r2" data-pos="1"><td data-id="r2c1" class="gs"></td><td data-id="r2c2" class="ss"></td><td class="rk"><div><p data-id="r2c3" class="">1</p></div></td><td class="no"><div data-id="r2c4" class="no1">31</div></td><td data-id="r2c5" class="dr">JULIO MADRIGAL</td><td data-id="r2c6" class="tn">1:26.924</td><td data-id="r2c7" class="in">Vuelta 6</td><td data-id="r2c8" class="in"></td><td data-id="r2c9" class="in">1:26.608</td><td data-id="r2c10" class="in">6</td></tr><tr data-id="r3" data-pos="2"><td data-id="r3c1" class="gs"></td><td data-id="r3c2" class="ss"></td><td class="rk"><div><p data-id="r3c3" class="">2</p></div></td><td class="no"><div data-id="r3c4" class="no1">22</div></td><td data-id="r3c5" class="dr">DIEGO83</td><td data-id="r3c6" class="tn">1:27.518</td><td data-id="r3c7" class="ib">4.172</td><td data-id="r3c8" class="in">4.172</td><td data-id="r3c9" class="in">1:26.332</td><td data-id="r3c10" class="in">6</td></tr><tr data-id="r1" data-pos="3"><td data-id="r1c1" class="gs"></td><td data-id="r1c2" class="ss"></td><td class="rk"><div><p data-id="r1c3" class="">3</p></div></td><td class="no"><div data-id="r1c4" class="no1">10</div></td><td data-id="r1c5" class="dr">MINU</td><td data-id="r1c6" class="tb">1:25.608</td><td data-id="r1c7" class="ib">6.233</td><td data-id="r1c8" class="in">2.061</td><td data-id="r1c9" class="tb">1:25.608</td><td data-id="r1c10" class="in">6</td></tr><tr data-id="r4" data-pos="4"><td data-id="r4c1" class="gs"></td><td data-id="r4c2" class="ss"></td><td class="rk"><div><p data-id="r4c3" class="">4</p></div></td><td class="no"><div data-id="r4c4" class="no1">3</div></td><td data-id="r4c5" class="dr">BELLI</td><td data-id="r4c6" class="tn">1:26.354</td><td data-id="r4c7" class="ib">9.834</td><td data-id="r4c8" class="in">3.601</td><td data-id="r4c9" class="in">1:26.288</td><td data-id="r4c10" class="in">6</td></tr><tr data-id="r5" data-pos="5"><td data-id="r5c1" class="gs"></td><td data-id="r5c2" class="ss"></td><td class="rk"><div><p data-id="r5c3" class="">5</p></div></td><td class="no"><div data-id="r5c4" class="no1">14</div></td><td data-id="r5c5" class="dr">ANTONIO82</td><td data-id="r5c6" class="tn">1:30.755</td><td data-id="r5c7" class="ib">24.338</td><td data-id="r5c8" class="in">14.504</td><td data-id="r5c9" class="in">1:30.081</td><td data-id="r5c10" class="in">6</td></tr></tbody> ⏎ msg||Mejor vuelta : MINU - 1:25.608 (60.05 Km/h) ⏎ 
 dyn1|text|Vuelta 7/8 ⏎ r2c2|sr| ⏎ r2c6|tn|1:28.392 ⏎ r2c7|in|Vuelta 7 ⏎ r2c10|in|7 ⏎ r3c7|ib|1 Vuelta ⏎ r3c8|in|1 Vuelta ⏎ r1c7|ib|2.061 ⏎ r4c7|ib|5.662 ⏎ r5c7|ib|20.166 ⏎ r2|*|86810| ⏎ 
 r3c2|sr| ⏎ r3c6|tn|1:26.493 ⏎ r3c7|ib|2.273 ⏎ r3c8|in|2.273 ⏎ r3c10|in|7 ⏎ r1c7|ib|1 Vuelta ⏎ r1c8|in|1 Vuelta ⏎ r4c7|ib|3.601 ⏎ r5c7|ib|18.105 ⏎ r3|*|86493| ⏎ 
@@ -379,4 +442,39 @@ r17c1|gm| ⏎ r17c2|su| ⏎ r17c3||5 ⏎ r17c6|ti|1:26.698 ⏎ r17c7|ib|1:26.698
 dyn1|countdown|57779 ⏎ 
 r7c2|in| ⏎ 
 r6c2|in| ⏎ 
+r17c2|in| ⏎ 
+r10c2|sr| ⏎ r10c6|ti|1:37.597 ⏎ r10c7|ib|1:37.597 ⏎ r10c8|in|12.943 ⏎ r10c9|in|1.296 ⏎ r10c10|in|7 ⏎ r11c9|in|4.829 ⏎ r10|*|97597| ⏎ 
+dyn1|countdown|27699 ⏎ 
+r13c2|sr| ⏎ 
+r13c6|ti|1:28.847 ⏎ r13c7|ib|1:28.847 ⏎ r13c8|in|4.193 ⏎ r13c9|in|1.638 ⏎ r13c10|in|9 ⏎ r12c9|in|2.464 ⏎ r13|*|88847| ⏎ 
+r10c2|in| ⏎ 
+r16c1|gs| ⏎ 
+r16c2|sr| ⏎ r16c6|ti|1:35.567 ⏎ r16c7|ib|1:35.567 ⏎ r16c8|in|10.913 ⏎ r16c9|in|2.660 ⏎ r16c10|in|8 ⏎ r8c1|gs| ⏎ r8c9|in|0.734 ⏎ r16|*|95567| ⏎ 
+r11c2|sr| ⏎ 
+r11c6|ti|1:40.734 ⏎ r11c7|ib|1:40.734 ⏎ r11c8|in|16.080 ⏎ r11c9|in|3.137 ⏎ r11c10|in|8 ⏎ r11|*|100734| ⏎ 
+r8c1|gf| ⏎ r8c2|su| ⏎ r8c3||10 ⏎ r8c6|ti|1:35.110 ⏎ r8c7|ib|1:35.110 ⏎ r8c8|in|10.456 ⏎ r8c9|in|2.203 ⏎ r8c10|in|7 ⏎ r16c1|gl| ⏎ r16c3||11 ⏎ r16c9|in|0.457 ⏎ r10c9|in|2.030 ⏎ r8|*|95110| ⏎ r8|#|10 ⏎ r16|#|11 ⏎ 
+r13c2|in| ⏎ 
+r16c2|in| ⏎ 
+r14c2|sr| ⏎ r14c6|tn|1:24.817 ⏎ r14c10|in|10 ⏎ r14|*|84660| ⏎ 
+r11c2|in| ⏎ 
+r8c2|in| ⏎ 
+dyn1|countdown| ⏎ 
+r15c2|sr| ⏎ r15c6|ti|1:26.867 ⏎ r15c7|ib|1:26.867 ⏎ r15c8|in|2.213 ⏎ r15c9|in|0.169 ⏎ r15c10|in|9 ⏎ r13c9|in|1.980 ⏎ r15|*|86867| ⏎ 
+r14c2|in| ⏎ 
+r9c2|sr| ⏎ 
+r9c6|tn|1:26.799 ⏎ r9c10|in|10 ⏎ r9|*|86468| ⏎ 
+r15c2|in| ⏎ 
+r9c2|in| ⏎ 
+r7c2|sr| ⏎ r7c6|tn|1:28.955 ⏎ r7c10|in|10 ⏎ r7|*|87028| ⏎ 
+r6c2|sr| ⏎ 
+r6c6|tn|1:29.077 ⏎ r6c10|in|10 ⏎ r6|*|87116| ⏎ 
+r12c2|sr| ⏎ r12c6|tn|1:34.080 ⏎ r12c10|in|9 ⏎ r12|*|92101| ⏎ 
+r18c2|sr| ⏎ 
+r18c6|tn|1:40.476 ⏎ r18c10|in|8 ⏎ r18|*|92907| ⏎ 
+r17c2|sr| ⏎ 
+r17c6|tn|1:26.883 ⏎ r17c10|in|8 ⏎ r17|*|86698| ⏎ 
+r7c2|in| ⏎ 
+r6c2|in| ⏎ 
+r12c2|in| ⏎ 
+r18c2|in| ⏎ 
 r17c2|in| ⏎ 
