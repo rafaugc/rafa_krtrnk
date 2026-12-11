@@ -268,3 +268,10 @@ dyn1|countdown|5894073 ⏎
 dyn1|countdown|5863992 ⏎ 
 dyn1|countdown|5833958 ⏎ 
 dyn1|countdown|5803768 ⏎ 
+dyn1|countdown|5773712 ⏎ 
+dyn1|countdown|5743672 ⏎ 
+r1c2|sr| ⏎ 
+r1c6|tn|17:39.917 ⏎ r1c9|in|9 ⏎ r1|*|48615| ⏎ 
+r1c2|in| ⏎ 
+dyn1|countdown|5713587 ⏎ 
+dyn1|countdown|5683527 ⏎ 
