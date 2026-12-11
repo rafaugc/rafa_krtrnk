@@ -231,3 +231,11 @@ dyn1|countdown|6705441 ⏎
 r2c2|in| ⏎ 
 dyn1|countdown|6675381 ⏎ 
 dyn1|countdown|6645341 ⏎ 
+r2c2|sr| ⏎ r2c6|tn|1:03.811 ⏎ r2c9|in|27 ⏎ r2|*|54359| ⏎ 
+r2c2|in| ⏎ 
+dyn1|countdown|6615363 ⏎ 
+dyn1|countdown|6585241 ⏎ 
+r2c2|sr| ⏎ r2c6|tn|1:14.424 ⏎ r2c9|in|28 ⏎ r2|*|59122| ⏎ 
+r2c2|in| ⏎ 
+dyn1|countdown|6555192 ⏎ 
+dyn1|countdown|6525131 ⏎ 
