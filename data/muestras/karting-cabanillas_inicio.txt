@@ -178,3 +178,14 @@ dyn1|countdown|7456767 ⏎
 r2c2|sr| ⏎ r2c6|tn|26:15.116 ⏎ r2c9|in|16 ⏎ r2|*|48676| ⏎ 
 r2c2|in| ⏎ 
 dyn1|countdown|7426657 ⏎ 
+dyn1|countdown|7396594 ⏎ 
+r2c2|ss| ⏎ 
+dyn1|countdown|7366641 ⏎ 
+r2c2|sr| ⏎ r2c6|tn|1:28.869 ⏎ r2c9|in|17 ⏎ r2|*|68933| ⏎ 
+r2c2|in| ⏎ 
+dyn1|countdown|7336563 ⏎ 
+dyn1|countdown|7306562 ⏎ 
+r2c2|sr| ⏎ r2c6|tn|1:23.240 ⏎ r2c9|in|18 ⏎ r2|*|73562| ⏎ 
+dyn1|countdown|7276478 ⏎ 
+r2c2|in| ⏎ 
+dyn1|countdown|7246459 ⏎ 
