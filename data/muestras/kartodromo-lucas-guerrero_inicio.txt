@@ -529,3 +529,17 @@ r1c6|tn|6:56.657 ⏎ r1c7|ib|3.944 ⏎ r1c8|in|1.795 ⏎ r1c10|in|11 ⏎ r2c7|ib
 r2c2|so| ⏎ 
 r2c6|tn|7:04.704 ⏎ r2c7|ib|13.188 ⏎ r2c8|in|9.244 ⏎ r2c10|in|11 ⏎ r2|*out|0 ⏎ 
  ⏎ 
+r19c2|ss| ⏎ 
+r20c2|ss| ⏎ 
+r21c2|ss| ⏎ 
+r22c2|ss| ⏎ 
+r23c2|ss| ⏎ 
+r24c2|ss| ⏎ 
+dyn1|text|Vuelta 12/10 ⏎ r2c1|gf| ⏎ r2c2|su| ⏎ r2c3||1 ⏎ r2c6|tn|2:11.251 ⏎ r2c7|in|Vuelta 12 ⏎ r2c8|in| ⏎ r2c10|in|12 ⏎ r4c1|gm| ⏎ r4c3||2 ⏎ r4c7|ib| ⏎ r3c3||3 ⏎ r3c7|ib| ⏎ r5c3||4 ⏎ r5c7|ib| ⏎ r1c3||5 ⏎ r1c7|ib| ⏎ r5|#|4 ⏎ r3|#|3 ⏎ r4|#|2 ⏎ r1|#|5 ⏎ r2|*|86395| ⏎ r2|#|1 ⏎ 
+r25c2|ss| ⏎ 
+r26c2|ss| ⏎ 
+r2c2|sr| ⏎ 
+r2c1|gs| ⏎ r4c1|gf| ⏎ r4c2|ss| ⏎ r4c7|ib|1 Vuelta ⏎ r4c8|in|1 Vuelta ⏎ r3c2|ss| ⏎ r3c7|ib|0.968 ⏎ r1c7|ib|1.795 ⏎ 
+r5c2|ss| ⏎ 
+r5c7|ib|2.149 ⏎ r1c7|ib| ⏎ 
+r1c2|ss| ⏎ r1c7|ib|3.944 ⏎ 
