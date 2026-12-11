@@ -260,6 +260,8 @@ dyn1|countdown|630256 ⏎
 r35c1|gs| ⏎ r35c2|sr| ⏎ r35c6|tb|45.273 ⏎ r35c7|ib|45.273 ⏎ r35c9|in|2 ⏎ r34c1|gs| ⏎ r34c8|in|3.363 ⏎ r35|*|45273| ⏎ 
 r35c1|gf| ⏎ 
 r34c1|gl| ⏎ r34c2|sr| ⏎ r34c6|ti|45.571 ⏎ r34c7|ib|45.571 ⏎ r34c8|in|0.298 ⏎ r34c9|in|2 ⏎ r34|*|45571| ⏎ 
+r35c2|in| ⏎ 
+r34c2|in| ⏎ 
 dyn1|countdown|600234 ⏎ 
 r35c1|gs| ⏎ r35c2|sr| ⏎ r35c6|tb|44.438 ⏎ r35c7|ib|44.438 ⏎ r35c9|in|3 ⏎ r34c1|gs| ⏎ r34c8|in|1.133 ⏎ r35|*|44438| ⏎ 
 r35c1|gf| ⏎ 
@@ -488,7 +490,6 @@ dyn1|text|Vuelta 3/15 ⏎ r7c6|tb|43.739 ⏎ r7c7|in|Vuelta 3 ⏎ r7c8|tb|43.739
 r32c2|sr| ⏎ 
 r32c6|ti|43.785 ⏎ r32c7|ib|0.367 ⏎ r32c8|in|43.785 ⏎ r32|*|43785| ⏎ 
 r2c2|sr| ⏎ r2c6|ti|43.789 ⏎ r2c7|ib|0.554 ⏎ r2c8|in|43.789 ⏎ r2|*|43789| ⏎ 
-r9c2|sr| ⏎ r9c6|ti|43.953 ⏎ r9c7|ib|0.976 ⏎ r9c8|in|43.953 ⏎ r9|*|43953| ⏎ 
 r9c1|gl| ⏎ r6c1|gf| ⏎ r6c2|su| ⏎ r6c3||5 ⏎ r6c6|tn|45.035 ⏎ r6c7|ib|2.492 ⏎ r4c1|gl| ⏎ r4c2|sd| ⏎ r4c3||6 ⏎ r4|#|6 ⏎ r6|*|44449| ⏎ r6|#|5 ⏎ 
 r4c6|tn|45.957 ⏎ r4c7|ib|3.285 ⏎ r4|*|44422| ⏎ 
 r4c1|gm| ⏎ r5c1|gl| ⏎ r5c2|sr| ⏎ r5c6|tn|45.547 ⏎ r5c7|ib|4.027 ⏎ r5|*|45047| ⏎ 
@@ -564,3 +565,13 @@ r5c7|ib|2.765 ⏎ r3c7|ib|14.098 ⏎
 r3c2|ss| ⏎ r3c7|ib|8.769 ⏎ 
 dyn1|text|Vuelta 10/15 ⏎ r32c6|tb|43.379 ⏎ r32c7|in|Vuelta 10 ⏎ r32c8|tb|43.379 ⏎ r7c2|in| ⏎ r2c2|in| ⏎ r2c6|ti|43.386 ⏎ r2c8|in|43.386 ⏎ r9c2|in| ⏎ r4c2|in| ⏎ r6c2|in| ⏎ r6c6|tn|44.164 ⏎ r6c7|ib|6.039 ⏎ r5c2|in| ⏎ r5c6|tn|44.371 ⏎ r5c7|ib|9.011 ⏎ r3c2|in| ⏎ r3c6|tn|45.399 ⏎ r3c7|ib|16.043 ⏎ r3|*|45341| ⏎ r5|*|44371| ⏎ r6|*|44144| ⏎ r32|*|43379| ⏎ msg||Mejor vuelta : RAFA URBINA - 43.379 (58.09 Km/h) ⏎ r7c2|sr| ⏎ r7c6|tn|43.472 ⏎ r7c7|ib|0.542 ⏎ r2c2|sr| ⏎ r2c6|ti|43.383 ⏎ r2c7|ib|0.718 ⏎ r2c8|in|43.383 ⏎ r9c2|sr| ⏎ r9c6|tn|43.981 ⏎ r9c7|ib|2.359 ⏎ r4c2|sr| ⏎ r4c6|tn|43.899 ⏎ r4c7|ib|5.027 ⏎ r6c2|sr| ⏎ r6c6|tn|44.168 ⏎ r6c7|ib|6.828 ⏎ r2|*|43383| ⏎ r4|*|43878| ⏎ r6|*|44153| ⏎ r7|*|43395| ⏎ r9|*|43801| ⏎ 
 r5c2|sr| ⏎ r5c6|tn|44.465 ⏎ r5c7|ib|10.097 ⏎ r3c2|sr| ⏎ r3c6|tn|46.093 ⏎ r3c7|ib|18.757 ⏎ r3|*|45378| ⏎ r5|*|44371| ⏎ 
+dyn1|text|Vuelta 11/15 ⏎ 
+r32c6|tn|43.539 ⏎ r32c7|in|Vuelta 11 ⏎ r7c2|in| ⏎ r2c2|in| ⏎ r9c2|in| ⏎ r4c2|in| ⏎ r6c2|in| ⏎ r5c2|in| ⏎ r3c2|in| ⏎ r32|*|43379| ⏎ r32c8|in|43.379 ⏎ 
+r7c2|sr| ⏎ r7c6|tb|43.278 ⏎ r7c7|ib|0.281 ⏎ r7c8|tb|43.278 ⏎ r7|*|43278| ⏎ msg||Mejor vuelta : BORJA MARTINEZ - 43.278 (58.23 Km/h) ⏎ 
+r2c2|sr| ⏎ r2c6|tn|43.657 ⏎ r2c7|ib|0.836 ⏎ r2|*|43383| ⏎ 
+r9c2|sr| ⏎ 
+r9c6|tn|43.902 ⏎ r9c7|ib|2.722 ⏎ r9|*|43846| ⏎ 
+r4c2|sr| ⏎ 
+r4c6|tn|43.840 ⏎ r4c7|ib|5.328 ⏎ r4|*|43840| ⏎ 
+r6c2|sr| ⏎ r6c6|ti|44.105 ⏎ r6c7|ib|7.394 ⏎ r6c8|in|44.105 ⏎ r6|*|44105| ⏎ 
+r5c2|sr| ⏎ r5c6|tn|44.852 ⏎ r5c7|ib|11.410 ⏎ r5|*|44418| ⏎ 
