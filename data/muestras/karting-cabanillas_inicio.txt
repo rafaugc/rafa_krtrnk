@@ -561,5 +561,3 @@ com||<p><b>14:59</b><span data-flag="chequered"></span>Llegada</p> ⏎ r1c2|sf| 
  ⏎ 
  ⏎ 
  ⏎ 
- ⏎ 
- ⏎ 
