@@ -230,3 +230,5 @@ light|lf| ⏎ com||<p><b>18:13</b><span data-flag="chequered"></span>Llegada</p>
 r33c2|sf| ⏎ r33c6|tn|44.582 ⏎ r33c9|in|16 ⏎ r33|*|| ⏎ 
  ⏎ 
  ⏎ 
+ ⏎ 
+ ⏎ 
