@@ -15,6 +15,7 @@
   // mejor media de k vueltas seguidas
   function bestRun(ts, k) { let best = null; for (let i = 0; i + k <= ts.length; i++) { let s = 0, ok = true; for (let j = i; j < i + k; j++) { if (ts[j] == null) { ok = false; break; } s += ts[j]; } if (ok && (best == null || s / k < best)) best = s / k; } return best; }
   const pitNum = v => { v = String(v == null ? '' : v).trim(); return /^\d{1,3}$/.test(v) ? +v : null; };
+  const noAcc = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toUpperCase(); // «ÁNGEL» y «ANGEL» son el mismo nombre
   const junk = n => !n || /^KART\s*\d+$/i.test(n);
 
   // ---------- 1. Participantes de una sesión: cada piloto (o equipo) con todas sus vueltas en orden ----------
@@ -27,7 +28,7 @@
       const name = team || (junk(drv) ? '' : drv);
       const key = name || ('KART ' + t.kart + '#' + (anon++));
       let e = by.get(key);
-      if (!e) by.set(key, e = { key, name: name || ('KART ' + t.kart), kart: t.kart, pos: t.pos ?? null, team: !!team && team !== drv, raw: [], drivers: [] });
+      if (!e) by.set(key, e = { key, name: name || ('KART ' + t.kart), kart: t.kart, pos: t.pos ?? null, team: !!team && noAcc(team) !== noAcc(drv), raw: [], drivers: [] });
       if (t.pos != null && (e.pos == null || t.pos < e.pos)) e.pos = t.pos;
       if (drv && !junk(drv) && !e.drivers.includes(drv)) e.drivers.push(drv);
       const hasTs = t.ts && t.ts.length === t.laps.length;

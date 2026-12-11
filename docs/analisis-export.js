@@ -408,9 +408,39 @@
     return defs;
   }
 
+
+  // ---------- láminas de «Mismo kart»: el titular frente a otro piloto con el mismo coche ----------
+  function sameDefs(D) {
+    const X = D.sk, du = X.duel, { f3, sg, secs } = D, defs = [], short = (n, k) => n.length > (k || 14) ? n.slice(0, (k || 14) - 1) + '…' : n;
+    defs.push(['Mismo kart', `${short(D.name)} frente a ${short(du.n)}`, (x, y0, y1, sq) => {
+      const rows = du.rows.slice(0, sq ? 1 : 2), gap = 20, bh = (y1 - y0 - gap * (rows.length - 1) - 8) / rows.length, cB = W - P - 190, cA = cB - 220, cD = W - P - 24; let y = y0;
+      rows.forEach(r => { panel(x, P, y, W - 2 * P, bh); rr(x, P + 22, y + 20, 150, 60, 14); x.fillStyle = Y; x.fill(); x.fillStyle = '#0a1020'; x.textAlign = 'center'; font(x, 600, 14, FI); x.fillText('KART', P + 97, y + 40); font(x, 700, 30, FB); x.fillText(r.k, P + 97, y + 70);
+        x.textAlign = 'left'; font(x, 400, 19, FI); x.fillStyle = MUTE; x.fillText(clip(x, `${short(D.name)}: v. ${r.a.n0}–${r.a.n1} (${r.a.nClean} limpias)`, cA - 110 - P - 190), P + 190, y + 42); x.fillText(clip(x, `${short(du.n)}: v. ${r.b.n0}–${r.b.n1} (${r.b.nClean} limpias)`, cA - 110 - P - 190), P + 190, y + 68);
+        x.textAlign = 'right'; font(x, 700, 24, FB); x.fillStyle = TXT; x.fillText(short(D.name, 11).toUpperCase(), cA, y + 58); x.fillText(short(du.n, 11).toUpperCase(), cB, y + 58); font(x, 600, 16, FI); x.fillStyle = MUTE; x.fillText('DIF.', cD, y + 56);
+        const list = D.skRows.filter(([l, f]) => r.a[f] != null && r.b[f] != null), fair = r.a.d != null && r.b.d != null ? r.a.d - r.b.d : null, noteH = 78, rh = Math.min(64, (bh - 96 - noteH) / list.length); let yy = y + 96;
+        list.forEach(([lab, f, dec]) => { const a = r.a[f], b = r.b[f], df = a - b, fm = v => f === 'sd' ? '±' + v.toFixed(3).replace('.', ',') : f === 'd' ? sg(v) : f3(v), by = yy + rh / 2 + 8;
+          x.strokeStyle = 'rgba(255,255,255,.07)'; x.lineWidth = 1; x.beginPath(); x.moveTo(P + 22, yy); x.lineTo(W - P - 22, yy); x.stroke();
+          x.textAlign = 'left'; font(x, 500, Math.min(23, rh * 0.42), FI); x.fillStyle = '#d7dcea'; x.fillText(lab, P + 24, by);
+          x.textAlign = 'right'; font(x, 500, Math.min(26, rh * 0.46), FM); x.fillStyle = df < -0.0005 ? Y : TXT; x.fillText(fm(a), cA, by); x.fillStyle = df > 0.0005 ? Y : TXT; x.fillText(fm(b), cB, by);
+          font(x, 500, Math.min(21, rh * 0.38), FM); x.fillStyle = Math.abs(df) < 0.0005 ? MUTE : df < 0 ? GOOD : BAD; x.fillText(sg(df, dec), cD, by); yy += rh; });
+        font(x, 500, 21, FI); x.textAlign = 'left'; x.fillStyle = Y; x.fillRect(P + 22, y + bh - noteH + 8, 6, 46); x.fillStyle = TXT;
+        para(x, fair == null ? '' : Math.abs(fair) < 0.05 ? `Descontando cómo estaba la pista en cada momento: empate técnico (${sg(fair)} s por vuelta).` : `Descontando cómo estaba la pista en cada momento, ${fair < 0 ? D.name : du.n} fue ${secs(fair)} por vuelta más rápido con este kart.`, P + 42, y + bh - noteH + 28, W - 2 * P - 70, 28, 2); y += bh + gap; });
+    }]);
+    if (X.vsAll.length > 1) defs.push(['Mismo kart', `${short(D.name)} frente a quien llevó sus karts`, (x, y0, y1, sq) => {
+      const rows = X.vsAll.slice(0, sq ? 6 : 10), hh = 38, rh = Math.min(96, (y1 - y0 - hh - 70) / rows.length), cR = W - P - 20, cP = cR - 190, cV = cP - 170, cK = P + 330;
+      font(x, 600, 17, FI); x.fillStyle = MUTE; x.textAlign = 'left'; x.fillText('PILOTO', P + 20, y0 + 24); x.fillText('KART', cK, y0 + 24); x.textAlign = 'right'; x.fillText('V. RÁPIDA', cV, y0 + 24); x.fillText('RITMO', cP, y0 + 24); x.fillText('VS. RESTO', cR, y0 + 24); let y = y0 + hh;
+      rows.forEach(v => { rr(x, P, y, W - 2 * P, rh - 8, 14); x.fillStyle = PANEL; x.fill(); const by = y + (rh - 8) / 2 + 2; x.textAlign = 'left'; font(x, 600, Math.min(27, rh * 0.32), FI); x.fillStyle = TXT; x.fillText(clip(x, v.n, cK - P - 40), P + 20, by);
+        font(x, 500, 18, FI); x.fillStyle = v.d == null ? MUTE : Math.abs(v.d) < 0.05 ? MUTE : v.d < 0 ? GOOD : BAD; x.fillText(v.d == null ? '' : Math.abs(v.d) < 0.05 ? 'empate técnico' : v.d < 0 ? 'gana ' + short(D.name) : 'gana ' + short(v.n), P + 20, by + 26);
+        font(x, 700, Math.min(30, rh * 0.36), FB); x.fillStyle = Y; x.fillText(v.ks.join(', '), cK, by + 10);
+        x.textAlign = 'right'; font(x, 500, Math.min(24, rh * 0.3), FM); [[v.best, cV, 3], [v.pace, cP, 3], [v.d, cR, 2]].forEach(([d, cx, dec]) => { x.fillStyle = d == null || Math.abs(d) < 0.005 ? TXT : d < 0 ? GOOD : BAD; x.fillText(sg(d, dec), cx, by + 10); }); y += rh; });
+      font(x, 400, 20, FI); x.fillStyle = MUTE; x.textAlign = 'left'; para(x, `Diferencias «${short(D.name)} menos el otro» con el mismo kart (verde = ${short(D.name)} más rápido). Vs. resto = ritmo comparado con lo que rodaba la parrilla en esas mismas vueltas; decide el resultado.`, P, y + 22, W - 2 * P, 27, 2);
+    }]);
+    return defs;
+  }
+
   // ---------- qué se exporta: bloques que se pueden combinar ----------
-  const GROUPS = [['carrera', 'Resumen de la carrera', D => !!D.G], ['piloto', 'Análisis del piloto', D => !!D.me], ['cara', 'Cara a cara con rivales', D => !!D.me && D.HA && D.HA.length > 0], ['vueltas', 'Vuelta a vuelta y tandas', D => !!D.lapx], ['aprende', 'Aprendizajes', D => !!D.learn], ['karts', 'Karts de la carrera', D => !!D.bx], ['ayuda', 'Ayuda: cómo se calcula', () => true]];
-  const HELP_KEYS = { carrera: ['ritmo', 'ataque', 'confort', 'vr', 'b3', 'regularidad', 'paradas', 'dist'], piloto: ['ritmo', 'vr', 'b3', 'ataque', 'confort', 'resto', 'regularidad', 'paradas'], cara: ['ataque', 'confort', 'margen', 'ritmo', 'meta'], vueltas: ['ritmo', 'ataque', 'confort', 'margen', 'b3', 'franja', 'racha', 'regular', 'clavadas', 'tanda'], aprende: ['ritmo', 'ataque', 'confort', 'margen', 'lentas', 'paradas', 'regularidad'], karts: ['fila', 'kartq', 'suerte', 'sinkart', 'resto'] };
+  const GROUPS = [['carrera', 'Resumen de la carrera', D => !!D.G], ['piloto', 'Análisis del piloto', D => !!D.me], ['cara', 'Cara a cara con rivales', D => !!D.me && D.HA && D.HA.length > 0], ['vueltas', 'Vuelta a vuelta y tandas', D => !!D.lapx], ['aprende', 'Aprendizajes', D => !!D.learn], ['karts', 'Karts de la carrera', D => !!D.bx], ['mismo', 'Mismo kart', D => !!D.sk], ['ayuda', 'Ayuda: cómo se calcula', () => true]];
+  const HELP_KEYS = { carrera: ['ritmo', 'ataque', 'confort', 'vr', 'b3', 'regularidad', 'paradas', 'dist'], piloto: ['ritmo', 'vr', 'b3', 'ataque', 'confort', 'resto', 'regularidad', 'paradas'], cara: ['ataque', 'confort', 'margen', 'ritmo', 'meta'], vueltas: ['ritmo', 'ataque', 'confort', 'margen', 'b3', 'franja', 'racha', 'regular', 'clavadas', 'tanda'], aprende: ['ritmo', 'ataque', 'confort', 'margen', 'lentas', 'paradas', 'regularidad'], karts: ['fila', 'kartq', 'suerte', 'sinkart', 'resto'], mismo: ['mismokart', 'resto', 'ritmo', 'vr', 'ataque', 'confort', 'b3', 'regularidad'] };
   function build(D, sel, H) {
     let defs = [];
     if (sel.carrera && D.G) defs = defs.concat(raceDefs(D));
@@ -418,7 +448,8 @@
     if (sel.vueltas && D.lapx) defs = defs.concat(lapDefs(D));
     if (sel.aprende && D.learn) defs = defs.concat(learnDefs(D));
     if (sel.karts && D.bx) defs = defs.concat(kartDefs(D));
-    if (sel.ayuda && defs.length) { const keys = []; ['carrera', 'piloto', 'cara', 'vueltas', 'aprende', 'karts'].forEach(g => { if (sel[g]) (g === 'cara' && D.f2fK ? ['ataqueseq', 'confortseq', 'margen', 'ritmo', 'meta', 'ataque', 'confort'] : HELP_KEYS[g]).forEach(k => { if (!keys.includes(k)) keys.push(k); }); });
+    if (sel.mismo && D.sk) defs = defs.concat(sameDefs(D));
+    if (sel.ayuda && defs.length) { const keys = []; ['carrera', 'piloto', 'cara', 'vueltas', 'aprende', 'karts', 'mismo'].forEach(g => { if (sel[g]) (g === 'cara' && D.f2fK ? ['ataqueseq', 'confortseq', 'margen', 'ritmo', 'meta', 'ataque', 'confort'] : HELP_KEYS[g]).forEach(k => { if (!keys.includes(k)) keys.push(k); }); });
       const onlyRace = !sel.piloto && !sel.cara && !sel.vueltas && !sel.aprende; defs = defs.concat(helpDefs(onlyRace ? Object.assign({}, D, { used: null }) : D, keys)); }
     return defs.map((d, i) => frame(D, H, i, defs.length, d[0], d[1], d[2]));
   }

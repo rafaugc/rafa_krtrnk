@@ -84,6 +84,10 @@
   .an .okl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}.an .okl>div{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--fast);border-radius:10px;padding:8px 12px;white-space:normal;font-size:13px}
   .an .plan{counter-reset:p;display:grid;gap:8px;margin:0;padding:0;list-style:none}.an .plan li{background:var(--acc-bg);border:1px solid var(--acc-line);border-radius:12px;padding:10px 14px 10px 54px;position:relative;white-space:normal;font-size:14px;line-height:1.5}
   .an .plan li::before{counter-increment:p;content:counter(p);position:absolute;left:14px;top:8px;font:700 30px var(--f-tit,"Barlow Condensed");color:var(--acc-txt)}
+  .an .duel{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px}
+  .an .duel>div{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+  .an .duel .dk{font:700 22px "Barlow Condensed";margin-bottom:2px}.an .duel table{width:100%}.an .duel td,.an .duel th{padding:5px 6px}
+  .an .duel td.w{color:var(--acc-txt);font-weight:700}
   .an .vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:8px;margin-top:10px}
   .an .vs>div{text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13px;line-height:1.5;white-space:normal}
   `;
@@ -134,6 +138,7 @@
     fila: ['Fila de box', 'En el box esperan los karts de reserva en fila. Quien para coge el primero de la fila y deja el suyo al final; el dorsal viaja con el piloto. El orden de las paradas sale de la hora de paso por meta justo antes de entrar a box. Así se sabe qué kart llevó cada uno en cada relevo.'],
     kartq: ['Rendimiento de cada kart', 'El ritmo de cada relevo frente al resto se reparte entre el nivel del piloto y el kart, cruzando todos los relevos (cada piloto lleva varios karts y cada kart lo llevan varios pilotos). Se usan las vueltas limpias de cada relevo (mínimo 3). Con pocas vueltas el valor se acerca a cero por prudencia. Negativo = kart más rápido que el kart medio de la carrera.'],
     suerte: ['Suerte con los karts', 'La calidad media de los karts que le tocaron, ponderada por las vueltas limpias que dio con cada uno. Negativo = le tocaron karts mejores que la media.'],
+    mismokart: ['Mismo kart, distintos pilotos', 'Se comparan los relevos que dos pilotos hicieron con el mismo coche (en una carrera con paradas, según la fila de box). De cada relevo se usan sus vueltas limpias (mínimo 3). Como cada uno lo llevó en un momento distinto, el resultado se decide por «Frente al resto»: su ritmo menos lo que rodaba la parrilla en esas mismas vueltas. Menos de 0,05 s por vuelta es empate.'],
     sinkart: ['Ritmo sin el kart', 'Su ritmo frente al resto una vez descontada la calidad de los karts que llevó: lo que habría rodado con un kart medio. Es la mejor medida del piloto en una carrera con cambios de kart.'],
     escalera: ['Escalera de tiempos', 'Para cada marca, cuántas vueltas hizo por debajo y la racha más larga de vueltas seguidas por debajo de ella. ' + SEQ + '.'],
     bloques: ['Bloques de 5 vueltas', 'La media de las vueltas limpias de cada grupo de 5 vueltas seguidas; un bloque necesita al menos 3 limpias.']
@@ -341,6 +346,23 @@
     return { imp, str: str.slice(0, 6), kart, techo, beaten, won, ahead, plan, total, N: R.n };
   }
 
+
+  // ---------- mismo kart, distintos pilotos: cada relevo con su kart real ----------
+  // Devuelve una lista de relevos {ses, name, kart, st, ...cifras}. En la carrera analizada usa la fila de box si está marcada;
+  // en el resto de sesiones, el número de Apex (y solo el primer relevo si hubo paradas y no se sabe qué kart se cogió).
+  function kartStints(list, cur, Rcur) {
+    const c = ctx, out = [];
+    list.forEach(x => { let Rx; try { Rx = x === cur ? Rcur : A.session(x, { cutPct: c.cutPct, canon: c.canon }); } catch (err) { return; }
+      const Mx = c.marksGet(x), cfg = Mx['#box'] && Mx['*'] === 1 && Rx.hasPits ? Mx['#box'] : null; let bq = null;
+      if (cfg) { const n = Math.max(0, Math.min(12, parseInt(cfg[0] && cfg[0][1], 10) || 0)), names = Array.from({ length: n }, (_, i) => (cfg[i + 1] && cfg[i + 1][1]) || 'R' + (i + 1)); bq = A.boxQueue(Rx.entries, names, (e, k) => { const a = Mx[e.name]; return (a && a[k] && a[k][1]) || null; }); }
+      Rx.entries.forEach(e => { if (e.team) return; e.stints.forEach(st => { if (st.nClean < 3 || st.pace == null) return; let kart = null;
+        if (bq) kart = bq.karts.get(e)[st.idx]; else if (!e.pits.length || Mx['*'] === 0 || st.i0 < (e.pits[0] ? e.pits[0].a : 1e9)) kart = String(e.kart);
+        if (kart == null || /^R\d+$/.test(kart) && !bq) return; const pf = A.paceProfile({ laps: st.laps });
+        out.push({ ses: x, here: x === cur, name: e.name, e, kart: String(kart), st, n0: st.n0, n1: st.n1, n: st.n, nClean: st.nClean, best: st.best, pace: st.pace, attack: pf ? pf.attack : null, comfort: pf ? pf.comfort : null, b3: st.b3, b5: st.b5, sd: st.sd, d: st.dField, inc: st.inc }); }); }); });
+    return out;
+  }
+  const SK_ROWS = [['Vuelta rápida', 'best', 3], ['Ritmo (mediana)', 'pace', 3], ['Ritmo de ataque', 'attack', 3], ['Ritmo de confort', 'comfort', 3], ['Mejor media 3 v', 'b3', 3], ['Mejor media 5 v', 'b5', 3], ['Regularidad', 'sd', 3], ['Frente al resto', 'd', 2]];
+
   // ---------- pantalla ----------
   function render(el, c) {
     ctx = c; host = el; charts = []; S.notes = {};
@@ -409,7 +431,7 @@
       el.innerHTML = h; bindTop(); return;
     }
 
-    if (root.AnaExport) h += `<div class="card" style="border-color:var(--acc-line)"><div class="row"><button class="btn" data-exp="">📤 Exportar (Instagram o PDF)</button><span style="white-space:normal;font-size:13px">Un único sitio para exportar: se abre una ventana donde <b>marcas qué bloques quieres</b> (resumen de la carrera, análisis del piloto, cara a cara con rivales, vuelta a vuelta y tandas, aprendizajes, karts de la carrera, ayuda), eliges el formato y guardas. Los botones «Exportar este bloque» de más abajo abren esa misma ventana con su bloque ya marcado.</span></div></div>`;
+    if (root.AnaExport) h += `<div class="card" style="border-color:var(--acc-line)"><div class="row"><button class="btn" data-exp="">📤 Exportar (Instagram o PDF)</button><span style="white-space:normal;font-size:13px">Un único sitio para exportar: se abre una ventana donde <b>marcas qué bloques quieres</b> (resumen de la carrera, análisis del piloto, cara a cara con rivales, vuelta a vuelta y tandas, aprendizajes, karts de la carrera, mismo kart, ayuda), eliges el formato y guardas. Los botones «Exportar este bloque» de más abajo abren esa misma ventana con su bloque ya marcado.</span></div></div>`;
     // ---- la carrera en general ----
     const G = raceOverview(R, s);
     if (G) {
@@ -676,6 +698,45 @@
         ${glossary(f2fK ? ['ataqueseq', 'confortseq', 'margen', 'ritmo', 'b3'] : ['ataque', 'confort', 'margen', 'ritmo', 'b3'])}</div>`;
     }
 
+    // ---- mismo kart, distintos pilotos ----
+    let SKX = null;
+    { const scope = c.store.get('anaSkScope', 'race'), listSk = scope === 'days' ? all : [s], KS = kartStints(listSk, s, R), byK = {}; KS.forEach(i => { (byK[i.kart] = byK[i.kart] || []).push(i); });
+      const shared = Object.keys(byK).filter(k => new Set(byK[k].map(i => i.name)).size >= 2).sort((a, b) => (isNaN(a) - isNaN(b)) || a - b || a.localeCompare(b));
+      if (shared.length) {
+        const d2 = x => x.toFixed(2).replace('.', ','), mineK = shared.filter(k => byK[k].some(i => i.name === me.name)), bestOf = (k, n) => byK[k].filter(i => i.name === n).sort((a, b) => b.nClean - a.nClean)[0];
+        const mates = [...new Set(mineK.flatMap(k => byK[k].map(i => i.name)).filter(n => n !== me.name))];
+        // resumen del titular frente a cada piloto con el que compartió kart
+        const vsAll = mates.map(n => { const ks = mineK.filter(k => byK[k].some(i => i.name === n)), rows = ks.map(k => ({ k, a: bestOf(k, me.name), b: bestOf(k, n) })); const w = f => { const v = rows.filter(r => r.a[f] != null && r.b[f] != null); return v.length ? A.mean(v.map(r => r.a[f] - r.b[f])) : null; };
+          return { n, ks, rows, pace: w('pace'), best: w('best'), d: w('d'), attack: w('attack') }; }).sort((a, b) => (a.d ?? a.pace ?? 0) - (b.d ?? b.pace ?? 0));
+        let vs = c.store.get('anaSkVs', null); if (!mates.includes(vs)) vs = (vsAll.slice().sort((a, b) => b.rows.reduce((x, r) => x + r.b.nClean, 0) - a.rows.reduce((x, r) => x + r.b.nClean, 0))[0] || {}).n || null;
+        const duel = vsAll.find(v => v.n === vs), sesLbl = i => scope === 'days' ? ` · ${c.esc(i.ses.time)}${i.here ? '' : ' ' + c.esc((i.ses.title || '').slice(0, 14))}` : '';
+        const duelCard = r => { let wa = 0, wb = 0; const trs = SK_ROWS.map(([lab, f, dec]) => { const a = r.a[f], b = r.b[f]; if (a == null || b == null) return ''; const df = a - b, aw = df < -0.0005, bw = df > 0.0005; if (aw) wa++; if (bw) wb++;
+            const fm = v => f === 'sd' ? '±' + v.toFixed(3).replace('.', ',') : f === 'd' ? sg(v) : f3(v); return `<tr><td class="l">${lab}</td><td class="num ${aw ? 'w' : ''}">${fm(a)}</td><td class="num ${bw ? 'w' : ''}">${fm(b)}</td><td class="num ${cT(df)}">${sg(df, dec)}</td></tr>`; }).join('');
+          const fair = r.a.d != null && r.b.d != null ? r.a.d - r.b.d : null;
+          return `<div><div class="dk">Kart ${c.esc(r.k)}</div><div class="mini" style="white-space:normal;margin-bottom:6px">${c.esc(me.name)}: vueltas ${r.a.n0}–${r.a.n1} (${r.a.nClean} limpias)${sesLbl(r.a)} · ${c.esc(duel.n)}: vueltas ${r.b.n0}–${r.b.n1} (${r.b.nClean} limpias)${sesLbl(r.b)}</div>
+            <table><thead><tr><th class="l"></th><th>${c.esc(me.name)}</th><th>${c.esc(duel.n)}</th><th>Dif.</th></tr></thead><tbody>${trs}<tr><td class="l">Vueltas lentas</td><td class="num">${r.a.inc}</td><td class="num">${r.b.inc}</td><td></td></tr></tbody></table>
+            <div class="note" style="margin-top:8px">${c.esc(me.name)} gana en ${wa} de ${wa + wb} medidas. ${fair == null ? '' : Math.abs(fair) < 0.05 ? `Descontando cómo estaba la pista en cada momento, <b>empate técnico</b> (${sg(fair)} s por vuelta).` : `Descontando cómo estaba la pista en cada momento, <b>${c.esc(fair < 0 ? me.name : duel.n)} fue ${secs(fair)} por vuelta más rápido</b> con este kart.`}${Math.min(r.a.nClean, r.b.nClean) < 8 ? ` Ojo: ${c.esc(r.a.nClean < r.b.nClean ? me.name : duel.n)} solo dio ${Math.min(r.a.nClean, r.b.nClean)} vueltas limpias con él.` : ''}</div></div>`; };
+        // duelos de toda la parrilla con el mismo kart (por ritmo frente al resto)
+        const tally = {}; shared.forEach(k => { const names = [...new Set(byK[k].map(i => i.name))]; for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++) { const a = bestOf(k, names[i]), b = bestOf(k, names[j]); if (a.d == null || b.d == null) continue; const df = a.d - b.d; [names[i], names[j]].forEach(n => { tally[n] = tally[n] || { w: 0, t: 0, l: 0, sum: 0, cnt: 0 }; }); const A1 = tally[names[i]], B1 = tally[names[j]]; A1.sum += df; B1.sum -= df; A1.cnt++; B1.cnt++; if (Math.abs(df) < 0.05) { A1.t++; B1.t++; } else if (df < 0) { A1.w++; B1.l++; } else { A1.l++; B1.w++; } } });
+        const tl = Object.entries(tally).map(([n, t]) => ({ n, w: t.w, t: t.t, l: t.l, avg: t.sum / t.cnt })).sort((a, b) => a.avg - b.avg);
+        SKX = { duel, vsAll, tl, scope, d2 };
+        h += `<div class="card"><h3>🤝 Mismo kart, distintos pilotos</h3><div class="lead">Comparación de pilotos que han llevado el mismo coche${S.bx ? ' (según la fila de box)' : ''}. Cada uno lo llevó en un momento distinto de la carrera, así que además de los tiempos se da «Frente al resto»: su ritmo comparado con lo que rodaba la parrilla en esas mismas vueltas, que es la comparación más justa. Solo cuentan relevos con al menos 3 vueltas limpias.</div>
+          <div class="row" style="margin-bottom:10px"><span class="mini"><b style="color:var(--text)">Qué sesiones:</b></span><span class="yn" id="anSkScope"><button data-v="race" class="${scope === 'race' ? 'on' : ''}">Solo esta sesión</button><button data-v="days" class="${scope === 'days' ? 'on' : ''}">Todas las de los días elegidos</button></span></div>
+          ${root.AnaExport && duel ? '<div class="row" style="margin-bottom:10px"><button class="btn" data-exp="mismo,ayuda">📤 Exportar este bloque</button><span class="mini">Se abre con «Mismo kart» marcado; sale el duelo que tengas elegido aquí.</span></div>' : ''}
+          ${mates.length ? `<div class="row" style="margin-bottom:10px"><span class="mini"><b style="color:var(--text)">${c.esc(me.name)} frente a:</b></span>${vsAll.map(v => `<span class="chipd ${v.n === vs ? 'on' : ''}" data-skvs="${c.esc(v.n)}">${c.esc(v.n)} <span class="mini">· kart ${v.ks.map(c.esc).join(', ')}</span></span>`).join('')}</div>
+            <div class="duel">${duel.rows.map(duelCard).join('')}</div>
+            <h4 style="margin:16px 0 4px">${c.esc(me.name)} frente a todos los que llevaron alguno de sus karts</h4><div class="scroll"><table id="anSkVs"><thead><tr><th class="l">Piloto</th><th class="l">Kart compartido</th><th>Vuelta rápida</th><th>Ritmo</th><th>Ataque</th><th>Frente al resto</th><th class="l">Resultado</th></tr></thead><tbody>
+            ${vsAll.map(v => `<tr><td class="l"><b>${c.esc(v.n)}</b></td><td class="l">${v.ks.map(c.esc).join(', ')}</td><td class="num ${cT(v.best)}">${sg(v.best, 3)}</td><td class="num ${cT(v.pace)}">${sg(v.pace, 3)}</td><td class="num ${cT(v.attack)}">${sg(v.attack, 3)}</td><td class="num ${cT(v.d)}">${sg(v.d)}</td><td class="l">${v.d == null ? '–' : Math.abs(v.d) < 0.05 ? 'Empate técnico' : v.d < 0 ? `<span class="pos">Gana ${c.esc(me.name)}</span>` : `<span class="neg">Gana ${c.esc(v.n)}</span>`}</td></tr>`).join('')}</tbody></table></div>
+            <div class="mini" style="margin-top:4px;white-space:normal">Diferencias «${c.esc(me.name)} menos el otro» con el mismo kart (verde = ${c.esc(me.name)} más rápido). El resultado se decide por «Frente al resto»; menos de 0,05 s por vuelta se da como empate.</div>` : `<div class="note">${c.esc(me.name)} no compartió kart con nadie en ${scope === 'race' ? 'esta sesión' : 'estas sesiones'}${!S.bx && R.hasPits ? '. Para saber quién llevó cada kart en una carrera con paradas, marca arriba «Sí, por fila de box»' : ''}.</div>`}
+          ${tl.length >= 3 ? `<h4 style="margin:16px 0 4px">Duelos con el mismo kart: toda la parrilla</h4><div class="mini" style="white-space:normal;margin-bottom:6px">Cada pareja de pilotos que llevó el mismo kart es un duelo; gana quien fue más rápido frente al resto con ese kart. Es una forma directa de ver quién es más rápido a igualdad de coche.</div>
+            <div class="scroll"><table id="anSkTl"><thead><tr><th class="l">Piloto</th><th>Duelos</th><th>Ganados</th><th>Empates</th><th>Perdidos</th><th>Diferencia media</th></tr></thead><tbody>${tl.map(t => `<tr class="${t.n === me.name ? 'me' : ''}"><td class="l">${t.n === me.name ? '<b>' : ''}${c.esc(t.n)}${t.n === me.name ? '</b>' : ''}</td><td class="num">${t.w + t.t + t.l}</td><td class="num pos">${t.w}</td><td class="num">${t.t}</td><td class="num neg">${t.l}</td><td class="num ${cT(t.avg)}">${sg(t.avg)} s</td></tr>`).join('')}</tbody></table></div>` : ''}
+          <details class="how"><summary>🛞 Todos los karts compartidos, relevo a relevo (${shared.length})</summary>${shared.map(k => `<h4 style="margin:12px 0 4px">Kart ${c.esc(k)}</h4><div class="scroll"><table><thead><tr><th class="l">Piloto</th><th>Vueltas</th><th>Vuelta rápida</th><th>Ritmo</th><th>Ataque</th><th>Confort</th><th>Mejor media 5 v</th><th>Regularidad</th><th>Frente al resto</th><th>Lentas</th></tr></thead><tbody>
+            ${byK[k].slice().sort((a, b) => (a.d ?? 9) - (b.d ?? 9)).map(i => `<tr class="${i.name === me.name ? 'me' : ''}"><td class="l">${c.esc(i.name)}${sesLbl(i)}</td><td class="num">${i.n0}–${i.n1} <span class="mini">(${i.nClean})</span></td><td class="num">${f3(i.best)}</td><td class="num">${f3(i.pace)}</td><td class="num">${f3(i.attack)}</td><td class="num">${f3(i.comfort)}</td><td class="num">${f3(i.b5)}</td><td class="num">${i.sd != null ? '±' + secs(i.sd) : '–'}</td><td class="num ${cT(i.d)}">${sg(i.d)}</td><td class="num">${i.inc || 0}</td></tr>`).join('')}</tbody></table></div>`).join('')}</details>
+          ${glossary(['mismokart', 'resto', 'ritmo', 'vr', 'ataque', 'confort', 'b3', 'regularidad'])}
+        </div>`;
+      } else if (S.bx || !R.hasPits) h += `<div class="card"><h3>🤝 Mismo kart, distintos pilotos</h3><div class="row" style="margin-bottom:8px"><span class="yn" id="anSkScope"><button data-v="race" class="${scope === 'race' ? 'on' : ''}">Solo esta sesión</button><button data-v="days" class="${scope === 'days' ? 'on' : ''}">Todas las de los días elegidos</button></span></div><div class="mini" style="white-space:normal">Ningún kart lo llevaron dos pilotos distintos en ${scope === 'race' ? 'esta sesión' : 'estas sesiones'}. ${scope === 'race' ? 'Prueba con «Todas las de los días elegidos».' : ''}</div></div>`;
+    }
+
     // ---- todos los pilotos frente al titular ----
     if (HA.length) {
       const vsTxt = x => { const r = x.rival, parts = [['la salida', x.comp.start], ['el ritmo en pista', x.comp.pace], ['las vueltas lentas', x.comp.inc], ['las paradas', x.comp.pits]].sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
@@ -757,16 +818,18 @@
       if (h1 != null) hl.push(Math.abs(h2 - h1) < 0.08 ? 'Mismo nivel de principio a fin de la carrera.' : h2 < h1 ? `De menos a más: ${secs(h2 - h1)} por vuelta mejor en la segunda mitad.` : `De más a menos: ${secs(h2 - h1)} por vuelta peor en la segunda mitad.`);
       if (me.sd != null) hl.push(`${ord(me.rk.sd)} más regular: vueltas limpias en ±${secs(me.sd)}${me.nInc ? `, con ${me.nInc} vuelta${me.nInc > 1 ? 's' : ''} lenta${me.nInc > 1 ? 's' : ''}` : ' y ninguna vuelta lenta'}.`);
       root.AnaExport.open({ name: me.name, title: s.title || s.type || '', circuit: s.circuit || c.circuit || '', date: s.date.split('-').reverse().join('/'), dateIso: s.date, time: s.time || '', esc: c.esc, fmtT: c.fmtT, f3, sg, secs, ord, HELP,
-        me: me.pace != null ? me : null, R, G, rivals, HA, cards: cardsD, story, notes: Object.assign({}, S.notes), kk, PE, highlights: hl, lapx: LX, learn: LRN, bx: S.bx && S.bx.events.length ? S.bx : null, f2fK,
+        me: me.pace != null ? me : null, R, G, rivals, HA, cards: cardsD, story, notes: Object.assign({}, S.notes), kk, PE, highlights: hl, lapx: LX, learn: LRN, bx: S.bx && S.bx.events.length ? S.bx : null, f2fK, sk: SKX && SKX.duel ? SKX : null, skRows: SK_ROWS,
         used: `De ${me.name} se usan ${usedTxt(me)}. Para rachas, tandas y mejores medias cuentan sus ${A.lapUse(me).seq} vueltas en pista (limpias y lentas).` },
         { box: document.getElementById('kmbox'), show: () => { document.getElementById('kmodal').hidden = false; } }, preset);
     };
     el.querySelectorAll('[data-exp]').forEach(b => b.onclick = () => openExport(b.dataset.exp ? b.dataset.exp.split(',') : null));
+    el.querySelectorAll('#anSkScope button').forEach(b => b.onclick = () => { c.store.set('anaSkScope', b.dataset.v); c.rerender(); });
+    el.querySelectorAll('[data-skvs]').forEach(b => b.onclick = () => { c.store.set('anaSkVs', b.dataset.skvs); c.rerender(); });
     el.querySelectorAll('#anF2F button').forEach(b => b.onclick = () => { c.store.set('anaF2Fk', +b.dataset.v); c.rerender(); });
     el.querySelectorAll('#anMin button').forEach(b => b.onclick = () => { c.store.set('anaMinLen', +b.dataset.v); c.rerender(); });
     el.querySelectorAll('#anMg button').forEach(b => b.onclick = () => { c.store.set('anaMargin', +b.dataset.v); c.rerender(); });
     el.querySelectorAll('#anArc button').forEach(b => b.onclick = () => { c.store.set('anaArc', +b.dataset.v); c.rerender(); });
-    if (c.sortable) { c.sortable(el.querySelector('#anKarts'), 'anKarts'); c.sortable(el.querySelector('#anKDrv'), 'anKDrv'); c.sortable(el.querySelector('#anRuns'), 'anRuns'); c.sortable(el.querySelector('#anField'), 'anField'); c.sortable(el.querySelector('#anVs'), 'anVs'); }
+    if (c.sortable) { c.sortable(el.querySelector('#anSkVs'), 'anSkVs'); c.sortable(el.querySelector('#anSkTl'), 'anSkTl'); c.sortable(el.querySelector('#anKarts'), 'anKarts'); c.sortable(el.querySelector('#anKDrv'), 'anKDrv'); c.sortable(el.querySelector('#anRuns'), 'anRuns'); c.sortable(el.querySelector('#anField'), 'anField'); c.sortable(el.querySelector('#anVs'), 'anVs'); }
     applyHelp(el);
     charts.forEach(drawChart);
     if (!rsz) { rsz = true; let t = null, w = root.innerWidth; root.addEventListener('resize', () => { if (root.innerWidth === w) return; w = root.innerWidth; clearTimeout(t); t = setTimeout(() => { if (host && host.offsetParent) charts.forEach(drawChart); }, 200); }); }
