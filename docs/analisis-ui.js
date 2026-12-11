@@ -111,7 +111,10 @@
     b3: ['Mejor media de 3, 5 y 10 vueltas', 'La media más baja que consigue en 3, 5 o 10 vueltas seguidas, sin saltarse ninguna: se cogen exactamente esas 3, 5 o 10 vueltas. ' + SEQ + '.'],
     ataque: ['Ritmo de ataque', 'La media de su 20 % de vueltas limpias más rápidas (mínimo 3 vueltas), estén seguidas o no. Solo se miran las vueltas limpias. ' + DESC + '.'],
     confort: ['Ritmo de confort', 'La media de la mitad central de sus vueltas limpias: se ordenan de rápida a lenta y se quitan el 25 % más rápido y el 25 % más lento. Solo se miran las vueltas limpias. ' + DESC + '.'],
-    margen: ['Margen ataque–confort', 'Ritmo de confort menos ritmo de ataque: cuánto más rápido va cuando ataca. Usa las mismas vueltas limpias que esos dos ritmos.'],
+    ataqueseq: ['Ataque con vueltas seguidas', 'La media más baja que consigue en una serie de vueltas seguidas (3, 5 o 10, las que elijas), sin saltarse ninguna. ' + SEQ + '.'],
+    confortseq: ['Confort con vueltas seguidas', 'Se calculan las medias de todas sus series de vueltas seguidas (3, 5 o 10) y se coge la del medio (la mediana): lo que rueda normalmente cuando encadena esas vueltas. ' + SEQ + '.'],
+    meta: ['Distancia en meta', 'Segundos entre los dos pilotos en la última vuelta que dieron ambos. Cuentan todas las vueltas, sin descartar ninguna.'],
+    margen: ['Margen ataque–confort', 'Ritmo de confort menos ritmo de ataque: cuánto más rápido va cuando ataca. Se calcula con las mismas vueltas que esos dos ritmos. Un margen pequeño es un piloto que rueda siempre cerca de su límite.'],
     franja: ['Franja de 0,15 s más repetida', 'La franja de 0,15 s de ancho en la que caen más vueltas limpias suyas, estén seguidas o no, con cuántas son y su media. Solo se miran las vueltas limpias (sin salida, box, imposibles ni las más de un 3 % lentas).'],
     racha: ['Racha rápida', 'El mayor número de vueltas seguidas a menos del margen elegido (0,30 s por defecto) de su mejor vuelta. ' + SEQ + '; una vuelta por encima del margen termina la racha.'],
     regular: ['Tramo regular', 'El mayor número de vueltas seguidas que caben en el arco elegido: la más lenta menos la más rápida del tramo no supera ese arco. ' + SEQ + '.'],
@@ -653,18 +656,24 @@
     }
 
     // ---- cara a cara: ataque y confort del titular y sus rivales (hasta 4) ----
+    const f2fK = +c.store.get('anaF2Fk', 0);
     if (me.attack != null && rivals.some(r => r.attack != null)) {
-      const grp = [me].concat(rivals.filter(r => r.attack != null)), bA = Math.min(...grp.map(e => e.attack)), bC = Math.min(...grp.map(e => e.comfort)), b5m = Math.min(...grp.map(e => e.b5 ?? 1e9)), bP = Math.min(...grp.map(e => e.pace));
+      // con vueltas sueltas (las mejores, estén donde estén) o con series de K vueltas seguidas
+      const val = e => { if (!f2fK) return { attack: e.attack, comfort: e.comfort }; const q = A.seqPace(e, f2fK); return q || { attack: null, comfort: null }; };
+      const all = [me].concat(rivals.filter(r => r.attack != null)).map(e => ({ e, v: val(e) })), grp = all.filter(x => x.v.attack != null), mv = val(me), d2 = x => x.toFixed(2).replace('.', ',');
+      const minOf = f => grp.length ? Math.min(...grp.map(f)) : null, bA = minOf(x => x.v.attack), bC = minOf(x => x.v.comfort), bM = minOf(x => x.v.comfort - x.v.attack), b5m = Math.min(...all.map(x => x.e.b5 ?? 1e9)), bP = Math.min(...all.map(x => x.e.pace));
       const dv = (v, ref) => v == null || ref == null ? '' : Math.abs(v - ref) < 0.0005 ? '<span class="fd mini">= titular</span>' : `<span class="fd ${v < ref ? 'neg' : 'pos'}">${sg(v - ref, 3)} s</span>`;
-      const fa = grp.slice().sort((a, b) => a.attack - b.attack), fc = grp.slice().sort((a, b) => a.comfort - b.comfort);
-      h += `<div class="card"><h3>⚔️ Cara a cara: ritmo de ataque y de confort</h3><div class="lead">${nm} frente a sus rivales marcados (hasta 4). Ataque = media del 20 % de vueltas limpias más rápidas; confort = media de la mitad central. Debajo de cada cifra, la diferencia con el titular (rojo = ese rival es más rápido). En amarillo, el mejor del grupo.</div>
-        ${root.AnaExport ? '<div class="row" style="margin-bottom:10px"><button class="btn" data-exp="cara,ayuda">📤 Exportar este bloque</button><span class="mini">Se abre con «Cara a cara con rivales» marcado.</span></div>' : ''}
-        <div class="f2f">${grp.map(e => `<div class="${e === me ? 'me' : ''}" style="border-top-color:${e === me ? 'var(--text)' : colOf(e)}"><div class="fn">${e.pos != null ? e.pos + 'º ' : ''}${c.esc(e.name)}</div>
-          <div class="fl">💥 Ataque</div><div class="fv num ${e.attack === bA ? 'top' : ''}">${f3(e.attack)}</div>${e === me ? '<span class="fd mini">titular</span>' : dv(e.attack, me.attack)}
-          <div class="fl">🧘 Confort</div><div class="fv num ${e.comfort === bC ? 'top' : ''}">${f3(e.comfort)}</div>${e === me ? '<span class="fd mini">titular</span>' : dv(e.comfort, me.comfort)}
-          <div class="fs">Margen al atacar: <b>${(e.comfort - e.attack).toFixed(2).replace('.', ',')} s</b><br>Ritmo: <b class="${e.pace === bP ? 'pos' : ''}">${f3(e.pace)}</b> · Media 5 v: <b class="${e.b5 === b5m ? 'pos' : ''}">${f3(e.b5)}</b><br>Vuelta rápida: <b>${f3(e.best)}</b></div></div>`).join('')}</div>
-        <div class="note"><b>Qué dicen los datos:</b> atacando, el orden del grupo es ${fa.map(e => c.esc(e.name)).join(' › ')} (${secs(fa[fa.length - 1].attack - fa[0].attack)} entre el primero y el último); a ritmo de confort, ${fc.map(e => c.esc(e.name)).join(' › ')} (${secs(fc[fc.length - 1].comfort - fc[0].comfort)}). ${fa[0] === fc[0] ? `${c.esc(fa[0].name)} es el más rápido en los dos.` : `${c.esc(fa[0].name)} tiene más velocidad punta y ${c.esc(fc[0].name)} más ritmo sostenido.`}</div>
-        ${glossary(['ataque', 'confort', 'margen', 'ritmo', 'b3'])}</div>`;
+      const fa = grp.slice().sort((a, b) => a.v.attack - b.v.attack), fc = grp.slice().sort((a, b) => a.v.comfort - b.v.comfort), fm = grp.slice().sort((a, b) => (a.v.comfort - a.v.attack) - (b.v.comfort - b.v.attack));
+      h += `<div class="card"><h3>⚔️ Cara a cara: ritmo de ataque y de confort</h3><div class="lead">${nm} frente a sus rivales marcados (hasta 4). ${f2fK ? `Con <b>${f2fK} vueltas seguidas</b>: ataque = la mejor media de ${f2fK} vueltas seguidas; confort = la media normal (mediana) de todas sus series de ${f2fK} vueltas seguidas.` : 'Con las mejores vueltas, estén donde estén: ataque = media del 20 % de vueltas limpias más rápidas; confort = media de la mitad central.'} Margen = confort menos ataque. Debajo de cada cifra, la diferencia con el titular (rojo = ese rival es más rápido). En amarillo, el mejor del grupo.</div>
+        <div class="row" style="margin-bottom:10px"><span class="mini"><b style="color:var(--text)">Vueltas que cuentan:</b></span><span class="yn" id="anF2F" style="flex-wrap:wrap">${[[0, 'Las mejores, estén donde estén'], [3, '3 seguidas'], [5, '5 seguidas'], [10, '10 seguidas']].map(([k, t]) => `<button data-v="${k}" class="${k === f2fK ? 'on' : ''}">${t}</button>`).join('')}</span></div>
+        ${root.AnaExport ? '<div class="row" style="margin-bottom:10px"><button class="btn" data-exp="cara,ayuda">📤 Exportar este bloque</button><span class="mini">Se abre con «Cara a cara con rivales» marcado; sale con las vueltas que tengas elegidas aquí.</span></div>' : ''}
+        <div class="f2f">${all.map(({ e, v }) => `<div class="${e === me ? 'me' : ''}" style="border-top-color:${e === me ? 'var(--text)' : colOf(e)}"><div class="fn">${e.pos != null ? e.pos + 'º ' : ''}${c.esc(e.name)}</div>
+          ${v.attack == null ? `<div class="fs">No tiene ${f2fK} vueltas seguidas.</div>` : `<div class="fl">💥 Ataque${f2fK ? ` · ${f2fK} seguidas` : ''}</div><div class="fv num ${v.attack === bA ? 'top' : ''}">${f3(v.attack)}</div>${e === me ? '<span class="fd mini">titular</span>' : dv(v.attack, mv.attack)}${f2fK && v.run ? `<div class="mini">vueltas ${v.run.n0}–${v.run.n1}</div>` : ''}
+          <div class="fl">🧘 Confort${f2fK ? ` · ${f2fK} seguidas` : ''}</div><div class="fv num ${v.comfort === bC ? 'top' : ''}">${f3(v.comfort)}</div>${e === me ? '<span class="fd mini">titular</span>' : dv(v.comfort, mv.comfort)}
+          <div class="fl">↔️ Margen</div><div class="fv num ${Math.abs(v.comfort - v.attack - bM) < 1e-9 ? 'top' : ''}" style="font-size:28px">${d2(v.comfort - v.attack)} s</div>`}
+          <div class="fs">Ritmo: <b class="${e.pace === bP ? 'pos' : ''}">${f3(e.pace)}</b> · Media 5 v: <b class="${e.b5 === b5m ? 'pos' : ''}">${f3(e.b5)}</b><br>Vuelta rápida: <b>${f3(e.best)}</b></div></div>`).join('')}</div>
+        ${fa.length >= 2 ? `<div class="note"><b>Qué dicen los datos:</b> atacando, el orden del grupo es ${fa.map(x => c.esc(x.e.name)).join(' › ')} (${secs(fa[fa.length - 1].v.attack - fa[0].v.attack)} entre el primero y el último); a ritmo de confort, ${fc.map(x => c.esc(x.e.name)).join(' › ')} (${secs(fc[fc.length - 1].v.comfort - fc[0].v.comfort)}). ${fa[0].e === fc[0].e ? `${c.esc(fa[0].e.name)} es el más rápido en los dos.` : `${c.esc(fa[0].e.name)} tiene más velocidad punta y ${c.esc(fc[0].e.name)} más ritmo sostenido.`} El margen más pequeño es el de ${c.esc(fm[0].e.name)} (${d2(fm[0].v.comfort - fm[0].v.attack)} s): es quien rueda más cerca de su límite; el mayor, el de ${c.esc(fm[fm.length - 1].e.name)} (${d2(fm[fm.length - 1].v.comfort - fm[fm.length - 1].v.attack)} s).</div>` : ''}
+        ${glossary(f2fK ? ['ataqueseq', 'confortseq', 'margen', 'ritmo', 'b3'] : ['ataque', 'confort', 'margen', 'ritmo', 'b3'])}</div>`;
     }
 
     // ---- todos los pilotos frente al titular ----
@@ -748,11 +757,12 @@
       if (h1 != null) hl.push(Math.abs(h2 - h1) < 0.08 ? 'Mismo nivel de principio a fin de la carrera.' : h2 < h1 ? `De menos a más: ${secs(h2 - h1)} por vuelta mejor en la segunda mitad.` : `De más a menos: ${secs(h2 - h1)} por vuelta peor en la segunda mitad.`);
       if (me.sd != null) hl.push(`${ord(me.rk.sd)} más regular: vueltas limpias en ±${secs(me.sd)}${me.nInc ? `, con ${me.nInc} vuelta${me.nInc > 1 ? 's' : ''} lenta${me.nInc > 1 ? 's' : ''}` : ' y ninguna vuelta lenta'}.`);
       root.AnaExport.open({ name: me.name, title: s.title || s.type || '', circuit: s.circuit || c.circuit || '', date: s.date.split('-').reverse().join('/'), dateIso: s.date, time: s.time || '', esc: c.esc, fmtT: c.fmtT, f3, sg, secs, ord, HELP,
-        me: me.pace != null ? me : null, R, G, rivals, HA, cards: cardsD, story, notes: Object.assign({}, S.notes), kk, PE, highlights: hl, lapx: LX, learn: LRN, bx: S.bx && S.bx.events.length ? S.bx : null,
+        me: me.pace != null ? me : null, R, G, rivals, HA, cards: cardsD, story, notes: Object.assign({}, S.notes), kk, PE, highlights: hl, lapx: LX, learn: LRN, bx: S.bx && S.bx.events.length ? S.bx : null, f2fK,
         used: `De ${me.name} se usan ${usedTxt(me)}. Para rachas, tandas y mejores medias cuentan sus ${A.lapUse(me).seq} vueltas en pista (limpias y lentas).` },
         { box: document.getElementById('kmbox'), show: () => { document.getElementById('kmodal').hidden = false; } }, preset);
     };
     el.querySelectorAll('[data-exp]').forEach(b => b.onclick = () => openExport(b.dataset.exp ? b.dataset.exp.split(',') : null));
+    el.querySelectorAll('#anF2F button').forEach(b => b.onclick = () => { c.store.set('anaF2Fk', +b.dataset.v); c.rerender(); });
     el.querySelectorAll('#anMin button').forEach(b => b.onclick = () => { c.store.set('anaMinLen', +b.dataset.v); c.rerender(); });
     el.querySelectorAll('#anMg button').forEach(b => b.onclick = () => { c.store.set('anaMargin', +b.dataset.v); c.rerender(); });
     el.querySelectorAll('#anArc button').forEach(b => b.onclick = () => { c.store.set('anaArc', +b.dataset.v); c.rerender(); });

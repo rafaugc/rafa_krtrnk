@@ -313,5 +313,8 @@
     return { karts: kl, drivers: dl, n: obs.length };
   }
 
-  root.Analisis = { boxQueue, kartModel, bestRunAt, lapUse, paceProfile, tandas, lapDeep, runBelow, runWithin, tightest, session, pitEffects, h2h, rolling, dayTrend, entries, median, mean, sd, quant, slope };
+  // ataque y confort con vueltas seguidas: de todas las series de k vueltas seguidas, la mejor media (ataque) y la media «normal», la mediana (confort)
+  function seqPace(e, k) { const av = []; let best = null; segments(e).forEach(sg => { for (let i = 0; i + k <= sg.length; i++) { const r = runInfo(sg.slice(i, i + k)); av.push(r.avg); if (!best || r.avg < best.avg) best = r; } });
+    return av.length ? { attack: best.avg, comfort: median(av), run: best, n: av.length, k } : null; }
+  root.Analisis = { seqPace, boxQueue, kartModel, bestRunAt, lapUse, paceProfile, tandas, lapDeep, runBelow, runWithin, tightest, session, pitEffects, h2h, rolling, dayTrend, entries, median, mean, sd, quant, slope };
 })(typeof window !== 'undefined' ? window : globalThis);

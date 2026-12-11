@@ -136,19 +136,23 @@
         y += 62 + h2 + 18; }
       if (D.notes.laps) { font(x, 400, 23, FI); x.fillStyle = '#d7dcea'; x.textAlign = 'left'; x.fillStyle = Y; x.fillRect(P, y + 8, 6, noteH - 30); x.fillStyle = '#d7dcea'; para(x, strip(D.notes.laps), P + 22, y + 32, W - 2 * P - 22, 33, sq ? 2 : 4); }
     }]);
-    // cara a cara: ataque y confort del titular y sus rivales
-    if (me.attack != null && rivals.some(r => r.attack != null)) defs.push(['Cara a cara', 'Ritmo de ataque y de confort', (x, y0, y1, sq) => {
-      const grp = [me].concat(rivals.filter(r => r.attack != null)).slice(0, 5), n = grp.length, gap = 14, rh = Math.min(sq ? 132 : (n <= 3 ? 250 : 190), (y1 - y0 - 70 - gap * (n - 1)) / n), bA = Math.min(...grp.map(e => e.attack)), bC = Math.min(...grp.map(e => e.comfort));
-      const cC = W - P - 28, cA = cC - 290; let y = y0 + 36; font(x, 600, 18, FI); x.fillStyle = MUTE; x.textAlign = 'right'; x.fillText('ATAQUE', cA, y0 + 22); x.fillText('CONFORT', cC, y0 + 22);
-      grp.forEach(e => { const mine = e === me; rr(x, P, y, W - 2 * P, rh, 20); x.fillStyle = mine ? 'rgba(232,255,0,.15)' : PANEL; x.fill(); x.strokeStyle = mine ? Y : LINE; x.lineWidth = mine ? 2 : 1.5; x.stroke();
+    // cara a cara: ataque, confort y margen del titular y sus rivales (con vueltas sueltas o con K vueltas seguidas)
+    if (me.attack != null && rivals.some(r => r.attack != null)) { const K = D.f2fK || 0, val = e => { if (!K) return { attack: e.attack, comfort: e.comfort }; return A.seqPace(e, K) || { attack: null, comfort: null }; };
+      defs.push(['Cara a cara', K ? `Ataque y confort · ${K} vueltas seguidas` : 'Ritmo de ataque y de confort', (x, y0, y1, sq) => {
+      const grp = [me].concat(rivals.filter(r => r.attack != null)).slice(0, 5).map(e => ({ e, v: val(e) })), ok = grp.filter(g => g.v.attack != null), n = grp.length, gap = 14, rh = Math.min(sq ? 132 : (n <= 3 ? 250 : 190), (y1 - y0 - 96 - gap * (n - 1)) / n);
+      const bA = Math.min(...ok.map(g => g.v.attack)), bC = Math.min(...ok.map(g => g.v.comfort)), bM = Math.min(...ok.map(g => g.v.comfort - g.v.attack)), mv = val(me), d2 = v => v.toFixed(2).replace('.', ',');
+      const cM = W - P - 28, cC = cM - 190, cA = cC - 230, nameW = cA - 210 - P - 30; let y = y0 + 36; font(x, 600, 18, FI); x.fillStyle = MUTE; x.textAlign = 'right'; x.fillText('ATAQUE', cA, y0 + 22); x.fillText('CONFORT', cC, y0 + 22); x.fillText('MARGEN', cM, y0 + 22);
+      grp.forEach(({ e, v }) => { const mine = e === me; rr(x, P, y, W - 2 * P, rh, 20); x.fillStyle = mine ? 'rgba(232,255,0,.15)' : PANEL; x.fill(); x.strokeStyle = mine ? Y : LINE; x.lineWidth = mine ? 2 : 1.5; x.stroke();
         x.fillStyle = mine ? '#fff' : colOf(e); rr(x, P, y + 18, 8, rh - 36, 4); x.fill();
-        const by = y + rh / 2; x.textAlign = 'left'; fit(x, e.name, 700, FB, Math.min(52, rh * 0.36), 26, cA - 250 - P - 30); x.fillStyle = TXT; x.fillText(e.name, P + 30, by - 2);
-        font(x, 400, 20, FI); x.fillStyle = MUTE; x.fillText(clip(x, `${e.pos != null ? e.pos + 'º · ' : ''}ritmo ${f3(e.pace)} · margen ${(e.comfort - e.attack).toFixed(2).replace('.', ',')} s`, cA - 250 - P - 30), P + 30, by + 30);
-        [[e.attack, cA, bA, me.attack], [e.comfort, cC, bC, me.comfort]].forEach(([v, cx, b, ref]) => { x.textAlign = 'right'; font(x, 700, Math.min(64, rh * 0.42), FB); x.fillStyle = v === b ? Y : TXT; x.fillText(f3(v), cx, by + 4);
-          font(x, 500, 19, FM); if (mine) { x.fillStyle = MUTE; x.fillText('titular', cx, by + 34); } else { const d = v - ref; x.fillStyle = Math.abs(d) < 0.0005 ? MUTE : d < 0 ? BAD : GOOD; x.fillText((d < 0 ? '−' : '+') + Math.abs(d).toFixed(3).replace('.', ',') + ' s', cx, by + 34); } });
+        const by = y + rh / 2; x.textAlign = 'left'; fit(x, e.name, 700, FB, Math.min(48, rh * 0.34), 24, nameW); x.fillStyle = TXT; x.fillText(clip(x, e.name, nameW), P + 30, by - 2);
+        font(x, 400, 19, FI); x.fillStyle = MUTE; x.fillText(clip(x, `${e.pos != null ? e.pos + 'º · ' : ''}ritmo ${f3(e.pace)}${K && v.run ? ` · v. ${v.run.n0}–${v.run.n1}` : ''}`, nameW), P + 30, by + 30);
+        if (v.attack == null) { x.textAlign = 'right'; font(x, 400, 21, FI); x.fillStyle = MUTE; x.fillText(`no tiene ${K} vueltas seguidas`, cM, by + 8); y += rh + gap; return; }
+        [[v.attack, cA, bA, mv.attack], [v.comfort, cC, bC, mv.comfort]].forEach(([t, cx, b, ref]) => { x.textAlign = 'right'; font(x, 700, Math.min(54, rh * 0.38), FB); x.fillStyle = t === b ? Y : TXT; x.fillText(f3(t), cx, by + 4);
+          font(x, 500, 18, FM); if (mine) { x.fillStyle = MUTE; x.fillText('titular', cx, by + 32); } else if (ref != null) { const d = t - ref; x.fillStyle = Math.abs(d) < 0.0005 ? MUTE : d < 0 ? BAD : GOOD; x.fillText((d < 0 ? '−' : '+') + Math.abs(d).toFixed(3).replace('.', ',') + ' s', cx, by + 32); } });
+        const m = v.comfort - v.attack; x.textAlign = 'right'; font(x, 700, Math.min(54, rh * 0.38), FB); x.fillStyle = Math.abs(m - bM) < 1e-9 ? Y : TXT; x.fillText(d2(m), cM, by + 4); font(x, 500, 18, FM); x.fillStyle = MUTE; x.fillText('s', cM, by + 32);
         y += rh + gap; });
-      font(x, 400, 20, FI); x.fillStyle = MUTE; x.textAlign = 'left'; para(x, `Ataque = media del 20 % de vueltas limpias más rápidas. Confort = media de la mitad central. Debajo, la diferencia con ${short(D.name)} (rojo = ese rival es más rápido). En amarillo, el mejor del grupo.`, P, Math.min(y + 14, y1 - 34), W - 2 * P, 27, 2);
-    }]);
+      font(x, 400, 19, FI); x.fillStyle = MUTE; x.textAlign = 'left'; para(x, (K ? `Ataque = la mejor media de ${K} vueltas seguidas. Confort = la media normal (mediana) de todas sus series de ${K} vueltas seguidas.` : 'Ataque = media del 20 % de vueltas limpias más rápidas. Confort = media de la mitad central.') + ` Margen = confort menos ataque (pequeño = rueda cerca de su límite). Debajo, la diferencia con ${short(D.name)} (rojo = ese rival es más rápido). En amarillo, el mejor del grupo.`, P, Math.min(y + 12, y1 - 62), W - 2 * P, 26, 3);
+    }]); }
     // 4 · relevos y karts
     if (me.stints.length > 1) defs.push(['Relevos y karts', `${me.stints.length} relevos · ${me.pits.length} parada${me.pits.length > 1 ? 's' : ''}`, (x, y0, y1) => {
       const items = []; me.stints.forEach(s => items.push({ t: 's', i: s.i0, s })); me.pits.forEach((p, k) => items.push({ t: 'p', i: p.a, p, k })); items.sort((a, b) => a.i - b.i);
@@ -406,7 +410,7 @@
 
   // ---------- qué se exporta: bloques que se pueden combinar ----------
   const GROUPS = [['carrera', 'Resumen de la carrera', D => !!D.G], ['piloto', 'Análisis del piloto', D => !!D.me], ['cara', 'Cara a cara con rivales', D => !!D.me && D.HA && D.HA.length > 0], ['vueltas', 'Vuelta a vuelta y tandas', D => !!D.lapx], ['aprende', 'Aprendizajes', D => !!D.learn], ['karts', 'Karts de la carrera', D => !!D.bx], ['ayuda', 'Ayuda: cómo se calcula', () => true]];
-  const HELP_KEYS = { carrera: ['ritmo', 'ataque', 'confort', 'vr', 'b3', 'regularidad', 'paradas', 'dist'], piloto: ['ritmo', 'vr', 'b3', 'ataque', 'confort', 'resto', 'regularidad', 'paradas'], cara: ['ritmo', 'ataque', 'confort', 'margen', 'distancia'], vueltas: ['ritmo', 'ataque', 'confort', 'b3', 'franja', 'racha', 'regular', 'clavadas', 'tanda'], aprende: ['ritmo', 'ataque', 'confort', 'margen', 'lentas', 'paradas', 'regularidad'], karts: ['fila', 'kartq', 'suerte', 'sinkart', 'resto'] };
+  const HELP_KEYS = { carrera: ['ritmo', 'ataque', 'confort', 'vr', 'b3', 'regularidad', 'paradas', 'dist'], piloto: ['ritmo', 'vr', 'b3', 'ataque', 'confort', 'resto', 'regularidad', 'paradas'], cara: ['ataque', 'confort', 'margen', 'ritmo', 'meta'], vueltas: ['ritmo', 'ataque', 'confort', 'margen', 'b3', 'franja', 'racha', 'regular', 'clavadas', 'tanda'], aprende: ['ritmo', 'ataque', 'confort', 'margen', 'lentas', 'paradas', 'regularidad'], karts: ['fila', 'kartq', 'suerte', 'sinkart', 'resto'] };
   function build(D, sel, H) {
     let defs = [];
     if (sel.carrera && D.G) defs = defs.concat(raceDefs(D));
@@ -414,7 +418,7 @@
     if (sel.vueltas && D.lapx) defs = defs.concat(lapDefs(D));
     if (sel.aprende && D.learn) defs = defs.concat(learnDefs(D));
     if (sel.karts && D.bx) defs = defs.concat(kartDefs(D));
-    if (sel.ayuda && defs.length) { const keys = []; ['carrera', 'piloto', 'cara', 'vueltas', 'aprende', 'karts'].forEach(g => { if (sel[g]) HELP_KEYS[g].forEach(k => { if (!keys.includes(k)) keys.push(k); }); });
+    if (sel.ayuda && defs.length) { const keys = []; ['carrera', 'piloto', 'cara', 'vueltas', 'aprende', 'karts'].forEach(g => { if (sel[g]) (g === 'cara' && D.f2fK ? ['ataqueseq', 'confortseq', 'margen', 'ritmo', 'meta', 'ataque', 'confort'] : HELP_KEYS[g]).forEach(k => { if (!keys.includes(k)) keys.push(k); }); });
       const onlyRace = !sel.piloto && !sel.cara && !sel.vueltas && !sel.aprende; defs = defs.concat(helpDefs(onlyRace ? Object.assign({}, D, { used: null }) : D, keys)); }
     return defs.map((d, i) => frame(D, H, i, defs.length, d[0], d[1], d[2]));
   }
