@@ -673,3 +673,15 @@ init|p| ⏎ best|hide| ⏎ css|no1|border-bottom-color:#FF8484 !important; color
  ⏎ 
  ⏎ 
  ⏎ 
+ ⏎ 
+light|lg| ⏎ com||<p><b>16:30</b><span data-flag="green"></span>Start</p> ⏎ 
+dyn1|countdown|600343 ⏎ r28c2|so| ⏎ r28|*out|0 ⏎ 
+r27c2|so| ⏎ 
+r27|*out|0 ⏎ 
+r29c2|so| ⏎ 
+r29|*out|0 ⏎ 
+dyn1|countdown|570328 ⏎ 
+dyn1|countdown|540368 ⏎ 
+dyn1|countdown|510280 ⏎ 
+dyn1|countdown|480268 ⏎ 
+r27c2|sr| ⏎ r27c6|tn|2:03.701 ⏎ r27|*|| ⏎ 
