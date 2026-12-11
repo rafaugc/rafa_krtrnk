@@ -574,7 +574,7 @@ function renderSel(all) {
   const el = $('selOut');
   const order = all.slice().sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
   const on = order.filter(x => !selOff(x));
-  const isRace = x => (x.type || '') !== 'Cronos' && !/clasi|crono|quali|entren|libre|pract|previa/i.test(x.title || '');
+  const isRace = x => (x.type || '') !== 'Cronos' && !/clasi|crono|quali|entren|libre|pract|previa|pole|(^|[^a-z0-9])q\s?\d($|[^a-z0-9])/i.test(x.title || '');
   el.innerHTML = `<div class="card">
     <div class="row" style="margin-bottom:8px"><b style="font-size:13px">Días:</b>${ALLDAYS.slice(0, 30).map(d => `<span class="chipd ${DAYS.has(d) ? 'on' : ''}" data-d="${d}">${fmtD(d)}</span>`).join('')}</div>
     <div class="row"><b style="font-size:13px">Sesiones:</b>

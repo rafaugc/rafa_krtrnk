@@ -42,7 +42,9 @@ def merge(a, b):
         cur = by.setdefault(key, dict({k: v for k, v in s.items() if k not in ARR}, **{k: [] for k in ARR}))
         for i, t in enumerate(s['laps']):
             ts = s['ts'][i] if i < len(s.get('ts', [])) else None
-            dup = any(abs(t - t2) < 0.002 and (ts is None or ts2 is None or abs(ts - ts2) < 5)
+            # los dos grabadores pueden recibir la misma vuelta con varios segundos de diferencia (si a uno le llega
+            # con retraso): mismo tiempo a menos de media vuelta = la misma vuelta
+            dup = any(abs(t - t2) < 0.002 and (ts is None or ts2 is None or abs(ts - ts2) < max(5, 0.5 * t))
                       for t2, ts2 in zip(cur['laps'], cur['ts']))
             if not dup:
                 for k in ARR:
@@ -66,6 +68,33 @@ def merge(a, b):
     return out
 
 
+def limpiar(d):
+    """Quita vueltas fantasma ya guardadas (mismo tiempo repetido a menos de media vuelta de la anterior,
+    herencia de juntar los dos grabadores) y corrige el tipo de las clasificaciones tipo "Q1". Devuelve si cambió algo."""
+    import re
+    changed = False
+    t = (str(d.get('title') or '') + ' ' + str(d.get('group') or '')).upper()
+    if d.get('type') == 'Carrera' and re.search(r'POLE|TIME ?ATTACK|(?<![A-Z0-9])Q ?\d(?![A-Z0-9])', t):
+        d['type'] = 'Cronos'
+        changed = True
+    for s in d.get('stints', []):
+        laps, ts = s.get('laps', []), s.get('ts', [])
+        keep = []
+        for i, lt in enumerate(laps):
+            if keep and i < len(ts) and lt is not None:
+                j = keep[-1]
+                if (laps[j] is not None and abs(lt - laps[j]) < 0.002 and j < len(ts) and ts[i] and ts[j]
+                        and ts[i] - ts[j] < 0.5 * lt):
+                    continue
+            keep.append(i)
+        if len(keep) != len(laps):
+            for k in ARR:
+                if isinstance(s.get(k), list) and len(s[k]) == len(laps):
+                    s[k] = [s[k][i] for i in keep]
+            changed = True
+    return changed
+
+
 def main():
     base = ROOT / 'data' / 'sesiones'
     changed = 0
@@ -77,6 +106,10 @@ def main():
                 items.append([f, json.loads(f.read_text())])
             except Exception:
                 pass
+        for it in items:
+            if limpiar(it[1]):
+                it[0].write_text(json.dumps(it[1], ensure_ascii=False, separators=(',', ':')))
+                changed += 1
         items.sort(key=lambda x: span(x[1])[0] or 0)
         i = 0
         while i < len(items):
@@ -91,7 +124,7 @@ def main():
                 else:
                     j += 1
             i += 1
-    print(f'Sesiones unidas: {changed}')
+    print(f'Sesiones unidas o limpiadas: {changed}')
 
 
 if __name__ == '__main__':

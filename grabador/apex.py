@@ -166,7 +166,7 @@ class ApexState:
         t1, t2 = self.session_title if any(self.session_title) else (self.title1, self.title2)
         title = ' - '.join(x for x in (t1, t2) if x)
         up = title.upper()
-        stype = 'Cronos' if re.search(r'CRONO|QUALI|CLASIF|ENTREN|PRACT|LIBRE|ESSAI|CHRONO|PREVIA', up) else 'Carrera'
+        stype = 'Cronos' if re.search(r'CRONO|QUALI|CLASIF|ENTREN|PRACT|LIBRE|ESSAI|CHRONO|PREVIA|POLE|TIME ?ATTACK|(?<![A-Z0-9])Q ?\d(?![A-Z0-9])', up) else 'Carrera'
         stints = []
         for key, ls in by_row.items():
             rid = key[0] if isinstance(key, tuple) else key
