@@ -35,6 +35,7 @@ TOPIC = 'krk-ajustes-7f3c9a51e2d84b06'
 SES_RE = re.compile(r'^data/sesiones/[a-z0-9][a-z0-9-]{1,60}/\d{4}-\d\d-\d\d/[\w.+-]{1,120}\.json$')
 TEMA_F = {'carbon', 'azul', 'pizarra', 'verde', 'burdeos', 'negro', 'claro'}
 TEMA_R = {'amarillo', 'naranja', 'cian', 'azul', 'verde', 'rosa', 'blanco', 'amarillof', 'verdef', 'azulf', 'turquesaf', 'naranjaf', 'rojof', 'rosaf', 'magentaf', 'violetaf'}
+TEMA_L = {'zendots', 'michroma', 'audiowide', 'orbitron', 'tektur', 'oxanium', 'chakra', 'rajdhani', 'exo2', 'opensans'}
 MOJ_RE = re.compile(r'^[a-z0-9-]{2,61}\|\d{4}-\d\d-\d\d\|\d{1,2}:\d\d$')
 
 PENDING: list = []          # cambios leídos y aún no subidos
@@ -137,7 +138,12 @@ def apply_op(d: dict, o: dict) -> None:
                 d['karts'].pop(k, None)
     elif t == 't':
         if o.get('f') in TEMA_F and o.get('r') in TEMA_R:
+            old = d.get('tema') or {}
             d['tema'] = {'f': o['f'], 'r': o['r']}
+            for k in ('lt', 'lx'):  # letra de títulos y de texto; si el mensaje no la trae (app antigua), se queda la que había
+                v = o[k] if k in o else old.get(k)
+                if v in TEMA_L:
+                    d['tema'][k] = v
     elif t == 'b':
         p = str(o.get('p') or '')
         if SES_RE.match(p) and '..' not in p:

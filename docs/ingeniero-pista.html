@@ -9,16 +9,17 @@
 <link rel="icon" href="icono-192.png?v=2" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <script>/* colores elegidos en KartRank; el fondo claro aquí no se usa (los mapas y el 3D están pensados para fondo oscuro) */
-try{var t=JSON.parse(localStorage.getItem('blr_tema')||'null')||{},h=document.documentElement;h.dataset.fondo=!t.f||t.f==='claro'?'azul':t.f;h.dataset.resalte=t.r||'amarillof';if(/^(cian|azul|azulf|turquesaf)$/.test(h.dataset.resalte))h.style.setProperty('--b','#ff8a3d');}catch(e){}</script>
-<link rel="stylesheet" href="tema.css?v=1">
+try{var t=JSON.parse(localStorage.getItem('blr_tema')||'null')||{},h=document.documentElement;h.dataset.fondo=!t.f||t.f==='claro'?'azul':t.f;h.dataset.resalte=t.r||'amarillof';h.dataset.lt=t.lt||'';h.dataset.lx=t.lx||'';if(/^(cian|azul|azulf|turquesaf)$/.test(h.dataset.resalte))h.style.setProperty('--b','#ff8a3d');}catch(e){}</script>
+<link rel="stylesheet" href="tema.css?v=2">
+<link rel="stylesheet" href="fuentes.css?v=1">
 <script src="racebox.js?v=20261128a"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700&family=Barlow:wght@400;500;600&family=Oswald:wght@600;700&family=Saira+Condensed:wght@600;700&family=Archivo+Narrow:ital,wght@0,600;0,700;1,700&family=Titillium+Web:wght@600;700&family=Fira+Sans+Extra+Condensed:ital,wght@1,600;1,700&family=Roboto+Condensed:wght@600;700&family=Rajdhani:wght@600;700&family=Chakra+Petch:wght@600;700&family=Anton&family=Roboto+Slab:wght@600;700&family=Outfit:wght@600;700&family=Exo+2:ital,wght@1,600;1,700&family=Teko:wght@600;700&family=Bebas+Neue&family=Orbitron:wght@600;700&family=Russo+One&family=Kanit:ital,wght@0,600;0,700;1,700&family=Big+Shoulders+Display:wght@600;700&family=Sofia+Sans+Extra+Condensed:ital,wght@0,600;0,700;1,700&family=Montserrat:wght@600;700&family=Saira+Stencil+One&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700&family=Barlow:wght@400;500;600&family=Oswald:wght@600;700&family=Saira+Condensed:wght@600;700&family=Archivo+Narrow:ital,wght@0,600;0,700;1,700&family=Titillium+Web:wght@600;700&family=Fira+Sans+Extra+Condensed:ital,wght@1,600;1,700&family=Roboto+Condensed:wght@600;700&family=Anton&family=Roboto+Slab:wght@600;700&family=Outfit:wght@600;700&family=Teko:wght@600;700&family=Bebas+Neue&family=Russo+One&family=Kanit:ital,wght@0,600;0,700;1,700&family=Big+Shoulders+Display:wght@600;700&family=Sofia+Sans+Extra+Condensed:ital,wght@0,600;0,700;1,700&family=Montserrat:wght@600;700&family=Saira+Stencil+One&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
   /* Muro de tiempos nocturno: paneles de asfalto azulado, ámbar para tu vuelta, cian para la referencia. */
   --ink:var(--text); --a:var(--accent); --b:#37c8ff; --gain:var(--fast); --loss:var(--vslow); --best:var(--purple); --kerb:#e23b3b;
-  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif; --body:"Barlow","Segoe UI",system-ui,sans-serif;
+  --display:var(--f-tit,"Barlow Condensed"),"Arial Narrow",Arial,sans-serif; --body:var(--f-txt,"Barlow"),"Segoe UI",system-ui,sans-serif;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -2785,16 +2786,17 @@ function skGet() {
   return o;
 }
 /* pone los colores y la letra del juego elegido mientras se dibuja y los devuelve a su sitio al acabar */
+var FFS = 0;
 function skUse(fn) {
-  var F0 = FONT, S0 = SK, c0 = { ink: COL.ink, a: COL.a, b: COL.b, gain: COL.gain, loss: COL.loss }, G0 = GRY, V0 = VR, O0 = ORG, k = skGet();
-  SK = k; FONT = vFam() + ',"Barlow Condensed","Arial Narrow",Arial,sans-serif'; GRY = k.mute; if (k.vr) VR = k.vr; if (k.org) ORG = k.org;
+  var F0 = FONT, FS0 = FFS, S0 = SK, c0 = { ink: COL.ink, a: COL.a, b: COL.b, gain: COL.gain, loss: COL.loss }, G0 = GRY, V0 = VR, O0 = ORG, k = skGet();
+  SK = k; FFS = vFontFs(); FONT = vFam() + ',"Barlow Condensed","Arial Narrow",Arial,sans-serif'; GRY = k.mute; if (k.vr) VR = k.vr; if (k.org) ORG = k.org;
   if (k.ink) COL.ink = k.ink; if (k.a) COL.a = k.a; if (VD.opts.acc) COL.a = VD.opts.acc; if (k.b) COL.b = k.b; if (k.gain) COL.gain = k.gain; if (k.loss) COL.loss = k.loss;
   if (k.ownInk) k.hdrInk = k.ink; else if (!k.hdrInk || !VSK[k.id].hdrInk) k.hdrInk = VSK[k.id].hdrInk || COL.ink;
-  try { fn(); } finally { SK = S0; FONT = F0; GRY = G0; VR = V0; ORG = O0; for (var q in c0) COL[q] = c0[q]; }
+  try { fn(); } finally { SK = S0; FFS = FS0; FONT = F0; GRY = G0; VR = V0; ORG = O0; for (var q in c0) COL[q] = c0[q]; }
 }
 function skc(c) { return c === 'a' ? COL.a : c === 'b' ? COL.b : c; }
 function skPaint(g, v, x, y, w, h, u) { return typeof v === 'function' ? v(g, x, y, w, h, u) : v; }
-function fnt(it, wt, size) { return (SK.it === 2 || (it && SK.it !== 0) ? 'italic ' : '') + (SK.w ? SK.w[wt] || wt : wt) + ' ' + Math.max(1, size * SK.fs) + 'px ' + FONT; }
+function fnt(it, wt, size) { return (SK.it === 2 || (it && SK.it !== 0) ? 'italic ' : '') + (SK.w && !FFS ? SK.w[wt] || wt : wt) + ' ' + Math.max(1, size * (FFS || SK.fs)) + 'px ' + FONT; }
 var SKPAT = {};
 function skCarbon(g, u, al) {
   var n = Math.max(4, Math.round(7 * u)), key = n + '|' + al, p = SKPAT[key];
@@ -3000,9 +3002,13 @@ function modSet(id, x, y, s, W, H, u) {
 }
 var VFONTS = [['auto', 'La propia de la rotulación', ''], ['barlow', 'Barlow Condensed (la de la app)', '"Barlow Condensed"'], ['oswald', 'Oswald', 'Oswald'], ['saira', 'Saira Condensed', '"Saira Condensed"'], ['archivo', 'Archivo Narrow', '"Archivo Narrow"'],
   ['bebas', 'Bebas Neue · alta y estrecha', '"Bebas Neue"'], ['teko', 'Teko · técnica', 'Teko'], ['bigsh', 'Big Shoulders · cartel', '"Big Shoulders Display"'], ['sofia', 'Sofia Sans Extra Condensed', '"Sofia Sans Extra Condensed"'], ['titi', 'Titillium Web · tipo gran premio', '"Titillium Web"'],
-  ['fira', 'Fira Sans Extra Condensed', '"Fira Sans Extra Condensed"'], ['robc', 'Roboto Condensed · neutra', '"Roboto Condensed"'], ['kanit', 'Kanit · redonda y deportiva', 'Kanit'], ['exo', 'Exo 2 · videojuego', '"Exo 2"'], ['raj', 'Rajdhani · futurista', 'Rajdhani'],
-  ['chakra', 'Chakra Petch · visor', '"Chakra Petch"'], ['orbit', 'Orbitron · ciencia ficción', 'Orbitron'], ['russo', 'Russo One · gruesa', '"Russo One"'], ['anton', 'Anton · titular', 'Anton'], ['mont', 'Montserrat · ancha y limpia', 'Montserrat'], ['stencil', 'Saira Stencil · plantilla', '"Saira Stencil One"'], ['silk', 'Silkscreen · píxel', 'Silkscreen']];
+  ['fira', 'Fira Sans Extra Condensed', '"Fira Sans Extra Condensed"'], ['robc', 'Roboto Condensed · neutra', '"Roboto Condensed"'], ['kanit', 'Kanit · redonda y deportiva', 'Kanit'], ['exo', 'Exo 2 · videojuego', '"Exo 2"', 0.8], ['raj', 'Rajdhani · futurista', 'Rajdhani'],
+  ['chakra', 'Chakra Petch · visor', '"Chakra Petch"', 0.8], ['orbit', 'Orbitron · ciencia ficción', 'Orbitron', 0.64], ['russo', 'Russo One · gruesa', '"Russo One"'], ['anton', 'Anton · titular', 'Anton'], ['mont', 'Montserrat · ancha y limpia', 'Montserrat'], ['stencil', 'Saira Stencil · plantilla', '"Saira Stencil One"'], ['silk', 'Silkscreen · píxel', 'Silkscreen'],
+  /* letras propias (fuentes.css). El 4º dato es su tamaño: son más anchas que la de la app y así caben en los rótulos */
+  ['tekturc', 'Tektur estrecha · técnica', '"Tektur Condensed"', 0.9], ['tektur', 'Tektur · técnica ancha', 'Tektur', 0.76], ['oxanium', 'Oxanium · angulosa', 'Oxanium', 0.78], ['audiowide', 'Audiowide · carreras', 'Audiowide', 0.64],
+  ['zendots', 'Zen Dots · futurista ancha', '"Zen Dots"', 0.56], ['michroma', 'Michroma · cuadro de mandos', 'Michroma', 0.54], ['opensansc', 'Open Sans estrecha · clara', '"Open Sans Condensed"', 0.95], ['opensans', 'Open Sans · clara', '"Open Sans"', 0.76]];
 function vFam() { var f = VFONTS.filter(function (x) { return x[0] === VD.opts.font; })[0]; return f && f[2] ? f[2] : (vSkinDef().font || '"Barlow Condensed"'); }
+function vFontFs() { var f = VFONTS.filter(function (x) { return x[0] === VD.opts.font; })[0]; return f && f[3] ? f[3] : 0; } // tamaño propio de la letra elegida (0 = el de la rotulación)
 function vFontLoad() { var fam = vFam(); return document.fonts && document.fonts.load ? Promise.all(['italic 700', '700', '600', 'italic 600', '400'].map(function (q) { return document.fonts.load(q + ' 40px ' + fam); })).catch(function () {}) : Promise.resolve(); }
 function drawOverlay(g, X, Y, W, H, st, rects) { skUse(function () { drawOverlay0(g, X, Y, W, H, st, rects); }); }
 function drawDash(g, X0, Y0, W, H, st, layout, v, rects) { skUse(function () { drawDash0(g, X0, Y0, W, H, st, layout, v, rects); }); }

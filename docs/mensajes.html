@@ -7,20 +7,21 @@
 <title>KR BOX · Mensaje al piloto</title>
 <link rel="icon" href="icono-box-192.png"><link rel="apple-touch-icon" href="apple-touch-icon-box.png">
 <script>/* mismos colores que la app (se aplican antes de pintar) */
-try{const t=JSON.parse(localStorage.getItem('blr_tema')||'null')||{},h=document.documentElement;h.dataset.fondo=t.f||'azul';h.dataset.resalte=t.r||'amarillof';}catch(e){}</script>
-<link rel="stylesheet" href="tema.css?v=1">
+try{const t=JSON.parse(localStorage.getItem('blr_tema')||'null')||{},h=document.documentElement;h.dataset.fondo=t.f||'azul';h.dataset.resalte=t.r||'amarillof';h.dataset.lt=t.lt||'';h.dataset.lx=t.lx||'';}catch(e){}</script>
+<link rel="stylesheet" href="tema.css?v=2">
+<link rel="stylesheet" href="fuentes.css?v=1">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:15px Inter,system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:15px var(--f-txt,Inter),system-ui,sans-serif}
 .w{max-width:520px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;min-height:100vh}
 .row{display:flex;gap:8px;align-items:center}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .lg{display:flex;flex-direction:column;gap:2px}.lg img{height:46px;width:auto;display:block}.lg small{color:var(--mute);font-size:12px}
 .lg .l{display:none}html[data-fondo="claro"] .lg .d{display:none}html[data-fondo="claro"] .lg .l{display:block}
-input{background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--acc-txt);font:700 32px 'Barlow Condensed';padding:4px 14px;width:100%;min-width:0}
+input{background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--acc-txt);font:700 32px var(--f-tit,'Barlow Condensed');padding:4px 14px;width:100%;min-width:0}
 input::placeholder{color:var(--dim)}
 .lab{color:var(--mute);font-size:14px}
-button.m{border:0;border-radius:16px;cursor:pointer;width:100%;font-family:'Barlow Condensed';font-weight:700;line-height:1.05;padding:8px;transition:transform .08s}
+button.m{border:0;border-radius:16px;cursor:pointer;width:100%;font-family:var(--f-tit,'Barlow Condensed');font-weight:700;line-height:1.05;padding:8px;transition:transform .08s}
 button.m:active{transform:scale(.97)}
 .box{background:var(--accent);color:var(--on-accent);font-size:60px;height:118px}
 .red{background:#d0122f;color:#fff}.blue{background:#1e5fe0;color:#fff}.green{background:#138a3e;color:#fff}
@@ -30,7 +31,7 @@ button.m:active{transform:scale(.97)}
 .pen{display:grid;grid-template-columns:96px 1fr;gap:8px}
 .pen input{text-align:center;font-size:30px;height:78px;border-color:#d0122f;color:var(--text)}
 .txt{display:grid;grid-template-columns:1fr 104px;gap:8px}
-.txt input{font:600 18px Inter,sans-serif;color:var(--text);height:56px;text-transform:uppercase}
+.txt input{font:600 18px var(--f-txt,Inter),sans-serif;color:var(--text);height:56px;text-transform:uppercase}
 .send{background:var(--panel2);color:var(--acc-txt);border:2px solid var(--accent)!important;font-size:22px;height:56px}
 .clr{background:none;border:1px solid var(--line)!important;color:var(--mute);font-size:20px;height:50px}
 .st{font-size:13px;color:var(--mute);text-align:center;min-height:20px}
@@ -75,7 +76,7 @@ if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)docume
 const TOPIC='blr-b0be61bf7279e5e3';
 const $=id=>document.getElementById(id);
 // ---- colores: los mismos que elegiste en la app (se guardan en todos tus dispositivos) ----
-function tema(t){if(!t||!t.f||!t.r)return;const h=document.documentElement;h.dataset.fondo=t.f;h.dataset.resalte=t.r;try{localStorage.setItem('blr_tema',JSON.stringify({f:t.f,r:t.r}))}catch{}
+function tema(t){if(!t||!t.f||!t.r)return;const h=document.documentElement;h.dataset.fondo=t.f;h.dataset.resalte=t.r;h.dataset.lt=t.lt||'';h.dataset.lx=t.lx||'';try{localStorage.setItem('blr_tema',JSON.stringify({f:t.f,r:t.r,lt:t.lt||'',lx:t.lx||''}))}catch{}
   document.querySelector('meta[name=theme-color]').content=getComputedStyle(h).getPropertyValue('--bg').trim()||'#0a0f1c';}
 tema(JSON.parse(localStorage.getItem('blr_tema')||'null'));
 {const h=location.hostname.match(/^([\w-]+)\.github\.io$/i),seg=location.pathname.split('/')[1],repo=h&&seg?h[1]+'/'+seg:'rafaugc/rafa_krtrnk';

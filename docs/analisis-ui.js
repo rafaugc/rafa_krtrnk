@@ -5,12 +5,12 @@
   const CSS = `
   .an{--an1:#338ced;--an2:#e76624;--an3:#00a888;--an4:#d28e05}
   html[data-fondo="claro"] .an{--an1:#257de0;--an2:#f47230;--an3:#00b894;--an4:#f2a600}
-  .an h3{margin:0 0 2px;font:700 19px "Barlow Condensed";letter-spacing:.3px}
+  .an h3{margin:0 0 2px;font:700 19px var(--f-tit,"Barlow Condensed");letter-spacing:.3px}
   .an .lead{color:var(--mute);font-size:12px;margin-bottom:10px;white-space:normal}
   .an .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:8px}
   .an .tile{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-width:0}
   .an .tile .l{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
-  .an .tile .v{font:700 27px/1.1 "Barlow Condensed";white-space:nowrap}
+  .an .tile .v{font:700 27px/1.1 var(--f-tit,"Barlow Condensed");white-space:nowrap}
   .an .tile .s{font-size:12px;color:var(--mute);white-space:normal}
   .an ul.read{margin:0;padding-left:18px;line-height:1.55;white-space:normal}.an ul.read li{margin:3px 0}
   .an .key{display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin-right:5px;border-radius:2px}
@@ -34,20 +34,20 @@
   .an .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px}
   .an .pc{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
   .an .pc .ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px}
-  .an .pc .pt{font:700 17px "Barlow Condensed";letter-spacing:.3px}
+  .an .pc .pt{font:700 17px var(--f-tit,"Barlow Condensed");letter-spacing:.3px}
   .an .pc .lv{font-size:11px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:2px 9px;white-space:nowrap;color:var(--mute)}
   .an .pc .lv.g{color:var(--fast);border-color:var(--fast)}.an .pc .lv.b{color:var(--slow);border-color:var(--slow)}
-  .an .pc .pk{font:700 24px/1.15 "Barlow Condensed";margin-bottom:4px}
+  .an .pc .pk{font:700 24px/1.15 var(--f-tit,"Barlow Condensed");margin-bottom:4px}
   .an .pc ul{margin:0;padding-left:17px;line-height:1.5;white-space:normal;font-size:13px}.an .pc li{margin:3px 0}
   .an .note{margin-top:8px;padding:8px 11px;border-left:3px solid var(--acc-line);background:var(--panel2);border-radius:0 8px 8px 0;font-size:13px;line-height:1.55;white-space:normal}
   .an .aw{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
   .an .aw>div{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-width:0;white-space:normal}
   .an .aw .at{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
-  .an .aw .an1{font:700 23px/1.15 "Barlow Condensed";margin:2px 0;overflow-wrap:anywhere}
+  .an .aw .an1{font:700 23px/1.15 var(--f-tit,"Barlow Condensed");margin:2px 0;overflow-wrap:anywhere}
   .an .aw .av{font-family:"JetBrains Mono",monospace;color:var(--acc-txt);font-size:14px}
   .an .aw .ay{font-size:12px;color:var(--mute);margin-top:3px;line-height:1.45}
   .an .mvp{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--acc-bg);border:1px solid var(--acc-line);border-radius:12px;padding:10px 14px;margin:10px 0;white-space:normal}
-  .an .mvp b{font:700 26px "Barlow Condensed";color:var(--acc-txt)}
+  .an .mvp b{font:700 26px var(--f-tit,"Barlow Condensed");color:var(--acc-txt)}
   .an .pbar{height:8px;border-radius:4px;background:var(--acc-txt);min-width:3px}
   .an .hb{display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;align-items:center;font-size:12px}
   .an .hb .hl{font-family:"JetBrains Mono",monospace;color:var(--mute);white-space:nowrap}
@@ -64,26 +64,26 @@
   .an details.how summary{cursor:pointer;font-weight:600;font-size:13px}.an details.how dl{margin:8px 0 2px;font-size:13px;line-height:1.5}
   .an details.how dt{font-weight:700;color:var(--acc-txt);margin-top:7px}.an details.how dd{margin:0;color:var(--text)}
   .an .tnd{display:grid;gap:6px}.an .tnd>div{display:grid;grid-template-columns:34px minmax(110px,1.1fr) auto auto auto;gap:4px 14px;align-items:baseline;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
-  .an .tnd>div.me{background:var(--acc-bg);border-color:var(--acc-line)}.an .tnd .tr{font:700 20px "Barlow Condensed";color:var(--mute)}
+  .an .tnd>div.me{background:var(--acc-bg);border-color:var(--acc-line)}.an .tnd .tr{font:700 20px var(--f-tit,"Barlow Condensed");color:var(--mute)}
   .an .tnd .tm{font-family:"JetBrains Mono",monospace;font-size:16px;color:var(--acc-txt);white-space:nowrap}.an .tnd .tlp{grid-column:2/-1;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--mute);white-space:normal;line-height:1.5}
   @media(max-width:640px){.an .tnd>div{grid-template-columns:28px 1fr auto}.an .tnd .tx{grid-column:2/-1}}
   .an .f2f{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
   .an .f2f>div{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0;border-top:4px solid var(--line)}
   .an .f2f>div.me{background:var(--acc-bg);border-color:var(--acc-line)}
-  .an .f2f .fn{font:700 21px "Barlow Condensed";overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.an .f2f .fl{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin-top:9px}
-  .an .f2f .fv{font:700 34px/1.05 "Barlow Condensed";white-space:nowrap}.an .f2f .fv.top{color:var(--acc-txt)}.an .f2f .fd{font-family:"JetBrains Mono",monospace;font-size:12px}
+  .an .f2f .fn{font:700 21px var(--f-tit,"Barlow Condensed");overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.an .f2f .fl{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin-top:9px}
+  .an .f2f .fv{font:700 34px/1.05 var(--f-tit,"Barlow Condensed");white-space:nowrap}.an .f2f .fv.top{color:var(--acc-txt)}.an .f2f .fd{font-family:"JetBrains Mono",monospace;font-size:12px}
   .an .f2f .fs{font-size:12px;color:var(--mute);margin-top:8px;line-height:1.5;white-space:normal}
   .an .hero2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
   .an .hero2>div{border-radius:14px;padding:12px 16px;border:1px solid var(--acc-line);background:var(--acc-bg);min-width:0}
-  .an .hero2 .hl2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}.an .hero2 .hv2{font:700 44px/1.05 "Barlow Condensed";color:var(--acc-txt);white-space:nowrap}.an .hero2 .hs2{font-size:12px;color:var(--mute);white-space:normal}
+  .an .hero2 .hl2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}.an .hero2 .hv2{font:700 44px/1.05 var(--f-tit,"Barlow Condensed");color:var(--acc-txt);white-space:nowrap}.an .hero2 .hs2{font-size:12px;color:var(--mute);white-space:normal}
   @media(max-width:520px){.an .hero2 .hv2{font-size:34px}}
   .an .lrn{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
   .an .lrn>div{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--slow);border-radius:12px;padding:11px 14px;white-space:normal;font-size:13px;line-height:1.5;min-width:0}
-  .an .lrn .lh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.an .lrn .lt2{font:700 19px "Barlow Condensed"}.an .lrn .lg{font-family:"JetBrains Mono",monospace;color:var(--acc-txt);white-space:nowrap}
+  .an .lrn .lh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.an .lrn .lt2{font:700 19px var(--f-tit,"Barlow Condensed")}.an .lrn .lg{font-family:"JetBrains Mono",monospace;color:var(--acc-txt);white-space:nowrap}
   .an .lrn .lk{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-top:7px}
   .an .okl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}.an .okl>div{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--fast);border-radius:10px;padding:8px 12px;white-space:normal;font-size:13px}
   .an .plan{counter-reset:p;display:grid;gap:8px;margin:0;padding:0;list-style:none}.an .plan li{background:var(--acc-bg);border:1px solid var(--acc-line);border-radius:12px;padding:10px 14px 10px 54px;position:relative;white-space:normal;font-size:14px;line-height:1.5}
-  .an .plan li::before{counter-increment:p;content:counter(p);position:absolute;left:14px;top:8px;font:700 30px "Barlow Condensed";color:var(--acc-txt)}
+  .an .plan li::before{counter-increment:p;content:counter(p);position:absolute;left:14px;top:8px;font:700 30px var(--f-tit,"Barlow Condensed");color:var(--acc-txt)}
   .an .vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:8px;margin-top:10px}
   .an .vs>div{text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13px;line-height:1.5;white-space:normal}
   `;
@@ -394,7 +394,7 @@
         <h3>${gated ? '① Antes de analizar: ' : ''}¿Se cambia de kart en las paradas?</h3>
         <div class="lead">Esta carrera tiene paradas (lo normal, ${npit} por piloto). Que se cambie o no de kart cambia la lectura de todo: con cambio, una subida o bajada de ritmo tras la parada se apunta al kart; sin cambio, al piloto, las gomas o el tráfico. ${gated ? '<b>Hasta que no lo marques no se enseña ningún análisis.</b>' : 'Puedes cambiarlo cuando quieras; el análisis se rehace solo.'}</div>
         <div class="row"><span class="yn" id="anAll" style="flex-wrap:wrap"><button data-a="box" class="${S.bx ? 'on' : ''}">Sí, por fila de box (se coge el primero que espera)</button><button data-a="1" class="${rule === 1 && !S.bx ? 'on' : ''}">Sí, todos cambian (sin saber qué kart)</button><button data-a="0" class="${rule === 0 ? 'on' : ''}">No, nadie cambia de kart</button><button data-a="2" class="${rule === 2 ? 'on' : ''}">Depende: lo marco parada a parada</button></span><span class="mini" data-ajst>${c.syncTxt()}</span></div>
-        ${S.bx ? `<div style="margin-top:12px;white-space:normal"><div class="row"><b>Karts de reserva esperando en box al empezar:</b> <span class="yn"><button data-bxstep="-1">−</button></span> <b style="font:700 26px 'Barlow Condensed';min-width:22px;text-align:center">${S.bx.n}</b> <span class="yn"><button data-bxstep="1">+</button></span></div>
+        ${S.bx ? `<div style="margin-top:12px;white-space:normal"><div class="row"><b>Karts de reserva esperando en box al empezar:</b> <span class="yn"><button data-bxstep="-1">−</button></span> <b style="font:700 26px var(--f-tit,'Barlow Condensed');min-width:22px;text-align:center">${S.bx.n}</b> <span class="yn"><button data-bxstep="1">+</button></span></div>
           ${S.bx.n ? `<div class="row" style="margin-top:8px"><span class="mini">Su número, en orden de fila (opcional; si no lo sabes se llaman R1, R2…):</span>${S.bx.names.map((nmx, i) => `<span class="mini">${i + 1}º</span><input type="text" class="kn" inputmode="numeric" data-bxn="${i}" value="${/^R\d+$/.test(nmx) ? '' : c.esc(nmx)}" placeholder="R${i + 1}">`).join('')}</div>` : ''}
           <div class="mini" style="margin-top:8px">Cómo funciona: quien para coge el primer kart de la fila y deja el suyo al final; el dorsal viaja con el piloto. Con eso se sabe qué kart llevó cada uno en cada relevo (está más abajo, en «Fila de box»).</div></div>` : ''}
         ${rule === 2 && me.pits.length ? `<div style="margin-top:12px"><b>Paradas de ${c.esc(me.name)}</b> <span class="mini">${needOwn ? '· marca todas para ver el análisis' : '· las de los rivales se marcan más abajo, en «Relevos»'}</span>
