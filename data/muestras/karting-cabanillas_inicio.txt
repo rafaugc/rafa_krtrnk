@@ -336,3 +336,15 @@ r1c6|tn|17:39.917 ⏎ r1c9|in|9 ⏎ r1|*|48615| ⏎
 r1c2|in| ⏎ 
 dyn1|countdown|5713587 ⏎ 
 dyn1|countdown|5683527 ⏎ 
+r1c2|sr| ⏎ 
+r1c6|tn|54.635 ⏎ r1c9|in|10 ⏎ r1|*|51639| ⏎ 
+r1c2|in| ⏎ 
+dyn1|countdown|5653482 ⏎ 
+r1c2|sr| ⏎ r1c6|tn|50.618 ⏎ r1c9|in|11 ⏎ r1|*|50068| ⏎ 
+dyn1|countdown|5623421 ⏎ 
+r1c2|in| ⏎ 
+dyn1|countdown|5593475 ⏎ 
+r1c2|sr| ⏎ 
+r1c6|tn|48.633 ⏎ r1c9|in|12 ⏎ r1|*|48633| ⏎ 
+r1c2|in| ⏎ 
+dyn1|countdown|5563334 ⏎ 
