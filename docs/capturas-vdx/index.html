@@ -1,0 +1,128 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capturas VDX</title>
+<style>
+:root{--azul:#3b5bdb;--gris:#f3f4f7;--borde:#d9dce3;--txt:#1c1e24;--verde:#0aa550}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 -apple-system,"Segoe UI",Inter,Arial,sans-serif;color:var(--txt);background:var(--gris)}
+header{background:#fff;border-bottom:1px solid var(--borde);padding:14px 24px;display:flex;align-items:center;gap:14px}
+header b{font-size:18px}header span{color:#667}header a{color:#667;font-size:13px;cursor:pointer;text-decoration:underline}
+main{max-width:1180px;margin:0 auto;padding:20px 24px 80px}
+.caja{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:18px 20px;margin-bottom:18px}
+h2{font-size:16px;margin:0 0 12px}h3{font-size:14px;margin:16px 0 8px}
+label{display:block;font-weight:600;font-size:13px;margin:10px 0 4px}small{color:#667;font-weight:400}
+input[type=text],input[type=password],select,textarea{width:100%;padding:9px 11px;border:1px solid var(--borde);border-radius:8px;font:inherit;background:#fff}
+textarea{min-height:64px;resize:vertical}
+.col3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.col2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:10px 18px;background:var(--azul);color:#fff;cursor:pointer;white-space:nowrap}
+button.sec{background:#fff;color:var(--azul);border:1px solid var(--azul)}button.ver{background:var(--verde)}button:disabled{opacity:.5;cursor:default}
+.aviso{padding:10px 14px;border-radius:8px;background:#eef2ff;margin-top:12px;display:none}.aviso.err{background:#ffe8e8;color:#a40000}.aviso.ok{background:#e6f7ee;color:#075c2e}
+.barra{height:8px;background:#dfe4fb;border-radius:4px;margin-top:8px;overflow:hidden}.barra div{height:100%;background:var(--azul);width:0;transition:width 1s linear}
+.minis{display:flex;gap:10px;flex-wrap:wrap}.mini{position:relative;border:3px solid transparent;border-radius:8px;cursor:pointer;line-height:0;background:#000;min-width:60px;min-height:150px}
+.mini img{height:150px;border-radius:5px;display:block}.mini.sel{border-color:var(--verde)}.mini i{position:absolute;left:6px;top:6px;background:#111;color:#fff;font:700 13px/22px Arial;width:22px;text-align:center;border-radius:5px;font-style:normal}
+.mini.sel i{background:var(--verde)}.mini:hover{border-color:#9db0ff}.mini.sel:hover{border-color:var(--verde)}
+.laminas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:14px}.lam{border:1px solid var(--borde);border-radius:8px;overflow:hidden;background:#fff}
+.lam div.im{height:170px;display:flex;align-items:center;justify-content:center;background:#fafafa;cursor:zoom-in}.lam img{max-width:100%;max-height:170px}.lam p{margin:0;padding:8px 10px;font-size:12px;border-top:1px solid var(--borde)}
+.gir{display:inline-block;width:16px;height:16px;border:3px solid #c5cdf5;border-top-color:var(--azul);border-radius:50%;animation:g 1s linear infinite;vertical-align:-3px;margin-right:8px}@keyframes g{to{transform:rotate(360deg)}}
+.oculto{display:none}ol{padding-left:20px;margin:8px 0}ol li{margin:6px 0}code{background:#eef;padding:1px 5px;border-radius:4px}
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}#zoom img{max-width:94vw;max-height:94vh}
+</style></head><body>
+<header><b>Capturas VDX</b><span>Del showcase al PPT</span>
+  <span style="margin-left:auto"><select id="antiguas" style="width:auto"><option value="">Abrir una campaña anterior…</option></select></span><a id="bLlave">Cambiar llave</a></header>
+<main>
+<div class="caja oculto" id="pLlave"><h2>Conectar (solo la primera vez)</h2>
+  <p style="margin:0">Esta pantalla necesita una «llave» para poder lanzar las capturas en tu nombre. Se crea una vez y se queda guardada en este navegador.</p>
+  <ol>
+    <li>Abre <a target="_blank" href="https://github.com/settings/personal-access-tokens/new?name=Capturas+VDX&description=Pantalla+de+capturas+VDX&target_name=rafaugc&expires_in=365">esta página para crear la llave</a> (ya viene con el nombre puesto).</li>
+    <li>En <b>Repository access</b> elige <b>Only select repositories</b> y marca <code>vdx-capturas</code>.</li>
+    <li>En <b>Permissions → Repository permissions</b> pon <b>Actions: Read and write</b> y <b>Contents: Read-only</b>.</li>
+    <li>Pulsa <b>Generate token</b>, copia el texto que empieza por <code>github_pat_</code> y pégalo aquí:</li>
+  </ol>
+  <input type="password" id="llave" placeholder="github_pat_…">
+  <label>Repositorio <small>(no lo cambies)</small></label><input type="text" id="repo" value="rafaugc/vdx-capturas">
+  <div style="margin-top:12px"><button id="bGuardar">Guardar llave</button></div><div class="aviso" id="avLlave"></div>
+</div>
+<div id="pApp" class="oculto">
+<div class="caja"><h2>1. Campaña</h2>
+  <label>Enlace del showcase</label><input type="text" id="showcase" placeholder="https://showcase.vdx.tv/cc/a/0/#xxxxxx">
+  <label>Nombre de la campaña <small>(sale en la portada y en el nombre de los archivos)</small></label><input type="text" id="nombre" placeholder="Ford Everest V6">
+  <div class="col3">
+    <div><label>CTV</label><select id="fCtv"><option value="true">Incluir</option><option value="false">No incluir</option></select></div>
+    <div><label>Escritorio expandible</label><select id="fDesk"><option>300x250</option><option>300x600</option><option>970x250</option><option>160x600</option><option>728x90</option><option value="no">No incluir</option></select></div>
+    <div><label>Móvil expandible</label><select id="fMov"><option>300x600</option><option>300x250</option><option value="no">No incluir</option></select></div>
+  </div>
+  <div class="col2">
+    <div><label>Webs de escritorio <small>(una por línea; opcional: Nombre | dirección)</small></label><textarea id="wDesk" placeholder="Al Jazeera UAE | https://www.aljazeera.com/where/united-arab-emirates/"></textarea></div>
+    <div><label>Webs de móvil <small>(una por línea; opcional: Nombre | dirección)</small></label><textarea id="wMov" placeholder="ArabGT | https://en.arabgt.com/..."></textarea></div>
+  </div>
+  <div style="margin-top:14px"><button id="bGen">Generar capturas y PPT</button></div>
+  <div class="aviso" id="avGen"></div>
+</div>
+<div class="caja oculto" id="paso3"><h2>2. Resultado</h2>
+  <div id="desc"></div><div class="aviso" id="avRes"></div>
+  <div class="laminas" id="laminas"></div>
+</div>
+<div class="caja oculto" id="paso4"><h2>3. ¿Quieres otra escena? <small>(opcional)</small></h2>
+  <p style="margin:0 0 6px;color:#556">El programa ya ha elegido la mejor de cada fila (en verde). Si prefieres otra, púlsala y luego «Rehacer con mis escenas».</p>
+  <div id="escenas"></div>
+  <div style="margin-top:16px"><button id="bRe">Rehacer con mis escenas</button> <button class="sec" id="bNuevas">Capturar escenas distintas</button></div>
+</div>
+</div>
+</main><div id="zoom"><img></div>
+<script>
+const $=id=>document.getElementById(id);const G='https://api.github.com';
+const mem={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+let TOK=mem.get('vdx_llave')||'',REPO=mem.get('vdx_repo')||'rafaugc/vdx-capturas',elegidas={},slugAct='';
+const gh=async(ruta,op={})=>{const r=await fetch(G+ruta,{...op,headers:{Authorization:'Bearer '+TOK,Accept:op.crudo?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(op.body?{'Content-Type':'application/json'}:{})},cache:'no-store'});
+  if(!r.ok){const e=new Error('GitHub respondió '+r.status);e.status=r.status;throw e}return op.crudo?r.blob():(r.status===204?null:r.json())};
+const aviso=(id,t,tipo,gir)=>{const a=$(id);a.style.display=t?'block':'none';a.className='aviso'+(tipo?' '+tipo:'');a.innerHTML=(gir?'<span class="gir"></span>':'')+(t||'')};
+const slug=n=>n.normalize('NFKD').replace(/[^\x00-\x7f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+const limpio=n=>n.replace(/[\\/:*?"<>|]/g,' ').trim();
+function ver(app){$('pLlave').classList.toggle('oculto',app);$('pApp').classList.toggle('oculto',!app)}
+$('bLlave').onclick=()=>{$('llave').value='';$('repo').value=REPO;ver(false)};
+$('bGuardar').onclick=async()=>{TOK=$('llave').value.trim();REPO=$('repo').value.trim();if(!TOK)return aviso('avLlave','Pega la llave.','err');aviso('avLlave','Comprobando…','',1);
+  try{await gh('/repos/'+REPO+'/actions/workflows/capturas.yml');mem.set('vdx_llave',TOK);mem.set('vdx_repo',REPO);aviso('avLlave','');ver(true);listar()}
+  catch(e){aviso('avLlave',e.status===401?'La llave no es válida. Cópiala entera otra vez.':'La llave no llega al repositorio vdx-capturas. Revisa los pasos 2 y 3.','err')}};
+async function listar(){try{const l=await gh('/repos/'+REPO+'/contents/campanas?ref=resultados');$('antiguas').length=1;l.filter(x=>x.type==='dir').forEach(x=>$('antiguas').add(new Option(x.name,x.name)))}catch(e){}}
+const webs=id=>$(id).value.split('\n').map(l=>l.trim()).filter(Boolean).join(' ; ');
+function escenasTxt(){return Object.entries(elegidas).map(([k,v])=>k+'='+(Array.isArray(v)?v.join('+'):v)).join(', ')}
+let paso=0;
+async function generar(modo){ // modo: 'nuevo' | 'escenas' | 'otras'
+  const nombre=limpio($('nombre').value),sc=$('showcase').value.trim();
+  if(!/^https:\/\/showcase\.vdx\.tv\//.test(sc))return aviso('avGen','Pega un enlace que empiece por https://showcase.vdx.tv/','err');
+  if(!nombre)return aviso('avGen','Pon un nombre a la campaña.','err');
+  const inputs={showcase:sc,nombre,webs_escritorio:webs('wDesk'),webs_movil:webs('wMov'),ctv:$('fCtv').value,escritorio:$('fDesk').value,movil:$('fMov').value,escenas:modo==='escenas'?escenasTxt():'',nuevas:modo==='otras'?'true':'false'};
+  const botones=['bGen','bRe','bNuevas'];botones.forEach(b=>$(b).disabled=true);const t0=Date.now();const estim=modo==='escenas'?130:190;
+  const pinta=t=>aviso('avGen',t+' <small>'+Math.round((Date.now()-t0)/1000)+' s · suele tardar unos '+Math.round(estim/60)+' minutos</small><div class="barra"><div style="width:'+Math.min(96,(Date.now()-t0)/10/estim)+'%"></div></div>','',1);
+  const fin=(t,tipo)=>{clearInterval(reloj);botones.forEach(b=>$(b).disabled=false);aviso('avGen',t,tipo)};
+  let txt='Poniendo en marcha…';const reloj=setInterval(()=>pinta(txt),1000);pinta(txt);
+  try{await gh('/repos/'+REPO+'/actions/workflows/capturas.yml/dispatches',{method:'POST',body:JSON.stringify({ref:'main',inputs})});
+    let run=null;for(let i=0;i<30&&!run;i++){await new Promise(r=>setTimeout(r,3000));const l=await gh('/repos/'+REPO+'/actions/workflows/capturas.yml/runs?event=workflow_dispatch&per_page=5');run=l.workflow_runs.find(r=>new Date(r.created_at).getTime()>=t0-15000)}
+    if(!run)return fin('No he conseguido arrancar. Prueba otra vez en un minuto.','err');
+    const NOM={'Instalar lo necesario':'Preparando el navegador…','Preparar la campaña':'Leyendo el showcase…','Recuperar las escenas ya capturadas de esta campaña':'Recuperando escenas…','Capturar y montar los PPT':'Capturando y montando los PPT…','Guardar en la rama "resultados" (sitio fijo por campaña)':'Guardando el resultado…'};
+    for(;;){await new Promise(r=>setTimeout(r,5000));const r=await gh('/repos/'+REPO+'/actions/runs/'+run.id);
+      if(r.status==='completed'){if(r.conclusion!=='success'){let donde='';try{const j=await gh('/repos/'+REPO+'/actions/runs/'+run.id+'/jobs');const s=j.jobs[0].steps.find(s=>s.conclusion==='failure');if(s)donde=s.name==='Preparar la campaña'?' No he podido leer ese showcase o no tiene los formatos elegidos.':' Falló en el paso «'+s.name+'».'}catch(e){}return fin('No ha salido bien.'+donde,'err')}break}
+      try{const j=await gh('/repos/'+REPO+'/actions/runs/'+run.id+'/jobs');const s=j.jobs[0]&&j.jobs[0].steps.find(s=>s.status==='in_progress');if(s&&NOM[s.name])txt=NOM[s.name];else if(r.status==='queued')txt='En cola…'}catch(e){}}
+    fin('Hecho en '+Math.round((Date.now()-t0)/1000)+' segundos.','ok');await cargar(slug(nombre));listar()
+  }catch(e){fin(e.status===401||e.status===403?'La llave ha caducado o no tiene permiso. Pulsa «Cambiar llave» arriba.':'Se ha cortado la conexión ('+e.message+'). Prueba otra vez.','err')}}
+$('bGen').onclick=()=>generar('nuevo');$('bRe').onclick=()=>generar('escenas');$('bNuevas').onclick=()=>generar('otras');
+const crudo=(s,f)=>gh('/repos/'+REPO+'/contents/campanas/'+s+'/'+f.split('/').map(encodeURIComponent).join('/')+'?ref=resultados',{crudo:true});
+const jsonDe=async(s,f)=>JSON.parse(await (await crudo(s,f)).text());
+async function img(el,s,f){try{el.src=URL.createObjectURL(await crudo(s,f))}catch(e){}}
+async function bajar(s,f,b){const t=b.textContent;b.disabled=true;b.textContent='Descargando…';try{const bl=await crudo(s,f);const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=f.split('/').pop();document.body.appendChild(a);a.click();a.remove()}catch(e){alert('No he podido descargarlo.')}b.disabled=false;b.textContent=t}
+async function cargar(s){slugAct=s;$('paso3').classList.remove('oculto');$('desc').innerHTML='<span class="gir"></span>Cargando el resultado…';$('laminas').innerHTML='';aviso('avRes','');
+  let lista,laminas=[],esc={},cfg=null;
+  try{lista=await gh('/repos/'+REPO+'/contents/campanas/'+s+'?ref=resultados')}catch(e){$('desc').innerHTML='Todavía no hay resultado guardado para esta campaña.';return}
+  try{[laminas,esc,cfg]=await Promise.all([jsonDe(s,'laminas.json').catch(()=>[]),jsonDe(s,'escenas.json').catch(()=>({})),jsonDe(s,'campana.json').catch(()=>null)])}catch(e){}
+  $('desc').innerHTML='';lista.filter(x=>x.name.endsWith('.pptx')).forEach(x=>{const b=document.createElement('button');b.className='ver';b.style.marginRight='10px';b.textContent='Descargar '+(x.name.startsWith('Disp')?'diapositiva de dispositivos':'PPT de capturas');b.onclick=()=>bajar(s,x.name,b);$('desc').appendChild(b)});
+  crudo(s,'avisos.txt').then(b=>b.text()).then(t=>{const f=t.trim().split('\n').filter(Boolean).map(l=>/hueco: null/.test(l)?'No he encontrado hueco de anuncio en la web «'+l.split(' ')[0].replace(/_/g,'.')+'»; esa web no sale en el PPT.':l.replace(/^ERROR /,''));if(f.length)aviso('avRes','Aviso: '+f.join('<br>'),'err')}).catch(()=>{});
+  laminas.forEach(l=>{const d=document.createElement('div');d.className='lam';d.innerHTML='<div class="im"><img></div><p></p>';d.querySelector('p').textContent=l.titulo;const i=d.querySelector('img');img(i,s,l.img);d.querySelector('.im').onclick=()=>{$('zoom').querySelector('img').src=i.src;$('zoom').style.display='flex'};$('laminas').appendChild(d)});
+  if(cfg){$('showcase').value=cfg.showcase;$('nombre').value=cfg.nombre;const tx=o=>o?o.webs.map(w=>w.nombre+' | '+w.url).join('\n'):'';$('wDesk').value=tx(cfg.desktop);$('wMov').value=tx(cfg.movil);$('fCtv').value=cfg.ctv?'true':'false';$('fDesk').value=cfg.desktop?cfg.desktop.ancho+'x'+cfg.desktop.alto:'no';$('fMov').value=cfg.movil?cfg.movil.ancho+'x'+cfg.movil.alto:'no'}
+  elegidas={};const filas=[];for(const[k,o]of Object.entries(esc)){if(k==='ctv'){elegidas.ctv=[...o.usadas];filas.push(['ctv',0,'CTV · teaser',o]);filas.push(['ctv',1,'CTV · con QR (engaged)',o])}else{elegidas[k]=o.usadas[0];filas.push([k,-1,o.titulo,o])}}
+  $('paso4').classList.toggle('oculto',!filas.length);$('escenas').innerHTML='';
+  filas.forEach(([k,i,t,o])=>{const h=document.createElement('h3');h.textContent=t;const c=document.createElement('div');c.className='minis';
+    for(let j=1;j<=o.n;j++){const m=document.createElement('div');m.className='mini'+((i<0?elegidas[k]:elegidas.ctv[i])===j?' sel':'');m.innerHTML='<img><i>'+j+'</i>';img(m.querySelector('img'),s,'mini/'+k+'_c'+j+'.jpg');
+      m.onclick=()=>{if(i<0)elegidas[k]=j;else elegidas.ctv[i]=j;c.querySelectorAll('.mini').forEach(x=>x.classList.remove('sel'));m.classList.add('sel')};c.appendChild(m)}
+    $('escenas').appendChild(h);$('escenas').appendChild(c)})}
+$('zoom').onclick=()=>$('zoom').style.display='none';
+$('antiguas').onchange=()=>{if($('antiguas').value)cargar($('antiguas').value)};
+if(TOK){ver(true);listar()}else ver(false);
+</script></body></html>
