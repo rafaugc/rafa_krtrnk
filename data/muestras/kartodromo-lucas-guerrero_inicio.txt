@@ -88,3 +88,27 @@ init|p| ⏎ best|hide| ⏎ css|no1|border-bottom-color:#FF8484 !important; color
  ⏎ 
  ⏎ 
  ⏎ 
+ ⏎ 
+light|lg| ⏎ 
+com||<p><b>12:25</b><span data-flag="green"></span>Start</p> ⏎ r14c2|so| ⏎ r14|*out|0 ⏎ dyn1|countdown|900482 ⏎ 
+r6c2|so| ⏎ 
+r6|*out|0 ⏎ 
+r7c2|so| ⏎ r7|*out|0 ⏎ 
+r8c2|so| ⏎ 
+r8|*out|0 ⏎ r12c2|so| ⏎ r12|*out|0 ⏎ 
+r11c2|so| ⏎ 
+r11|*out|0 ⏎ 
+r9c2|so| ⏎ r9|*out|0 ⏎ 
+r13c2|so| ⏎ 
+r13|*out|0 ⏎ 
+r15c2|so| ⏎ r15|*out|0 ⏎ 
+r16c2|so| ⏎ r16|*out|0 ⏎ 
+r10c2|so| ⏎ 
+r10|*out|0 ⏎ 
+dyn1|countdown|870365 ⏎ 
+dyn1|countdown|840289 ⏎ 
+r18c2|so| ⏎ 
+r18|*out|0 ⏎ 
+dyn1|countdown|810170 ⏎ 
+dyn1|countdown|780031 ⏎ 
+r14c2|sr| ⏎ r14c6|tn|2:02.494 ⏎ r14|*|| ⏎ 
