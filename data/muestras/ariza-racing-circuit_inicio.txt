@@ -260,8 +260,6 @@ dyn1|countdown|630256 ⏎
 r35c1|gs| ⏎ r35c2|sr| ⏎ r35c6|tb|45.273 ⏎ r35c7|ib|45.273 ⏎ r35c9|in|2 ⏎ r34c1|gs| ⏎ r34c8|in|3.363 ⏎ r35|*|45273| ⏎ 
 r35c1|gf| ⏎ 
 r34c1|gl| ⏎ r34c2|sr| ⏎ r34c6|ti|45.571 ⏎ r34c7|ib|45.571 ⏎ r34c8|in|0.298 ⏎ r34c9|in|2 ⏎ r34|*|45571| ⏎ 
-r35c2|in| ⏎ 
-r34c2|in| ⏎ 
 dyn1|countdown|600234 ⏎ 
 r35c1|gs| ⏎ r35c2|sr| ⏎ r35c6|tb|44.438 ⏎ r35c7|ib|44.438 ⏎ r35c9|in|3 ⏎ r34c1|gs| ⏎ r34c8|in|1.133 ⏎ r35|*|44438| ⏎ 
 r35c1|gf| ⏎ 
@@ -490,3 +488,27 @@ dyn1|text|Vuelta 3/15 ⏎ r7c6|tb|43.739 ⏎ r7c7|in|Vuelta 3 ⏎ r7c8|tb|43.739
 r32c2|sr| ⏎ 
 r32c6|ti|43.785 ⏎ r32c7|ib|0.367 ⏎ r32c8|in|43.785 ⏎ r32|*|43785| ⏎ 
 r2c2|sr| ⏎ r2c6|ti|43.789 ⏎ r2c7|ib|0.554 ⏎ r2c8|in|43.789 ⏎ r2|*|43789| ⏎ 
+r9c2|sr| ⏎ r9c6|ti|43.953 ⏎ r9c7|ib|0.976 ⏎ r9c8|in|43.953 ⏎ r9|*|43953| ⏎ 
+r9c1|gl| ⏎ r6c1|gf| ⏎ r6c2|su| ⏎ r6c3||5 ⏎ r6c6|tn|45.035 ⏎ r6c7|ib|2.492 ⏎ r4c1|gl| ⏎ r4c2|sd| ⏎ r4c3||6 ⏎ r4|#|6 ⏎ r6|*|44449| ⏎ r6|#|5 ⏎ 
+r4c6|tn|45.957 ⏎ r4c7|ib|3.285 ⏎ r4|*|44422| ⏎ 
+r4c1|gm| ⏎ r5c1|gl| ⏎ r5c2|sr| ⏎ r5c6|tn|45.547 ⏎ r5c7|ib|4.027 ⏎ r5|*|45047| ⏎ 
+r3c2|sr| ⏎ r3c6|ti|45.754 ⏎ r3c7|ib|5.777 ⏎ r3c8|in|45.754 ⏎ r3|*|45754| ⏎ 
+r6c2|sr| ⏎ 
+r4c2|sr| ⏎ 
+dyn1|text|Vuelta 4/15 ⏎ 
+r7c6|tb|43.644 ⏎ r7c7|in|Vuelta 4 ⏎ r7c8|tb|43.644 ⏎ r32c2|in| ⏎ r2c2|in| ⏎ r9c2|in| ⏎ r6c2|in| ⏎ r4c2|in| ⏎ r5c2|in| ⏎ r3c2|in| ⏎ r7|*|43644| ⏎ msg||Mejor vuelta : BORJA MARTINEZ - 43.644 (57.74 Km/h) ⏎ r7c6|ti|43.644 ⏎ r7c8|in|43.644 ⏎ r32c2|sr| ⏎ r32c6|tb|43.387 ⏎ r32c7|ib|0.110 ⏎ r32c8|tb|43.387 ⏎ r32|*|43387| ⏎ msg||Mejor vuelta : RAFA URBINA - 43.387 (58.08 Km/h) ⏎ 
+r2c2|sr| ⏎ r2c6|ti|43.719 ⏎ r2c7|ib|0.629 ⏎ r2c8|in|43.719 ⏎ r2|*|43719| ⏎ 
+r9c2|sr| ⏎ 
+r9c6|ti|43.821 ⏎ r9c7|ib|1.153 ⏎ r9c8|in|43.821 ⏎ r9|*|43821| ⏎ 
+r6c2|sr| ⏎ r6c6|ti|44.234 ⏎ r6c7|ib|3.082 ⏎ r6c8|in|44.234 ⏎ r6|*|44234| ⏎ 
+r4c2|sr| ⏎ r4c6|ti|43.801 ⏎ r4c7|ib|3.442 ⏎ r4c8|in|43.801 ⏎ r4|*|43801| ⏎ 
+r4c1|gl| ⏎ r5c1|gs| ⏎ r5c2|sr| ⏎ r5c6|ti|44.316 ⏎ r5c7|ib|4.699 ⏎ r5c8|in|44.316 ⏎ r5|*|44316| ⏎ 
+r3c2|sr| ⏎ 
+r3c6|ti|45.398 ⏎ r3c7|ib|7.531 ⏎ r3c8|in|45.398 ⏎ r3|*|45398| ⏎ 
+dyn1|text|Vuelta 5/15 ⏎ r7c6|tn|43.660 ⏎ r7c7|in|Vuelta 5 ⏎ r32c2|in| ⏎ r2c2|in| ⏎ r9c2|in| ⏎ r6c2|in| ⏎ r4c2|in| ⏎ r5c2|in| ⏎ r3c2|in| ⏎ r7|*|43644| ⏎ 
+r32c2|sr| ⏎ r32c6|tn|43.687 ⏎ r32c7|ib|0.137 ⏎ r32|*|43387| ⏎ 
+r2c2|sr| ⏎ 
+r2c6|ti|43.481 ⏎ r2c7|ib|0.450 ⏎ r2c8|in|43.481 ⏎ r2|*|43481| ⏎ 
+r9c2|sr| ⏎ r9c6|tn|43.839 ⏎ r9c7|ib|1.332 ⏎ r9|*|43821| ⏎ 
+r4c1|gf| ⏎ r4c2|su| ⏎ r4c3||5 ⏎ r4c6|tn|44.097 ⏎ r4c7|ib|3.879 ⏎ r6c1|gl| ⏎ r6c2|sd| ⏎ r6c3||6 ⏎ r4|*|43801| ⏎ r4|#|5 ⏎ r6|#|6 ⏎ 
+r6c6|tn|44.754 ⏎ r6c7|ib|4.176 ⏎ r6|*|44234| ⏎ 
