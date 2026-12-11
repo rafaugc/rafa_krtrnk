@@ -578,3 +578,14 @@ r23c2|in| ⏎
 r25c2|in| ⏎ 
 r22c2|in| ⏎ 
 dyn1|countdown|19438 ⏎ 
+r28c2|sr| ⏎ r28c6|tn|50.200 ⏎ r28c9|in|15 ⏎ r28|*|50072| ⏎ 
+r28c2|in| ⏎ 
+r27c2|sr| ⏎ 
+r27c6|tn|52.069 ⏎ r27c9|in|25 ⏎ r27|*|51814| ⏎ 
+light|lf| ⏎ 
+com||<p><b>17:25</b><span data-flag="chequered"></span>Llegada</p><p><b>16:54</b><span data-flag="green"></span>Start</p> ⏎ r26c2|sf| ⏎ r24c2|sf| ⏎ r21c2|sf| ⏎ dyn1|text| ⏎ 
+r27c2|in| ⏎ 
+r23c2|sf| ⏎ r23c6|tn|51.643 ⏎ r23c9|in|35 ⏎ r23|*|| ⏎ 
+r22c2|sf| ⏎ 
+r22c6|tn|50.067 ⏎ r22c9|in|37 ⏎ r22|*|| ⏎ r25c2|sf| ⏎ 
+r25c6|tn|50.494 ⏎ r25c9|in|36 ⏎ r25|*|| ⏎ 
