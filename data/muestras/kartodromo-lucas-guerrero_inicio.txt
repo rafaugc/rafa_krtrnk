@@ -794,3 +794,11 @@ dyn1|text|Vuelta 2/8 ⏎
 r27c6|tb|1:24.886 ⏎ r27c7|in|Vuelta 2 ⏎ r27c9|tb|1:24.886 ⏎ r27c10|in|2 ⏎ r29c2|in| ⏎ r28c2|in| ⏎ r27|*|84886| ⏎ msg||Mejor vuelta : ALEXBULLTE - 1:24.886 (60.56 Km/h) ⏎ 
 r29c2|sr| ⏎ r29c6|ti|1:25.541 ⏎ r29c7|ib|0.985 ⏎ r29c8|in|0.985 ⏎ r29c9|in|1:25.541 ⏎ r29c10|in|2 ⏎ r29|*|85541| ⏎ 
 r28c2|sr| ⏎ r28c6|ti|1:25.235 ⏎ r28c7|ib|1.298 ⏎ r28c8|in|0.313 ⏎ r28c9|in|1:25.235 ⏎ r28c10|in|2 ⏎ r28|*|85235| ⏎ 
+ ⏎ 
+dyn1|text|Vuelta 3/8 ⏎ r27c6|tb|1:24.121 ⏎ r27c7|in|Vuelta 3 ⏎ r27c9|tb|1:24.121 ⏎ r27c10|in|3 ⏎ r29c2|in| ⏎ r28c2|in| ⏎ r27|*|84121| ⏎ msg||Mejor vuelta : ALEXBULLTE - 1:24.121 (61.11 Km/h) ⏎ 
+r27c1|gs| ⏎ 
+r28c1|gf| ⏎ r28c2|su| ⏎ r28c3||2 ⏎ r28c6|ti|1:24.913 ⏎ r28c7|ib|2.090 ⏎ r28c8|in|2.090 ⏎ r28c9|in|1:24.913 ⏎ r28c10|in|3 ⏎ r29c1|gl| ⏎ r29c2|sd| ⏎ r29c3||3 ⏎ r29c8|in| ⏎ r29|#|3 ⏎ r28|*|84913| ⏎ r28|#|2 ⏎ 
+r29c6|tn|1:25.727 ⏎ 
+r29c7|ib|2.591 ⏎ r29c8|in|0.501 ⏎ r29c10|in|3 ⏎ r29|*|85541| ⏎ 
+r28c2|sr| ⏎ r29c2|sr| ⏎ 
+ ⏎ 
