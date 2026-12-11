@@ -260,6 +260,8 @@ dyn1|countdown|630256 ⏎
 r35c1|gs| ⏎ r35c2|sr| ⏎ r35c6|tb|45.273 ⏎ r35c7|ib|45.273 ⏎ r35c9|in|2 ⏎ r34c1|gs| ⏎ r34c8|in|3.363 ⏎ r35|*|45273| ⏎ 
 r35c1|gf| ⏎ 
 r34c1|gl| ⏎ r34c2|sr| ⏎ r34c6|ti|45.571 ⏎ r34c7|ib|45.571 ⏎ r34c8|in|0.298 ⏎ r34c9|in|2 ⏎ r34|*|45571| ⏎ 
+r35c2|in| ⏎ 
+r34c2|in| ⏎ 
 dyn1|countdown|600234 ⏎ 
 r35c1|gs| ⏎ r35c2|sr| ⏎ r35c6|tb|44.438 ⏎ r35c7|ib|44.438 ⏎ r35c9|in|3 ⏎ r34c1|gs| ⏎ r34c8|in|1.133 ⏎ r35|*|44438| ⏎ 
 r35c1|gf| ⏎ 
@@ -473,3 +475,18 @@ r4c2|sr| ⏎
 r6c2|sr| ⏎ 
 r5c2|sr| ⏎ 
 r3c2|sr| ⏎ 
+dyn1|text|Vuelta 2/15 ⏎ 
+r7c1|gf| ⏎ r7c2|su| ⏎ r7c3||1 ⏎ r7c6|tb|44.757 ⏎ r7c7|in|Vuelta 2 ⏎ r7c8|tb|44.757 ⏎ r32c1|gm| ⏎ r32c2|sd| ⏎ r32c3||2 ⏎ r32c7|ib| ⏎ r2c2|in| ⏎ r2c7|ib|0.640 ⏎ r9c2|in| ⏎ r9c7|ib|1.164 ⏎ r4c2|in| ⏎ r4c7|ib|1.402 ⏎ r6c2|in| ⏎ r6c7|ib|1.504 ⏎ r5c2|in| ⏎ r5c7|ib|1.929 ⏎ r3c2|in| ⏎ r3c7|ib|2.593 ⏎ r7|*|44757| ⏎ r7|#|1 ⏎ r32|#|2 ⏎ msg||Mejor vuelta : BORJA MARTINEZ - 44.757 (56.30 Km/h) ⏎ r32c6|ti|45.164 ⏎ 
+r32c7|ib|0.321 ⏎ r32c8|in|45.164 ⏎ r32|*|45164| ⏎ r7c6|ti|44.757 ⏎ 
+r7c8|in|44.757 ⏎ r2c2|sr| ⏎ r2c6|tb|44.621 ⏎ r2c7|ib|0.504 ⏎ r2c8|tb|44.621 ⏎ r2|*|44621| ⏎ msg||Mejor vuelta : ALEX MARQUEZ - 44.621 (56.48 Km/h) ⏎ 
+r2c6|ti|44.621 ⏎ r2c8|in|44.621 ⏎ r9c2|sr| ⏎ r9c6|tb|44.355 ⏎ r9c7|ib|0.762 ⏎ r9c8|tb|44.355 ⏎ r9|*|44355| ⏎ msg||Mejor vuelta : JAVIER VELASCO - 44.355 (56.81 Km/h) ⏎ 
+r4c2|sr| ⏎ r4c6|ti|44.422 ⏎ r4c7|ib|1.067 ⏎ r4c8|in|44.422 ⏎ r4|*|44422| ⏎ 
+r6c2|sr| ⏎ r6c6|ti|44.449 ⏎ r6c7|ib|1.196 ⏎ r6c8|in|44.449 ⏎ r6|*|44449| ⏎ 
+r6c1|gl| ⏎ r5c1|gf| ⏎ r5c2|sr| ⏎ r5c6|ti|45.047 ⏎ r5c7|ib|2.219 ⏎ r5c8|in|45.047 ⏎ r5|*|45047| ⏎ 
+r5c1|gs| ⏎ r3c1|gs| ⏎ r3c2|sr| ⏎ r3c6|ti|45.926 ⏎ r3c7|ib|3.762 ⏎ r3c8|in|45.926 ⏎ r3|*|45926| ⏎ 
+r7c2|sr| ⏎ 
+r32c2|sr| ⏎ 
+dyn1|text|Vuelta 3/15 ⏎ r7c6|tb|43.739 ⏎ r7c7|in|Vuelta 3 ⏎ r7c8|tb|43.739 ⏎ r32c2|in| ⏎ r2c2|in| ⏎ r9c2|in| ⏎ r9c6|ti|44.355 ⏎ r9c8|in|44.355 ⏎ r4c2|in| ⏎ r6c2|in| ⏎ r5c2|in| ⏎ r3c2|in| ⏎ r7|*|43739| ⏎ msg||Mejor vuelta : BORJA MARTINEZ - 43.739 (57.61 Km/h) ⏎ 
+r32c2|sr| ⏎ 
+r32c6|ti|43.785 ⏎ r32c7|ib|0.367 ⏎ r32c8|in|43.785 ⏎ r32|*|43785| ⏎ 
+r2c2|sr| ⏎ r2c6|ti|43.789 ⏎ r2c7|ib|0.554 ⏎ r2c8|in|43.789 ⏎ r2|*|43789| ⏎ 
