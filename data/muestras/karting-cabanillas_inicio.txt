@@ -300,3 +300,11 @@ r2c2|sr| ⏎ r2c6|tn|1:14.424 ⏎ r2c9|in|28 ⏎ r2|*|59122| ⏎
 r2c2|in| ⏎ 
 dyn1|countdown|6555192 ⏎ 
 dyn1|countdown|6525131 ⏎ 
+r2c2|sr| ⏎ r2c6|tn|1:01.590 ⏎ r2c9|in|29 ⏎ r2|*|59565| ⏎ 
+r2c2|in| ⏎ 
+dyn1|countdown|6495065 ⏎ 
+dyn1|countdown|6465042 ⏎ 
+r2c2|sr| ⏎ r2c6|tn|1:00.832 ⏎ r2c9|in|30 ⏎ r2|*|60184| ⏎ 
+r2c2|in| ⏎ 
+dyn1|countdown|6434971 ⏎ 
+dyn1|countdown|6404912 ⏎ 
