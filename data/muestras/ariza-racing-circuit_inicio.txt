@@ -223,3 +223,9 @@ r33c2|sr| ⏎
 r33c6|tn|44.653 ⏎ r33c9|in|14 ⏎ r33|*|44367| ⏎ 
 r33c2|in| ⏎ 
 dyn1|countdown|59076 ⏎ 
+r33c2|sr| ⏎ r33c6|tb|44.336 ⏎ r33c7|ib|44.336 ⏎ r33c9|in|15 ⏎ r33|*|44336| ⏎ 
+r33c2|in| ⏎ 
+dyn1|countdown|29021 ⏎ 
+light|lf| ⏎ com||<p><b>18:13</b><span data-flag="chequered"></span>Llegada</p><p><b>18:01</b><span data-flag="green"></span>Start</p> ⏎ dyn1|text| ⏎ 
+r33c2|sf| ⏎ r33c6|tn|44.582 ⏎ r33c9|in|16 ⏎ r33|*|| ⏎ 
+ ⏎ 
