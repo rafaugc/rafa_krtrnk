@@ -1808,7 +1808,7 @@ function rbBandTap() {
   if (!RaceBox.supported()) { RBX.tip = '🛰 Este navegador no tiene Bluetooth: abre KartRank en la app Bluefy'; RBX.tipAt = Date.now(); renderPilot(); return; }
   RBX.tip = ''; rbToggle(null).then(() => renderPilot()); renderPilot();
 }
-function deltaNow(rid) { return rbDelta() || (rid && live ? apexDelta(rid) : null); }
+function deltaNow(rid) { return rbDelta(); } // la banda solo usa el GPS (RaceBox / Dragy); nada de Apex
 const fmtDl = d => fmt(Math.round(d * 100) / 100 || 0);
 const dlCls = D => !D || D.d == null ? '' : D.d <= -DL_EQ ? 'g' : D.d >= DL_EQ ? 'r' : 'n';
 const fmt2 = x => { if (x == null || !isFinite(x)) return '–'; const m = Math.floor(x / 60), sec = x - m * 60; return (m ? m + ':' + (sec < 10 ? '0' : '') : '') + sec.toFixed(2); };
@@ -1816,15 +1816,12 @@ const fmt2 = x => { if (x == null || !isFinite(x)) return '–'; const m = Math.
 let bandRid = null;
 function bandLap() { // tiempo de la vuelta en curso
   if (rbFresh() && RBX.eng) { const v = RBX.eng.view(); if (v.atLine && v.last != null) return fmt2(v.last); if (v.lapT != null && v.lapT < 600) return fmt1(v.lapT); }
-  if (bandRid && live) { const ls = lapsOf(bandRid), L = ls[ls.length - 1]; if (L && L.ts) { const e = (Date.now() - L.ts) / 1000; if (e >= 0 && e < 600) return fmt1(e); } }
   return '–';
 }
-function bandVR() { // con RaceBox conectado, siempre la VR que mide el RaceBox; sin él, la de Apex
-  if (RBX.st !== 'off') return RBX.eng ? fmt2(RBX.eng.view().best) : '–';
-  const r = bandRid && live ? live.rows[bandRid] : null, a = r ? Math.min(...lapsOf(bandRid).map(l => l.t), parseT(r.blp) ?? Infinity) : null;
-  return a != null && isFinite(a) ? fmt2(a) : '–';
+function bandVR() { // solo la VR que mide el GPS (RaceBox / Dragy); nada de Apex
+  return RBX.st !== 'off' && RBX.eng ? fmt2(RBX.eng.view().best) : '–';
 }
-const dlSrc = D => RBX.st === 'off' ? (D ? D.lab + ' · ' + rbBandMsg(true) : rbBandMsg()) : D ? D.lab : (rbHint() || 'vs tu vuelta rápida');
+const dlSrc = D => RBX.st === 'off' ? rbBandMsg() : D ? D.lab : (rbHint() || 'vs tu vuelta rápida');
 function deltaBand(rid) {
   bandRid = rid;
   const D = deltaNow(rid);
