@@ -990,3 +990,5 @@ r29c2|ss| ⏎
 r30c2|ss| ⏎ 
  ⏎ 
  ⏎ 
+light|lf| ⏎ com||<p><b>11:55</b><span data-flag="chequered"></span>Llegada</p><p><b>11:35</b><span data-flag="green"></span>Start</p><p><b>11:34</b><span data-flag="green"></span>Start</p> ⏎ r31c2|sf| ⏎ r29c2|sf| ⏎ r30c2|sf| ⏎ 
+ ⏎ 
