@@ -5,3 +5,29 @@ init|p| ⏎ best|hide| ⏎ css|no1|border-bottom-color:#FF8484 !important; color
  ⏎ 
  ⏎ 
  ⏎ 
+r36c2|so| ⏎ 
+r36|*out|0 ⏎ 
+r37c2|so| ⏎ 
+r37|*out|0 ⏎ 
+r52c2|so| ⏎ r52|*out|0 ⏎ 
+r53c2|so| ⏎ r53|*out|0 ⏎ 
+r38c2|so| ⏎ 
+r38|*out|0 ⏎ 
+r39c2|so| ⏎ r39|*out|0 ⏎ 
+dyn1|countdown|570378 ⏎ 
+r40c2|so| ⏎ 
+r40|*out|0 ⏎ 
+r41c2|so| ⏎ r41|*out|0 ⏎ 
+r42c2|so| ⏎ 
+r42|*out|0 ⏎ 
+r43c2|so| ⏎ r43|*out|0 ⏎ 
+dyn1|countdown|540231 ⏎ 
+r45c2|so| ⏎ 
+r45|*out|0 ⏎ 
+r46c2|so| ⏎ r46|*out|0 ⏎ 
+r47c2|so| ⏎ r47|*out|0 ⏎ 
+r48c2|so| ⏎ r48|*out|0 ⏎ 
+r44c2|so| ⏎ r44|*out|0 ⏎ 
+dyn1|countdown|510164 ⏎ 
+dyn1|countdown|480085 ⏎ 
+r50c2|sr| ⏎ r50c6|tn|2:16.259 ⏎ r50|*|| ⏎ 
