@@ -1010,3 +1010,13 @@ r73c2|sf| ⏎
  ⏎ 
  ⏎ 
  ⏎ 
+ ⏎ 
+ ⏎ 
+dyn1|text|00:11:00 ⏎ 
+light|lg| ⏎ com||<p><b>17:09</b><span data-flag="green"></span>Start</p> ⏎ r57c2|sr| ⏎ r57|*|| ⏎ 
+dyn1|countdown|660533 ⏎ 
+r58c2|sr| ⏎ r58|*|| ⏎ 
+r67c2|sr| ⏎ 
+r70c2|sr| ⏎ r67|*|| ⏎ r70|*|| ⏎ 
+r57c2|in| ⏎ 
+r58c2|in| ⏎ 
