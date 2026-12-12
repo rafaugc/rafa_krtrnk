@@ -622,3 +622,31 @@ init|p| ⏎ best|hide| ⏎ css|no2|border-bottom-color:#FF0000 !important; color
  ⏎ 
  ⏎ 
  ⏎ 
+ ⏎ 
+light|lg| ⏎ com||<p><b>16:47</b><span data-flag="green"></span>Partida</p> ⏎ r24337c2|sr| ⏎ r24337|*|| ⏎ 
+dyn1|countdown|300487 ⏎ 
+r24338c2|sr| ⏎ 
+r24338|*|| ⏎ 
+r24339c2|sr| ⏎ r24339|*|| ⏎ 
+r24340c2|sr| ⏎ 
+r24340|*|| ⏎ 
+r24341c2|sr| ⏎ r24341|*|| ⏎ 
+r24342c2|sr| ⏎ 
+r24342|*|| ⏎ 
+r24337c2|in| ⏎ r24343c2|sr| ⏎ r24343|*|| ⏎ 
+r24338c2|in| ⏎ 
+r24339c2|in| ⏎ 
+r24340c2|in| ⏎ 
+r24341c2|in| ⏎ 
+r24345c2|sr| ⏎ 
+r24345|*|| ⏎ 
+r24344c2|sr| ⏎ r24344|*|| ⏎ 
+r24342c2|in| ⏎ 
+r24343c2|in| ⏎ 
+r24347c2|sr| ⏎ r24347|*|| ⏎ 
+r24346c2|sr| ⏎ r24346|*|| ⏎ 
+r24345c2|in| ⏎ 
+r24344c2|in| ⏎ 
+r24347c2|in| ⏎ 
+dyn1|countdown|270389 ⏎ r24346c2|in| ⏎ 
+dyn1|countdown|240290 ⏎ 
