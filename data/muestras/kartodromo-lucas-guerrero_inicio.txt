@@ -938,3 +938,14 @@ r31c6|tn|1:33.276 ⏎ r31c7|in|Vuelta 2 ⏎ r31c10|in|2 ⏎ r29c2|in| ⏎ r30c2|
 r30c2|sr| ⏎ 
 r30c6|ti|1:29.187 ⏎ r30c7|ib|2.297 ⏎ r30c8|in|2.282 ⏎ r30c9|in|1:29.187 ⏎ r30c10|in|2 ⏎ r30|*|89187| ⏎ 
 r29c2|sr| ⏎ r31c2|sr| ⏎ 
+ ⏎ 
+dyn1|text|Vuelta 3/10 ⏎ r31c1|gf| ⏎ r31c2|su| ⏎ r31c3||1 ⏎ r31c6|tb|1:24.473 ⏎ r31c7|in|Vuelta 3 ⏎ r31c8|in| ⏎ r31c9|tb|1:24.473 ⏎ r31c10|in|3 ⏎ r29c1|gl| ⏎ r29c2|sd| ⏎ r29c3||2 ⏎ r29c6|ti|1:27.990 ⏎ r29c7|ib| ⏎ r29c9|in|1:27.990 ⏎ r30c2|in| ⏎ r30c7|ib|2.282 ⏎ r30c8|in|2.297 ⏎ r29|#|2 ⏎ r31|*|84473| ⏎ r31|#|1 ⏎ msg||Mejor vuelta : KART 28 - 1:24.473 (60.86 Km/h) ⏎ 
+r31c1|gs| ⏎ 
+r29c1|gs| ⏎ r29c6|tn|1:28.129 ⏎ r29c7|ib|3.641 ⏎ r29c8|in|3.641 ⏎ r29c10|in|3 ⏎ r29|*|87990| ⏎ 
+r30c2|sr| ⏎ 
+r30c6|tn|1:30.073 ⏎ r30c7|ib|7.882 ⏎ r30c8|in|4.241 ⏎ r30c10|in|3 ⏎ r30|*|89187| ⏎ 
+r31c2|sr| ⏎ r29c2|sr| ⏎ 
+ ⏎ 
+dyn1|text|Vuelta 4/10 ⏎ 
+r29c1|gf| ⏎ r29c2|su| ⏎ r29c3||1 ⏎ r29c6|tn|1:28.722 ⏎ r29c7|in|Vuelta 4 ⏎ r29c8|in| ⏎ r29c10|in|4 ⏎ r31c1|gl| ⏎ r31c2|sd| ⏎ r31c3||2 ⏎ r31c7|ib| ⏎ r30c2|in| ⏎ r30c7|ib|4.241 ⏎ r30c8|in|7.882 ⏎ r29|*|88060| ⏎ r29|#|1 ⏎ r31|#|2 ⏎ 
+r31c6|tn|1:33.254 ⏎ r31c7|ib|0.891 ⏎ r31c8|in|0.891 ⏎ r31c10|in|4 ⏎ r31|*|84473| ⏎ 
