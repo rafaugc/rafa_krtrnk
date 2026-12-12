@@ -949,3 +949,11 @@ r31c2|sr| ⏎ r29c2|sr| ⏎
 dyn1|text|Vuelta 4/10 ⏎ 
 r29c1|gf| ⏎ r29c2|su| ⏎ r29c3||1 ⏎ r29c6|tn|1:28.722 ⏎ r29c7|in|Vuelta 4 ⏎ r29c8|in| ⏎ r29c10|in|4 ⏎ r31c1|gl| ⏎ r31c2|sd| ⏎ r31c3||2 ⏎ r31c7|ib| ⏎ r30c2|in| ⏎ r30c7|ib|4.241 ⏎ r30c8|in|7.882 ⏎ r29|*|88060| ⏎ r29|#|1 ⏎ r31|#|2 ⏎ 
 r31c6|tn|1:33.254 ⏎ r31c7|ib|0.891 ⏎ r31c8|in|0.891 ⏎ r31c10|in|4 ⏎ r31|*|84473| ⏎ 
+r30c2|sr| ⏎ r30c6|tn|1:30.612 ⏎ r30c7|ib|6.131 ⏎ r30c8|in|5.240 ⏎ r30c10|in|4 ⏎ r30|*|89633| ⏎ 
+r29c2|sr| ⏎ r31c2|sr| ⏎ 
+ ⏎ 
+dyn1|text|Vuelta 5/10 ⏎ r31c1|gf| ⏎ r31c2|su| ⏎ r31c3||1 ⏎ r31c6|tn|1:24.823 ⏎ r31c7|in|Vuelta 5 ⏎ r31c8|in| ⏎ r31c10|in|5 ⏎ r29c1|gl| ⏎ r29c2|sd| ⏎ r29c3||2 ⏎ r29c7|ib| ⏎ r30c2|in| ⏎ r30c7|ib|5.240 ⏎ r30c8|in|6.131 ⏎ r29|#|2 ⏎ r31|*|84649| ⏎ r31|#|1 ⏎ 
+r31c1|gs| ⏎ r29c1|gs| ⏎ r29c6|tn|1:29.304 ⏎ r29c7|ib|3.590 ⏎ r29c8|in|3.590 ⏎ r29c10|in|5 ⏎ r29|*|88388| ⏎ 
+r30c2|sr| ⏎ r30c6|tn|1:29.864 ⏎ r30c7|ib|10.281 ⏎ r30c8|in|6.691 ⏎ r30c10|in|5 ⏎ r30|*|89674| ⏎ 
+r31c2|sr| ⏎ 
+r29c2|sr| ⏎ 
