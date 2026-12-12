@@ -531,12 +531,13 @@
     }]);
     // 2 · destacados
     if (Q.aw.length) defs.push(['Destacados', 'Los que lo han merecido', (x, y0, y1, sq) => {
-      const list = Q.aw.slice(0, sq ? 4 : 6), rows = Math.ceil(list.length / 2), gap = 16, cw = (W - 2 * P - gap) / 2, chh = Math.min(260, (y1 - y0 - 6 - gap * (rows - 1)) / rows);
+      const list = Q.aw.slice(0, sq ? 4 : 8), rows = Math.ceil(list.length / 2), gap = 16, cw = (W - 2 * P - gap) / 2, chh = Math.min(260, (y1 - y0 - 6 - gap * (rows - 1)) / rows);
       list.forEach((a, i) => { const ax = P + (i % 2) * (cw + gap), ay = y0 + Math.floor(i / 2) * (chh + gap); panel(x, ax, ay, cw, chh); x.fillStyle = Y; rr(x, ax, ay + 22, 6, 30, 3); x.fill();
         x.textAlign = 'left'; font(x, 600, 19, FI); x.fillStyle = MUTE; x.fillText(clip(x, a.t.toUpperCase(), cw - 60), ax + 24, ay + 44);
-        fit(x, a.who, 700, FB, 50, 26, cw - 48); x.fillStyle = TXT; x.fillText(a.who, ax + 24, ay + 102);
-        font(x, 600, 28, FM); x.fillStyle = Y; x.fillText(a.val, ax + 24, ay + 144);
-        if (chh > 190) { font(x, 400, 19, FI); x.fillStyle = '#c9d0e0'; para(x, a.why, ax + 24, ay + 180, cw - 48, 25, Math.max(1, Math.floor((chh - 180) / 25))); } });
+        const tall = chh > 236, yN = tall ? 102 : 92, yV = tall ? 144 : 128, yW = tall ? 180 : 160;
+        fit(x, a.who, 700, FB, 50, 20, cw - 52); x.fillStyle = TXT; x.fillText(a.who, ax + 24, ay + yN);
+        font(x, 600, 28, FM); x.fillStyle = Y; x.fillText(a.val, ax + 24, ay + yV);
+        if (chh > yW + 10) { font(x, 400, 18, FI); x.fillStyle = '#c9d0e0'; para(x, a.why, ax + 24, ay + yW, cw - 48, 23, Math.max(1, Math.floor((chh - yW + 8) / 23))); } });
     }]);
     // 3 · ranking completo
     const n = 32, pages = chunk(L, n);

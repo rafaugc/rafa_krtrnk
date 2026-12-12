@@ -23,7 +23,7 @@ try{const t=JSON.parse(localStorage.getItem('blr_tema')||'null')||{},h=document.
 <script src="racebox.js?v=20261128a"></script>
 <script src="analisis.js?v=20261211c"></script>
 <script src="analisis-ui.js?v=20261211c"></script>
-<script src="analisis-export.js?v=20261212u"></script>
+<script src="analisis-export.js?v=20261212v"></script>
 <script src="insta.js?v=20261212c"></script>
 <link rel="stylesheet" href="tema.css?v=2">
 <link rel="stylesheet" href="fuentes.css?v=1">
@@ -1550,7 +1550,7 @@ function rankExport(ses, preset) {
     const list = all.map((d, i) => ({ i, name: d.driver, cat: d.cat || '', cls: DCLS[Math.min(4, Math.floor((all.length > 1 ? i / (all.length - 1) : 0.5) * 5))], skill: d.skill, spd: d.spd, rit: d.rit, luck: raw ? null : d.kartLuck, best: d.best, b5: d.b5, vrBest: d.best === pb, n: d.n,
       karts: d.karts.slice().sort((x, y) => (keff[x] ?? 9) - (keff[y] ?? 9)).map(k => ({ k: String(k), n: (d.kartsN || {})[k] || 1, col: keff[k] != null ? TCOL[tier(keff[k])[0]] || '#c9cdd6' : '#9aa6bd' })) }));
     const by = (f, ok) => list.filter(d => d[f] != null && (!ok || ok(d))).sort((a, b) => a[f] - b[f])[0];
-    const vr = by('best'), b5 = by('b5'), sp = by('spd'), ri = by('rit'), mer = raw ? null : by('skill', d => d.luck != null && d.luck >= 0.05), more = list.slice().sort((a, b) => b.n - a.n)[0];
+    const vr = by('best'), b5 = by('b5'), sp = by('spd'), ri = by('rit'), mer = raw ? null : by('skill', d => d.luck != null && d.luck >= 0.05);
     const kOfVr = (() => { const d = A.drivers.find(x => x.driver === (vr && vr.name)); const t = d && d.stints.find(t => t.best === d.best); return t ? t.kart : null; })();
     const aw = [];
     if (vr) aw.push({ t: 'Vuelta rápida', who: vr.name, val: fmtT(vr.best), why: kOfVr != null ? `La mejor vuelta del periodo, con el kart ${kOfVr}.` : 'La mejor vuelta del periodo.' });
@@ -1558,7 +1558,27 @@ function rankExport(ses, preset) {
     if (sp) aw.push({ t: 'Más rápido a una vuelta', who: sp.name, val: fmt(sp.spd) + ' s', why: 'Su vuelta rápida con cada kart, frente a los demás que llevaron ese mismo kart.' });
     if (ri) aw.push({ t: 'Mejor ritmo', who: ri.name, val: fmt(ri.rit) + ' s', why: 'Sus mejores 3 y 5 vueltas seguidas con cada kart, frente a los demás con ese kart.' });
     if (mer) aw.push({ t: 'Mérito con karts malos', who: mer.name, val: fmt(mer.skill) + ' s', why: `Le tocaron karts ${fmt(mer.luck)} s por vuelta peores que la media y aun así es ${mer.i + 1}º del ranking.` });
-    if (more && more.n > 1) aw.push({ t: 'El que más ha rodado', who: more.name, val: more.n + ' tandas', why: 'Más tandas que nadie en el periodo: su nivel es de los más fiables.' });
+    // posiciones: media en carrera, clasificación y posiciones recuperadas (de su puesto en la clasificación a la meta)
+    const inRank = new Set(list.map(d => d.name)), SI = {}; ses.forEach(s => SI[s.id] = s);
+    const tkey = s => String(s.title || s.group || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/clasificacion|clasif|qualy|quali|crono[s]?|pole|previa|time\s?attack|carrera|race|final|manga|\bq\b|\d+|[-–·:()]/g, ' ').replace(/\s+/g, ' ').trim();
+    const st = A.stints.filter(t => inRank.has(t.driver) && t.pos > 0 && SI[t.session]);
+    const qSes = [...new Set(st.filter(t => t.q).map(t => t.session))].map(id => SI[id]), gridOf = {};
+    [...new Set(st.filter(t => !t.q).map(t => t.session))].forEach(id => { const r = SI[id], k = tkey(r);
+      const q = qSes.filter(s => s.date === r.date && s.time <= r.time && tkey(s) === k).sort((a, b) => b.time.localeCompare(a.time))[0];
+      if (q) { const g = {}; st.filter(t => t.session === q.id).forEach(t => { if (g[t.driver] == null || t.pos < g[t.driver]) g[t.driver] = t.pos; }); gridOf[id] = g; } });
+    const PS = {}; const ps = n => PS[n] || (PS[n] = { rp: [], qp: [], poles: 0, gain: 0, nr: 0 });
+    st.forEach(t => { const o = ps(t.driver); if (t.q) { o.qp.push(t.pos); if (t.pos === 1) o.poles++; } else { o.rp.push(t.pos); const g = gridOf[t.session] && gridOf[t.session][t.driver]; if (g != null) { o.gain += g - t.pos; o.nr++; } } });
+    const avg = a => a.reduce((x, y) => x + y, 0) / a.length, f1 = v => v.toFixed(1).replace('.', ',');
+    const maxR = Math.max(0, ...Object.values(PS).map(o => o.rp.length)), maxQ = Math.max(0, ...Object.values(PS).map(o => o.qp.length));
+    const bestAvg = (f, min) => Object.entries(PS).filter(([, o]) => o[f].length >= min).sort((a, b) => avg(a[1][f]) - avg(b[1][f]) || b[1][f].length - a[1][f].length)[0];
+    const pr = maxR ? bestAvg('rp', Math.min(2, maxR)) : null, pq = maxQ ? bestAvg('qp', Math.min(2, maxQ)) : null;
+    const pg = Object.entries(PS).filter(([, o]) => o.nr && o.gain > 0).sort((a, b) => b[1].gain - a[1].gain || a[1].nr - b[1].nr)[0];
+    if (pr) aw.push({ t: 'Mejor posición media en carrera', who: pr[0], val: 'P' + f1(avg(pr[1].rp)), why: `Media de su puesto final en ${pr[1].rp.length} carrera${pr[1].rp.length > 1 ? 's' : ''}.` });
+    if (pq) aw.push({ t: 'Mejor en clasificación', who: pq[0], val: 'P' + f1(avg(pq[1].qp)) + (pq[1].poles ? ` · ${pq[1].poles} pole${pq[1].poles > 1 ? 's' : ''}` : ''), why: `Media de su puesto en ${pq[1].qp.length} clasificaci${pq[1].qp.length > 1 ? 'ones' : 'ón'}.` });
+    if (pg) aw.push({ t: 'Más posiciones recuperadas', who: pg[0], val: `+${pg[1].gain} puesto${pg[1].gain > 1 ? 's' : ''}`, why: `De su puesto en la clasificación a la meta, sumando ${pg[1].nr} carrera${pg[1].nr > 1 ? 's' : ''}.` });
+    // orden: lo más vistoso primero (en el formato cuadrado solo caben 4)
+    const ORD = ['Vuelta rápida', 'Mejor posición media en carrera', 'Mejor en clasificación', 'Más posiciones recuperadas', 'Mejor media de 5 vueltas', 'Mejor ritmo', 'Más rápido a una vuelta', 'Mérito con karts malos'];
+    aw.sort((a, b) => ORD.indexOf(a.t) - ORD.indexOf(b.t));
     Q = { list, vr, b5, aw, nSesTxt: `${ses.length} sesiones` };
   }
   const topN = K ? K.topN : 5, dirW = Math.round(((A.pil && A.pil.dirW) ?? 0.2) * 100);
