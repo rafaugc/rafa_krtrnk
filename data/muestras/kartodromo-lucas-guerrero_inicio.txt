@@ -841,3 +841,20 @@ r138c2|so| ⏎
 r138|*out|0 ⏎ 
 r133c2|so| ⏎ r133|*out|0 ⏎ 
 r128c2|so| ⏎ r128|*out|0 ⏎ 
+r139c2|so| ⏎ 
+r139|*out|0 ⏎ 
+r146c2|so| ⏎ 
+r146|*out|0 ⏎ 
+r141c2|so| ⏎ 
+r141|*out|0 ⏎ 
+r134c2|so| ⏎ 
+r134|*out|0 ⏎ 
+r151c2|so| ⏎ r151|*out|0 ⏎ 
+r149c2|so| ⏎ r149|*out|0 ⏎ 
+r131c2|so| ⏎ r131|*out|0 ⏎ 
+dyn1|countdown|538716 ⏎ 
+r143c2|so| ⏎ 
+r143|*out|0 ⏎ 
+dyn1|countdown|508673 ⏎ 
+dyn1|countdown|478626 ⏎ 
+dyn1|countdown|448487 ⏎ 
