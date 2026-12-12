@@ -24,6 +24,7 @@ try{const t=JSON.parse(localStorage.getItem('blr_tema')||'null')||{},h=document.
 <script src="analisis.js?v=20261211c"></script>
 <script src="analisis-ui.js?v=20261211c"></script>
 <script src="analisis-export.js?v=20261212r"></script>
+<script src="insta.js?v=20261212a"></script>
 <link rel="stylesheet" href="tema.css?v=2">
 <link rel="stylesheet" href="fuentes.css?v=1">
 <style>
@@ -161,6 +162,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--hover)}
     <a data-v="ing">Estrategia</a>
     <a data-v="sesiones">Sesiones</a>
     <a data-v="capturas">📸 Capturas</a>
+    <a data-v="insta">📱 Instagram</a>
     <a data-v="apex">Live timing de Apex</a>
     <a data-v="piloto">Vista piloto</a>
     <a data-v="ingp">🏁 Ingeniero de pista</a>
@@ -192,6 +194,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--hover)}
   <section class="view" id="v-ing"><div id="ingOut"></div></section>
   <section class="view" id="v-sesiones"><div id="sesOut"></div></section>
   <section class="view" id="v-capturas"><div id="capOut"></div></section>
+  <section class="view" id="v-insta"><div id="instaOut"></div></section>
   <section class="view" id="v-piloto"><div id="pilotOut"></div></section>
   <section class="view" id="v-circuitos"><div id="circOut"></div></section>
   <section class="view" id="v-pdf"><div id="pdfOut"></div></section>
@@ -246,6 +249,7 @@ document.querySelectorAll('#tabs a').forEach(a => a.onclick = () => {
   if (a.dataset.v === 'score') renderScore();
   if (a.dataset.v === 'ana') renderAna(true);
   if (a.dataset.v === 'capturas') renderCapturas();
+  if (a.dataset.v === 'insta') renderInsta();
   if (a.dataset.v === 'pdf') renderPdf();
 });
 $('method').onclick = e => { const b = e.target.closest('button'); if (!b) return; opts.method = b.dataset.v; document.querySelectorAll('#method button').forEach(x => x.classList.toggle('on', x === b)); render(); };
@@ -309,7 +313,7 @@ async function loadCircuits() {
   await loadPilAdmin();
   if ($('useScore').checked) ensureScore().then(render);
   setTimeout(() => loadAllData().then(() => render()), 1500);
-  $('circ').onchange = () => { store.set('circ', $('circ').value); start(); if ($('v-capturas').classList.contains('on')) renderCapturas(); };
+  $('circ').onchange = () => { store.set('circ', $('circ').value); start(); if ($('v-capturas').classList.contains('on')) renderCapturas(); if ($('v-insta').classList.contains('on')) renderInsta(); };
   start();
   if (DASH) { document.querySelector('#tabs a[data-v=piloto]').click(); document.documentElement.classList.remove('dashboot'); }
 }
@@ -1081,6 +1085,15 @@ function apexPhotoFor(s, list) {
   let best = null, bd = 16;
   list.forEach(a => { const m = a.name.match(/^(\d{4}-\d\d-\d\d)_(\d\d)(\d\d)_(.+?)(?:-\d+)?\.jpg$/); if (!m || m[1] !== s.date || m[4] !== slug) return; const d = Math.abs(+m[2] * 60 + +m[3] - t0); if (d < bd) { bd = d; best = a; } });
   return best;
+}
+// ================= MONTAJES PARA INSTAGRAM =================
+// Resultados del día (qualy y carrera de cada manga) como rótulo sobre una foto. El dibujo y la pantalla están en insta.js.
+async function renderInsta() {
+  const el = $('instaOut'); if (!el || !C) return;
+  if (!ALLD.sessions) el.innerHTML = '<div class="card empty">Cargando las sesiones grabadas…</div>';
+  await loadAllData();
+  const all = ((ALLD.sessions || {})[C.slug] || []).filter(s => !isDel(s));
+  InstaUI.render(el, { sessions: all, circuit: C.nombre, slug: C.slug, store, esc, canon, fmtD });
 }
 let capDay = null, capJob = 0;
 async function renderCapturas() {
