@@ -754,6 +754,14 @@
     const stints = [], qx = [];
     for (const s of sessions) {
       const cv = opts.evo === false ? null : trackCurve(s);
+      // La corrección de pista solo hace falta cuando los karts ruedan en MOMENTOS DISTINTOS de la sesión (tandas escalonadas, relevos).
+      // En una carrera o una crono en la que todos ruedan a la vez, todos han tenido la misma pista en cada momento: comparar sus mejores
+      // vueltas reales ya es justo. Corregir ahí confunde la dinámica de carrera (salida, tráfico, neutralizaciones, gomas frías) con un
+      // cambio de pista y desordena los karts. Auditado el 12/12/2026 en Cabanillas: en los sprints 1 y 3 la corrección saltaba (4–6 %),
+      // movía el kart 24 del puesto 7 al 13 y empeoraba la predicción de carreras escondidas (0,294 s frente a 0,271 s).
+      if (cv && cv.apply) { const sp = (s.stints || []).filter(t => t.laps && t.laps.length >= 3).map(t => { const ts = tsOf(t); return [ts[0], ts[ts.length - 1]]; });
+        if (sp.length) { const a = Math.min(...sp.map(x => x[0])), b = Math.max(...sp.map(x => x[1])), full = sp.filter(x => x[1] - x[0] >= 0.7 * (b - a)).length;
+          if (full >= 0.8 * sp.length) { cv.simul = true; cv.apply = false; } } }
       s._evo = cv; // para mostrarlo
       const sKg = opts.kgOf ? opts.kgOf(s) : kgOf(s), sTier = tierOf(s), sQ = isQualy(s);
       for (const t of s.stints) {
@@ -878,7 +886,7 @@
       // sesiones: nivel, formato (nº de vueltas limpias), hora, seco/mojado y si la pista cambió dentro
       const SI = {}; const toMin = h => { const p = String(h || '').split(':'); return p.length > 1 ? +p[0] * 60 + +p[1] : 0; };
       stints.forEach(t => { const o = SI[t.session] || (SI[t.session] = { id: t.session, z: [], n: [], date: t.date, kgK: t.kg != null, tier: t.tier }); o.z.push((t.zs + t.zr) / 2); o.n.push(t.clean); });
-      const SL = Object.values(SI); SL.forEach(o => { const q = sesBy[o.id] || {}; o.L = median(o.z); o.f = median(o.n); o.min = toMin(q.time); o.wet = q.wet ? 1 : 0; o.chg = !!(q._evo && q._evo.apply && Math.abs(q._evo.trend) >= 0.01); });
+      const SL = Object.values(SI); SL.forEach(o => { const q = sesBy[o.id] || {}; o.L = median(o.z); o.f = median(o.n); o.min = toMin(q.time); o.wet = q.wet ? 1 : 0; o.chg = !!(q._evo && (q._evo.apply || q._evo.simul) && Math.abs(q._evo.trend) >= 0.01); });
       // Vuelta orientativa del circuito (la da el usuario: vuelta normal en seco a 85 kg). El ritmo rápido de cada sesión (el del 15 % mejor,
       // ya igualado a 85 kg) se compara con ella: más de un 4 % por encima = sesión más lenta de lo normal (pista en peores condiciones o
       // grupo muy lento) → va en su propio tramo y no comparte referencia de pista con las normales. Más de un 4 % por debajo = otro trazado

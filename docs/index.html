@@ -17,8 +17,8 @@
 <script>/* tema guardado: se aplica antes de pintar para que no parpadee */
 if(/[?&]vista=piloto/.test(location.search))document.documentElement.classList.add('dashboot');
 try{const t=JSON.parse(localStorage.getItem('blr_tema')||'null')||{},h=document.documentElement;h.dataset.fondo=t.f||'azul';h.dataset.resalte=t.r||'amarillof';h.dataset.lt=t.lt||'';h.dataset.lx=t.lx||'';}catch(e){}</script>
-<script src="core.js?v=20261202f"></script>
-<script src="ingeniero.js?v=20261202f"></script>
+<script src="core.js?v=20261212k"></script>
+<script src="ingeniero.js?v=20261212k"></script>
 <script src="ingeniero-ui.js?v=20261211a"></script>
 <script src="racebox.js?v=20261128a"></script>
 <script src="analisis.js?v=20261211c"></script>
@@ -262,7 +262,7 @@ function openAlgo() {
   <h3 style="margin:10px 0 2px">A · Rendimiento del kart</h3>
   <div class="mini">Pregunta que responde: ¿cuánto corre este kart frente a los demás, lo lleve quien lo lleve?</div>
   ${li([
-    '<b>Qué vueltas cuentan.</b> Solo las sesiones que marques. De cada tanda se quitan: la primera vuelta (salida), las repetidas por el cronometraje, las imposibles (menos del 60 % de una vuelta normal) y las que son más de un 3 % más lentas que la mejor de esa tanda (trompos, tráfico, errores). Si la pista cambia durante la sesión (se seca, llueve), se corrige. Hacen falta 4 vueltas limpias para que la tanda cuente.',
+    '<b>Qué vueltas cuentan.</b> Solo las sesiones que marques. De cada tanda se quitan: la primera vuelta (salida), las repetidas por el cronometraje, las imposibles (menos del 60 % de una vuelta normal) y las que son más de un 3 % más lentas que la mejor de esa tanda (trompos, tráfico, errores). Si la pista cambia durante la sesión (se seca, llueve) y los karts ruedan en momentos distintos, se corrige; en una carrera o crono donde todos ruedan a la vez no hace falta, porque todos han tenido la misma pista. Hacen falta 4 vueltas limpias para que la tanda cuente.',
     '<b>Ritmo de la tanda.</b> La media de sus 3 mejores vueltas limpias.',
     '<b>Se compara dentro de su sesión.</b> Cada ritmo se mide contra los demás karts que rodaban en esa misma sesión: misma pista, mismo momento y mismo peso. Por eso al kart no le afectan la lluvia, la categoría ni el lastre.',
     '<b>Se separa el piloto del kart</b> (modo “Modelo”). Cada ritmo se explica como sesión + piloto + kart. Se resuelve cruzando datos: el mismo piloto con otros karts y el mismo kart con otros pilotos. Un kart que va rápido con varios pilotos distintos es bueno; uno que solo va rápido con un piloto rápido, no necesariamente.',
