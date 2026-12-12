@@ -318,3 +318,14 @@ init|r| ⏎ best|hide| ⏎ css|no1|border-bottom-color:#FF8000 !important; color
 light|lg| ⏎ com||<p><b>17:51</b><span data-flag="green"></span>Start</p> ⏎ dyn1|countdown|900789 ⏎ 
 light|ly| ⏎ 
 dyn1|countdown|900075 ⏎ 
+ ⏎ 
+r59|*|| ⏎ 
+r75|*|| ⏎ 
+r58|*|| ⏎ 
+r67|*|| ⏎ 
+r71|*|| ⏎ 
+r57|*|| ⏎ 
+r60|*|| ⏎ 
+r70|*|| ⏎ 
+r72|*|| ⏎ 
+r69|*|| ⏎ 
