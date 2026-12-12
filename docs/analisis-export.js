@@ -475,13 +475,13 @@
     const pages = chunk(K.list, perPage(H, 13, 21, 9));
     pages.forEach((rows, pi) => defs.push(['Ranking de karts' + (pages.length > 1 ? ` · ${pi + 1} de ${pages.length}` : ''), 'Todos los karts, del mejor al peor', (x, y0, y1, sq) => {
       const hh = 38, foot = pi === pages.length - 1 ? 96 : 10, rh = Math.min(76, (y1 - y0 - hh - foot) / perPage(H, 13, 21, 9)), maxK = Math.max(0.05, ...K.list.map(k => Math.abs(k.effect)));
-      const cN = P + 18, cK = P + 66, cC = P + 150, bx = P + 330, bw = 190, mid = bx + bw / 2, cV = P + 620, cT = P + 722, cF = P + 798, cR = W - P - 18;
-      font(x, 600, 16, FI); x.fillStyle = MUTE; x.textAlign = 'left'; x.fillText('#', cN, y0 + 22); x.fillText('KART', cK, y0 + 22); x.fillText('CLASE', cC, y0 + 22); x.fillText('VENTAJA (S/VUELTA)', bx, y0 + 22);
+      const cN = P + 18, cK = P + 66, cC = P + 150, bx = D.etqK !== false ? P + 330 : P + 200, bw = D.etqK !== false ? 190 : 300, mid = bx + bw / 2, cV = P + 620, cT = P + 722, cF = P + 798, cR = W - P - 18;
+      font(x, 600, 16, FI); x.fillStyle = MUTE; x.textAlign = 'left'; x.fillText('#', cN, y0 + 22); x.fillText('KART', cK, y0 + 22); if (D.etqK !== false) x.fillText('CLASE', cC, y0 + 22); x.fillText('VENTAJA (S/VUELTA)', bx, y0 + 22);
       x.textAlign = 'right'; if (K.hasP) x.fillText('TOP ' + K.topN, cT, y0 + 22); x.textAlign = 'center'; x.fillText('FIAB.', cF, y0 + 22); x.textAlign = 'right'; x.fillText('V. RÁPIDA', cR, y0 + 22);
       let y = y0 + hh; rows.forEach(k => { const top = k.i < 3; rr(x, P, y, W - 2 * P, rh - 6, 12); x.fillStyle = top ? 'rgba(232,255,0,.10)' : PANEL; x.fill(); if (k.i === 0) { x.strokeStyle = Y; x.lineWidth = 2; x.stroke(); }
         const by = y + (rh - 6) / 2 + 8; x.textAlign = 'left'; font(x, 500, Math.min(20, rh * 0.3), FM); x.fillStyle = MUTE; x.fillText(String(k.i + 1), cN, by);
         font(x, 700, Math.min(38, rh * 0.56), FB); x.fillStyle = k.col; x.fillText(k.kart, cK, by + 4);
-        pill(x, cC, by, k.cls, k.clsCol, Math.min(17, rh * 0.26));
+        if (D.etqK !== false) pill(x, cC, by, k.cls, k.clsCol, Math.min(17, rh * 0.26));
         x.fillStyle = 'rgba(255,255,255,.08)'; rr(x, bx, by - 13, bw, 12, 6); x.fill(); const wv = Math.abs(k.effect) / maxK * (bw / 2 - 4); x.fillStyle = k.effect < 0 ? GOOD : '#ffa24c'; rr(x, k.effect < 0 ? mid - wv : mid, by - 13, Math.max(3, wv), 12, 6); x.fill(); x.fillStyle = MUTE; x.fillRect(mid - 1, by - 19, 2, 24);
         x.textAlign = 'right'; font(x, 600, Math.min(24, rh * 0.34), FM); x.fillStyle = k.col; x.fillText(D.fmt(k.effect), cV, by);
         if (K.hasP) { font(x, 600, Math.min(22, rh * 0.32), FM); x.fillStyle = k.pTop >= 0.7 ? GOOD : k.pTop >= 0.3 ? '#a6e36a' : DIM; x.fillText(Math.round(k.pTop * 100) + ' %', cT, by); }
@@ -501,7 +501,7 @@
         if (!i) { const g = x.createLinearGradient(P, y, W - P, y + hh); g.addColorStop(0, Y); g.addColorStop(1, '#b8d400'); x.fillStyle = g; x.fill(); } else { x.fillStyle = PANEL; x.fill(); x.strokeStyle = LINE; x.lineWidth = 1.5; x.stroke(); }
         const ink = i ? TXT : '#0a1020', by = y + hh / 2; x.fillStyle = i ? Y : ink; x.textAlign = 'left'; font(x, 700, i ? 76 : 120, FB); x.fillText((i + 1) + 'º', P + 28, by + (i ? 26 : 42));
         const nx = P + (i ? 150 : 210), rw = i ? 190 : 230; fit(x, d.name, 700, FB, i ? 54 : 78, 30, W - P - 40 - nx - rw); x.fillStyle = ink; x.fillText(d.name, nx, by + (i ? 6 : 8));
-        font(x, 500, i ? 21 : 24, FI); x.fillStyle = i ? MUTE : '#27300a'; x.fillText(clip(x, `${d.cls[0]}${d.cat ? ' · ' + d.cat : ''} · VR ${D.fmtT(d.best)}${d.b5 != null ? ' · 5 v ' + D.fmtT(d.b5) : ''}`, W - P - 40 - nx - rw), nx, by + (i ? 38 : 48));
+        font(x, 500, i ? 21 : 24, FI); x.fillStyle = i ? MUTE : '#27300a'; x.fillText(clip(x, `${D.etqP !== false ? d.cls[0] + (d.cat ? ' · ' : '') : ''}${d.cat ? d.cat : ''}${D.etqP !== false || d.cat ? ' · ' : ''}VR ${D.fmtT(d.best)}${d.b5 != null ? ' · 5 v ' + D.fmtT(d.b5) : ''}`, W - P - 40 - nx - rw), nx, by + (i ? 38 : 48));
         x.textAlign = 'right'; font(x, 600, i ? 34 : 44, FM); x.fillStyle = ink; x.fillText(D.fmt(d.skill), W - P - 28, by + (i ? 8 : 10)); font(x, 500, 18, FI); x.fillStyle = i ? MUTE : '#27300a'; x.fillText('s por vuelta', W - P - 28, by + (i ? 36 : 42));
         y += hh + 16; });
       if (y + 140 < y1) { const tw = (W - 2 * P - 40) / 3, th = sq ? 128 : 150;
@@ -523,12 +523,12 @@
     const n = perPage(H, 11, 18, 7), pages = chunk(L, n);
     pages.forEach((rows, pi) => defs.push(['Ranking de pilotos' + (pages.length > 1 ? ` · ${pi + 1} de ${pages.length}` : ''), 'Nivel de cada piloto', (x, y0, y1, sq) => {
       const hh = 38, foot = pi === pages.length - 1 ? 96 : 10, rh = Math.min(92, (y1 - y0 - hh - foot) / n), cN = P + 18, cP = P + 70, cL = P + 520, cS = P + 630, cRi = P + 735, cSu = P + 840, cR = W - P - 18;
-      font(x, 600, 16, FI); x.fillStyle = MUTE; x.textAlign = 'left'; x.fillText('#', cN, y0 + 22); x.fillText('PILOTO · CLASE · KARTS', cP, y0 + 22); x.textAlign = 'right'; x.fillText('NIVEL', cL, y0 + 22); x.fillText('VELOC.', cS, y0 + 22); x.fillText('RITMO', cRi, y0 + 22); x.fillText('SUERTE', cSu, y0 + 22); x.fillText('V. RÁPIDA', cR, y0 + 22);
+      font(x, 600, 16, FI); x.fillStyle = MUTE; x.textAlign = 'left'; x.fillText('#', cN, y0 + 22); x.fillText(D.etqP !== false ? 'PILOTO · CLASE · KARTS' : 'PILOTO · KARTS', cP, y0 + 22); x.textAlign = 'right'; x.fillText('NIVEL', cL, y0 + 22); x.fillText('VELOC.', cS, y0 + 22); x.fillText('RITMO', cRi, y0 + 22); x.fillText('SUERTE', cSu, y0 + 22); x.fillText('V. RÁPIDA', cR, y0 + 22);
       let y = y0 + hh; rows.forEach(d => { rr(x, P, y, W - 2 * P, rh - 6, 12); x.fillStyle = d.i < 3 ? 'rgba(232,255,0,.10)' : PANEL; x.fill(); if (d.i === 0) { x.strokeStyle = Y; x.lineWidth = 2; x.stroke(); }
         const b1 = y + (rh - 6) * 0.42 + 6, b2 = y + (rh - 6) * 0.80 + 4; x.textAlign = 'left'; font(x, 700, Math.min(30, rh * 0.38), FB); x.fillStyle = d.i < 3 ? Y : MUTE; x.fillText(String(d.i + 1), cN, b1 + 6);
         font(x, 600, Math.min(25, rh * 0.3), FI); x.fillStyle = TXT; x.fillText(clip(x, d.name + (d.cat ? '  ' : ''), cL - 110 - cP), cP, b1);
         if (d.cat) { const nw = Math.min(x.measureText(d.name + '  ').width, cL - 110 - cP); font(x, 500, 16, FI); x.fillStyle = DIM; x.fillText(d.cat, cP + nw, b1); }
-        font(x, 600, Math.min(17, rh * 0.22), FI); x.fillStyle = d.cls[1]; x.fillText(d.cls[0].toUpperCase(), cP, b2); let kx = cP + x.measureText(d.cls[0].toUpperCase()).width + 18;
+        let kx = cP; if (D.etqP !== false) { font(x, 600, Math.min(17, rh * 0.22), FI); x.fillStyle = d.cls[1]; x.fillText(d.cls[0].toUpperCase(), cP, b2); kx += x.measureText(d.cls[0].toUpperCase()).width + 18; }
         d.karts.forEach(k => { font(x, 700, Math.min(21, rh * 0.27), FB); const t = k.k + (k.n > 1 ? '×' + k.n : ''), w = x.measureText(t).width; if (kx + w > cR) return; x.fillStyle = k.col; x.fillText(t, kx, b2); kx += w + 12; });
         x.textAlign = 'right'; font(x, 700, Math.min(25, rh * 0.32), FM); x.fillStyle = d.skill < -0.15 ? GOOD : d.skill > 0.15 ? '#ffa24c' : TXT; x.fillText(D.fmt(d.skill), cL, b1);
         font(x, 500, Math.min(21, rh * 0.27), FM); x.fillStyle = TXT; x.fillText(d.spd == null ? '–' : D.fmt(d.spd), cS, b1); x.fillText(d.rit == null ? '–' : D.fmt(d.rit), cRi, b1);
@@ -543,7 +543,7 @@
     let defs = [];
     if (D.K) { const kd = kartsRankDefs(D, H); if (sel.kportada) defs.push(kd[0]); if (sel.ktabla) defs = defs.concat(kd.slice(1)); }
     if (D.Q && D.Q.list.length) { const pd = pilotsRankDefs(D, H), hasAw = D.Q.aw.length > 0; if (sel.pportada) defs.push(pd[0]); if (sel.pdest && hasAw) defs.push(pd[1]); if (sel.ptabla) defs = defs.concat(pd.slice(hasAw ? 2 : 1)); }
-    if (sel.ayuda && defs.length) { const keys = []; if (sel.kportada || sel.ktabla) keys.push('kventaja', 'ktop', 'kfiab', 'kclase'); if (sel.pportada || sel.pdest || sel.ptabla) keys.push('pnivel', 'pvel', 'psuerte', 'pclase'); keys.push('vueltas', 'metodo'); defs = defs.concat(helpDefs(Object.assign({}, D, { used: null }), keys)); }
+    if (sel.ayuda && defs.length) { const keys = []; if (sel.kportada || sel.ktabla) keys.push('kventaja', 'ktop', 'kfiab'); if (D.etqK !== false) keys.push('kclase'); if (sel.pportada || sel.pdest || sel.ptabla) keys.push('pnivel', 'pvel', 'psuerte'); if (D.etqP !== false) keys.push('pclase'); keys.push('vueltas', 'metodo'); defs = defs.concat(helpDefs(Object.assign({}, D, { used: null }), keys)); }
     return defs.map((d, i) => frame(D, H, i, defs.length, d[0], d[1], d[2]));
   }
 
