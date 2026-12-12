@@ -68,3 +68,14 @@ html[data-resalte="rojof"]{--accent:#ff1f4b}
 html[data-resalte="rosaf"]{--accent:#ff2fb0}
 html[data-resalte="magentaf"]{--accent:#f000ff}
 html[data-resalte="violetaf"]{--accent:#a259ff}
+/* ---- letra de la app (títulos y texto). Las familias están en fuentes.css; sin elegir, cada página usa la suya de siempre ---- */
+html[data-lt="zendots"]{--f-tit:"KRT Zen Dots"}html[data-lx="zendots"]{--f-txt:"KRX Zen Dots"}
+html[data-lt="michroma"]{--f-tit:"KRT Michroma"}html[data-lx="michroma"]{--f-txt:"KRX Michroma"}
+html[data-lt="audiowide"]{--f-tit:"KRT Audiowide"}html[data-lx="audiowide"]{--f-txt:"KRX Audiowide"}
+html[data-lt="tektur"]{--f-tit:"KRT Tektur"}html[data-lx="tektur"]{--f-txt:"Tektur"}
+html[data-lt="oxanium"]{--f-tit:"KRT Oxanium"}html[data-lx="oxanium"]{--f-txt:"Oxanium"}
+html[data-lt="orbitron"]{--f-tit:"KRT Orbitron"}html[data-lx="orbitron"]{--f-txt:"KRX Orbitron"}
+html[data-lt="exo2"]{--f-tit:"KRT Exo 2"}html[data-lx="exo2"]{--f-txt:"Exo 2"}
+html[data-lt="opensans"]{--f-tit:"KRT Open Sans"}html[data-lx="opensans"]{--f-txt:"Open Sans"}
+html[data-lt="rajdhani"]{--f-tit:"Rajdhani"}html[data-lx="rajdhani"]{--f-txt:"KRX Rajdhani"}
+html[data-lt="chakra"]{--f-tit:"KRT Chakra Petch"}html[data-lx="chakra"]{--f-txt:"Chakra Petch"}

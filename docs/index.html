@@ -16,25 +16,29 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <script>/* tema guardado: se aplica antes de pintar para que no parpadee */
 if(/[?&]vista=piloto/.test(location.search))document.documentElement.classList.add('dashboot');
-try{const t=JSON.parse(localStorage.getItem('blr_tema')||'null')||{},h=document.documentElement;h.dataset.fondo=t.f||'azul';h.dataset.resalte=t.r||'amarillof';}catch(e){}</script>
-<script src="core.js?v=20261127a"></script>
-<script src="ingeniero.js?v=20261127a"></script>
-<script src="ingeniero-ui.js?v=20261127a"></script>
+try{const t=JSON.parse(localStorage.getItem('blr_tema')||'null')||{},h=document.documentElement;h.dataset.fondo=t.f||'azul';h.dataset.resalte=t.r||'amarillof';h.dataset.lt=t.lt||'';h.dataset.lx=t.lx||'';}catch(e){}</script>
+<script src="core.js?v=20261202f"></script>
+<script src="ingeniero.js?v=20261202f"></script>
+<script src="ingeniero-ui.js?v=20261211a"></script>
 <script src="racebox.js?v=20261128a"></script>
-<link rel="stylesheet" href="tema.css?v=1">
+<script src="analisis.js?v=20261211c"></script>
+<script src="analisis-ui.js?v=20261211c"></script>
+<script src="analisis-export.js?v=20261211c"></script>
+<link rel="stylesheet" href="tema.css?v=2">
+<link rel="stylesheet" href="fuentes.css?v=1">
 <style>
 .tema{position:relative}.tema>button{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;cursor:pointer;color:var(--mute);font-size:12px;display:inline-flex;gap:6px;align-items:center}
 .tema .sw{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid #fff3;flex:none}
 .tpop{position:absolute;right:0;top:calc(100% + 6px);z-index:60;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:min(420px,94vw);box-shadow:0 10px 30px #0009}
-.tpop[hidden]{display:none}.tpop h4{margin:0 0 6px}.tpop .row{gap:6px;margin-bottom:12px}
+.tpop[hidden]{display:none}.tpop h4{margin:0 0 6px}.tpop .row{gap:6px;margin-bottom:12px}.tpop{max-height:calc(100vh - 70px);overflow:auto}.tchip.tlet{padding:5px 10px;font-size:12px;font-weight:600}
 .tchip{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:5px 10px 5px 7px;cursor:pointer;color:var(--mute);font-size:12px;display:inline-flex;gap:6px;align-items:center}
 .tchip.on{color:var(--text);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 var(--f-txt,Inter),system-ui,sans-serif}
 button,input,select{font:inherit;color:inherit}
 .num{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
 .wrap{max-width:none;margin:0;padding:14px 22px}
 header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-.logo{font:700 24px "Barlow Condensed";letter-spacing:.5px;display:flex;align-items:center;gap:8px}.logo img{height:30px;width:auto;display:block}.logo .lg-l{display:none}html[data-fondo="claro"] .logo .lg-d{display:none}html[data-fondo="claro"] .logo .lg-l{display:block}.logo span{color:var(--acc-txt)}
+.logo{font:700 24px var(--f-tit,"Barlow Condensed");letter-spacing:.5px;display:flex;align-items:center;gap:8px}.logo img{height:30px;width:auto;display:block}.logo .lg-l{display:none}html[data-fondo="claro"] .logo .lg-d{display:none}html[data-fondo="claro"] .logo .lg-l{display:block}.logo span{color:var(--acc-txt)}
 select,input[type=text],input[type=date]{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
 .pill{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--mute)}
 .pill.ok{color:var(--fast);border-color:#1f4a33}.pill.warn{color:var(--slow);border-color:#4a3520}.pill.live{color:#fff;background:#b3261e;border-color:#b3261e}
@@ -46,12 +50,12 @@ select,input[type=text],input[type=date]{background:var(--panel2);border:1px sol
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
 .summary{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.summary{grid-template-columns:1fr}}
 .bigk{display:flex;gap:8px}.bk{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
-.bk b{display:block;font:700 32px/1 "Barlow Condensed"}.bk span{font-size:12px}
+.bk b{display:block;font:700 32px/1 var(--f-tit,"Barlow Condensed")}.bk span{font-size:12px}
 h4{margin:0 0 8px;font:600 13px Inter;color:var(--mute)}
 table{width:100%;border-collapse:collapse}
 th{font:600 11px Inter;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);text-align:right;padding:7px;border-bottom:1px solid var(--line);white-space:nowrap}
 td{padding:8px 7px;border-bottom:1px solid var(--row);text-align:right;white-space:nowrap}
-th.l,td.l{text-align:left}td.k{font:700 21px/1 "Barlow Condensed";text-align:center}
+th.l,td.l{text-align:left}td.k{font:700 21px/1 var(--f-tit,"Barlow Condensed");text-align:center}
 .scroll{overflow-x:auto}
 .t-fast{color:var(--fast)}.t-good{color:var(--good)}.t-slow{color:var(--slow)}.t-vslow{color:var(--vslow)}.purple{color:var(--purple)}
 .badge{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
@@ -73,7 +77,7 @@ html.dashboot .wrap{visibility:hidden}
 body.pilot header,body.pilot nav.tabs,body.pilot .foot{display:none}
 body.pilot .wrap{max-width:none;padding:0}
 body.pilot{overflow:hidden;position:fixed;inset:0}
-.mpop{position:absolute;left:20%;top:20%;width:60%;height:60%;z-index:30;border-radius:24px;display:flex;align-items:center;justify-content:center;text-align:center;padding:2%;font-family:'Barlow Condensed';font-weight:700;line-height:.95;box-shadow:0 20px 60px #000b;cursor:pointer;overflow:hidden;word-break:break-word}
+.mpop{position:absolute;left:20%;top:20%;width:60%;height:60%;z-index:30;border-radius:24px;display:flex;align-items:center;justify-content:center;text-align:center;padding:2%;font-family:var(--f-tit,'Barlow Condensed');font-weight:700;line-height:.95;box-shadow:0 20px 60px #000b;cursor:pointer;overflow:hidden;word-break:break-word}
 .mpop.in{animation:mpin .25s ease-out}@keyframes mpin{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
 .pv{position:relative;width:var(--pw,100vw);height:var(--ph,100vh);box-sizing:border-box;padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,.6fr) 1.05fr 1fr;gap:8px}
 .pv .bar{grid-column:1/3;display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mute);font-size:clamp(11px,1.9vh,14px);padding:0 6px;flex-wrap:nowrap;overflow:hidden}
@@ -85,36 +89,36 @@ body.pilot{overflow:hidden;position:fixed;inset:0}
 .pv .tile{background:var(--panel);border-radius:16px;padding:1.2vh 1.6vw;display:flex;flex-direction:column;justify-content:center;min-width:0;overflow:hidden}
 .pv .lab{color:var(--mute);font-size:clamp(11px,2.4vh,16px)}
 .pv .big{font-family:"JetBrains Mono",monospace;font-weight:500;line-height:1.05;font-size:clamp(28px,13vh,110px);transition:color .4s}
-.pv .huge{font:700 clamp(36px,17vh,150px)/1 "Barlow Condensed";color:var(--acc-txt)}
+.pv .huge{font:700 clamp(36px,17vh,150px)/1 var(--f-tit,"Barlow Condensed");color:var(--acc-txt)}
 .pv .mid{font-size:clamp(16px,6vh,48px);font-weight:600}
 .pv .sub2{font-size:clamp(11px,2.6vh,18px)}
 .pv .gap{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:clamp(18px,7vh,56px);line-height:1.05}
-.pv .msg{border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-family:"Barlow Condensed"}
+.pv .msg{border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-family:var(--f-tit,"Barlow Condensed")}
 .pv .mono{font-family:"JetBrains Mono",monospace;font-weight:500;transition:color .4s}
-.pv .bc{font-family:"Barlow Condensed";font-weight:700}
+.pv .bc{font-family:var(--f-tit,"Barlow Condensed");font-weight:700}
 .pv .dl{grid-column:1/3;min-height:0;overflow:hidden;border-radius:16px;background:var(--panel);color:var(--mute);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1.5vw;padding:0 1.6vw;transition:background .25s}
 .pv .dl.g{background:#0b8f3c;color:#fff}.pv .dl.r{background:#d0122f;color:#fff}.pv .dl.n{background:#69717e;color:#fff}
 .pv .dl .dlv{font-size:calc(var(--ph,100vh) * .135);line-height:.95;font-weight:700;white-space:nowrap}
 .pv .dl .dll,.pv .dl .dlr{min-width:0;overflow:hidden;line-height:1.05;white-space:nowrap}.pv .dl .dlr{text-align:right}
-.pv .dl small{display:block;font-size:clamp(10px,calc(var(--ph,100vh) * .036),20px);opacity:.9}.pv .dl .dls{font-family:"Barlow Condensed";font-weight:700;letter-spacing:.5px;font-size:clamp(11px,calc(var(--ph,100vh) * .042),24px);opacity:1;line-height:1.1}
+.pv .dl small{display:block;font-size:clamp(10px,calc(var(--ph,100vh) * .036),20px);opacity:.9}.pv .dl .dls{font-family:var(--f-tit,"Barlow Condensed");font-weight:700;letter-spacing:.5px;font-size:clamp(11px,calc(var(--ph,100vh) * .042),24px);opacity:1;line-height:1.1}
 .pv .dl .dlt{font-size:calc(var(--ph,100vh) * .085);font-weight:700}
 .pv .x{background:none;border:1px solid var(--line);border-radius:8px;color:var(--mute);padding:2px 10px;cursor:pointer}
 .pv .xx{width:clamp(38px,9.4vh,61px);height:clamp(38px,9.4vh,61px);border-radius:12px;border:2px solid var(--line);background:var(--panel2);color:var(--text);font-size:clamp(19px,5.1vh,34px);cursor:pointer;line-height:1}
-.pv .kbtn{height:clamp(34px,8.5vh,54px);padding:0 12px;border-radius:12px;border:2px solid var(--acc-line);background:var(--acc-bg);color:var(--acc-txt);font:700 clamp(15px,4.25vh,29px) 'Barlow Condensed';cursor:pointer;white-space:nowrap}
+.pv .kbtn{height:clamp(34px,8.5vh,54px);padding:0 12px;border-radius:12px;border:2px solid var(--acc-line);background:var(--acc-bg);color:var(--acc-txt);font:700 clamp(15px,4.25vh,29px) var(--f-tit,'Barlow Condensed');cursor:pointer;white-space:nowrap}
 .pv .clock{font:700 clamp(24px,8.5vh,66px)/1 'JetBrains Mono',monospace;color:var(--text)}
 .pv .top{grid-column:1/3;display:grid;grid-template-columns:1fr minmax(90px,.5fr) 1fr;gap:8px;min-height:0}
-.pv .posbig{font:700 clamp(40px,20vh,170px)/.9 'Barlow Condensed';color:var(--text)}
+.pv .posbig{font:700 clamp(40px,20vh,170px)/.9 var(--f-tit,'Barlow Condensed');color:var(--text)}
 .up{color:#3ddc84!important}.down{color:#ff5f5f!important}
 .kp{display:grid;grid-template-columns:repeat(3,64px);gap:8px;justify-content:center}.kp button{height:52px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:22px;cursor:pointer}
 .ks{width:var(--pw,100vw);height:var(--ph,100vh);box-sizing:border-box;padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));display:grid;grid-template-columns:1fr 1.15fr;gap:12px}
 .dashlogo{display:flex;align-items:center;gap:12px;min-width:0}.dashlogo img{height:clamp(38px,12vh,64px);width:auto;display:block}.dashlogo.big{justify-content:center;margin-bottom:2.5vh}.dashlogo.big img{height:clamp(44px,16vh,110px)}.dashlogo .lg-l{display:none}html[data-fondo="claro"] .dashlogo .lg-d{display:none}html[data-fondo="claro"] .dashlogo .lg-l{display:block}
 .ksl{display:flex;flex-direction:column;gap:1.2vh;justify-content:safe center;min-width:0;min-height:0;overflow-y:auto}
-.kst{font:700 clamp(18px,6vh,34px) 'Barlow Condensed'}
-.ksv{font:700 clamp(48px,26vh,180px)/1 'Barlow Condensed';color:var(--acc-txt)}
-.ksgo{height:clamp(40px,13vh,80px);border:0;border-radius:14px;background:var(--accent);color:var(--on-accent);font:700 clamp(18px,6vh,34px) 'Barlow Condensed';cursor:pointer}
+.kst{font:700 clamp(18px,6vh,34px) var(--f-tit,'Barlow Condensed')}
+.ksv{font:700 clamp(48px,26vh,180px)/1 var(--f-tit,'Barlow Condensed');color:var(--acc-txt)}
+.ksgo{height:clamp(40px,13vh,80px);border:0;border-radius:14px;background:var(--accent);color:var(--on-accent);font:700 clamp(18px,6vh,34px) var(--f-tit,'Barlow Condensed');cursor:pointer}
 .ksc{display:flex;flex-wrap:wrap;gap:6px;max-height:18vh;overflow:auto}.ksc .chipd{font-size:clamp(13px,3.4vh,20px);padding:4px 12px}
 .kp2{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:8px}
-.kp2 button{border-radius:14px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:600 clamp(22px,8vh,46px) Inter,sans-serif;cursor:pointer}
+.kp2 button{border-radius:14px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:600 clamp(22px,8vh,46px) var(--f-txt,Inter),sans-serif;cursor:pointer}
 .kp2 button:active{background:var(--acc-bg)}
 .xx2{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--panel2);color:var(--text);font-size:22px;cursor:pointer}
 .rot{display:none}
@@ -123,6 +127,8 @@ body.prot[data-rd="r"] .pv,body.prot[data-rd="r"] .ks{transform:translateX(var(-
 body.prot[data-rd="l"] .pv,body.prot[data-rd="l"] .ks{transform:translateY(var(--pw)) rotate(-90deg)}
 .lockb{height:clamp(34px,8.5vh,54px);min-width:clamp(34px,8.5vh,54px);border-radius:12px;border:2px solid var(--line);background:var(--panel2);color:var(--mute);font-size:clamp(16px,4.2vh,26px);cursor:pointer;padding:0 8px}
 .lockb.on{border-color:var(--acc-line);background:var(--acc-bg);color:var(--acc-txt)}
+.pv .kbtn.recb{font-size:clamp(13px,3.6vh,24px)}
+.pv .kbtn.recb.rec{border-color:var(--vslow);color:var(--vslow)}
 body.plock #chgK{opacity:.6}.pv .kbtn.confirm{opacity:1!important;background:#b3261e;border-color:#b3261e;color:#fff}.pv .dl.tap{cursor:pointer}
 .xx.confirm{background:#b3261e;border-color:#b3261e;color:#fff}@media (orientation:portrait){body.pilot .rot{display:block}}
 tr.click{cursor:pointer}tr.click:hover td{background:var(--hover)}
@@ -142,7 +148,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--hover)}
     <select id="dia"></select>
     <div class="grow"></div>
     <a class="pill" href="mensajes.html" target="_blank" style="text-decoration:none;color:var(--acc-txt)">Mensaje al piloto</a>
-    <div class="tema"><button id="temaBtn" title="Colores de la app"><span class="sw" id="temaSw"></span>Colores</button><div class="tpop" id="temaPop" hidden></div></div>
+    <div class="tema"><button id="temaBtn" title="Colores y letra de la app"><span class="sw" id="temaSw"></span>Colores y letra</button><div class="tpop" id="temaPop" hidden></div></div>
     <span class="pill" id="wsState">Conectando…</span>
     <span class="pill" id="dataState">Cargando sesiones…</span>
   </header>
@@ -150,6 +156,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--hover)}
     <a data-v="ranking" class="on">Karts del día</a>
     <a data-v="pilotos">Pilotos</a>
     <a data-v="score">Score pilotos</a>
+    <a data-v="ana">📊 Análisis de carrera</a>
     <a data-v="pista">En pista ahora</a>
     <a data-v="ing">Estrategia</a>
     <a data-v="sesiones">Sesiones</a>
@@ -171,6 +178,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--hover)}
       <label class="mini" title="Si la pista se va ralentizando (lluvia) o acelerando (se seca, coge goma) durante una sesión, se descuenta de cada vuelta"><input type="checkbox" id="evo" checked> Corregir cambios de pista</label>
       <label class="mini" title="Usa el nivel de cada piloto sacado de todo lo grabado (pestaña Score pilotos) para separar mejor piloto y kart. Solo con el método Modelo."><input type="checkbox" id="useScore"> Usar score general de pilotos</label>
       <label class="mini">Descartar vueltas &gt; <input type="text" id="cut" value="3" style="width:46px;padding:3px 6px">% de la mejor</label>
+      <button class="back" id="algoBtn" title="Explicación paso a paso de cómo se valoran los karts y los pilotos">ℹ️ Cómo se calcula</button>
     </div>
     <div id="selOut"></div>
   </div>
@@ -179,6 +187,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--hover)}
   </section>
   <section class="view" id="v-pilotos"><div id="pilOut"></div></section>
   <section class="view" id="v-score"><div id="scoreOut"></div></section>
+  <section class="view" id="v-ana"><div id="anaOut"></div></section>
   <section class="view" id="v-pista"><div id="pistaOut"></div></section>
   <section class="view" id="v-ing"><div id="ingOut"></div></section>
   <section class="view" id="v-sesiones"><div id="sesOut"></div></section>
@@ -219,7 +228,7 @@ const excluded = new Set(); // sesiones quitadas a mano de la selección
 let clock = null;       // cuenta atrás de la sesión en directo
 let openSes = null, subTab = 'clas';
 const openTeams = new Set(), openDetTeams = new Set();
-document.head.insertAdjacentHTML('beforeend', '<style>' + IngUI.CSS + '</style>');
+document.head.insertAdjacentHTML('beforeend', '<style>' + IngUI.CSS + AnaUI.CSS + '</style>');
 $('kmodal').onclick = e => { if (e.target.id === 'kmodal' || e.target.closest('[data-close]')) $('kmodal').hidden = true; };
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $('kmodal').hidden = true; });
 const opts = { method: 'model', noTraffic: false, cutPct: 3, cond: store.get('cond', 'auto'), evo: store.get('evo', true) };
@@ -235,6 +244,7 @@ document.querySelectorAll('#tabs a').forEach(a => a.onclick = () => {
   if (a.dataset.v === 'piloto') { pilotReady = false; renderPilot(true); }
   if (a.dataset.v === 'circuitos') renderCircs();
   if (a.dataset.v === 'score') renderScore();
+  if (a.dataset.v === 'ana') renderAna(true);
   if (a.dataset.v === 'capturas') renderCapturas();
   if (a.dataset.v === 'pdf') renderPdf();
 });
@@ -243,6 +253,45 @@ $('traffic').onchange = e => { opts.noTraffic = e.target.checked; render(); if (
 $('useScore').checked = !!store.get('useScore', false);
 document.querySelectorAll('#cond button').forEach(x => x.classList.toggle('on', x.dataset.v === opts.cond));
 $('cond').onclick = e => { const b = e.target.closest('button'); if (!b) return; opts.cond = b.dataset.v; store.set('cond', opts.cond); document.querySelectorAll('#cond button').forEach(x => x.classList.toggle('on', x === b)); render(); };
+// ---- "Cómo se calcula": el algoritmo de karts y de pilotos, explicado paso a paso (versión del 01/12/2026) ----
+function openAlgo() {
+  const f2 = x => x.toFixed(2).replace('.', ','), las = C ? lastreOf(C.slug) : null, vr = C ? vrefOf(C.slug) : null, cn = C ? esc(C.nombre) : 'este circuito';
+  const li = a => '<ol class="steps" style="line-height:1.55">' + a.map(x => '<li>' + x + '</li>').join('') + '</ol>';
+  $('kmbox').innerHTML = `<div class="mhead"><div><div class="mtitle">Cómo se calcula</div><div class="mini">Dos pasos, siempre en este orden: primero se valoran los karts y después, con eso, los pilotos.</div></div><button class="mclose" data-close>✕</button></div>
+  <div class="scroll" style="max-height:72vh;overflow:auto;font-size:14px">
+  <h3 style="margin:10px 0 2px">A · Rendimiento del kart</h3>
+  <div class="mini">Pregunta que responde: ¿cuánto corre este kart frente a los demás, lo lleve quien lo lleve?</div>
+  ${li([
+    '<b>Qué vueltas cuentan.</b> Solo las sesiones que marques. De cada tanda se quitan: la primera vuelta (salida), las repetidas por el cronometraje, las imposibles (menos del 60 % de una vuelta normal) y las que son más de un 3 % más lentas que la mejor de esa tanda (trompos, tráfico, errores). Si la pista cambia durante la sesión (se seca, llueve), se corrige. Hacen falta 4 vueltas limpias para que la tanda cuente.',
+    '<b>Ritmo de la tanda.</b> La media de sus 3 mejores vueltas limpias.',
+    '<b>Se compara dentro de su sesión.</b> Cada ritmo se mide contra los demás karts que rodaban en esa misma sesión: misma pista, mismo momento y mismo peso. Por eso al kart no le afectan la lluvia, la categoría ni el lastre.',
+    '<b>Se separa el piloto del kart</b> (modo “Modelo”). Cada ritmo se explica como sesión + piloto + kart. Se resuelve cruzando datos: el mismo piloto con otros karts y el mismo kart con otros pilotos. Un kart que va rápido con varios pilotos distintos es bueno; uno que solo va rápido con un piloto rápido, no necesariamente.',
+    '<b>Prudencia con pocos datos.</b> Cuánto se diferencian de verdad los karts y los pilotos se aprende de las sesiones elegidas. Con pocas tandas, la ventaja de un kart se acerca a cero y sale con más margen de error (±), menos fiabilidad y menos probabilidad de “Top 5”.',
+    '<b>Resultado.</b> “Ventaja” = segundos por vuelta frente a un kart medio (negativo = más rápido). “Pide” y “Evita” eligen por probabilidad de estar entre los 5 mejores o peores. Esto es el modo “Modelo”; los otros dos se explican justo debajo.'])}
+  <h3 style="margin:16px 0 2px">Los tres modos de “Nivelar pilotos”</h3>
+  <div class="mini">Los tres parten de lo mismo: el ritmo de cada tanda (media de sus 3 mejores vueltas limpias) frente a la mediana de su sesión. Cambia cómo se quita el efecto del piloto para quedarse con el del kart.</div>
+  ${li([
+    '<b>Sin nivelar.</b> No se quita nada. La ventaja del kart es la media de lo que sus tandas fueron más rápidas o más lentas que la mediana de su sesión. Si a un kart le tocaron pilotos rápidos, parecerá rápido.',
+    '<b>Vs. su media.</b> Cada piloto se compara <b>consigo mismo</b>. Paso 1: para cada tanda se calcula cuánto fue el piloto más rápido o más lento que la mediana de su sesión. Paso 2: a esa cifra se le resta la media de las <b>otras tandas de ese mismo piloto</b>; lo que queda es lo que ese piloto ganó o perdió con ese kart respecto a lo que él hace normalmente. Paso 3: la ventaja del kart es la media de ese resultado entre todos los pilotos que lo llevaron. <i>Ejemplo:</i> un piloto suele ir 0,40 s más rápido que la mediana; con el kart 12 va 0,70 s más rápido → al kart 12 se le apuntan −0,30 s. Otro piloto que suele ir 0,50 s más lento va con el 12 solo 0,10 s más lento → −0,40 s. Ventaja del kart 12: la media, −0,35 s.',
+    '<b>Lo bueno y lo malo de “Vs. su media”.</b> Es fácil de entender y no depende de ningún cálculo complicado. Pero solo cuentan los pilotos con 2 o más tandas en la selección (las tandas de pilotos sin nombre o con una sola tanda no entran, aunque la columna Tandas las muestre), no hay freno con pocos datos (un kart con una sola tanda válida puede salir muy arriba o muy abajo) y, si un piloto solo llevó dos karts, lo que se le apunta a uno se le quita al otro. Si nadie repite, no se puede calcular.',
+    '<b>Modelo</b> (recomendado). Hace lo mismo que “Vs. su media” pero cruzando a todos los pilotos y todos los karts a la vez, con prudencia cuando hay pocos datos y con margen de error. Es el que se explica en el apartado A.',
+    '<b>Para los pilotos</b>, el modo elegido decide qué “calidad del kart” se usa al dar su nota (apartado B): la de ese modo. En “Sin nivelar” no se descuenta el kart.'])}
+  <h3 style="margin:16px 0 2px">B · Rendimiento del piloto</h3>
+  <div class="mini">Pregunta que responde: ¿qué hizo este piloto con cada kart que llevó, frente a los demás que llevaron ese mismo kart? La posición en carrera no cuenta.</div>
+  ${li([
+    '<b>Kart a kart.</b> De cada piloto con cada kart que ha llevado se toman dos datos: su <b>vuelta rápida</b> con ese kart (la mejor de todas sus tandas con él) y su <b>ritmo</b> con ese kart (sus mejores 3 y 5 vueltas seguidas en carrera; son las columnas “Mejor ritmo 3v / 5v”). En clasificación no hay ritmo: cuentan la vuelta rápida y la segunda, y basta una vuelta.',
+    '<b>Nota con cada kart, en dos partes.</b> Todo se basa en los karts, no en un ranking previo de pilotos. <b>Parte de tiempos con la calidad del kart (80 % en “Modelo”, 70 % en los otros modos)</b>: su tiempo frente a la media, descontando lo bueno o malo que es ese kart en el ranking de karts (paso A). Quien va rápido con un kart mal rankeado se lleva premio. <b>Cara a cara (20 % en “Modelo”, 30 % en los otros modos)</b>: su tiempo frente a los demás que llevaron ese mismo kart en el mismo tramo de pista, tal cual, fueran rápidos o lentos. Si nadie más llevó ese kart, solo cuenta la segunda parte.',
+    '<b>La nota del piloto es la media de sus notas con cada kart</b>, mitad vuelta rápida y mitad ritmo. Dos pilotos que llevaron los mismos karts se ordenan directamente por sus tiempos con esos karts. Un kart llevado en carrera pesa un 50 % más que uno llevado solo en clasificación. En la ficha de cada piloto se ve su nota kart a kart.',
+    `<b>Se iguala el peso a 85 kg.</b> La categoría de peso se lee del nombre de la sesión (“85G R1”, “+75 Carrera 1”) y se aplica el lastre del circuito${las != null ? `: en ${cn}, ${f2(las)} s por cada 10 kg` : ''}. Se cambia en la pestaña Circuitos.`,
+    `<b>La pista.</b> Los tiempos se comparan directamente entre sesiones seguidas con la misma pista, sean de la categoría que sean. Se valoran aparte las sesiones en mojado, las que cambian de pista y las que van más de un 4 % más lentas que la vuelta normal del circuito${vr ? ` (${cn}: ${vr.map(fmtT).join(' / ')})` : ''}. Entre días o tramos distintos se enlaza con los pilotos que repiten.`,
+    '<b>Su propia sesión cuenta un 10 %.</b> Cada sesión se compara con las de su mismo tipo por la mediana de sus 6 mejores (para que los lentos no desvíen la muestra). El 90 % de la diferencia es mérito de sus pilotos: rodar en una sesión rápida se premia, y dominar una carrera poco competitiva no da ventaja.',
+    '<b>Las categorías no dan ventaja.</b> Gold, Silver, Bronze, Pro, Amateur, Alfa y Beta solo sirven para saber que una sesión es más lenta por nivel y no por la pista. Uno de categoría inferior que rueda más rápido queda por delante.',
+    '<b>Resultado.</b> “Nivel” = segundos por vuelta frente al piloto medio (negativo = más rápido); “Veloc.” y “Ritmo” son sus dos mitades. Con pocas tandas el nivel se acerca a la media de su categoría y el margen (±) es mayor: diferencias de menos de 5 centésimas entre dos pilotos son un empate. “grupo 2, 3…” = no comparable con el resto; “≈ orientativo” = enlazado con el resto por menos de 4 pilotos.',
+    '<b>Comprobación automática.</b> Tras cada cálculo se buscan parejas en las que uno es claramente más rápido en todo lo comparable (con la calidad del kart descontada) y aun así queda por detrás. En un día de competición debe dar 0. Al mezclar muchos días o grupos de nivel muy distinto pueden salir algunas: es el efecto de la parte directa, que premia a quien gana a los que llevaron su mismo kart aunque fueran lentos.'])}
+  </div>`;
+  $('kmodal').hidden = false;
+}
+$('algoBtn').onclick = openAlgo;
 $('evo').checked = opts.evo;
 $('evo').onchange = e => { opts.evo = e.target.checked; store.set('evo', opts.evo); SC.res = null; render(); };
 $('useScore').onchange = e => { store.set('useScore', e.target.checked); if (e.target.checked) ensureScore().then(render); else render(); };
@@ -500,6 +549,16 @@ let A = null;
 const isLibre = x => { const t = (x.title || x.group || '').trim(); return /libre|entren|pract|warm|essai/i.test(t) || /^(sesi[oó]n|session)\s*\d+$/i.test(t) || /^\d+\s*['′’]?$/.test(t); };
 // categoría de peso de una sesión, leída del título ("+85 Carrera 1", "Clasi +70 +90"): cada 10 kg son unas 3–4 décimas por vuelta
 const catOf = x => ((x.title || x.group || '').match(/\+\s?\d{2,3}\b/g) || []).map(t => t.replace(/\s/g, '')).join(' ');
+// Lastre: segundos por vuelta que cuestan 10 kg en cada circuito. Manda lo que se ponga en Circuitos; si no, estos valores
+// (dados por el usuario el 01/12/2026); si no hay ninguno, el cálculo usa un 0,6 % de la vuelta.
+const LASTRE_DEF = [[/santos/i, 0.35], [/dr7/i, 0.3], [/henakart/i, 0.2], [/ariza/i, 0.2], [/burgue/i, 0.35], [/cabanillas/i, 0.35]];
+const lastreOf = slug => { const u = (PADM.lastre || {})[slug]; if (u != null && isFinite(u)) return +u; const c = CIRCS.find(x => x.slug === slug), d = LASTRE_DEF.find(([r]) => r.test(slug + ' ' + (c ? c.nombre : ''))); return d ? d[1] : null; };
+// Vuelta orientativa: vuelta normal en seco a 85 kg de cada circuito (dadas por el usuario el 01/12/2026). Sirve para ver cuándo una
+// sesión está más lenta de lo normal. Manda lo que se ponga en Circuitos.
+const VREF_DEF = [[/santos/i, [65.0, 54.9]], [/henakart/i, 36.2], [/ariza/i, 43.6], [/dr7/i, 66.8], [/burgue/i, 72.5], [/cabanillas/i, 48.9]];
+// devuelve una lista: un circuito puede tener varios trazados (Los Santos: 1:05,000 el normal y 54,900 la variante)
+const vrefOf = slug => { const u = (PADM.vref || {})[slug]; if (u != null) { const l = [].concat(u).map(Number).filter(v => v > 0); if (l.length) return l; } const c = CIRCS.find(x => x.slug === slug), d = VREF_DEF.find(([r]) => r.test(slug + ' ' + (c ? c.nombre : ''))); return d ? [].concat(d[1]) : null; };
+const parseLap = v => { v = String(v || '').trim().replace(',', '.'); if (!v) return null; const p = v.split(':'); let x = p.length >= 3 ? +p[0] * 60 + +p[1] + +('0.' + p[2]) : p.length === 2 ? (/^\d{3}$/.test(p[1]) ? +p[0] + +('0.' + p[1]) : +p[0] * 60 + +p[1]) : +v; return isFinite(x) && x >= 15 && x <= 300 ? Math.round(x * 1000) / 1000 : null; };
 const compOn = () => !!(C && store.get('comp_' + C.slug, false));
 const selOff = x => excluded.has(sid(x)) || (compOn() && isLibre(x));
 function render() {
@@ -508,14 +567,14 @@ function render() {
   wxEnsureFor(all);
   const ses = prepSes(filterCond(all.filter(x => !selOff(x)), opts.cond));
   const prior = $('useScore').checked && opts.method === 'model' && SC.res ? SC.res.priorPct : null;
-  A = ses.length ? KartCore.analyze(ses, { method: opts.method, noTraffic: opts.noTraffic, cutPct: opts.cutPct, dropFirst: true, priorPct: prior, evo: opts.evo }) : null;
-  renderSel(all); renderRanking(ses); renderPilotos(ses); renderPista(); renderSes(all); renderIng();
+  A = ses.length ? KartCore.analyze(ses, { method: opts.method, noTraffic: opts.noTraffic, cutPct: opts.cutPct, dropFirst: true, priorPct: prior, evo: opts.evo, w10: lastreOf(C.slug) ?? undefined, refNormal: vrefOf(C.slug) ?? undefined }) : null;
+  renderSel(all); renderRanking(ses); renderPilotos(ses); renderPista(); renderSes(all); renderIng(); renderAna();
 }
 function renderSel(all) {
   const el = $('selOut');
   const order = all.slice().sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
   const on = order.filter(x => !selOff(x));
-  const isRace = x => (x.type || '') !== 'Cronos' && !/clasi|crono|quali|entren|libre|pract|previa/i.test(x.title || '');
+  const isRace = x => (x.type || '') !== 'Cronos' && !/clasi|crono|quali|entren|libre|pract|previa|pole|(^|[^a-z0-9])q\s?\d($|[^a-z0-9])/i.test(x.title || '');
   el.innerHTML = `<div class="card">
     <div class="row" style="margin-bottom:8px"><b style="font-size:13px">Días:</b>${ALLDAYS.slice(0, 30).map(d => `<span class="chipd ${DAYS.has(d) ? 'on' : ''}" data-d="${d}">${fmtD(d)}</span>`).join('')}</div>
     <div class="row"><b style="font-size:13px">Sesiones:</b>
@@ -527,7 +586,7 @@ function renderSel(all) {
     ${(() => { const cats = [...new Set(order.map(catOf).filter(Boolean))].sort(), onC = [...new Set(on.map(catOf).filter(Boolean))];
       if (cats.length < 2) return '';
       return `<div class="row" style="margin-top:6px"><b style="font-size:13px">Peso:</b>${cats.map(c => `<span class="chipd ${onC.length === 1 && onC[0] === c ? 'on' : ''}" data-cat="${esc(c)}">Solo ${esc(c)}</span>`).join('')}
-        ${onC.length > 1 ? `<span class="mini" style="white-space:normal">Mezclas categorías de peso (${onC.map(esc).join(', ')}). La <b>Ventaja</b> y el <b>Nivel</b> ya lo descuentan: cada sesión tiene su propio nivel y cada kart o piloto se mide contra los de su misma sesión. <b>Mejor vuelta</b> y <b>Mejor ritmo</b> son tiempos reales: compáralos solo dentro de una misma categoría.</span>` : ''}</div>`; })()}
+        ${onC.length > 1 ? `<span class="mini" style="white-space:normal">Mezclas categorías de peso (${onC.map(esc).join(', ')}). La <b>Ventaja</b> del kart no se ve afectada (cada kart se mide contra los de su misma sesión) y el <b>Nivel</b> del piloto descuenta el lastre de este circuito (${(lastreOf(C.slug) ?? 0).toFixed(2).replace('.', ',')} s por 10 kg; se cambia en Circuitos). <b>Mejor vuelta</b> y <b>Mejor ritmo</b> son tiempos reales: compáralos solo dentro de una misma categoría.</span>` : ''}</div>`; })()}
     <div class="row" style="margin-top:6px">${(() => { const nw = on.filter(x => condOf(x).wet).length, nd = on.length - nw, used = filterCond(on, opts.cond).length;
       return `<span class="mini">☀️ ${nd} en seco · 💧 ${nw} en mojado${on.some(x => condOf(x).mixed) ? ' · ⛅/🌦 = la pista cambió durante la sesión (corregido)' : ''} · cuentan <b>${used}</b> (${{ auto: nw && nd ? 'Auto: solo las secas' : 'Auto', dry: 'solo seco', wet: 'solo mojado', all: 'todas' }[opts.cond]}) · el detalle de cada una está en la pestaña Sesiones</span>`; })()}
     </div>
@@ -570,29 +629,37 @@ function askClaude(s) {
 // ---------- pilotos: juntar duplicados y quitar de la comparativa ----------
 // Se guarda en data/pilotos.json (para todos los dispositivos) y, mientras no se guarde en la nube, en este navegador.
 // unir: { "NOMBRE ALIAS": "NOMBRE QUE SE QUEDA" } · quitar: [nombres]
-// ---------- colores de la app (fondo + resalte) ----------
+// ---------- colores y letra de la app (fondo + resalte + letra de títulos + letra del texto) ----------
 // Se guarda en este navegador y se manda al canal de ajustes, así sale igual en todos tus dispositivos.
 const TEMA_F = { carbon: ['Carbón', '#0c0d10', '#14161b'], azul: ['Azul noche', '#0a0f1c', '#111a2b'], pizarra: ['Pizarra', '#1c1f25', '#252931'], verde: ['Verde boxes', '#08130f', '#0f1d17'], burdeos: ['Burdeos', '#150a0d', '#1f1015'], negro: ['Negro total', '#000000', '#0b0b0d'], claro: ['Claro (alto contraste)', '#f2f3f5', '#ffffff'] };
 const TEMA_R = { amarillo: ['Amarillo', '#ffd23f'], naranja: ['Naranja', '#ff7a1a'], cian: ['Cian', '#22d3ee'], azul: ['Azul', '#5b9bff'], verde: ['Verde', '#1fbf5b'], rosa: ['Rosa', '#ff5fa8'], blanco: ['Blanco', '#f2f4f8'], amarillof: ['Amarillo flúor', '#e8ff00', 1], verdef: ['Verde flúor', '#39ff14', 1], azulf: ['Azul flúor', '#0096ff', 1], turquesaf: ['Turquesa flúor', '#00ffd0', 1], naranjaf: ['Naranja flúor', '#ff5f00', 1], rojof: ['Rojo intenso', '#ff1f4b', 1], rosaf: ['Rosa flúor', '#ff2fb0', 1], magentaf: ['Magenta', '#f000ff', 1], violetaf: ['Violeta eléctrico', '#a259ff', 1] };
-let TEMA = Object.assign({ f: 'azul', r: 'amarillof' }, store.get('tema', {}));
+// Letras propias (están en fuentes.css y en la carpeta fuentes/). '' = la de siempre.
+const TEMA_L = { zendots: 'Zen Dots', michroma: 'Michroma', audiowide: 'Audiowide', orbitron: 'Orbitron', tektur: 'Tektur', oxanium: 'Oxanium', chakra: 'Chakra Petch', rajdhani: 'Rajdhani', exo2: 'Exo 2', opensans: 'Open Sans' };
+let TEMA = Object.assign({ f: 'azul', r: 'amarillof', lt: '', lx: '' }, store.get('tema', {}));
 function temaApply(t) {
   if (!TEMA_F[t.f]) t.f = 'azul'; if (!TEMA_R[t.r]) t.r = 'amarillof';
-  TEMA = { f: t.f, r: t.r }; store.set('tema', TEMA);
+  if (!TEMA_L[t.lt]) t.lt = ''; if (!TEMA_L[t.lx]) t.lx = '';
+  TEMA = { f: t.f, r: t.r, lt: t.lt, lx: t.lx }; store.set('tema', TEMA);
   const h = document.documentElement;
-  h.dataset.fondo = t.f; h.dataset.resalte = t.r;
+  h.dataset.fondo = t.f; h.dataset.resalte = t.r; h.dataset.lt = t.lt; h.dataset.lx = t.lx;
   document.querySelectorAll('meta[name=theme-color]').forEach(m => m.content = TEMA_F[t.f][1]);
   document.querySelectorAll('meta[name=apple-mobile-web-app-status-bar-style]').forEach(m => m.content = t.f === 'claro' ? 'default' : 'black-translucent');
   const sw = document.getElementById('temaSw'); if (sw) sw.style.background = `linear-gradient(135deg,${TEMA_F[t.f][2]} 50%,${TEMA_R[t.r][1]} 50%)`;
   const pop = document.getElementById('temaPop'); if (pop && !pop.hidden) temaPaint();
 }
-function temaSync() { if (PADM.tema && (PADM.tema.f !== TEMA.f || PADM.tema.r !== TEMA.r)) temaApply(Object.assign({}, PADM.tema)); }
-function temaSet(f, r) { temaApply({ f, r }); AJ_Q = AJ_Q.filter(o => o.o !== 't'); store.set('ajQ', AJ_Q); ajDo([{ o: 't', f: TEMA.f, r: TEMA.r }], true); }
+function temaSync() { const p = PADM.tema; if (p && (p.f !== TEMA.f || p.r !== TEMA.r || (p.lt || '') !== TEMA.lt || (p.lx || '') !== TEMA.lx)) temaApply(Object.assign({}, p)); }
+function temaSet(f, r, lt = TEMA.lt, lx = TEMA.lx) { temaApply({ f, r, lt, lx }); AJ_Q = AJ_Q.filter(o => o.o !== 't'); store.set('ajQ', AJ_Q); ajDo([{ o: 't', f: TEMA.f, r: TEMA.r, lt: TEMA.lt, lx: TEMA.lx }], true); }
 function temaPaint() {
   const pop = document.getElementById('temaPop');
   pop.innerHTML = `<h4>Fondo</h4><div class="row">${Object.entries(TEMA_F).map(([k, v]) => `<button class="tchip${TEMA.f === k ? ' on' : ''}" data-tf="${k}"><span class="sw" style="background:${v[2]}"></span>${v[0]}</button>`).join('')}</div>
     <h4>Resalte · clásicos</h4><div class="row">${Object.entries(TEMA_R).filter(([, v]) => !v[2]).map(([k, v]) => `<button class="tchip${TEMA.r === k ? ' on' : ''}" data-tr="${k}"><span class="sw" style="background:${TEMA.f === 'claro' && k === 'blanco' ? '#111318' : v[1]}"></span>${TEMA.f === 'claro' && k === 'blanco' ? 'Negro' : v[0]}</button>`).join('')}</div>
     <h4>Resalte · flúor e intensos</h4><div class="row">${Object.entries(TEMA_R).filter(([, v]) => v[2]).map(([k, v]) => `<button class="tchip${TEMA.r === k ? ' on' : ''}" data-tr="${k}"><span class="sw" style="background:${TEMA.f === 'claro' && k === 'blanco' ? '#111318' : v[1]}"></span>${TEMA.f === 'claro' && k === 'blanco' ? 'Negro' : v[0]}</button>`).join('')}</div>
+    <h4>Letra de los títulos</h4><div class="row">${[['', 'La de siempre', 'Barlow Condensed']].concat(Object.entries(TEMA_L)).map(([k, n, fam]) => `<button class="tchip tlet${TEMA.lt === k ? ' on' : ''}" data-tlt="${k}" style="font-family:'${fam || n}',sans-serif">${n}</button>`).join('')}</div>
+    <h4>Letra del texto</h4><div class="row">${[['', 'La de siempre', 'Inter']].concat(Object.entries(TEMA_L)).map(([k, n, fam]) => `<button class="tchip tlet${TEMA.lx === k ? ' on' : ''}" data-tlx="${k}" style="font-family:'${fam || n}',sans-serif">${n}</button>`).join('')}</div>
+    <div class="mini" style="margin-bottom:8px">Los tiempos y los números siguen con su letra de cifras, para que las columnas no bailen. En los rótulos del vídeo la letra se elige aparte (Ingeniero de pista → Vídeo → Tipografía).</div>
     <div class="mini" data-ajst>${ajStatusTxt()}</div>`;
+  pop.querySelectorAll('[data-tlt]').forEach(b => b.onclick = e => { e.stopPropagation(); temaSet(TEMA.f, TEMA.r, b.dataset.tlt, TEMA.lx); });
+  pop.querySelectorAll('[data-tlx]').forEach(b => b.onclick = e => { e.stopPropagation(); temaSet(TEMA.f, TEMA.r, TEMA.lt, b.dataset.tlx); });
   pop.querySelectorAll('[data-tf]').forEach(b => b.onclick = e => { e.stopPropagation(); temaSet(b.dataset.tf, TEMA.r); });
   pop.querySelectorAll('[data-tr]').forEach(b => b.onclick = e => { e.stopPropagation(); temaSet(TEMA.f, b.dataset.tr); });
 }
@@ -605,7 +672,7 @@ temaApply(TEMA);
 // El grabador (siempre en marcha) lo lee cada minuto y lo guarda en data/pilotos.json en GitHub. Los demás dispositivos
 // lo ven al momento (leen el canal además del archivo). Nada que configurar.
 const AJ_TOPIC = 'krk-ajustes-7f3c9a51e2d84b06';
-let PADM = { unir: {}, quitar: [], mojado: {}, distintos: [], borrar: [] }, PADM_REMOTE = null;
+let PADM = { unir: {}, quitar: [], mojado: {}, distintos: [], borrar: [], lastre: {} }, PADM_REMOTE = null;
 let AJ_Q = store.get('ajQ', []); // cambios aún sin enviar (sin conexión)
 const admKey = a => JSON.stringify({ u: Object.entries(a.unir || {}).sort(), q: [...(a.quitar || [])].sort(), m: Object.entries(a.mojado || {}).sort(), d: [...(a.distintos || [])].sort() });
 function ajApply(P, o) {
@@ -617,13 +684,16 @@ function ajApply(P, o) {
   else if (o.o === 'd') { if (!P.distintos.includes(o.p)) P.distintos.push(o.p); }
   else if (o.o === 'm') { if (o.v == null) delete P.mojado[o.k]; else P.mojado[o.k] = o.v; }
   else if (o.o === 'b') { if (!P.borrar.includes(o.p)) P.borrar.push(o.p); }
-  else if (o.o === 't') { if (TEMA_F[o.f] && TEMA_R[o.r]) P.tema = { f: o.f, r: o.r }; }
+  else if (o.o === 'v') { P.vref = P.vref || {}; const l = o.v == null ? [] : [].concat(o.v).map(Number).filter(v => v >= 15 && v <= 300); if (!l.length) delete P.vref[o.c]; else P.vref[o.c] = l; }
+  else if (o.o === 'l') { P.lastre = P.lastre || {}; if (o.v == null || !isFinite(o.v)) delete P.lastre[o.c]; else P.lastre[o.c] = +o.v; }
+  else if (o.o === 't') { if (TEMA_F[o.f] && TEMA_R[o.r]) { const q = P.tema || {}, L = (v, old) => v == null ? old || '' : TEMA_L[v] ? v : ''; P.tema = { f: o.f, r: o.r, lt: L(o.lt, q.lt), lx: L(o.lx, q.lx) }; } } // sin letra en el mensaje (versión antigua de la app) = se queda la que había
+  else if (o.o === 'k') { P.karts = P.karts || {}; const g = P.karts[o.k] = P.karts[o.k] || {}; if (o.v == null) delete g[o.e]; else g[o.e] = o.v; if (!Object.keys(g).length) delete P.karts[o.k]; } // cambios de kart en las paradas (Análisis de carrera)
 }
 async function loadPilAdmin() {
   let R = null;
   try { const r = await fetch(RAW + 'data/pilotos.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) R = await r.json(); } catch {}
   PADM_REMOTE = Object.assign({ unir: {}, quitar: [], mojado: {}, distintos: [] }, R || {});
-  const P = { unir: Object.assign({}, PADM_REMOTE.unir), quitar: PADM_REMOTE.quitar.slice(), mojado: Object.assign({}, PADM_REMOTE.mojado), distintos: PADM_REMOTE.distintos.slice(), borrar: [], tema: PADM_REMOTE.tema || null };
+  const P = { unir: Object.assign({}, PADM_REMOTE.unir), quitar: PADM_REMOTE.quitar.slice(), mojado: Object.assign({}, PADM_REMOTE.mojado), distintos: PADM_REMOTE.distintos.slice(), borrar: [], tema: PADM_REMOTE.tema || null, lastre: Object.assign({}, PADM_REMOTE.lastre || {}), vref: Object.assign({}, PADM_REMOTE.vref || {}), karts: JSON.parse(JSON.stringify(PADM_REMOTE.karts || {})) };
   // lo enviado desde cualquier dispositivo que el grabador aún no ha guardado en el archivo
   try {
     const t = await (await fetch(`https://ntfy.sh/${AJ_TOPIC}/json?poll=1&since=${PADM_REMOTE._ultimo || '12h'}`, { cache: 'no-store' })).text();
@@ -642,6 +712,8 @@ async function loadPilAdmin() {
   }
   store.get('pilNo', []).forEach(p => { p = p.split('|').sort().join('|'); if (!PADM.distintos.includes(p)) ops.push({ o: 'd', p }); });
   store.set('pilAdmin', null); store.set('pilNo', []);
+  // cambios de kart marcados en este dispositivo en los 2 últimos días que aún no han llegado al archivo: se reenvían
+  { const loc = store.get('anaMarks', {}), keep = {}; Object.entries(loc).forEach(([id, x]) => { if (!x || Date.now() - x.t > 48 * 3600e3) return; keep[id] = x; const [k, e] = id.split('¦'); if (x.v != null && ((PADM.karts || {})[k] || {})[e] === undefined) ops.push({ o: 'k', k, e, v: x.v }); }); store.set('anaMarks', keep); }
   if (ops.length) ajDo(ops, true);
   ajFlush(); ajListen();
 }
@@ -684,7 +756,7 @@ const isOut = n => PADM.quitar.includes(n);
 const junkName = n => !n || /^KART\s*\d+$/.test(n);
 // copia de las sesiones con los nombres ya unidos y sin los pilotos quitados
 function prepSes(list) {
-  return list.map(s => Object.assign({}, s, { id: s.id || s.title + s.time,
+  return list.map(s => Object.assign({}, s, { id: s.id || s.title + s.time, wet: (() => { try { return condOf(s).wet ? 1 : 0; } catch { return 0; } })(),
     stints: s.stints.map(t => Object.assign({}, t, { driver: canon(t.driver) })).filter(t => !isOut(t.driver)) }));
 }
 function admMerge(keep, others) { keep = canon(keep); ajDo(others.map(canon).filter(o => o !== keep).map(a => ({ o: 'u', a, k: keep }))); }
@@ -1105,7 +1177,7 @@ async function ensureScore() {
   Object.entries(ALLD.sessions).forEach(([slug, list]) => {
     const ses = prepSes(list.filter(s => !isDel(s) && !offS.has(sesKey(slug, s)) && (SC.cond === 'all' || condOf(s).wet === (SC.cond === 'wet')))).map(s => Object.assign(s, { stints: s.stints.filter(t => !offP.has(t.driver)) })).filter(s => s.stints.length);
     if (!ses.length) return;
-    const R = KartCore.analyze(ses, { method: 'model', noTraffic: opts.noTraffic, cutPct: opts.cutPct, dropFirst: true, maxDeltaPct: 6, evo: opts.evo });
+    const R = KartCore.analyze(ses, { method: 'model', noTraffic: opts.noTraffic, cutPct: opts.cutPct, dropFirst: true, maxDeltaPct: 6, evo: opts.evo, w10: lastreOf(slug) ?? undefined, refNormal: vrefOf(slug) ?? undefined });
     if (!R.stints.length) return;
     per[slug] = { refLap: R.refLap, drivers: R.drivers.filter(d => !junkName(d.driver)).map(d => ({ driver: d.driver, pct: d.skill / R.refLap * 100, sec: d.skill, n: d.n, best: d.best, b3: d.b3, b5: d.b5, karts: d.karts })) };
     if (SC_OFF().has(slug)) return;
@@ -1197,6 +1269,20 @@ function scoreFicha(name) {
 // ---------- ranking de pilotos ----------
 const DCLS = [['Élite', '#b38cff'], ['Muy rápido', '#3ddc84'], ['Medio', '#c9cdd6'], ['Lento', '#ffa24c'], ['Principiante', '#ff5f5f']];
 let pilMin = 1;
+// línea de contexto del nivel de pilotos: peso, tramos de pista, grupos no comparables y comprobación automática
+function pilNote() {
+  const p = A && A.pil; if (!p) return '';
+  const f2 = x => x.toFixed(2).replace('.', ','), out = [];
+  if (p.kgs.length && (p.kgs.length > 1 || p.kgs[0] !== p.kgRef)) out.push(`Peso: categorías de ${p.kgs.join(', ')} kg igualadas a ${p.kgRef} kg (${f2(p.w10)} s por cada 10 kg; se cambia en Circuitos)`);
+  out.push(`Sesión: cada una se compara con las de su mismo tipo por la mediana de sus 6 mejores, y esa diferencia cuenta un ${Math.round((p.sesShare ?? 0.1) * 100)} % (máx. descontado aquí: ${f2(p.sesMax || 0)} s); el resto es mérito de sus pilotos`);
+  if (p.ref) out.push(`Vuelta normal del circuito ${p.ref.laps.map(fmtT).join(' / ')}: ${p.ref.lentas ? `<b>${p.ref.lentas} de ${p.ref.n} sesiones más lentas de lo normal</b> (más de un 4 %: pista en peores condiciones o grupo muy lento), cada una se valora aparte` : 'todas las sesiones en condiciones normales'}${p.ref.otro ? ` · ${p.ref.otro} sesiones mucho más rápidas (otro trazado o kart): ahí no se usa` : ''}`);
+  if (p.cats && p.cats.length > 1) out.push(`Categorías por el nombre de la sesión (solo sirven para saber que una sesión es más lenta por nivel y no por la pista), nivel medio: ${p.cats.map(c => ({ m3: 'Gold', m2: 'Silver', m1: 'Bronze', p2: 'Pro', p1: 'Amateur', a2: 'Alfa', a1: 'Beta' })[c.f + c.t] + (c.kg ? ' ' + c.kg : '') + ' ' + fmt(c.nivel) + ' s').join(' · ')}`);
+  if (p.blocks > 1) out.push(`${p.blocks} tramos de pista distintos (cambios de pista, lluvia u otro día): entre tramos se compara con los pilotos que repiten`);
+  if (p.islas.length > 1) out.push(`<b>${p.islas.slice(1).reduce((a, b) => a + b, 0)} pilotos no comparables</b> con el grupo principal (marcados “grupo 2, 3…”)`);
+  if (p.debiles) out.push(`<b>${p.debiles} pilotos “≈ orientativo”</b>: rodaron con otra pista y se enlazan con el resto por menos de 4 pilotos que repiten`);
+  out.push(p.check.bad ? `<b style="color:var(--bad,#f87171)">Comprobación: en ${p.check.bad} de ${p.check.pairs} parejas el más rápido por tiempos queda por detrás</b> (p. ej. ${p.check.list.slice(0, 3).map(x => esc(x[0]) + ' / ' + esc(x[1])).join(' · ')}); pasa al mezclar grupos de nivel muy distinto, por comparar a cada uno con quienes llevaron su mismo kart` : `Comprobación automática: ${p.check.pairs} parejas con uno claramente más rápido, 0 contradicciones`);
+  return `<br><span style="opacity:.85">${out.join(' · ')}.</span>`;
+}
 function renderPilotos(ses) {
   const el = $('pilOut');
   if (!A || !A.drivers.length) { el.innerHTML = `<div class="card empty">No hay vueltas en la selección (${daysLabel()}). <button class="back" id="pilMgr0">👥 Juntar / quitar pilotos</button></div>`; $('pilMgr0').onclick = () => openMgr(); return; }
@@ -1212,20 +1298,21 @@ function renderPilotos(ses) {
       <button class="back" id="pilMgr">👥 Juntar / quitar pilotos${newDupCount() ? ` · <b style="color:var(--acc-txt)">${newDupCount()} posibles duplicados nuevos</b>` : ''}${PADM.quitar.length || Object.keys(PADM.unir).length ? ` (${Object.keys(PADM.unir).length} juntados · ${PADM.quitar.length} quitados)` : ''}</button>
       <span class="mini" data-ajst>${ajStatusTxt()}</span>
     </div>
-    <div class="card scroll"><div class="mini" style="margin-bottom:6px">Nivel = segundos por vuelta frente al piloto medio <b>con el kart ya descontado</b> (negativo = más rápido). Mismo modelo que el ranking de karts: separa lo que es mérito del piloto, del kart y de las condiciones de cada sesión. Pulsa un piloto para ver sus tandas.${A.priorUsed ? ` <b>Usando el score general</b> para ${A.priorUsed} pilotos.` : ''}</div>
-    <table><thead><tr><th class="l">#</th><th class="l">Piloto</th><th class="l">Clase</th><th>Nivel</th><th class="hm">±</th><th>Fiabilidad</th>${G ? '<th title="Score general (pestaña Score pilotos)">Score</th>' : ''}<th title="Media de lo buenos que fueron sus karts (negativo = le tocaron buenos)">Suerte con el kart</th><th title="Posición final media en las sesiones elegidas">Pos. media</th><th class="hm">Tandas</th><th class="l hm">Karts</th><th>Mejor vuelta</th><th title="Mejor media de 3 vueltas seguidas">Mejor ritmo 3v</th><th title="Mejor media de 5 vueltas seguidas">Mejor ritmo 5v</th></tr></thead><tbody>
+    <div class="card scroll"><div class="mini" style="margin-bottom:6px">Nivel = segundos por vuelta frente al piloto medio (negativo = más rápido), en dos pasos: primero se valoran los karts con las sesiones elegidas y después se mide al piloto <b>kart a kart</b>: su vuelta rápida y su ritmo (mejores 3 y 5 vueltas seguidas en carrera) con cada kart que llevó, igualado a 85 kg. Con cada kart, el ${Math.round((1 - ((A && A.pil && A.pil.dirW) ?? 0.2)) * 100)} % de la nota es su tiempo descontando la calidad del kart en el ranking (ir rápido con un kart malo tiene premio) y el ${Math.round(((A && A.pil && A.pil.dirW) ?? 0.2) * 100)} % es el cara a cara con los demás que llevaron ese mismo kart. Su nivel es la media de sus notas con cada kart (columna Veloc. = vuelta rápida, Ritmo = ritmo). La categoría no da ventaja a nadie. En clasificación no hay ritmo: cuentan la vuelta rápida y la segunda (basta una vuelta). Un kart llevado en carrera pesa un 50 % más que uno llevado solo en clasificación. Su sesión cuenta un 10 %, medida con los 6 mejores. Pulsa un piloto para ver sus tandas, o <a href="#" id="pilAlgo" style="color:var(--acc-txt)">ℹ️ cómo se calcula</a>.${pilNote()}${A.priorUsed ? ` <b>Usando el score general</b> para ${A.priorUsed} pilotos.` : ''}</div>
+    <table><thead><tr><th class="l">#</th><th class="l">Piloto</th><th class="l">Clase</th><th>Nivel</th><th title="Velocidad: su vuelta rápida con cada kart frente a los demás con ese kart">Veloc.</th><th title="Ritmo: sus mejores 3 y 5 vueltas seguidas en carrera con cada kart frente a los demás con ese kart">Ritmo</th><th class="hm">±</th><th>Fiabilidad</th>${G ? '<th title="Score general (pestaña Score pilotos)">Score</th>' : ''}<th title="Media de lo buenos que fueron sus karts (negativo = le tocaron buenos)">Suerte con el kart</th><th title="Posición final media en las sesiones elegidas">Pos. media</th><th class="hm">Tandas</th><th class="l hm">Karts</th><th>Mejor vuelta</th><th title="Mejor media de 3 vueltas seguidas">Mejor ritmo 3v</th><th title="Mejor media de 5 vueltas seguidas">Mejor ritmo 5v</th></tr></thead><tbody>
     ${all.map((d, i) => { const [cn, cc] = DCLS[Math.min(4, Math.floor((all.length > 1 ? i / (all.length - 1) : 0.5) * 5))]; const [rc, rl] = rel(d);
       const lc = d.kartLuck <= -0.08 ? 't-fast' : d.kartLuck >= 0.08 ? 't-slow' : '';
-      return `<tr class="click" data-d="${esc(d.driver)}"><td class="l mini">${i + 1}</td><td class="l"><b>${esc(d.driver)}</b></td><td class="l" data-v="${-d.skill}"><span class="kcls" style="color:${cc};border-color:${cc}55;background:${cc}14">${cn}</span></td>
-        <td class="num ${d.skill < -0.15 ? 't-fast' : d.skill > 0.15 ? 't-slow' : ''}">${fmt(d.skill)} s</td><td class="num hm mini">${d.se.toFixed(2).replace('.', ',')}</td><td data-v="${d.n}"><span class="badge ${rc}">${rl}</span></td>
+      return `<tr class="click" data-d="${esc(d.driver)}"><td class="l mini">${i + 1}</td><td class="l"><b>${esc(d.driver)}</b>${d.cat ? ` <span class="mini" style="opacity:.7" title="Categoría leída del nombre de sus sesiones">${d.cat}</span>` : ''}${d.isla ? ` <span class="badge baja" title="Sin pista ni pilotos en común con el grupo principal: su nivel solo vale dentro de su grupo">grupo ${d.isla + 1}</span>` : d.debil ? ` <span class="badge media" title="Rodó con otra pista (otro tramo del día u otro día) y se compara con el resto a través de menos de 4 pilotos que repiten: orientativo">≈ orientativo</span>` : ''}</td><td class="l" data-v="${-d.skill}"><span class="kcls" style="color:${cc};border-color:${cc}55;background:${cc}14">${cn}</span></td>
+        <td class="num ${d.skill < -0.15 ? 't-fast' : d.skill > 0.15 ? 't-slow' : ''}">${fmt(d.skill)} s</td><td class="num mini">${d.spd == null ? '–' : fmt(d.spd)}</td><td class="num mini">${d.rit == null ? '–' : fmt(d.rit)}</td><td class="num hm mini">${d.se.toFixed(2).replace('.', ',')}</td><td data-v="${d.n}"><span class="badge ${rc}">${rl}</span></td>
         ${G ? `<td class="num">${G[d.driver] ? scoreOf(G[d.driver].pct) : '–'}</td>` : ''}
-        <td class="num ${lc}">${opts.method === 'raw' ? '–' : fmt(d.kartLuck)}</td><td class="num" data-v="${d.avgPos ?? 999}">${d.avgPos != null ? d.avgPos.toFixed(1).replace('.', ',') : '–'}</td><td class="num hm">${d.n}</td><td class="l hm" data-v="${d.kartLuck}">${d.karts.slice().sort((x, y) => (keff[x] ?? 9) - (keff[y] ?? 9)).map(k => `<b class="${keff[k] != null ? tier(keff[k])[0] : ''}" style="font:700 16px 'Barlow Condensed';margin-right:7px" title="Kart ${esc(k)}: ${keff[k] != null ? fmt(keff[k]) + ' s' : 'sin datos'}">${esc(k)}</b>`).join('')}</td>
+        <td class="num ${lc}">${opts.method === 'raw' ? '–' : fmt(d.kartLuck)}</td><td class="num" data-v="${d.avgPos ?? 999}">${d.avgPos != null ? d.avgPos.toFixed(1).replace('.', ',') : '–'}</td><td class="num hm">${d.n}</td><td class="l hm" data-v="${d.kartLuck}">${d.karts.slice().sort((x, y) => (keff[x] ?? 9) - (keff[y] ?? 9)).map(k => `<b class="${keff[k] != null ? tier(keff[k])[0] : ''}" style="font:700 16px var(--f-tit,'Barlow Condensed');margin-right:7px" title="Kart ${esc(k)}: ${keff[k] != null ? fmt(keff[k]) + ' s' : 'sin datos'} · ${(d.kartsN || {})[k] || 1} tanda(s)">${esc(k)}${(d.kartsN || {})[k] > 1 ? `<small style="font:600 11px var(--f-txt,Inter),sans-serif;opacity:.75">×${d.kartsN[k]}</small>` : ''}</b>`).join('')}</td>
         <td class="num ${d.best === dayBest ? 'purple' : ''}">${fmtT(d.best)}</td><td class="num ${d.b3 === b3 ? 'purple' : ''}">${fmtT(d.b3)}</td><td class="num ${d.b5 === b5 ? 'purple' : ''}">${fmtT(d.b5)}</td></tr>`; }).join('')}
     </tbody></table>
-    <div class="mini" style="margin-top:6px">Clase por quintiles: Élite (20% más rápido), Muy rápido, Medio, Lento, Principiante · Karts: con el mismo color que tienen en “Karts del día” para estas mismas sesiones (verde = rápido, rojo = lento), ordenados del mejor al peor · Fiabilidad: alta con 4+ tandas · ± = margen de error · Mejor ritmo 3v / 5v = su mejor media de 3 / 5 vueltas seguidas en una misma tanda, sin la vuelta de salida (en morado, el mejor de la lista) · En carreras por equipos sin nombres de piloto, el “piloto” es el equipo.</div></div>`;
+    <div class="mini" style="margin-top:6px">Clase por quintiles: Élite (20% más rápido), Muy rápido, Medio, Lento, Principiante · Karts: con el mismo color que tienen en “Karts del día” para estas mismas sesiones (verde = rápido, rojo = lento), ordenados del mejor al peor · ×2 = tandas con ese kart · Suerte con el kart = media de los karts distintos que ha llevado (mismos karts, misma suerte) · Fiabilidad: alta con 4+ tandas · ± = margen de error · Mejor ritmo 3v / 5v = su mejor media de 3 / 5 vueltas seguidas en una misma tanda, sin la vuelta de salida (en morado, el mejor de la lista) · En carreras por equipos sin nombres de piloto, el “piloto” es el equipo.</div></div>`;
   $('pilAll').onclick = () => { DAYS = new Set(ALLDAYS); loadDays(); refreshRecorded(); };
   $('pilToday').onclick = () => { DAYS = new Set([today()]); loadDays(); refreshRecorded(); };
   $('pilMgr').onclick = () => openMgr();
+  if ($('pilAlgo')) $('pilAlgo').onclick = e => { e.preventDefault(); openAlgo(); };
   el.querySelectorAll('#pilMin button').forEach(b => b.onclick = () => { pilMin = +b.dataset.n; render(); });
   makeSortable(el.querySelector('table'), 'pilotos');
   el.querySelectorAll('tr[data-d]').forEach(tr => tr.onclick = () => {
@@ -1233,12 +1320,14 @@ function renderPilotos(ses) {
     const rows = d.stints.slice().sort((a, b) => String(a.session).localeCompare(String(b.session)));
     const sl = id => { const s = ses.find(x => (x.id || x.title + x.time) === id); return s ? (DAYS.size > 1 ? fmtD(s.date) + ' ' : '') + s.time + ' · ' + (s.title || s.type) : id; };
     const al = Object.entries(PADM.unir).filter(([, k]) => k === d.driver).map(([a]) => a);
-    $('kmbox').innerHTML = `<div class="mhead"><div><div class="mtitle">${esc(d.driver)}</div><div class="mini">Nivel ${fmt(d.skill)} s/vuelta (kart descontado) · ${d.n} tandas · suerte con el kart ${fmt(d.kartLuck)} s${G && G[d.driver] ? ' · score general ' + scoreOf(G[d.driver].pct) : ''}</div>${al.length ? `<div class="mini">También aparece como: ${al.map(esc).join(', ')}</div>` : ''}
+    $('kmbox').innerHTML = `<div class="mhead"><div><div class="mtitle">${esc(d.driver)}</div><div class="mini">Nivel ${fmt(d.skill)} s/vuelta${d.spd != null ? ` (velocidad ${fmt(d.spd)} · ritmo ${fmt(d.rit)})` : ''} · ${d.n} tandas · suerte con el kart ${fmt(d.kartLuck)} s${G && G[d.driver] ? ' · score general ' + scoreOf(G[d.driver].pct) : ''}</div>${al.length ? `<div class="mini">También aparece como: ${al.map(esc).join(', ')}</div>` : ''}
         <div class="row" style="margin-top:6px"><button class="back" id="fJoin">🔗 Juntar con otro nombre…</button><button class="back" id="fOut">🚫 Quitar de la comparativa</button></div></div><button class="mclose" data-close>✕</button></div>
       <div class="mstats"><div><span>Mejor vuelta</span><b class="num purple">${fmtT(d.best)}</b></div><div><span>Mejor ritmo 3v</span><b class="num">${fmtT(d.b3)}</b></div><div><span>Mejor ritmo 5v</span><b class="num">${fmtT(d.b5)}</b></div></div>
-      <div class="scroll"><table><thead><tr><th class="l">Sesión</th><th style="text-align:center">Kart</th><th>Calidad del kart</th><th>Ritmo</th><th>Ritmo 3v</th><th>Ritmo 5v</th><th>Vs. media sesión</th><th>Mejor vuelta</th><th>Pos.</th></tr></thead><tbody>
-      ${rows.map(t => { const ke = keff[t.kart]; const [c] = tier(ke ?? 0); return `<tr><td class="l">${esc(sl(t.session))}</td><td class="k ${c}">${esc(t.kart)}</td><td class="num ${c}">${ke == null ? '–' : fmt(ke)}</td><td class="num">${fmtT(t.pace)}</td><td class="num">${fmtT(t.b3)}</td><td class="num">${fmtT(t.b5)}</td><td class="num">${fmt(t.delta)}</td><td class="num purple">${fmtT(t.best)}</td><td class="num">${t.pos ?? ''}</td></tr>`; }).join('')}
-      </tbody></table></div><div class="mini" style="margin-top:6px">“Ritmo” = media de sus 3 mejores vueltas limpias de la tanda (la que usa el modelo). “Ritmo 3v / 5v” = mejor media de 3 / 5 vueltas seguidas. “Vs. media sesión” = lo que fue más rápido (−) o lento (+) que la media de esa sesión, sin descontar el kart.</div>`;
+      ${(d.porKart || []).length ? `<div class="mini" style="margin:8px 0 4px"><b>Nota kart a kart</b> (negativo = mejor) · con cada kart: ${Math.round((1 - ((A && A.pil && A.pil.dirW) ?? 0.2)) * 100)} % su tiempo descontando la calidad del kart según el ranking de karts y ${Math.round(((A && A.pil && A.pil.dirW) ?? 0.2) * 100)} % el cara a cara con los demás que llevaron ese mismo kart, tal cual. Su nivel es la media de estas notas.</div>
+    <div class="scroll" style="margin-bottom:10px"><table><thead><tr><th>Kart</th><th>Vuelta rápida</th><th>Ritmo 3v</th><th>Ritmo 5v</th><th title="Ventaja de ese kart en el ranking de karts (negativo = kart rápido, positivo = kart lento)">Calidad del kart</th><th title="Su tiempo frente a los demás que llevaron ese mismo kart, sin más ajustes">Frente a los demás</th><th title="Su tiempo frente a la media, descontando la calidad del kart">Con el kart descontado</th><th>Nota</th><th>Otros pilotos con ese kart</th></tr></thead><tbody>${d.porKart.map(q => `<tr><td class="kn">${esc(q.kart)}</td><td class="num purple">${fmtT(q.vr)}</td><td class="num">${q.b3 != null ? fmtT(q.b3) : '–'}</td><td class="num">${q.b5 != null ? fmtT(q.b5) : '–'}</td><td class="num">${q.kartQ != null ? fmt(q.kartQ) : '–'}</td><td class="num">${q.dir != null ? fmt(q.dir) : '–'}</td><td class="num">${fmt(q.cal)}</td><td class="num"><b>${fmt(q.nota)} s</b></td><td class="num">${q.otros}</td></tr>`).join('')}</tbody></table></div>` : ''}
+    <div class="scroll"><table><thead><tr><th class="l">Sesión</th><th style="text-align:center">Kart</th><th>Calidad del kart</th><th>Ritmo</th><th>Ritmo 3v</th><th>Ritmo 5v</th><th>Peso</th><th>Vs. pista</th><th>Mejor vuelta</th><th>Pos.</th></tr></thead><tbody>
+      ${rows.map(t => { const ke = keff[t.kart]; const [c] = tier(ke ?? 0); return `<tr><td class="l">${esc(sl(t.session))}</td><td class="k ${c}">${esc(t.kart)}</td><td class="num ${c}">${ke == null ? '–' : fmt(ke)}</td><td class="num">${fmtT(t.pace)}</td><td class="num">${t.b3 != null ? fmtT(t.b3) : '–'}</td><td class="num">${t.b5 != null ? fmtT(t.b5) : '–'}</td><td class="num mini">${t.kg != null ? t.kg + ' kg' : '–'}</td><td class="num">${t.lvl != null ? fmt(t.lvl) : fmt(t.delta)}</td><td class="num purple">${fmtT(t.best)}</td><td class="num">${t.pos ?? ''}</td></tr>`; }).join('')}
+      </tbody></table></div><div class="mini" style="margin-top:6px">“Ritmo” = media de sus 3 mejores vueltas limpias de la tanda (la que usa el modelo). “Ritmo 3v / 5v” = mejor media de 3 / 5 vueltas seguidas. “Vs. pista” = lo que fue más rápido (−) o lento (+) en esa tanda que un piloto medio con esa misma pista, con el kart y el peso ya descontados (es lo que cuenta para su nivel).</div>`;
     $('kmodal').hidden = false;
     $('fJoin').onclick = () => openMgr(d.driver);
     $('fOut').onclick = () => { if (!confirm(`¿Quitar ${d.driver} de la comparativa? Sus vueltas dejan de contar en los rankings (puedes recuperarlo luego en “Juntar / quitar pilotos”).`)) return; admRemove([d.driver]); $('kmodal').hidden = true; };
@@ -1285,7 +1374,7 @@ function renderIng() {
   const running = ING.mode === 'live' && ING.start;
   const presetName = P[cfg.preset] ? P[cfg.preset].name : 'Reglamento propio';
   const setup = `<div class="card">
-    <div class="row" style="justify-content:space-between"><b style="font:700 20px 'Barlow Condensed'">Estrategia</b>
+    <div class="row" style="justify-content:space-between"><b style="font:700 20px var(--f-tit,'Barlow Condensed')">Estrategia</b>
       <span class="seg" id="ingMode"><button data-m="live" class="${ING.mode === 'live' ? 'on' : ''}">Carrera real</button><button data-m="sim" class="${ING.mode === 'sim' ? 'on' : ''}">Probar con simulación</button></span></div>
     <div class="row" style="margin-top:10px;gap:14px">
       <div><span class="mini">1 · Reglamento</span><div class="row"><b>${esc(presetName)}</b><span class="mini">${cfg.dur}′ · ${cfg.stopsMin} paradas · relevo mín. ${cfg.stintMin}′${cfg.stintMax < cfg.dur ? ' · máx. ' + cfg.stintMax + '′' : ''} · ${cfg.rows} fila${cfg.rows > 1 ? 's' : ''} de ${cfg.boxKarts} karts</span><button class="back" id="ingEdit">✏️ Editar reglamento</button></div></div>
@@ -1439,7 +1528,7 @@ function renderPista() {
   const allPace = [];
   { const by = {}; live.laps.forEach(l => (by[l.row + '|' + l.driver] = by[l.row + '|' + l.driver] || []).push(l.t)); Object.values(by).forEach(ls => { const b = Ingeniero.bestN(ls, 5); if (b) allPace.push(b); }); }
   el.innerHTML = `<div class="card scroll">
-    <div class="row" style="margin-bottom:8px"><b style="font:700 20px 'Barlow Condensed'">${esc([live.title1, live.title2].filter(Boolean).join(' – ') || 'Sesión actual')}</b>
+    <div class="row" style="margin-bottom:8px"><b style="font:700 20px var(--f-tit,'Barlow Condensed')">${esc([live.title1, live.title2].filter(Boolean).join(' – ') || 'Sesión actual')}</b>
       ${fl ? `<span class="flag" style="background:${fl[1]}">${fl[0]}</span>` : ''}<span>${dyn}</span><span class="mini">${esc(live.track || '')}</span></div>
     <table><thead><tr>${cols.map(([i, t]) => `<th class="${left(t) ? 'l' : ''}">${t === 'sta' ? '' : esc(live.titles?.[i] || t)}</th>`).join('')}<th>Ritmo 3v</th><th>Ritmo 5v</th><th>Pos. ritmo</th><th>Kart hoy</th></tr></thead><tbody>
     ${rows.map(([rid, r]) => {
@@ -1543,7 +1632,7 @@ function renderDetail(el, s) {
     body = s.comentarios && s.comentarios.length ? `<table><tbody>${s.comentarios.map(c => `<tr><td class="l num" style="width:60px">${esc(c.hora)}</td><td class="l" style="white-space:normal">${esc(c.texto)}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">Sin comentarios de dirección de carrera.</div>';
   }
   el.innerHTML = `<div class="card scroll">
-    <div class="row"><button class="back" id="back">← Sesiones</button><div><b style="font:700 20px 'Barlow Condensed'">${esc(s.title || s.type)}</b>
+    <div class="row"><button class="back" id="back">← Sesiones</button><div><b style="font:700 20px var(--f-tit,'Barlow Condensed')">${esc(s.title || s.type)}</b>
     <div class="mini">${esc(s.time)} · ${esc(s.pista || '')} · ${st.length} pilotos · ${allLaps.length} vueltas · mejor ${fmtT(sbest)}${s.envivo ? ' · <span style="color:var(--vslow)">en curso</span>' : ''}</div></div></div>
     ${tarde ? `<div class="warn-inc">⚠ <b>Grabación incompleta:</b> empieza en la vuelta ${tarde.desde}${tarde.total ? ' de ' + tarde.total : ''}. Faltan las ${tarde.desde - 1} primeras vueltas porque el grabador se conectó con la sesión ya empezada. Para completarla, sube el PDF de Apex de esta sesión en “Importar PDF”.</div>` : ''}
     ${(() => { const cd = condOf(s), man = (PADM.mojado || {})[sk(s)];
@@ -1560,6 +1649,22 @@ function renderDetail(el, s) {
   if ($('delS')) $('delS').onclick = () => { if (confirm(`¿Borrar la sesión ${s.time} ${s.title || s.type}?\nDeja de contar en todos los rankings.`)) delSessions([s]); };
   el.querySelectorAll('.sub button').forEach(b => b.onclick = () => { subTab = b.dataset.t; renderDetail(el, s); });
   el.querySelectorAll('tr.team[data-team]').forEach(tr => tr.onclick = () => { const k = tr.dataset.team; openDetTeams.has(k) ? openDetTeams.delete(k) : openDetTeams.add(k); renderDetail(el, s); });
+}
+// ================= ANÁLISIS DE CARRERA =================
+// Ritmo de un piloto frente al resto, relevos, paradas (con o sin cambio de kart), tendencias y cara a cara con rivales.
+// El cálculo está en analisis.js y la pantalla en analisis-ui.js. Las marcas de cambio de kart se guardan solas como el resto de ajustes.
+let anaSig = '';
+function renderAna(force) {
+  const el = $('anaOut'); if (!el || !C || !$('v-ana').classList.contains('on')) return;
+  const all = sessionsToday();
+  const sig = all.map(s => sid(s) + ':' + s.stints.reduce((x, t) => x + t.laps.length, 0)).join('|') + JSON.stringify(PADM.karts || {}) + opts.cutPct + [...DAYS].join() + Object.keys(PADM.unir).length + (A ? A.karts.length : 0);
+  if (!force && sig === anaSig) return; anaSig = sig;
+  const keff = {}; (A ? A.karts : []).forEach(k => keff[String(k.kart)] = k.effect);
+  AnaUI.render(el, { sessions: all, sid, esc, fmtT, fmt, canon, store, cutPct: opts.cutPct, days: ALLDAYS, daysOn: DAYS, fmtD, keff, circuit: C.nombre, namesKey: Object.keys(PADM.unir).length,
+    toggleDay: d => { if (DAYS.has(d) && DAYS.size > 1) DAYS.delete(d); else DAYS.add(d); loadDays(); refreshRecorded(); },
+    marksGet: s => (PADM.karts || {})[sk(s)] || {},
+    marksSet: (s, e, v) => { const k = sk(s); ajDo([{ o: 'k', k, e, v }], true); const loc = store.get('anaMarks', {}); loc[k + '¦' + e] = { v, t: Date.now() }; store.set('anaMarks', loc); },
+    syncTxt: ajStatusTxt, sortable: makeSortable, rerender: () => renderAna(true) });
 }
 // ================= VISTA PILOTO =================
 let pilotKart = store.get('pilotKart', '');
@@ -1655,7 +1760,7 @@ async function rbPendList() { const cur = RBX.rec ? RBX.rec.id : null; return (a
 async function rbPendPaint() {
   let n = 0; try { n = (await rbPendList()).length; } catch (e) {}
   let p = $('rbPend');
-  if (!p) { p = document.createElement('button'); p.id = 'rbPend'; p.style.cssText = 'position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:60;padding:9px 14px;border-radius:99px;border:1px solid var(--acc-line);background:var(--panel);color:var(--text);font:600 14px Inter,system-ui,sans-serif;box-shadow:0 6px 20px #0008;max-width:calc(100vw - 24px)'; document.body.appendChild(p);
+  if (!p) { p = document.createElement('button'); p.id = 'rbPend'; p.style.cssText = 'position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:60;padding:9px 14px;border-radius:99px;border:1px solid var(--acc-line);background:var(--panel);color:var(--text);font:600 14px var(--f-txt,Inter),system-ui,sans-serif;box-shadow:0 6px 20px #0008;max-width:calc(100vw - 24px)'; document.body.appendChild(p);
     p.onclick = async () => { p.disabled = true; p.textContent = '⬆ Subiendo…'; const res = await RaceBox.Cloud.syncUp({ force: true }).catch(e => ({ error: String(e && e.message || e) })); p.disabled = false; const m = rbUpMsg(res); await rbPendPaint(); if (m && res.error) { p.hidden = false; p.textContent = '⚠ ' + m; } }; }
   p.hidden = !n || document.body.classList.contains('pilot'); p.textContent = '⬆ ' + n + (n === 1 ? ' sesión del RaceBox sin subir' : ' sesiones del RaceBox sin subir') + ' · tocar para subir';
   rbCtlPaint(n);
@@ -1703,7 +1808,7 @@ function rbBandTap() {
   if (!RaceBox.supported()) { RBX.tip = '🛰 Este navegador no tiene Bluetooth: abre KartRank en la app Bluefy'; RBX.tipAt = Date.now(); renderPilot(); return; }
   RBX.tip = ''; rbToggle(null).then(() => renderPilot()); renderPilot();
 }
-function deltaNow(rid) { return rbDelta() || (rid && live ? apexDelta(rid) : null); }
+function deltaNow(rid) { return rbDelta(); } // la banda solo usa el GPS (RaceBox / Dragy); nada de Apex
 const fmtDl = d => fmt(Math.round(d * 100) / 100 || 0);
 const dlCls = D => !D || D.d == null ? '' : D.d <= -DL_EQ ? 'g' : D.d >= DL_EQ ? 'r' : 'n';
 const fmt2 = x => { if (x == null || !isFinite(x)) return '–'; const m = Math.floor(x / 60), sec = x - m * 60; return (m ? m + ':' + (sec < 10 ? '0' : '') : '') + sec.toFixed(2); };
@@ -1711,15 +1816,12 @@ const fmt2 = x => { if (x == null || !isFinite(x)) return '–'; const m = Math.
 let bandRid = null;
 function bandLap() { // tiempo de la vuelta en curso
   if (rbFresh() && RBX.eng) { const v = RBX.eng.view(); if (v.atLine && v.last != null) return fmt2(v.last); if (v.lapT != null && v.lapT < 600) return fmt1(v.lapT); }
-  if (bandRid && live) { const ls = lapsOf(bandRid), L = ls[ls.length - 1]; if (L && L.ts) { const e = (Date.now() - L.ts) / 1000; if (e >= 0 && e < 600) return fmt1(e); } }
   return '–';
 }
-function bandVR() { // con RaceBox conectado, siempre la VR que mide el RaceBox; sin él, la de Apex
-  if (RBX.st !== 'off') return RBX.eng ? fmt2(RBX.eng.view().best) : '–';
-  const r = bandRid && live ? live.rows[bandRid] : null, a = r ? Math.min(...lapsOf(bandRid).map(l => l.t), parseT(r.blp) ?? Infinity) : null;
-  return a != null && isFinite(a) ? fmt2(a) : '–';
+function bandVR() { // solo la VR que mide el GPS (RaceBox / Dragy); nada de Apex
+  return RBX.st !== 'off' && RBX.eng ? fmt2(RBX.eng.view().best) : '–';
 }
-const dlSrc = D => RBX.st === 'off' ? (D ? D.lab + ' · ' + rbBandMsg(true) : rbBandMsg()) : D ? D.lab : (rbHint() || 'vs tu vuelta rápida');
+const dlSrc = D => RBX.st === 'off' ? rbBandMsg() : D ? D.lab : (rbHint() || 'vs tu vuelta rápida');
 function deltaBand(rid) {
   bandRid = rid;
   const D = deltaNow(rid);
@@ -1765,7 +1867,7 @@ function pilotSetup(el) {
       ${RaceBox.supported() ? `<button class="back" id="rbBtn" style="padding:8px 12px;font-size:clamp(13px,3.6vh,18px)">${RBX.st === 'on' ? '🛰 ' + gpsN() + ' conectado ✓ · tocar para desconectar' : '🛰 Conectar GPS (RaceBox o Dragy) · delta continuo'}</button>` : '<a class="mini" href="racebox.html" style="color:var(--acc-txt);text-decoration:none">🛰 Delta continuo con RaceBox o Dragy: cómo activarlo</a>'}
       ${RaceBox.diag() && !/RaceBox/.test(RaceBox.diag().formato || '') ? '<button class="back" id="gpsDiag" style="padding:6px 10px;font-size:clamp(12px,3.2vh,16px)">📋 Copiar diagnóstico del último GPS conectado</button>' : ''}
       <div id="rbCtl" style="display:flex;flex-direction:column;gap:6px"></div>
-      <a class="mini" href="telemetria.html?v=20261127j" style="color:var(--acc-txt);text-decoration:none">📈 Telemetría grabada con el RaceBox</a>
+      <a class="mini" href="telemetria.html?v=20261211a" style="color:var(--acc-txt);text-decoration:none">📈 Telemetría grabada con el RaceBox</a>
       ${onTrack.length ? `<div class="mini">En pista ahora (toca el tuyo):</div><div class="ksc">${onTrack.map(k => `<span class="chipd" data-q="${k}">${k}</span>`).join('')}</div>` : '<div class="mini">Gira el móvil en horizontal.</div>'}
       ${DASH ? '' : '<a class="mini" href="dash.html" style="color:var(--acc-txt);text-decoration:none">📲 Pon KR DASH en tu pantalla de inicio (abre directo esta vista)</a>'}
     </div>
@@ -1790,6 +1892,9 @@ function pilotSetup(el) {
   $('ksx').onclick = () => { setTimeout(rbPendPaint, 300); document.body.classList.remove('pilot'); document.querySelector('#tabs a[data-v=ranking]').click(); };
 }
 let pilotReady = false;
+// iniciar / terminar a mano la sesión del GPS desde el propio tablero
+let recArm = 0, recBusy = false, recNote = '', recNoteAt = 0;
+const recLabel = () => recBusy ? '⬆ Guardando…' : recNote && Date.now() - recNoteAt < 6000 ? recNote : RBX.rec ? '⏹ Terminar sesión' : '⏺ Iniciar sesión';
 function renderPilot(force) {
   // Solo se pinta si la pestaña abierta es la vista piloto. Si no, un aviso tardío (el «¿Salir?» de 3 s, un mensaje del box, el GPS) volvía a poner la pantalla fija y sin menú encima de otra pestaña.
   if (document.querySelector('#tabs a.on')?.dataset.v !== 'piloto') { document.body.classList.remove('pilot'); return; }
@@ -1803,7 +1908,7 @@ function renderPilot(force) {
     <span style="display:flex;gap:10px;align-items:center;min-width:0"><button class="kbtn" id="chgK" title="Cambiar de kart">⇄ Kart ${esc(pilotKart)}</button>
       <span style="min-width:0"><div>${esc(C.nombre)}</div><div style="color:var(--text)">${esc([live?.title1, live?.title2].filter(Boolean).join(' – '))}${me && me[1].tlp ? ' · vuelta ' + esc(me[1].tlp) : ''}</div></span>
       ${fl ? `<span class="flag" style="background:${fl[1]};font-size:clamp(12px,2.6vh,18px)">${(t => t.charAt(0).toUpperCase() + t.slice(1))(fl[0].replace('Bandera ', ''))}</span>` : ''}</span>
-    <span style="display:flex;gap:12px;align-items:center"><span class="clock" id="pclk">${clockTxt.replace('Quedan ', '')}</span>${RBX.st !== 'off' ? `<span class="flag" title="${esc(gpsN())}" style="background:${rbFresh() && RBX.last && RBX.last.valid ? '#0b8f3c' : '#b36b00'};color:#fff;font-size:clamp(12px,2.6vh,18px)">${gpsN() === 'RaceBox' ? 'RB' : gpsN() === 'Dragy' ? 'DG' : 'GPS'}</span>` : ''}${pilotLock ? '<button class="lockb" id="flipP" title="Girar 180°">⟲</button>' : ''}<button class="lockb ${pilotLock ? 'on' : ''}" id="lockP" title="${pilotLock ? 'Mantén pulsado para desbloquear' : 'Bloquear en horizontal'}">${pilotLock ? '🔒' : '🔓'}</button><button class="xx" id="exitP" title="Salir">✕</button></span></div>`;
+    <span style="display:flex;gap:12px;align-items:center"><span class="clock" id="pclk">${clockTxt.replace('Quedan ', '')}</span>${RBX.st !== 'off' ? `<span class="flag" title="${esc(gpsN())}" style="background:${rbFresh() && RBX.last && RBX.last.valid ? '#0b8f3c' : '#b36b00'};color:#fff;font-size:clamp(12px,2.6vh,18px)">${gpsN() === 'RaceBox' ? 'RB' : gpsN() === 'Dragy' ? 'DG' : 'GPS'}</span><button class="kbtn recb${RBX.rec ? ' rec' : ''}" id="recP" title="${RBX.rec ? 'Terminar la sesión del GPS y subirla' : 'Empezar una sesión nueva del GPS'}"${recBusy ? ' disabled' : ''}>${recLabel()}</button>` : ''}${pilotLock ? '<button class="lockb" id="flipP" title="Girar 180°">⟲</button>' : ''}<button class="lockb ${pilotLock ? 'on' : ''}" id="lockP" title="${pilotLock ? 'Mantén pulsado para desbloquear' : 'Bloquear en horizontal'}">${pilotLock ? '🔒' : '🔓'}</button><button class="xx" id="exitP" title="Salir">✕</button></span></div>`;
   if (!me && RBX.st !== 'off') { // sin datos de Apex pero con RaceBox: el tablero sale igual, con lo que mide el RaceBox
     const v = RBX.eng ? RBX.eng.view() : {}, L = RBX.last, apexTxt = live && live.ws && live.ws.readyState === 1 ? `El kart ${esc(pilotKart)} aún no aparece en Apex` : 'Sin conexión con Apex';
     if (RBX.rec && pilotKart) RBX.rec.info.kart = pilotKart;
@@ -1952,6 +2057,20 @@ function bindPilot() {
       chgArm = 0; pilotReady = false; pilotSetup($('pilotOut')); };
   }
   const band = $('dlb'); if (band) { band.classList.toggle('tap', RBX.st === 'off'); band.onclick = rbBandTap; }
+  const rp = $('recP'); if (rp) {
+    const arm = () => { rp.classList.add('confirm'); rp.textContent = '¿Terminar sesión?'; };
+    if (RBX.rec && !recBusy && Date.now() - recArm < 3000) arm();
+    rp.onclick = async () => {
+      if (recBusy) return;
+      const note = t => { recNote = t; recNoteAt = Date.now(); setTimeout(() => renderPilot(), 6100); };
+      if (!RBX.rec) { rbBegin(); if (pilotKart) RBX.rec.info.kart = pilotKart; if (RBX.name) RBX.rec.info.gps = RBX.name; rbCtlMsg = 'Sesión nueva empezada.'; note('⏺ Sesión iniciada'); renderPilot(); return; }
+      // terminar pide un segundo toque en 3 s, para que no salte sin querer en marcha
+      if (!rp.classList.contains('confirm')) { recArm = Date.now(); arm(); setTimeout(() => { if (Date.now() - recArm >= 2900) renderPilot(); }, 3000); return; }
+      recArm = 0; recBusy = true; recNote = ''; renderPilot();
+      const res = await rbEnd().catch(e => ({ error: String(e && e.message || e) })); recBusy = false; rbCtlMsg = rbUpMsg(res) || 'Sesión terminada.';
+      note(!res ? '✓ Sesión terminada' : res.error ? '✓ Guardada en el móvil' : res.subidas ? '✓ Guardada y subida' : '✓ Sesión guardada'); renderPilot();
+    };
+  }
 }
 document.addEventListener('visibilitychange', async () => { if (document.visibilityState === 'visible' && document.body.classList.contains('pilot')) { try { wake = await navigator.wakeLock?.request('screen'); } catch {} } });
 // ================= MENSAJES AL PILOTO (ntfy.sh, gratis y al instante) =================
@@ -2076,11 +2195,13 @@ async function renderCircs(reload) {
   };
   const list = CIRCS.slice().sort((a, b) => (F.has(b.slug) - F.has(a.slug)) || a.nombre.localeCompare(b.nombre));
   el.innerHTML = `<div class="card scroll"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b>Tus circuitos</b><span class="row" style="gap:8px"><button class="btn ghost" id="cConn">${ghTok() ? '✓ Conectado con GitHub' : '🔑 Conectar con GitHub (opcional)'}</button><button class="btn ghost" id="cReload">Actualizar lista</button></span></div>
-  <div class="mini" style="margin-bottom:8px">Pulsa la estrella para marcarlo como favorito: los favoritos salen primero en el selector de arriba. <b>Pausar</b> deja de grabar ese circuito en directo pero conserva lo grabado (puedes reanudarlo cuando quieras); <b>Quitar</b> lo saca de la lista. Para borrar sesiones sueltas, ve a la pestaña Sesiones y pulsa 🗑.</div>
-  <table><thead><tr><th></th><th class="l">Circuito</th><th class="l">Estado</th><th class="l">Última sesión vista</th><th>Sesiones guardadas</th><th class="l">Grabación en directo</th><th></th></tr></thead><tbody>
+  <div class="mini" style="margin-bottom:8px">Pulsa la estrella para marcarlo como favorito: los favoritos salen primero en el selector de arriba. <b>Vuelta normal</b>: una vuelta normal en seco a 85 kg (p. ej. 1:06,800; si el circuito tiene varios trazados, sepáralas con “/”: 1:05,000 / 54,900); las sesiones más de un 4 % más lentas se tratan como “peores condiciones de lo normal”. <b>Lastre</b>: lo que cuestan 10 kg por vuelta en ese circuito. Los dos se guardan solos (vacío = automático). <b>Pausar</b> deja de grabar ese circuito en directo pero conserva lo grabado (puedes reanudarlo cuando quieras); <b>Quitar</b> lo saca de la lista. Para borrar sesiones sueltas, ve a la pestaña Sesiones y pulsa 🗑.</div>
+  <table><thead><tr><th></th><th class="l">Circuito</th><th class="l">Estado</th><th class="l">Última sesión vista</th><th>Sesiones guardadas</th><th title="Vuelta normal en seco a 85 kg. Sirve para ver cuándo una sesión está más lenta de lo normal.">Vuelta normal</th><th title="Segundos por vuelta que cuestan 10 kg de lastre en este circuito. Se usa para comparar pilotos de categorías de peso distintas.">Lastre (s por 10 kg)</th><th class="l">Grabación en directo</th><th></th></tr></thead><tbody>
   ${list.map(c => `<tr><td><span class="star ${F.has(c.slug) ? 'on' : ''}" data-fav="${esc(c.slug)}">★</span></td>
     <td class="l"><b>${esc(c.nombre)}</b>${c.tz === 'Europe/Lisbon' ? ' <span class="mini">· Portugal</span>' : ''}</td><td class="l">${st(c)}</td>
     <td class="l mini">${esc((ESTADO[c.slug] || {}).ultima_sesion || '–')}</td><td class="num">${nSes(c.slug) || '–'}</td>
+    <td class="num"><input type="text" inputmode="decimal" data-vref="${esc(c.slug)}" value="${vrefOf(c.slug) ? vrefOf(c.slug).map(fmtT).join(' / ') : ''}" placeholder="1:06,800" style="width:150px;text-align:right"></td>
+    <td class="num"><input type="number" step="0.05" min="0" max="2" data-las="${esc(c.slug)}" value="${lastreOf(c.slug) ?? ''}" placeholder="auto" style="width:74px;text-align:right"></td>
     <td class="l">${c.soloPdf ? '' : c.grabar === false ? `<button class="btn ghost" data-rec="${esc(c.slug)}|1">▶ Grabar</button>` : `<button class="btn ghost" data-rec="${esc(c.slug)}|0">⏸ Pausar</button>`}</td>
     <td class="l">${c.soloPdf ? '' : quitar === c.slug ? `<button class="btn" data-del="${esc(c.slug)}">Sí, quitar</button> <button class="btn ghost" data-nodel>No</button>` : `<button class="btn ghost" data-ask="${esc(c.slug)}">Quitar</button>`}</td></tr>`).join('')}
   </tbody></table></div>
@@ -2092,6 +2213,8 @@ async function renderCircs(reload) {
       <span class="seg" id="cPais"><button data-v="España" class="on">España</button><button data-v="Portugal">Portugal</button></span>
       <button class="btn" id="cAdd">Añadir</button>
     </div><div class="mini" id="cMsg" style="margin-top:8px"></div></div>`;
+  el.querySelectorAll('[data-vref]').forEach(x => x.onchange = () => { const parts = x.value.split(/[\/;|]+|\s+y\s+/).map(q => q.trim()).filter(Boolean), l = parts.map(parseLap); if (l.some(v => v == null)) { x.style.outline = '2px solid #f87171'; return; } x.style.outline = ''; ajDo([{ o: 'v', c: x.dataset.vref, v: l.length ? l : null }]); x.value = l.map(fmtT).join(' / '); });
+  el.querySelectorAll('[data-las]').forEach(x => x.onchange = () => { const v = x.value.trim() === '' ? null : Math.max(0, Math.min(2, parseFloat(x.value.replace(',', '.')))); ajDo([{ o: 'l', c: x.dataset.las, v: v != null && isFinite(v) ? v : null }]); });
   el.querySelectorAll('[data-fav]').forEach(x => x.onclick = () => { const f = favs(), k = x.dataset.fav; f.has(k) ? f.delete(k) : f.add(k); store.set('favs', [...f]); fillCircSelect(); renderCircs(); });
   el.querySelectorAll('[data-rec]').forEach(x => x.onclick = () => {
     const [slug, on] = x.dataset.rec.split('|'), c = CIRCS.find(y => y.slug === slug);
@@ -2176,7 +2299,7 @@ function renderPdf() {
   const parts = uploadParts(loc);
   el.innerHTML = `<div class="card"><b>Importar PDF de Apex Timing</b>
     <div class="mini" style="margin:6px 0 10px">El circuito, el día, la hora y el nombre de cada sesión se leen solos del PDF. Puedes corregirlos antes de añadir. Si el PDF es un escaneo o una foto, se pasa a texto aquí mismo (tarda 1–2 minutos). Si subes varios PDF de la misma sesión, se juntan en una sola con todos los datos. Sirven los “Resumen”, los “Resultados” (con el histórico de vueltas) y el “Análisis de tiempos” (vuelta a vuelta); si subes también el “Resultados” de esa sesión, se usan sus posiciones.</div>
-    <div class="drop" id="pDrop"><div style="font:600 18px 'Barlow Condensed'">Pulsa aquí (o arrastra) para elegir los PDF</div><div class="mini">Puedes elegir varios a la vez.</div></div>
+    <div class="drop" id="pDrop"><div style="font:600 18px var(--f-tit,'Barlow Condensed')">Pulsa aquí (o arrastra) para elegir los PDF</div><div class="mini">Puedes elegir varios a la vez.</div></div>
     <input type="file" id="pFile" accept="application/pdf" multiple hidden>
     <div id="pPrev" style="margin-top:12px"></div></div>
   ${loc.length ? `<div class="card"><b>Pendientes de subir a la nube (${loc.length})</b>
@@ -2257,7 +2380,7 @@ window.__dbg = { get live() { return live; }, get pilotKart() { return pilotKart
 loadCircuits();
 })();
 </script>
-<script>document.querySelector('#tabs a[data-v=tele]').onclick = () => { location.href = 'telemetria.html?v=20261127j'; };
-document.querySelector('#tabs a[data-v=ingp]').onclick = () => { location.href = 'ingeniero-pista.html?v=20261128a'; };</script>
+<script>document.querySelector('#tabs a[data-v=tele]').onclick = () => { location.href = 'telemetria.html?v=20261211a'; };
+document.querySelector('#tabs a[data-v=ingp]').onclick = () => { location.href = 'ingeniero-pista.html?v=20261211a'; };</script>
 </body>
 </html>
