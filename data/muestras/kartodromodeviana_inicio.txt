@@ -438,3 +438,17 @@ init|r| ⏎ best|hide| ⏎ css|no2|border-bottom-color:#FF0000 !important; color
  ⏎ 
  ⏎ 
  ⏎ 
+ ⏎ 
+ ⏎ 
+light|lg| ⏎ com||<p><b>11:55</b><span data-flag="green"></span>Partida</p> ⏎ 
+dyn1|countdown|900386 ⏎ r24288|*|| ⏎ r24289|*|| ⏎ 
+r24291|*|| ⏎ r24290|*|| ⏎ 
+r24292|*|| ⏎ 
+r24293|*|| ⏎ r24294|*|| ⏎ 
+r24295|*|| ⏎ r24297|*|| ⏎ 
+r24296|*|| ⏎ 
+r24298|*|| ⏎ 
+r24299|*|| ⏎ r24300|*|| ⏎ 
+r24302|*|| ⏎ r24303|*|| ⏎ 
+r24301|*|| ⏎ r24304|*|| ⏎ 
+dyn1|countdown|870270 ⏎ 
