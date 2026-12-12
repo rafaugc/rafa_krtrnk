@@ -923,3 +923,12 @@ light|lr| ⏎
 light|lg| ⏎ com||<p><b>11:35</b><span data-flag="green"></span>Start</p><p><b>11:34</b><span data-flag="green"></span>Start</p> ⏎ 
 r30|*|| ⏎ r31|*|| ⏎ 
 r29|*|| ⏎ 
+ ⏎ 
+dyn1|text|Vuelta 1/10 ⏎ 
+r31c1|gs| ⏎ r31c2|su| ⏎ r31c3||1 ⏎ r31c6|tb|1:31.451 ⏎ r31c7|in|Vuelta 1 ⏎ r31c9|tb|1:31.451 ⏎ r31c10|in|1 ⏎ r29|#|2 ⏎ r30|#|3 ⏎ r31|*|91451| ⏎ r31|#|1 ⏎ msg||Mejor vuelta : KART 28 - 1:31.451 (56.21 Km/h) ⏎ 
+r29c1|gs| ⏎ 
+r29c2|sd| ⏎ r29c3||2 ⏎ r29c6|ti|1:34.963 ⏎ r29c7|ib|5.271 ⏎ r29c8|in|5.271 ⏎ r29c9|in|1:34.963 ⏎ r29c10|in|1 ⏎ r29|*|94963| ⏎ 
+r30c1|gs| ⏎ r30c2|sd| ⏎ r30c3||3 ⏎ r30c6|ti|1:37.779 ⏎ r30c7|ib|6.371 ⏎ r30c8|in|1.100 ⏎ r30c9|in|1:37.779 ⏎ r30c10|in|1 ⏎ r30|*|97779| ⏎ 
+r31c2|sr| ⏎ 
+r29c2|sr| ⏎ 
+r30c2|sr| ⏎ 
