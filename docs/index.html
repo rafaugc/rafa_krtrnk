@@ -23,7 +23,7 @@ try{const t=JSON.parse(localStorage.getItem('blr_tema')||'null')||{},h=document.
 <script src="racebox.js?v=20261128a"></script>
 <script src="analisis.js?v=20261211c"></script>
 <script src="analisis-ui.js?v=20261211c"></script>
-<script src="analisis-export.js?v=20261211c"></script>
+<script src="analisis-export.js?v=20261212r"></script>
 <link rel="stylesheet" href="tema.css?v=2">
 <link rel="stylesheet" href="fuentes.css?v=1">
 <style>
@@ -1297,6 +1297,7 @@ function renderPilotos(ses) {
       <span class="mini">Mínimo de tandas:</span><span class="seg" id="pilMin">${[1, 2, 3].map(n => `<button data-n="${n}" class="${pilMin === n ? 'on' : ''}">${n}+</button>`).join('')}</span>
       <button class="back" id="pilMgr">👥 Juntar / quitar pilotos${newDupCount() ? ` · <b style="color:var(--acc-txt)">${newDupCount()} posibles duplicados nuevos</b>` : ''}${PADM.quitar.length || Object.keys(PADM.unir).length ? ` (${Object.keys(PADM.unir).length} juntados · ${PADM.quitar.length} quitados)` : ''}</button>
       <span class="mini" data-ajst>${ajStatusTxt()}</span>
+      ${window.AnaExport ? '<button class="btn" id="pilExp">📤 Exportar (Instagram o PDF)</button>' : ''}
     </div>
     <div class="card scroll"><div class="mini" style="margin-bottom:6px">Nivel = segundos por vuelta frente al piloto medio (negativo = más rápido), en dos pasos: primero se valoran los karts con las sesiones elegidas y después se mide al piloto <b>kart a kart</b>: su vuelta rápida y su ritmo (mejores 3 y 5 vueltas seguidas en carrera) con cada kart que llevó, igualado a 85 kg. Con cada kart, el ${Math.round((1 - ((A && A.pil && A.pil.dirW) ?? 0.2)) * 100)} % de la nota es su tiempo descontando la calidad del kart en el ranking (ir rápido con un kart malo tiene premio) y el ${Math.round(((A && A.pil && A.pil.dirW) ?? 0.2) * 100)} % es el cara a cara con los demás que llevaron ese mismo kart. Su nivel es la media de sus notas con cada kart (columna Veloc. = vuelta rápida, Ritmo = ritmo). La categoría no da ventaja a nadie. En clasificación no hay ritmo: cuentan la vuelta rápida y la segunda (basta una vuelta). Un kart llevado en carrera pesa un 50 % más que uno llevado solo en clasificación. Su sesión cuenta un 10 %, medida con los 6 mejores. Pulsa un piloto para ver sus tandas, o <a href="#" id="pilAlgo" style="color:var(--acc-txt)">ℹ️ cómo se calcula</a>.${pilNote()}${A.priorUsed ? ` <b>Usando el score general</b> para ${A.priorUsed} pilotos.` : ''}</div>
     <table><thead><tr><th class="l">#</th><th class="l">Piloto</th><th class="l">Clase</th><th>Nivel</th><th title="Velocidad: su vuelta rápida con cada kart frente a los demás con ese kart">Veloc.</th><th title="Ritmo: sus mejores 3 y 5 vueltas seguidas en carrera con cada kart frente a los demás con ese kart">Ritmo</th><th class="hm">±</th><th>Fiabilidad</th>${G ? '<th title="Score general (pestaña Score pilotos)">Score</th>' : ''}<th title="Media de lo buenos que fueron sus karts (negativo = le tocaron buenos)">Suerte con el kart</th><th title="Posición final media en las sesiones elegidas">Pos. media</th><th class="hm">Tandas</th><th class="l hm">Karts</th><th>Mejor vuelta</th><th title="Mejor media de 3 vueltas seguidas">Mejor ritmo 3v</th><th title="Mejor media de 5 vueltas seguidas">Mejor ritmo 5v</th></tr></thead><tbody>
@@ -1312,6 +1313,7 @@ function renderPilotos(ses) {
   $('pilAll').onclick = () => { DAYS = new Set(ALLDAYS); loadDays(); refreshRecorded(); };
   $('pilToday').onclick = () => { DAYS = new Set([today()]); loadDays(); refreshRecorded(); };
   $('pilMgr').onclick = () => openMgr();
+  if ($('pilExp')) $('pilExp').onclick = () => rankExport(ses, ['pportada', 'pdest', 'ptabla', 'ayuda']);
   if ($('pilAlgo')) $('pilAlgo').onclick = e => { e.preventDefault(); openAlgo(); };
   el.querySelectorAll('#pilMin button').forEach(b => b.onclick = () => { pilMin = +b.dataset.n; render(); });
   makeSortable(el.querySelector('table'), 'pilotos');
@@ -1472,7 +1474,7 @@ function renderRanking(ses) {
   const worst = (hasP ? ks.slice().sort((a, b) => b.pBot - a.pBot || b.effect - a.effect).slice(0, 3) : pool.slice(-3).reverse()).filter(k => !best.includes(k));
   const bk = (k, bad) => { const [c] = tier(k.effect); return `<div class="bk"><b class="${c}">${k.kart}</b><span class="num ${c}">${fmt(k.effect)} s</span>${hasP ? `<span class="mini" style="display:block">${bad ? topN + ' peores' : 'top ' + topN}: ${pct(bad ? k.pBot : k.pTop)}</span>` : ''}</div>`; };
   const weak = hasP && KartCore.mean(ks.map(k => k.rel ?? 0)) < 0.5;
-  el.innerHTML = `<div class="summary"><div class="card"><h4>Pide estos karts</h4><div class="bigk">${best.map(k => bk(k)).join('')}</div></div>
+  el.innerHTML = `${window.AnaExport ? `<div class="card row" style="border-color:var(--acc-line)"><button class="btn" id="rkExp">📤 Exportar (Instagram o PDF)</button><span class="mini" style="white-space:normal">Láminas de «Pide / evita» y el ranking completo de karts de esta selección (${esc(daysLabel())}). En la ventana puedes sumar también el ranking de pilotos.</span></div>` : ''}<div class="summary"><div class="card"><h4>Pide estos karts</h4><div class="bigk">${best.map(k => bk(k)).join('')}</div></div>
     <div class="card"><h4>Evita estos karts</h4><div class="bigk">${worst.map(k => bk(k, true)).join('')}</div></div></div>
   ${weak ? `<div class="card" style="border-color:#4a3520"><b style="color:var(--slow)">Ranking orientativo.</b> <span class="mini">Con estas sesiones aún no se puede separar bien el kart del piloto (pocos pilotos distintos por kart, o pilotos que no cambian de kart). Los porcentajes ya lo tienen en cuenta: fíate solo de los altos.</span></div>` : ''}
   ${spreadBox(ks)}
@@ -1487,11 +1489,68 @@ function renderRanking(ses) {
   </tbody></table>
   <div class="mini" style="margin-top:6px"><span class="purple">Morado</span>: en “Mejor vuelta” y “Mejor ritmo” solo el mejor del día; en “Lo llevaron”, quien hizo la VR con ese kart · Clase: los 2 mejores son ✈ Avión y los 2 peores Cepo; el resto según su ventaja (Rápido ≤ −0,3 % de la vuelta · Buen ritmo · Normal ±0,1 % · Lento · Muy lento ≥ +0,3 %) ·${hasP ? ` <b>Top ${topN}</b> = probabilidad de que el kart esté de verdad entre los ${topN} mejores · <b>Fiabilidad</b>: alta si lo que se ve es sobre todo kart y no margen de error (3+ pilotos distintos) · Este circuito, con estas sesiones: los karts se diferencian ${A.model.tauK.toFixed(2).replace('.', ',')} s por vuelta y los pilotos ${A.model.tauD.toFixed(2).replace('.', ',')} s (aprendido de los datos) ·` : ''} Mejor ritmo 3v / 5v = la mejor media de 3 / 5 vueltas seguidas que ha hecho alguien con ese kart (sin la vuelta de salida) · Pulsa un kart para ver el detalle.</div></div>`;
   el.querySelectorAll('tr[data-sp]').forEach(tr => tr.onclick = () => { spreadSel = tr.dataset.sp; store.set('spreadSel', spreadSel); renderRanking(ses); const d = el.querySelector('details'); if (d) d.open = true; });
+  if ($('rkExp')) $('rkExp').onclick = () => rankExport(ses, ['kportada', 'ktabla', 'ayuda']);
   makeSortable(el.querySelector('.card.scroll table'), 'karts');
   el.querySelectorAll('tr[data-k]').forEach(tr => tr.onclick = () => {
     const k = ks.find(x => String(x.kart) === tr.dataset.k); if (!k) return;
     $('kmbox').innerHTML = IngUI.kartPopup(k, A, ses, null, tier(k.effect)[0]); $('kmodal').hidden = false;
   });
+}
+// ===== exportar «Karts del día» y «Pilotos» a láminas de Instagram o PDF (mismo motor que el análisis de carrera) =====
+const TCOL = { 't-fast': '#3ddc84', 't-good': '#a6e36a', '': '#c9cdd6', 't-slow': '#ffa24c', 't-vslow': '#ff5f5f' };
+function rankExport(ses, preset) {
+  if (!window.AnaExport || !A) return;
+  const days = [...DAYS].sort(), fD = d => d.split('-').reverse().join('/');
+  const dateTxt = days.length === 1 ? fD(days[0]) : `${fD(days[0])} – ${fD(days[days.length - 1])} (${days.length} días)`;
+  const METH = { raw: 'sin nivelar pilotos', driver: 'cada piloto frente a su propia media', model: 'modelo' };
+  let K = null, Q = null;
+  if (A.karts.length) {
+    const ks = A.karts, rel = ks.filter(k => conf(k.se, k.drivers, k.rel)[0] !== 'baja'), pool = rel.length >= 3 ? rel : ks;
+    const hasP = opts.method === 'model' && A.model && ks.some(k => k.pTop != null), topN = hasP ? A.model.topN : 5, dayBest = Math.min(...ks.map(k => k.best));
+    const best = hasP ? ks.slice().sort((a, b) => b.pTop - a.pTop || a.effect - b.effect).slice(0, 3) : pool.slice(0, 3);
+    const worst = (hasP ? ks.slice().sort((a, b) => b.pBot - a.pBot || b.effect - a.effect).slice(0, 3) : pool.slice(-3).reverse()).filter(k => !best.includes(k));
+    const vk = ks.find(k => k.best === dayBest), vd = vk ? (vk.stints.find(t => t.best === vk.best) || {}).driver : '';
+    const b5k = ks.filter(k => k.b5 != null).sort((a, b) => a.b5 - b.b5)[0];
+    K = { hasP, topN, weak: hasP && KartCore.mean(ks.map(k => k.rel ?? 0)) < 0.5,
+      best: best.map(k => ({ kart: k.kart, effect: k.effect, p: hasP ? k.pTop : null })), worst: worst.map(k => ({ kart: k.kart, effect: k.effect, p: hasP ? k.pBot : null })),
+      vr: { t: dayBest, k: vk ? vk.kart : '', d: vd && !junkName(vd) ? vd : '' }, b5: b5k ? { t: b5k.b5, k: b5k.kart } : null,
+      spread: Math.max(...ks.map(k => k.effect)) - Math.min(...ks.map(k => k.effect)),
+      list: ks.map((k, i) => { const tc = tier(k.effect), q = i < 2 && ks.length > 4 ? ['✈ Avión', '#4cc3ff'] : i >= ks.length - 2 && ks.length > 4 ? ['Cepo', '#ff5f5f'] : [tc[1], TCOL[tc[0]] || '#c9cdd6'];
+        return { i, kart: String(k.kart), effect: k.effect, col: TCOL[tc[0]] || '#c9cdd6', cls: q[0], clsCol: q[1], pTop: k.pTop ?? 0, conf: conf(k.se, k.drivers, k.rel)[1], best: k.best, vrBest: k.best === dayBest }; }) };
+  }
+  const keff = {}; A.karts.forEach(k => keff[k.kart] = k.effect);
+  const all = A.drivers.filter(d => d.n >= pilMin && !junkName(d.driver));
+  if (all.length) {
+    const raw = opts.method === 'raw', pb = Math.min(...all.map(d => d.best));
+    const list = all.map((d, i) => ({ i, name: d.driver, cat: d.cat || '', cls: DCLS[Math.min(4, Math.floor((all.length > 1 ? i / (all.length - 1) : 0.5) * 5))], skill: d.skill, spd: d.spd, rit: d.rit, luck: raw ? null : d.kartLuck, best: d.best, b5: d.b5, vrBest: d.best === pb, n: d.n,
+      karts: d.karts.slice().sort((x, y) => (keff[x] ?? 9) - (keff[y] ?? 9)).map(k => ({ k: String(k), n: (d.kartsN || {})[k] || 1, col: keff[k] != null ? TCOL[tier(keff[k])[0]] || '#c9cdd6' : '#9aa6bd' })) }));
+    const by = (f, ok) => list.filter(d => d[f] != null && (!ok || ok(d))).sort((a, b) => a[f] - b[f])[0];
+    const vr = by('best'), b5 = by('b5'), sp = by('spd'), ri = by('rit'), mer = raw ? null : by('skill', d => d.luck != null && d.luck >= 0.05), more = list.slice().sort((a, b) => b.n - a.n)[0];
+    const kOfVr = (() => { const d = A.drivers.find(x => x.driver === (vr && vr.name)); const t = d && d.stints.find(t => t.best === d.best); return t ? t.kart : null; })();
+    const aw = [];
+    if (vr) aw.push({ t: 'Vuelta rápida', who: vr.name, val: fmtT(vr.best), why: kOfVr != null ? `La mejor vuelta del periodo, con el kart ${kOfVr}.` : 'La mejor vuelta del periodo.' });
+    if (b5) aw.push({ t: 'Mejor media de 5 vueltas', who: b5.name, val: fmtT(b5.b5), why: 'La mejor media de 5 vueltas seguidas en carrera: el ritmo más rápido sostenido.' });
+    if (sp) aw.push({ t: 'Más rápido a una vuelta', who: sp.name, val: fmt(sp.spd) + ' s', why: 'Su vuelta rápida con cada kart, frente a los demás que llevaron ese mismo kart.' });
+    if (ri) aw.push({ t: 'Mejor ritmo', who: ri.name, val: fmt(ri.rit) + ' s', why: 'Sus mejores 3 y 5 vueltas seguidas con cada kart, frente a los demás con ese kart.' });
+    if (mer) aw.push({ t: 'Mérito con karts malos', who: mer.name, val: fmt(mer.skill) + ' s', why: `Le tocaron karts ${fmt(mer.luck)} s por vuelta peores que la media y aun así es ${mer.i + 1}º del ranking.` });
+    if (more && more.n > 1) aw.push({ t: 'El que más ha rodado', who: more.name, val: more.n + ' tandas', why: 'Más tandas que nadie en el periodo: su nivel es de los más fiables.' });
+    Q = { list, vr, b5, aw, nSesTxt: `${ses.length} sesiones` };
+  }
+  const topN = K ? K.topN : 5, dirW = Math.round(((A.pil && A.pil.dirW) ?? 0.2) * 100);
+  const HELP = {
+    kventaja: ['Ventaja del kart', 'Segundos por vuelta que el kart va más rápido (−) o más lento (+) que un kart medio, con el nivel de cada piloto que lo llevó descontado. Se calcula con el ritmo de cada tanda (media de sus 3 mejores vueltas limpias).'],
+    ktop: ['Top ' + topN, `Probabilidad de que el kart esté de verdad entre los ${topN} mejores, contando el margen de error. «Pide estos karts» son los ${Math.min(3, topN)} con más probabilidad; «Evita estos» los que más tienen de estar entre los ${topN} peores.`],
+    kfiab: ['Fiabilidad', 'Alta si lo que se ve es sobre todo kart y no margen de error y lo han llevado 3 o más pilotos distintos; media con 2; baja con menos datos.'],
+    kclase: ['Clase del kart', 'Los 2 mejores son ✈ Avión y los 2 peores Cepo; el resto según su ventaja: Rápido (≤ −0,3 % de la vuelta), Buen ritmo, Normal (±0,1 %), Lento y Muy lento (≥ +0,3 %).'],
+    pnivel: ['Nivel del piloto', `Segundos por vuelta frente al piloto medio (negativo = más rápido). Con cada kart que llevó: ${100 - dirW} % su tiempo descontando la calidad del kart y ${dirW} % el cara a cara con los demás que llevaron ese kart. Mitad velocidad y mitad ritmo, peso igualado a 85 kg y la sesión cuenta solo un poco.`],
+    pvel: ['Velocidad y ritmo', 'Velocidad = su vuelta rápida con cada kart frente a los demás con ese kart. Ritmo = sus mejores medias de 3 y 5 vueltas seguidas en carrera con cada kart (en qualy solo cuenta la vuelta rápida).'],
+    psuerte: ['Suerte con el kart', 'Calidad media de los karts distintos que le tocaron según el ranking de karts (negativo = karts buenos). Pilotos con los mismos karts tienen la misma suerte.'],
+    pclase: ['Clase del piloto', 'Por quintiles del ranking: Élite (20 % más rápido), Muy rápido, Medio, Lento y Principiante.'],
+    vueltas: ['Qué vueltas cuentan', `Se descarta la primera vuelta de cada tanda y las vueltas más de un ${String(opts.cutPct).replace('.', ',')} % más lentas que la mejor (trompos, adelantamientos, entradas a box…)${opts.noTraffic ? ', además de las vueltas con tráfico' : ''}. Pilotos sin nombre («KART 12») no cuentan.`],
+    metodo: ['Datos de estas láminas', `${C.nombre} · ${dateTxt} · ${ses.length} sesiones · ${A.stints.length} tandas. Nivelación de pilotos: ${METH[opts.method] || opts.method}${opts.evo ? ', con los cambios de pista corregidos' : ''}.`] };
+  AnaExport.open({ rank: true, K, Q, HELP, circuit: C.nombre, title: `${C.nombre} · ${dateTxt}`, sub: `${dateTxt} · ${ses.length} sesiones · ${A.stints.length} tandas`, date: dateTxt, dateIso: days.length === 1 ? days[0] : days[0] + '_' + days[days.length - 1], time: `${ses.length} sesiones`,
+    foot: 'KartRank · ranking de karts y pilotos · datos de Apex Timing', methodTxt: METH[opts.method] || opts.method, esc, fmt, fmtT },
+    { box: $('kmbox'), show: () => { $('kmodal').hidden = false; } }, preset);
 }
 const FLAGS = { lg: ['Bandera verde', '#1f7a3a'], ly: ['Bandera amarilla', '#b58b00'], lr: ['Bandera roja', '#b3261e'], lf: ['Bandera a cuadros', '#444'], lc: ['Bandera a cuadros', '#444'], ls: ['Safety car', '#b58b00'] };
 const STA = { si: '⬇ entra a boxes', so: '⬆ sale de boxes', su: '▲', sd: '▼', sf: '🏁' };

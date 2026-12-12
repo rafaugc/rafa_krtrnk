@@ -45,7 +45,7 @@
     draw(x, y0, y1, sq);
     // pie
     x.strokeStyle = LINE; x.lineWidth = 1.5; x.beginPath(); x.moveTo(P, ch - 62); x.lineTo(W - P, ch - 62); x.stroke();
-    font(x, 500, 21, FI); x.fillStyle = MUTE; x.textAlign = 'left'; x.fillText('KartRank · análisis de carrera · datos de Apex Timing', P, ch - 28);
+    font(x, 500, 21, FI); x.fillStyle = MUTE; x.textAlign = 'left'; x.fillText(D.foot || 'KartRank · análisis de carrera · datos de Apex Timing', P, ch - 28);
     const ds = n > 8 ? 16 : 22; for (let k = 0; k < n; k++) { x.beginPath(); x.arc(W - P - (n - 1 - k) * ds - 6, ch - 35, k === i ? 7 : (n > 8 ? 4 : 5), 0, 7); x.fillStyle = k === i ? Y : 'rgba(255,255,255,.28)'; x.fill(); }
     x.restore();
     return cv;
@@ -438,6 +438,115 @@
     return defs;
   }
 
+  // ---------- láminas de «Karts del día» y «Pilotos» (rankings del periodo elegido) ----------
+  // paginar una tabla: cuántas filas caben por lámina según el formato
+  const perPage = (H, post, story, sqr) => H <= 1080 ? sqr : post;   // la historia usa la misma zona central que la publicación (márgenes seguros de Instagram)
+  function chunk(list, n) { const out = []; for (let i = 0; i < list.length; i += n) out.push(list.slice(i, i + n)); return out; }
+  function pill(x, a, by, text, col, px) { font(x, 600, px || 17, FI); const w = x.measureText(text).width + 22; rr(x, a, by - 21, w, 30, 15); x.strokeStyle = col; x.lineWidth = 2; x.stroke(); x.fillStyle = col; x.textAlign = 'left'; x.fillText(text, a + 11, by); return w; }
+  function coverHead(x, D, kick, sq) {
+    let y = sq ? 190 : 236; font(x, 600, 30, FB); x.fillStyle = Y; x.textAlign = 'left'; x.fillText(kick.toUpperCase().split('').join(' '), P, y);
+    const tl = D.circuit.toUpperCase(), px = fit(x, tl, 700, FB, sq ? 96 : 124, 54, W - 2 * P); x.fillStyle = TXT; y += px * 0.95 + 4; x.fillText(tl, P, y);
+    font(x, 500, 28, FI); x.fillStyle = MUTE; y += 44; x.fillText(clip(x, D.sub, W - 2 * P), P, y); return y;
+  }
+  function kartsRankDefs(D, H) {
+    const K = D.K, defs = [], sq = H <= 1080;
+    // 1 · portada: pide / evita
+    defs.push(['', '', (x, y0, y1, sq) => {
+      let y = coverHead(x, D, 'Karts del día', sq) + (sq ? 28 : 46);
+      const gap = 20, cw = (W - 2 * P - gap) / 2, bh = sq ? 330 : 470, n = Math.max(K.best.length, K.worst.length, 1), rh = (bh - 74) / n;
+      [[K.best, 'PIDE ESTOS KARTS', true], [K.worst, 'EVITA ESTOS KARTS', false]].forEach(([list, lab, good], c) => {
+        const a = P + c * (cw + gap); rr(x, a, y, cw, bh, 28);
+        if (good) { const g = x.createLinearGradient(a, y, a + cw, y + bh); g.addColorStop(0, Y); g.addColorStop(1, '#b8d400'); x.fillStyle = g; x.fill(); } else { x.fillStyle = 'rgba(255,95,95,.10)'; x.fill(); x.strokeStyle = 'rgba(255,120,80,.55)'; x.lineWidth = 2; x.stroke(); }
+        const ink = good ? '#0a1020' : TXT; font(x, 600, 22, FI); x.fillStyle = good ? '#0a1020' : '#ffa24c'; x.textAlign = 'left'; x.fillText(lab, a + 28, y + 46);
+        list.forEach((k, i) => { const by = y + 70 + i * rh + rh / 2; if (i) { x.strokeStyle = good ? 'rgba(10,16,32,.18)' : LINE; x.lineWidth = 1.5; x.beginPath(); x.moveTo(a + 24, by - rh / 2); x.lineTo(a + cw - 24, by - rh / 2); x.stroke(); }
+          x.textAlign = 'left'; font(x, 700, Math.min(sq ? 74 : 104, rh * 0.82), FB); x.fillStyle = ink; x.fillText(k.kart, a + 26, by + rh * 0.27);
+          x.textAlign = 'right'; font(x, 600, Math.min(34, rh * 0.32), FM); x.fillStyle = ink; x.fillText(D.fmt(k.effect) + ' s', a + cw - 26, by - (k.p != null ? 4 : -10));
+          if (k.p != null) { font(x, 500, Math.min(20, rh * 0.2), FI); x.fillStyle = good ? '#27300a' : MUTE; x.fillText((good ? 'top ' : K.topN + ' peores: ') + (good ? K.topN + ': ' : '') + Math.round(k.p * 100) + ' %', a + cw - 26, by + 26); } });
+        if (!list.length) { font(x, 400, 22, FI); x.fillStyle = good ? '#0a1020' : MUTE; x.fillText('Sin karts claros', a + 28, y + 110); } });
+      y += bh + 20;
+      const tw = (W - 2 * P - 40) / 3, th = sq ? 132 : 160;
+      if (y + th < y1) { stat(x, P, y, tw, th, 'Vuelta rápida', D.fmtT(K.vr.t), `kart ${K.vr.k}${K.vr.d ? ' · ' + K.vr.d : ''}`, 50);
+        stat(x, P + tw + 20, y, tw, th, 'Mejor media 5 v', K.b5 ? D.fmtT(K.b5.t) : '–', K.b5 ? 'kart ' + K.b5.k : '', 50);
+        stat(x, P + 2 * tw + 40, y, tw, th, 'Del mejor al peor', K.spread.toFixed(2).replace('.', ',') + ' s', 'por vuelta', 50); y += th + 20; }
+      if (!sq && y + 60 < y1) { font(x, 400, 22, FI); x.fillStyle = MUTE; x.textAlign = 'left';
+        para(x, K.weak ? 'Ranking orientativo: con estas sesiones aún cuesta separar el kart del piloto. Los porcentajes ya lo tienen en cuenta: fíate solo de los altos.' : `Segundos por vuelta frente a un kart medio (negativo = más rápido), con el nivel de cada piloto descontado (${D.methodTxt}).`, P, y + 30, W - 2 * P, 30, 3); }
+    }]);
+    // 2 · ranking completo, en tantas láminas como haga falta
+    const pages = chunk(K.list, perPage(H, 13, 21, 9));
+    pages.forEach((rows, pi) => defs.push(['Ranking de karts' + (pages.length > 1 ? ` · ${pi + 1} de ${pages.length}` : ''), 'Todos los karts, del mejor al peor', (x, y0, y1, sq) => {
+      const hh = 38, foot = pi === pages.length - 1 ? 96 : 10, rh = Math.min(76, (y1 - y0 - hh - foot) / perPage(H, 13, 21, 9)), maxK = Math.max(0.05, ...K.list.map(k => Math.abs(k.effect)));
+      const cN = P + 18, cK = P + 66, cC = P + 150, bx = P + 330, bw = 190, mid = bx + bw / 2, cV = P + 620, cT = P + 722, cF = P + 798, cR = W - P - 18;
+      font(x, 600, 16, FI); x.fillStyle = MUTE; x.textAlign = 'left'; x.fillText('#', cN, y0 + 22); x.fillText('KART', cK, y0 + 22); x.fillText('CLASE', cC, y0 + 22); x.fillText('VENTAJA (S/VUELTA)', bx, y0 + 22);
+      x.textAlign = 'right'; if (K.hasP) x.fillText('TOP ' + K.topN, cT, y0 + 22); x.textAlign = 'center'; x.fillText('FIAB.', cF, y0 + 22); x.textAlign = 'right'; x.fillText('V. RÁPIDA', cR, y0 + 22);
+      let y = y0 + hh; rows.forEach(k => { const top = k.i < 3; rr(x, P, y, W - 2 * P, rh - 6, 12); x.fillStyle = top ? 'rgba(232,255,0,.10)' : PANEL; x.fill(); if (k.i === 0) { x.strokeStyle = Y; x.lineWidth = 2; x.stroke(); }
+        const by = y + (rh - 6) / 2 + 8; x.textAlign = 'left'; font(x, 500, Math.min(20, rh * 0.3), FM); x.fillStyle = MUTE; x.fillText(String(k.i + 1), cN, by);
+        font(x, 700, Math.min(38, rh * 0.56), FB); x.fillStyle = k.col; x.fillText(k.kart, cK, by + 4);
+        pill(x, cC, by, k.cls, k.clsCol, Math.min(17, rh * 0.26));
+        x.fillStyle = 'rgba(255,255,255,.08)'; rr(x, bx, by - 13, bw, 12, 6); x.fill(); const wv = Math.abs(k.effect) / maxK * (bw / 2 - 4); x.fillStyle = k.effect < 0 ? GOOD : '#ffa24c'; rr(x, k.effect < 0 ? mid - wv : mid, by - 13, Math.max(3, wv), 12, 6); x.fill(); x.fillStyle = MUTE; x.fillRect(mid - 1, by - 19, 2, 24);
+        x.textAlign = 'right'; font(x, 600, Math.min(24, rh * 0.34), FM); x.fillStyle = k.col; x.fillText(D.fmt(k.effect), cV, by);
+        if (K.hasP) { font(x, 600, Math.min(22, rh * 0.32), FM); x.fillStyle = k.pTop >= 0.7 ? GOOD : k.pTop >= 0.3 ? '#a6e36a' : DIM; x.fillText(Math.round(k.pTop * 100) + ' %', cT, by); }
+        x.textAlign = 'center'; font(x, 600, Math.min(18, rh * 0.28), FI); x.fillStyle = k.conf === 'Alta' ? GOOD : k.conf === 'Media' ? '#4cc3ff' : '#ffa24c'; x.fillText(k.conf, cF, by);
+        x.textAlign = 'right'; font(x, 500, Math.min(22, rh * 0.32), FM); x.fillStyle = k.vrBest ? '#b38cff' : TXT; x.fillText(D.fmtT(k.best), cR, by); y += rh; });
+      if (pi === pages.length - 1) { font(x, 400, 19, FI); x.fillStyle = MUTE; x.textAlign = 'left'; para(x, `Barra a la izquierda y verde = kart más rápido que la media. ${K.hasP ? `Top ${K.topN} = probabilidad de que esté de verdad entre los ${K.topN} mejores. ` : ''}Fiabilidad alta = lo que se ve es sobre todo kart (3+ pilotos distintos). En morado, la vuelta rápida del periodo.`, P, y + 26, W - 2 * P, 26, 3); }
+    }]));
+    return defs;
+  }
+  function pilotsRankDefs(D, H) {
+    const Q = D.Q, defs = [], L = Q.list;
+    // 1 · portada con el podio
+    defs.push(['', '', (x, y0, y1, sq) => {
+      let y = coverHead(x, D, 'Ranking de pilotos', sq) + (sq ? 26 : 40);
+      const pod = L.slice(0, 3), h1 = sq ? 160 : 210, h2 = sq ? 108 : 136;
+      pod.forEach((d, i) => { const hh = i ? h2 : h1; rr(x, P, y, W - 2 * P, hh, 26);
+        if (!i) { const g = x.createLinearGradient(P, y, W - P, y + hh); g.addColorStop(0, Y); g.addColorStop(1, '#b8d400'); x.fillStyle = g; x.fill(); } else { x.fillStyle = PANEL; x.fill(); x.strokeStyle = LINE; x.lineWidth = 1.5; x.stroke(); }
+        const ink = i ? TXT : '#0a1020', by = y + hh / 2; x.fillStyle = i ? Y : ink; x.textAlign = 'left'; font(x, 700, i ? 76 : 120, FB); x.fillText((i + 1) + 'º', P + 28, by + (i ? 26 : 42));
+        const nx = P + (i ? 150 : 210), rw = i ? 190 : 230; fit(x, d.name, 700, FB, i ? 54 : 78, 30, W - P - 40 - nx - rw); x.fillStyle = ink; x.fillText(d.name, nx, by + (i ? 6 : 8));
+        font(x, 500, i ? 21 : 24, FI); x.fillStyle = i ? MUTE : '#27300a'; x.fillText(clip(x, `${d.cls[0]}${d.cat ? ' · ' + d.cat : ''} · VR ${D.fmtT(d.best)}${d.b5 != null ? ' · 5 v ' + D.fmtT(d.b5) : ''}`, W - P - 40 - nx - rw), nx, by + (i ? 38 : 48));
+        x.textAlign = 'right'; font(x, 600, i ? 34 : 44, FM); x.fillStyle = ink; x.fillText(D.fmt(d.skill), W - P - 28, by + (i ? 8 : 10)); font(x, 500, 18, FI); x.fillStyle = i ? MUTE : '#27300a'; x.fillText('s por vuelta', W - P - 28, by + (i ? 36 : 42));
+        y += hh + 16; });
+      if (y + 140 < y1) { const tw = (W - 2 * P - 40) / 3, th = sq ? 128 : 150;
+        stat(x, P, y + 8, tw, th, 'Pilotos', String(L.length), Q.nSesTxt, 56);
+        stat(x, P + tw + 20, y + 8, tw, th, 'Vuelta rápida', D.fmtT(Q.vr.best), Q.vr.name, 50);
+        stat(x, P + 2 * tw + 40, y + 8, tw, th, 'Mejor media 5 v', Q.b5 ? D.fmtT(Q.b5.b5) : '–', Q.b5 ? Q.b5.name : '', 50); y += th + 28; }
+      if (!sq && y + 70 < y1) { font(x, 400, 22, FI); x.fillStyle = MUTE; x.textAlign = 'left'; para(x, 'Nivel = segundos por vuelta frente al piloto medio (negativo = más rápido), medido kart a kart y descontando la calidad de cada kart, el peso y cómo estaba la pista.', P, y + 24, W - 2 * P, 30, 3); }
+    }]);
+    // 2 · destacados
+    if (Q.aw.length) defs.push(['Destacados', 'Los que lo han merecido', (x, y0, y1, sq) => {
+      const list = Q.aw.slice(0, sq ? 4 : 6), rows = Math.ceil(list.length / 2), gap = 16, cw = (W - 2 * P - gap) / 2, chh = Math.min(260, (y1 - y0 - 6 - gap * (rows - 1)) / rows);
+      list.forEach((a, i) => { const ax = P + (i % 2) * (cw + gap), ay = y0 + Math.floor(i / 2) * (chh + gap); panel(x, ax, ay, cw, chh); x.fillStyle = Y; rr(x, ax, ay + 22, 6, 30, 3); x.fill();
+        x.textAlign = 'left'; font(x, 600, 19, FI); x.fillStyle = MUTE; x.fillText(clip(x, a.t.toUpperCase(), cw - 60), ax + 24, ay + 44);
+        fit(x, a.who, 700, FB, 50, 26, cw - 48); x.fillStyle = TXT; x.fillText(a.who, ax + 24, ay + 102);
+        font(x, 600, 28, FM); x.fillStyle = Y; x.fillText(a.val, ax + 24, ay + 144);
+        if (chh > 190) { font(x, 400, 19, FI); x.fillStyle = '#c9d0e0'; para(x, a.why, ax + 24, ay + 180, cw - 48, 25, Math.max(1, Math.floor((chh - 180) / 25))); } });
+    }]);
+    // 3 · ranking completo
+    const n = perPage(H, 11, 18, 7), pages = chunk(L, n);
+    pages.forEach((rows, pi) => defs.push(['Ranking de pilotos' + (pages.length > 1 ? ` · ${pi + 1} de ${pages.length}` : ''), 'Nivel de cada piloto', (x, y0, y1, sq) => {
+      const hh = 38, foot = pi === pages.length - 1 ? 96 : 10, rh = Math.min(92, (y1 - y0 - hh - foot) / n), cN = P + 18, cP = P + 70, cL = P + 520, cS = P + 630, cRi = P + 735, cSu = P + 840, cR = W - P - 18;
+      font(x, 600, 16, FI); x.fillStyle = MUTE; x.textAlign = 'left'; x.fillText('#', cN, y0 + 22); x.fillText('PILOTO · CLASE · KARTS', cP, y0 + 22); x.textAlign = 'right'; x.fillText('NIVEL', cL, y0 + 22); x.fillText('VELOC.', cS, y0 + 22); x.fillText('RITMO', cRi, y0 + 22); x.fillText('SUERTE', cSu, y0 + 22); x.fillText('V. RÁPIDA', cR, y0 + 22);
+      let y = y0 + hh; rows.forEach(d => { rr(x, P, y, W - 2 * P, rh - 6, 12); x.fillStyle = d.i < 3 ? 'rgba(232,255,0,.10)' : PANEL; x.fill(); if (d.i === 0) { x.strokeStyle = Y; x.lineWidth = 2; x.stroke(); }
+        const b1 = y + (rh - 6) * 0.42 + 6, b2 = y + (rh - 6) * 0.80 + 4; x.textAlign = 'left'; font(x, 700, Math.min(30, rh * 0.38), FB); x.fillStyle = d.i < 3 ? Y : MUTE; x.fillText(String(d.i + 1), cN, b1 + 6);
+        font(x, 600, Math.min(25, rh * 0.3), FI); x.fillStyle = TXT; x.fillText(clip(x, d.name + (d.cat ? '  ' : ''), cL - 110 - cP), cP, b1);
+        if (d.cat) { const nw = Math.min(x.measureText(d.name + '  ').width, cL - 110 - cP); font(x, 500, 16, FI); x.fillStyle = DIM; x.fillText(d.cat, cP + nw, b1); }
+        font(x, 600, Math.min(17, rh * 0.22), FI); x.fillStyle = d.cls[1]; x.fillText(d.cls[0].toUpperCase(), cP, b2); let kx = cP + x.measureText(d.cls[0].toUpperCase()).width + 18;
+        d.karts.forEach(k => { font(x, 700, Math.min(21, rh * 0.27), FB); const t = k.k + (k.n > 1 ? '×' + k.n : ''), w = x.measureText(t).width; if (kx + w > cR) return; x.fillStyle = k.col; x.fillText(t, kx, b2); kx += w + 12; });
+        x.textAlign = 'right'; font(x, 700, Math.min(25, rh * 0.32), FM); x.fillStyle = d.skill < -0.15 ? GOOD : d.skill > 0.15 ? '#ffa24c' : TXT; x.fillText(D.fmt(d.skill), cL, b1);
+        font(x, 500, Math.min(21, rh * 0.27), FM); x.fillStyle = TXT; x.fillText(d.spd == null ? '–' : D.fmt(d.spd), cS, b1); x.fillText(d.rit == null ? '–' : D.fmt(d.rit), cRi, b1);
+        x.fillStyle = d.luck == null ? MUTE : d.luck <= -0.08 ? GOOD : d.luck >= 0.08 ? '#ffa24c' : TXT; x.fillText(d.luck == null ? '–' : D.fmt(d.luck), cSu, b1);
+        x.fillStyle = d.vrBest ? '#b38cff' : TXT; x.fillText(D.fmtT(d.best), cR, b1); y += rh; });
+      if (pi === pages.length - 1) { font(x, 400, 19, FI); x.fillStyle = MUTE; x.textAlign = 'left'; para(x, 'Nivel, velocidad y ritmo en s por vuelta frente al piloto medio (negativo = más rápido). Suerte = calidad media de los karts que le tocaron (negativo = karts buenos). Karts con el color del ranking de karts; ×2 = tandas con ese kart.', P, y + 26, W - 2 * P, 26, 3); }
+    }]));
+    return defs;
+  }
+  const RGROUPS = [['kportada', 'Karts: pide y evita', D => !!D.K], ['ktabla', 'Karts: ranking completo', D => !!D.K], ['pportada', 'Pilotos: podio', D => !!D.Q && D.Q.list.length > 0], ['pdest', 'Pilotos: destacados', D => !!D.Q && D.Q.aw.length > 0], ['ptabla', 'Pilotos: ranking completo', D => !!D.Q && D.Q.list.length > 0], ['ayuda', 'Ayuda: cómo se calcula', () => true]];
+  function buildRank(D, sel, H) {
+    let defs = [];
+    if (D.K) { const kd = kartsRankDefs(D, H); if (sel.kportada) defs.push(kd[0]); if (sel.ktabla) defs = defs.concat(kd.slice(1)); }
+    if (D.Q && D.Q.list.length) { const pd = pilotsRankDefs(D, H), hasAw = D.Q.aw.length > 0; if (sel.pportada) defs.push(pd[0]); if (sel.pdest && hasAw) defs.push(pd[1]); if (sel.ptabla) defs = defs.concat(pd.slice(hasAw ? 2 : 1)); }
+    if (sel.ayuda && defs.length) { const keys = []; if (sel.kportada || sel.ktabla) keys.push('kventaja', 'ktop', 'kfiab', 'kclase'); if (sel.pportada || sel.pdest || sel.ptabla) keys.push('pnivel', 'pvel', 'psuerte', 'pclase'); keys.push('vueltas', 'metodo'); defs = defs.concat(helpDefs(Object.assign({}, D, { used: null }), keys)); }
+    return defs.map((d, i) => frame(D, H, i, defs.length, d[0], d[1], d[2]));
+  }
+
   // ---------- qué se exporta: bloques que se pueden combinar ----------
   const GROUPS = [['carrera', 'Resumen de la carrera', D => !!D.G], ['piloto', 'Análisis del piloto', D => !!D.me], ['cara', 'Cara a cara con rivales', D => !!D.me && D.HA && D.HA.length > 0], ['vueltas', 'Vuelta a vuelta y tandas', D => !!D.lapx], ['aprende', 'Aprendizajes', D => !!D.learn], ['karts', 'Karts de la carrera', D => !!D.bx], ['mismo', 'Mismo kart', D => !!D.sk], ['ayuda', 'Ayuda: cómo se calcula', () => true]];
   const HELP_KEYS = { carrera: ['ritmo', 'ataque', 'confort', 'vr', 'b3', 'regularidad', 'paradas', 'dist'], piloto: ['ritmo', 'vr', 'b3', 'ataque', 'confort', 'resto', 'regularidad', 'paradas'], cara: ['ataque', 'confort', 'margen', 'ritmo', 'meta'], vueltas: ['ritmo', 'ataque', 'confort', 'margen', 'b3', 'franja', 'racha', 'regular', 'clavadas', 'tanda'], aprende: ['ritmo', 'ataque', 'confort', 'margen', 'lentas', 'paradas', 'regularidad'], karts: ['fila', 'kartq', 'suerte', 'sinkart', 'resto'], mismo: ['mismokart', 'resto', 'ritmo', 'vr', 'ataque', 'confort', 'b3', 'regularidad'] };
@@ -456,7 +565,7 @@
   let cur = null, urls = [];
   // preset = lista de bloques marcados al abrir, p. ej. ['cara', 'ayuda']
   async function open(D, modal, preset) {
-    const box = modal.box, avail = GROUPS.filter(g => g[2](D)), sel = {}; avail.forEach(g => { sel[g[0]] = (preset || ['piloto', 'cara', 'vueltas', 'aprende', 'ayuda']).includes(g[0]); });
+    const RK = !!D.rank, box = modal.box, avail = (RK ? RGROUPS : GROUPS).filter(g => g[2](D)), sel = {}; avail.forEach(g => { sel[g[0]] = (preset || (RK ? avail.map(a => a[0]) : ['piloto', 'cara', 'vueltas', 'aprende', 'ayuda'])).includes(g[0]); });
     cur = { D, fmt: (cur && cur.fmt) || 'post', sel };
     const slug = t => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
     const head = sub => `<div class="mhead"><div><div class="mtitle">📤 Exportar para Instagram o en PDF</div><div class="mini">${D.esc(D.title)}${D.me ? ' · piloto titular: ' + D.esc(D.name) : ''}${sub || ''}</div></div><button class="mclose" data-close>✕</button></div>`;
@@ -467,9 +576,9 @@
       box.innerHTML = head() + pick() + '<div class="empty">Preparando las láminas…</div>'; bindPick();
       modal.show(); await ready();
       urls.forEach(u => URL.revokeObjectURL(u)); urls = [];
-      const H = FORMATS[cur.fmt].h, cvs = build(D, cur.sel, H);
+      const H = FORMATS[cur.fmt].h, cvs = (RK ? buildRank : build)(D, cur.sel, H);
       if (!cvs.length) { box.innerHTML = head() + pick() + '<div class="empty">Marca al menos un bloque arriba para ver sus láminas.</div>'; bindPick(); return; }
-      const on = avail.filter(g => cur.sel[g[0]] && g[0] !== 'ayuda').map(g => g[0]), base = slug('kr_' + (on.length === 1 && on[0] === 'carrera' ? 'carrera_' + D.title : (on.length === 1 ? on[0] + '_' : '') + (D.name || D.title)) + '_' + D.dateIso);
+      const on = avail.filter(g => cur.sel[g[0]] && g[0] !== 'ayuda').map(g => g[0]), base = RK ? slug('kr_' + (on.every(g => g[0] === 'k') ? 'karts' : on.every(g => g[0] === 'p') ? 'pilotos' : 'karts_pilotos') + '_' + D.circuit + '_' + D.dateIso) : slug('kr_' + (on.length === 1 && on[0] === 'carrera' ? 'carrera_' + D.title : (on.length === 1 ? on[0] + '_' : '') + (D.name || D.title)) + '_' + D.dateIso);
       const blobs = await Promise.all(cvs.map(c => toBlob(c, 'image/png')));
       const files = blobs.map((b, i) => new File([b], `${base}_${i + 1}.png`, { type: 'image/png' }));
       const canShare = !!(navigator.canShare && navigator.canShare({ files }));
@@ -485,5 +594,5 @@
     };
     await paint();
   }
-  root.AnaExport = { open, build, makePdf, ready, FORMATS };
+  root.AnaExport = { open, build, buildRank, makePdf, ready, FORMATS };
 })(typeof window !== 'undefined' ? window : globalThis);
