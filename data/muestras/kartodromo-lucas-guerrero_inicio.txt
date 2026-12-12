@@ -1320,3 +1320,5 @@ com||<p><b>17:29</b><span data-flag="chequered"></span>Llegada</p> ⏎ r165c2|sf
  ⏎ 
  ⏎ 
  ⏎ 
+ ⏎ 
+ ⏎ 
