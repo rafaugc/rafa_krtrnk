@@ -300,285 +300,8 @@ init|p| ⏎ best|hide| ⏎ css|no1|border-bottom-color:#FF8000 !important; color
  ⏎ 
  ⏎ 
  ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
- ⏎ 
 init|p| ⏎ best|hide| ⏎ css|no1|border-bottom-color:#FF8000 !important; color:#FFFFFF !important; ⏎ css|no2|border-bottom-color:#0080FF !important; color:#FFFFFF !important; ⏎ css|no3|border-bottom-color:#80FFFF !important; color:#000000 !important; ⏎ css|no4|border-bottom-color:#000000 !important; color:#FFFFFF !important; ⏎ css|no5|border-bottom-color:#8000FF !important; color:#FFFFFF !important; ⏎ css|pena1|color:#f00; font-size:11px; font-weight: bold; text-align:center; ⏎ effects||Mostrar Efectos ⏎ comments||Comentarios ⏎ title1|| ⏎ title2||Sesión 5 ⏎ dyn1|text|00:10:00 ⏎ light|lr| ⏎ wth1|| ⏎ wth2|| ⏎ wth3|| ⏎ track||Pista Principal (850m) ⏎ com|| ⏎ grid||<tbody><tr data-id="r0" class="head" data-pos="0"><td data-id="c1" data-type="grp" data-pr="6"></td><td data-id="c2" data-type="sta" data-pr="1"></td><td data-id="c3" data-type="rk" data-pr="1">Clasif.</td><td data-id="c4" data-type="no" data-pr="1">Kart</td><td data-id="c5" data-type="dr" data-pr="1" data-width="31" data-min="16">Piloto</td><td data-id="c6" data-type="llp" data-pr="2" data-width="22" data-min="7">Última vuelta</td><td data-id="c7" data-type="blp" data-pr="1" data-width="22" data-min="7">Mejor vuelta</td><td data-id="c8" data-type="gap" data-pr="4" data-width="15" data-min="7">Gap</td><td data-id="c9" data-type="tlp" data-pr="5" data-width="8" data-min="4">Vueltas</td></tr></tbody> ⏎ msg|| ⏎ 
 init|p| ⏎ best|hide| ⏎ css|no1|border-bottom-color:#FF8000 !important; color:#FFFFFF !important; ⏎ css|no2|border-bottom-color:#0080FF !important; color:#FFFFFF !important; ⏎ css|no3|border-bottom-color:#80FFFF !important; color:#000000 !important; ⏎ css|no4|border-bottom-color:#000000 !important; color:#FFFFFF !important; ⏎ css|no5|border-bottom-color:#8000FF !important; color:#FFFFFF !important; ⏎ css|pena1|color:#f00; font-size:11px; font-weight: bold; text-align:center; ⏎ effects||Mostrar Efectos ⏎ comments||Comentarios ⏎ title1|| ⏎ title2||Sesión 6 ⏎ dyn1|text|00:10:00 ⏎ light|lr| ⏎ wth1|| ⏎ wth2|| ⏎ wth3|| ⏎ track||Pista Principal (850m) ⏎ com|| ⏎ grid||<tbody><tr data-id="r0" class="head" data-pos="0"><td data-id="c1" data-type="grp" data-pr="6"></td><td data-id="c2" data-type="sta" data-pr="1"></td><td data-id="c3" data-type="rk" data-pr="1">Clasif.</td><td data-id="c4" data-type="no" data-pr="1">Kart</td><td data-id="c5" data-type="dr" data-pr="1" data-width="31" data-min="16">Piloto</td><td data-id="c6" data-type="llp" data-pr="2" data-width="22" data-min="7">Última vuelta</td><td data-id="c7" data-type="blp" data-pr="1" data-width="22" data-min="7">Mejor vuelta</td><td data-id="c8" data-type="gap" data-pr="4" data-width="15" data-min="7">Gap</td><td data-id="c9" data-type="tlp" data-pr="5" data-width="8" data-min="4">Vueltas</td></tr></tbody> ⏎ msg|| ⏎ 
- ⏎ 
  ⏎ 
  ⏎ 
  ⏎ 
@@ -783,6 +506,16 @@ r17c2|in| ⏎
 dyn1|countdown|496905 ⏎ 
 r10c1|gs| ⏎ 
 r10c2|sr| ⏎ r10c6|tb|51.442 ⏎ r10c7|ib|51.442 ⏎ r10c9|in|2 ⏎ r16c1|gf| ⏎ r16c8|in|4.120 ⏎ r15c8|in|4.599 ⏎ r13c8|in|4.855 ⏎ r14c8|in|5.453 ⏎ r17c8|in|5.491 ⏎ r12c8|in|6.811 ⏎ r11c8|in|7.486 ⏎ r10|*|51442| ⏎ 
+r10c1|gf| ⏎ 
+r13c2|su| ⏎ r13c3||2 ⏎ r13c6|ti|52.277 ⏎ r13c7|ib|52.277 ⏎ r13c8|in|0.835 ⏎ r13c9|in|2 ⏎ r16c3||3 ⏎ r15c1|gl| ⏎ r15c3||4 ⏎ r13|*|52277| ⏎ r13|#|2 ⏎ r15|#|4 ⏎ r16|#|3 ⏎ 
+r14c1|gm| ⏎ r14c2|su| ⏎ r14c3||2 ⏎ r14c6|ti|51.717 ⏎ r14c7|ib|51.717 ⏎ r14c8|in|0.275 ⏎ r14c9|in|2 ⏎ r13c2|sr| ⏎ r13c3||3 ⏎ r16c3||4 ⏎ r15c3||5 ⏎ r17c1|gs| ⏎ r13|#|3 ⏎ r14|*|51717| ⏎ r14|#|2 ⏎ r15|#|5 ⏎ r16|#|4 ⏎ 
+r13c1|gm| ⏎ r15c2|sr| ⏎ r15c3||4 ⏎ r15c6|ti|52.420 ⏎ r15c7|ib|52.420 ⏎ r15c8|in|0.978 ⏎ r15c9|in|2 ⏎ r16c1|gs| ⏎ r16c3||5 ⏎ r15|*|52420| ⏎ r15|#|4 ⏎ r16|#|5 ⏎ 
+r11c1|gf| ⏎ r11c2|su| ⏎ r11c3||6 ⏎ r11c6|ti|56.717 ⏎ r11c7|ib|56.717 ⏎ r11c8|in|5.275 ⏎ r11c9|in|2 ⏎ r17c1|gl| ⏎ r17c3||7 ⏎ r12c3||8 ⏎ r11|*|56717| ⏎ r11|#|6 ⏎ r12|#|8 ⏎ r17|#|7 ⏎ r10c2|in| ⏎ 
+r12c2|su| ⏎ r12c3||5 ⏎ r12c6|ti|53.405 ⏎ r12c7|ib|53.405 ⏎ r12c8|in|1.963 ⏎ r12c9|in|2 ⏎ r16c3||6 ⏎ r11c2|sr| ⏎ r11c3||7 ⏎ r17c3||8 ⏎ r11|#|7 ⏎ r12|*|53405| ⏎ r12|#|5 ⏎ r16|#|6 ⏎ r17|#|8 ⏎ 
+r16c2|sr| ⏎ 
+r16c6|ti|53.837 ⏎ r16c7|ib|53.837 ⏎ r16c8|in|2.395 ⏎ r16c9|in|2 ⏎ r16|*|53837| ⏎ 
+r17c1|gf| ⏎ 
+r17c2|su| ⏎ r17c3||5 ⏎ r17c6|ti|53.158 ⏎ r17c7|ib|53.158 ⏎ r17c8|in|1.716 ⏎ r17c9|in|2 ⏎ r12c1|gl| ⏎ r12c2|sr| ⏎ r12c3||6 ⏎ r16c3||7 ⏎ r11c1|gs| ⏎ r11c3||8 ⏎ r11|#|8 ⏎ r12|#|6 ⏎ r16|#|7 ⏎ r17|*|53158| ⏎ r17|#|5 ⏎ 
 r13c2|in| ⏎ 
 r14c2|in| ⏎ 
 r15c2|in| ⏎ 
@@ -874,3 +607,52 @@ r11c2|sr| ⏎ r11c6|tn|52.967 ⏎ r11c9|in|5 ⏎ r11|*|52962| ⏎
 dyn1|countdown|256481 ⏎ 
 r11c2|in| ⏎ 
 r10c2|sr| ⏎ 
+r10c6|ti|49.467 ⏎ r10c7|ib|49.467 ⏎ r10c8|in|0.654 ⏎ r10c9|in|7 ⏎ r10|*|49467| ⏎ 
+r14c1|gf| ⏎ r14c2|su| ⏎ r14c3||1 ⏎ r14c6|tb|48.797 ⏎ r14c7|ib|48.797 ⏎ r14c8|in| ⏎ r14c9|in|7 ⏎ r13c1|gm| ⏎ r13c3||2 ⏎ r13c6|ti|48.813 ⏎ r13c8|in|0.016 ⏎ r16c8|in|0.325 ⏎ r10c8|in|0.670 ⏎ r15c8|in|0.928 ⏎ r12c8|in|1.139 ⏎ r17c8|in|1.424 ⏎ r11c8|in|4.161 ⏎ r13|#|2 ⏎ r14|*|48797| ⏎ r14|#|1 ⏎ 
+r10c2|in| ⏎ r15c2|sr| ⏎ r15c6|ti|49.595 ⏎ r15c7|ib|49.595 ⏎ r15c8|in|0.798 ⏎ r15c9|in|7 ⏎ r15|*|49595| ⏎ 
+r16c2|sr| ⏎ r16c6|tn|49.164 ⏎ r16c9|in|7 ⏎ r16|*|49122| ⏎ 
+r12c2|sr| ⏎ r12c6|ti|49.848 ⏎ r12c7|ib|49.848 ⏎ r12c8|in|1.051 ⏎ r12c9|in|7 ⏎ r12|*|49848| ⏎ 
+r17c2|sr| ⏎ r17c6|ti|50.204 ⏎ r17c7|ib|50.204 ⏎ r17c8|in|1.407 ⏎ r17c9|in|7 ⏎ r17|*|50204| ⏎ 
+r14c2|in| ⏎ 
+dyn1|countdown|226374 ⏎ 
+r15c2|in| ⏎ 
+r16c2|in| ⏎ 
+r12c2|in| ⏎ 
+r17c2|in| ⏎ 
+r11c2|sr| ⏎ r11c6|ti|51.286 ⏎ r11c7|ib|51.286 ⏎ r11c8|in|2.489 ⏎ r11c9|in|6 ⏎ r11|*|51286| ⏎ 
+r13c2|ss| ⏎ 
+r11c2|in| ⏎ 
+dyn1|countdown|196306 ⏎ 
+r10c2|sr| ⏎ r10c6|tn|49.510 ⏎ r10c9|in|8 ⏎ r10|*|49467| ⏎ 
+r13c2|sr| ⏎ r13c6|tn|1:33.723 ⏎ r13c9|in|7 ⏎ r13|*|48813| ⏎ 
+r14c2|sr| ⏎ r14c6|tn|48.917 ⏎ r14c9|in|8 ⏎ r14|*|48797| ⏎ 
+r10c2|in| ⏎ 
+r16c2|sr| ⏎ 
+r16c6|tn|49.408 ⏎ r16c9|in|8 ⏎ r16|*|49143| ⏎ 
+r15c2|sr| ⏎ 
+r15c6|tn|50.090 ⏎ r15c9|in|8 ⏎ r15|*|49595| ⏎ r13c2|in| ⏎ 
+r15c1|gm| ⏎ 
+r12c1|gl| ⏎ r12c2|sr| ⏎ r12c6|ti|49.679 ⏎ r12c7|ib|49.679 ⏎ r12c8|in|0.882 ⏎ r12c9|in|8 ⏎ r17c1|gs| ⏎ r12|*|49679| ⏎ 
+r14c2|in| ⏎ 
+r17c2|sr| ⏎ r17c6|ti|49.927 ⏎ r17c7|ib|49.927 ⏎ r17c8|in|1.130 ⏎ r17c9|in|8 ⏎ r17|*|49927| ⏎ 
+r16c2|in| ⏎ 
+r15c2|in| ⏎ 
+r12c2|in| ⏎ 
+r17c2|in| ⏎ 
+dyn1|countdown|166306 ⏎ 
+r11c2|sr| ⏎ 
+r11c6|ti|51.045 ⏎ r11c7|ib|51.045 ⏎ r11c8|in|2.248 ⏎ r11c9|in|7 ⏎ r11|*|51045| ⏎ 
+r11c2|in| ⏎ 
+r10c2|sr| ⏎ r10c6|ti|49.235 ⏎ r10c7|ib|49.235 ⏎ r10c8|in|0.438 ⏎ r10c9|in|9 ⏎ r10|*|49235| ⏎ 
+r13c2|sr| ⏎ 
+r13c6|tn|48.838 ⏎ r13c9|in|8 ⏎ r13|*|48825| ⏎ 
+r14c2|sr| ⏎ r14c6|tb|48.335 ⏎ r14c7|ib|48.335 ⏎ r14c9|in|9 ⏎ r13c8|in|0.478 ⏎ r16c8|in|0.787 ⏎ r10c1|gl| ⏎ r10c8|in|0.900 ⏎ r15c1|gf| ⏎ r15c8|in|1.260 ⏎ r12c1|gm| ⏎ r12c8|in|1.344 ⏎ r17c1|gl| ⏎ r17c8|in|1.592 ⏎ r11c8|in|2.710 ⏎ r14|*|48335| ⏎ 
+dyn1|countdown|136128 ⏎ 
+r10c2|in| ⏎ 
+r16c2|sr| ⏎ r16c6|tn|49.339 ⏎ r16c9|in|9 ⏎ r16|*|49240| ⏎ r13c2|in| ⏎ 
+r15c1|gm| ⏎ r15c2|su| ⏎ r15c3||4 ⏎ r15c6|ti|49.196 ⏎ r15c7|ib|49.196 ⏎ r15c8|in|0.861 ⏎ r15c9|in|9 ⏎ r10c3||5 ⏎ r12c1|gf| ⏎ r10|#|5 ⏎ r15|*|49196| ⏎ r15|#|4 ⏎ 
+r12c2|sr| ⏎ r12c6|tn|49.687 ⏎ r12c9|in|9 ⏎ r12|*|49679| ⏎ 
+r14c2|in| ⏎ 
+r17c2|sr| ⏎ r17c6|ti|49.806 ⏎ r17c7|ib|49.806 ⏎ r17c8|in|1.471 ⏎ r17c9|in|9 ⏎ r17|*|49806| ⏎ 
+r16c2|in| ⏎ 
+r15c2|in| ⏎ 
