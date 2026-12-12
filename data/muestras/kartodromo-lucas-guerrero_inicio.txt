@@ -1112,3 +1112,26 @@ r141c2|in| ⏎
 dyn1|countdown| ⏎ 
 r133c2|ss| ⏎ 
 r134c2|ss| ⏎ 
+r127c2|ss| ⏎ 
+r148c2|ss| ⏎ 
+r139c2|ss| ⏎ 
+r147c2|ss| ⏎ 
+r152c2|ss| ⏎ 
+r150c2|ss| ⏎ 
+r130c2|ss| ⏎ 
+r151c2|ss| ⏎ 
+r142c2|ss| ⏎ 
+r154c2|ss| ⏎ r145c2|ss| ⏎ r132c2|ss| ⏎ 
+r128c2|ss| ⏎ 
+r136c2|ss| ⏎ 
+r137c2|ss| ⏎ r138c2|ss| ⏎ 
+r143c2|ss| ⏎ r149c2|ss| ⏎ 
+r141c2|ss| ⏎ 
+r131c2|ss| ⏎ 
+r146c2|ss| ⏎ 
+r129c2|ss| ⏎ 
+r140c2|ss| ⏎ 
+r144c2|ss| ⏎ 
+light|lf| ⏎ com||<p><b>16:46</b><span data-flag="chequered"></span>Llegada</p> ⏎ r154c2|sf| ⏎ r152c2|sf| ⏎ r151c2|sf| ⏎ r141c2|sf| ⏎ r137c2|sf| ⏎ r143c2|sf| ⏎ r139c2|sf| ⏎ r149c2|sf| ⏎ r148c2|sf| ⏎ r130c2|sf| ⏎ r145c2|sf| ⏎ r142c2|sf| ⏎ r150c2|sf| ⏎ r140c2|sf| ⏎ r132c2|sf| ⏎ r131c2|sf| ⏎ r129c2|sf| ⏎ r138c2|sf| ⏎ r128c2|sf| ⏎ r146c2|sf| ⏎ r136c2|sf| ⏎ r144c2|sf| ⏎ r134c2|sf| ⏎ r127c2|sf| ⏎ r133c2|sf| ⏎ r147c2|sf| ⏎ 
+dyn1|text| ⏎ 
+r135c2|sf| ⏎ 

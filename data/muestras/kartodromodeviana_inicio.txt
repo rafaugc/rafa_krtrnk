@@ -331,3 +331,19 @@ r2c2|sr| ⏎
 r2c7|tn|1:04.475 ⏎ r2c13|in|8 ⏎ r4c2|sr| ⏎ r4c7|tn|1:04.478 ⏎ r4c13|in|8 ⏎ r2|*|61780| ⏎ r4|*|62916| ⏎ 
 dyn1|countdown|377823 ⏎ 
 r2c2|in| ⏎ r4c2|in| ⏎ 
+r3c1|gf| ⏎ 
+r3c2|su| ⏎ r3c3||1 ⏎ r3c7|tb|1:01.660 ⏎ r3c11|ib|1:01.660 ⏎ r3c12|in| ⏎ r3c13|in|9 ⏎ r2c1|gl| ⏎ r2c3||2 ⏎ r2c12|in|0.077 ⏎ r4c12|in|1.256 ⏎ r2|#|2 ⏎ r3|*|61660| ⏎ r3|#|1 ⏎ 
+r3c2|in| ⏎ 
+r4c2|sr| ⏎ r4c7|tn|1:03.869 ⏎ r4c13|in|9 ⏎ r4|*|63396| ⏎ r2c2|sr| ⏎ r2c7|tn|1:03.926 ⏎ r2c13|in|9 ⏎ r2|*|62864| ⏎ 
+dyn1|countdown|317679 ⏎ 
+r4c2|in| ⏎ 
+r2c2|in| ⏎ 
+dyn1|countdown|287574 ⏎ 
+r3c2|sr| ⏎ r3c7|tn|1:02.282 ⏎ r3c13|in|10 ⏎ r3|*|61660| ⏎ 
+r3c2|in| ⏎ 
+dyn1|countdown|257559 ⏎ 
+r4c2|sr| ⏎ r4c7|tn|1:03.972 ⏎ r4c13|in|10 ⏎ r4|*|63602| ⏎ 
+r2c2|sr| ⏎ r2c7|tn|1:04.045 ⏎ r2c13|in|10 ⏎ r2|*|63330| ⏎ 
+r4c2|in| ⏎ 
+r2c2|in| ⏎ 
+dyn1|countdown|227498 ⏎ 
