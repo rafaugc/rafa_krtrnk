@@ -962,3 +962,12 @@ dyn1|text|Vuelta 6/10 ⏎
 r31c6|tb|1:24.417 ⏎ r31c7|in|Vuelta 6 ⏎ r31c9|tb|1:24.417 ⏎ r31c10|in|6 ⏎ r29c2|in| ⏎ r30c2|in| ⏎ r31|*|84417| ⏎ msg||Mejor vuelta : KART 28 - 1:24.417 (60.90 Km/h) ⏎ 
 r29c2|sr| ⏎ r29c6|tn|1:29.075 ⏎ r29c7|ib|8.248 ⏎ r29c8|in|8.248 ⏎ r29c10|in|6 ⏎ r29|*|88719| ⏎ 
 r30c2|sr| ⏎ r30c6|tn|1:32.039 ⏎ r30c7|ib|17.903 ⏎ r30c8|in|9.655 ⏎ r30c10|in|6 ⏎ r30|*|89796| ⏎ 
+ ⏎ 
+dyn1|text|Vuelta 7/10 ⏎ r31c6|tn|1:26.725 ⏎ r31c7|in|Vuelta 7 ⏎ r31c10|in|7 ⏎ r29c2|in| ⏎ r30c2|in| ⏎ r31|*|84417| ⏎ 
+r29c2|sr| ⏎ 
+r29c6|tn|1:42.144 ⏎ r29c7|ib|23.667 ⏎ r29c8|in|23.667 ⏎ r29c10|in|7 ⏎ r29|*|88916| ⏎ 
+r29c1|gf| ⏎ 
+r30c1|gl| ⏎ r30c2|sr| ⏎ r30c6|tn|1:33.366 ⏎ r30c7|ib|24.544 ⏎ r30c8|in|0.877 ⏎ r30c10|in|7 ⏎ r30|*|90960| ⏎ 
+ ⏎ 
+dyn1|text|Vuelta 8/10 ⏎ 
+r31c6|tn|1:26.184 ⏎ r31c7|in|Vuelta 8 ⏎ r31c10|in|8 ⏎ r29c2|in| ⏎ r30c2|in| ⏎ r31|*|85307| ⏎ 
