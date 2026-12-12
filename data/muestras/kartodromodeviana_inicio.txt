@@ -584,3 +584,10 @@ init|r| ⏎ best|hide| ⏎ css|no2|border-bottom-color:#FF0000 !important; color
  ⏎ 
  ⏎ 
  ⏎ 
+ ⏎ 
+ ⏎ 
+light|lg| ⏎ com||<p><b>10:24</b><span data-flag="green"></span>Partida</p> ⏎ dyn1|countdown|600312 ⏎ r24220|*|| ⏎ 
+r24224|*|| ⏎ 
+r24226|*|| ⏎ 
+r24232|*|| ⏎ 
+light|lr| ⏎ 
