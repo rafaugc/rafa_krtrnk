@@ -594,3 +594,17 @@ light|lr| ⏎
 dyn1|text|00:10:00 ⏎ 
  ⏎ 
  ⏎ 
+ ⏎ 
+light|lg| ⏎ com||<p><b>10:28</b><span data-flag="green"></span>Partida</p><p><b>10:24</b><span data-flag="green"></span>Partida</p> ⏎ dyn1|countdown|600458 ⏎ r24220|*|| ⏎ r24221|*|| ⏎ 
+r24222|*|| ⏎ r24223|*|| ⏎ 
+r24224|*|| ⏎ r24225|*|| ⏎ 
+r24226|*|| ⏎ 
+r24228|*|| ⏎ 
+r24229|*|| ⏎ 
+r24227|*|| ⏎ r24230|*|| ⏎ 
+r24233|*|| ⏎ 
+r24231|*|| ⏎ r24232|*|| ⏎ 
+r24234|*|| ⏎ 
+r24235|*|| ⏎ 
+r24236|*|| ⏎ 
+dyn1|countdown|570267 ⏎ 
