@@ -698,3 +698,12 @@ dyn1|countdown|3531 ⏎
 light|lf| ⏎ 
 com||<p><b>16:23</b><span data-flag="chequered"></span>Llegada</p><p><b>16:13</b><span data-flag="green"></span>Start</p> ⏎ dyn1|text| ⏎ 
 r48c2|sf| ⏎ 
+r51c2|sf| ⏎ 
+r51c6|tn|54.535 ⏎ r51c9|in|11 ⏎ r51|*|| ⏎ 
+r50c1|gs| ⏎ 
+r50c2|sf| ⏎ r50c3||2 ⏎ r50c6|ti|52.729 ⏎ r50c7|ib|52.729 ⏎ r50c8|in|1.505 ⏎ r50c9|in|11 ⏎ r51c1|gs| ⏎ r51c3||3 ⏎ r50|*|| ⏎ r50|#|2 ⏎ r51|#|3 ⏎ 
+r54c2|sf| ⏎ 
+r49c2|sf| ⏎ r49c6|tn|1:08.569 ⏎ r49c9|in|8 ⏎ r49|*|| ⏎ 
+r48c6|tn|2:18.785 ⏎ 
+r48c9|in|9 ⏎ r48|*|| ⏎ 
+ ⏎ 
