@@ -1676,3 +1676,4 @@ r180c2|ss| ⏎ r220c2|ss| ⏎
 r202c2|ss| ⏎ 
 light|lf| ⏎ com||<p><b>17:55</b><span data-flag="chequered"></span>Llegada</p> ⏎ r195c2|sf| ⏎ r180c2|sf| ⏎ r220c2|sf| ⏎ r182c2|sf| ⏎ r197c2|sf| ⏎ r179c2|sf| ⏎ r181c2|sf| ⏎ r221c2|sf| ⏎ r225c2|sf| ⏎ r200c2|sf| ⏎ r183c2|sf| ⏎ r223c2|sf| ⏎ r186c2|sf| ⏎ r219c2|sf| ⏎ r198c2|sf| ⏎ r185c2|sf| ⏎ r184c2|sf| ⏎ r226c2|sf| ⏎ r202c2|sf| ⏎ r201c2|sf| ⏎ r199c2|sf| ⏎ r222c2|sf| ⏎ 
  ⏎ 
+ ⏎ 
