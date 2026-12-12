@@ -30,7 +30,8 @@
     x.save(); x.globalAlpha = 0.9; [[W - 250, 34, Y], [W - 190, 22, Y], [W - 142, 12, '#ffffff']].forEach(([a, w, c], i) => { x.fillStyle = c; x.globalAlpha = i === 2 ? 0.5 : 0.92; x.beginPath(); x.moveTo(a + 150, 0); x.lineTo(a + 150 + w, 0); x.lineTo(a + w + 62, 150); x.lineTo(a + 62, 150); x.closePath(); x.fill(); }); x.restore();
     x.save(); x.globalAlpha = 0.05; x.strokeStyle = '#fff'; x.lineWidth = 1; for (let i = -H; i < W; i += 46) { x.beginPath(); x.moveTo(i, H); x.lineTo(i + H * 0.55, 0); x.stroke(); } x.restore();
   }
-  function frame(D, H, i, n, kicker, title, draw) {
+  function frame(D, H, i, n, kicker, title, draw, full) {
+    if (full) return frameFull(D, H, i, n, kicker, title, draw);
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d'); x.textBaseline = 'alphabetic';
     background(x, H);
     const sq = H < CH, ch = sq ? H : CH, top = Math.round((H - ch) / 2);
@@ -47,6 +48,24 @@
     x.strokeStyle = LINE; x.lineWidth = 1.5; x.beginPath(); x.moveTo(P, ch - 62); x.lineTo(W - P, ch - 62); x.stroke();
     font(x, 500, 21, FI); x.fillStyle = MUTE; x.textAlign = 'left'; x.fillText(D.foot || 'KartRank · análisis de carrera · datos de Apex Timing', P, ch - 28);
     const ds = n > 8 ? 16 : 22; for (let k = 0; k < n; k++) { x.beginPath(); x.arc(W - P - (n - 1 - k) * ds - 6, ch - 35, k === i ? 7 : (n > 8 ? 4 : 5), 0, 7); x.fillStyle = k === i ? Y : 'rgba(255,255,255,.28)'; x.fill(); }
+    x.restore();
+    return cv;
+  }
+  // lámina «a página completa»: cabecera y pie compactos y, en la historia, casi todo el alto (para que quepa una tabla entera)
+  function frameFull(D, H, i, n, kicker, title, draw) {
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d'); x.textBaseline = 'alphabetic';
+    background(x, H);
+    const ch = H > CH ? H - 120 : H, top = Math.round((H - ch) / 2);
+    x.save(); x.translate(0, top);
+    if (LOGO) x.drawImage(LOGO, P, 26, 232 * 0.5, 96 * 0.5); else { font(x, 700, 44, FB); x.fillStyle = Y; x.fillText('KR', P, 66); }
+    font(x, 600, 21, FI); x.fillStyle = TXT; x.textAlign = 'left'; x.fillText(clip(x, D.circuit, 440), P + 140, 46);
+    font(x, 400, 19, FI); x.fillStyle = MUTE; x.fillText(D.date + ' · ' + D.time, P + 140, 72);
+    fit(x, title, 700, FB, 50, 32, W - 2 * P); x.fillStyle = TXT; x.fillText(title, P, 136);
+    const y0 = 156, y1 = ch - 48;
+    draw(x, y0, y1, H < CH);
+    x.strokeStyle = LINE; x.lineWidth = 1.5; x.beginPath(); x.moveTo(P, ch - 40); x.lineTo(W - P, ch - 40); x.stroke();
+    font(x, 500, 18, FI); x.fillStyle = MUTE; x.textAlign = 'left'; x.fillText(D.foot || 'KartRank', P, ch - 14);
+    const ds = n > 8 ? 16 : 22; for (let k = 0; k < n; k++) { x.beginPath(); x.arc(W - P - (n - 1 - k) * ds - 6, ch - 20, k === i ? 6 : 4, 0, 7); x.fillStyle = k === i ? Y : 'rgba(255,255,255,.28)'; x.fill(); }
     x.restore();
     return cv;
   }
@@ -442,7 +461,7 @@
   // paginar una tabla: cuántas filas caben por lámina según el formato
   const perPage = (H, post, story, sqr) => H <= 1080 ? sqr : post;   // la historia usa la misma zona central que la publicación (márgenes seguros de Instagram)
   function chunk(list, n) { const out = []; for (let i = 0; i < list.length; i += n) out.push(list.slice(i, i + n)); return out; }
-  function pill(x, a, by, text, col, px) { font(x, 600, px || 17, FI); const w = x.measureText(text).width + 22; rr(x, a, by - 21, w, 30, 15); x.strokeStyle = col; x.lineWidth = 2; x.stroke(); x.fillStyle = col; x.textAlign = 'left'; x.fillText(text, a + 11, by); return w; }
+  function pill(x, a, by, text, col, px) { px = px || 17; font(x, 600, px, FI); const w = x.measureText(text).width + px * 1.3, h = px + 13; rr(x, a, by - px - 4, w, h, h / 2); x.strokeStyle = col; x.lineWidth = 2; x.stroke(); x.fillStyle = col; x.textAlign = 'left'; x.fillText(text, a + px * 0.65, by); return w; }
   function coverHead(x, D, kick, sq) {
     let y = sq ? 190 : 236; font(x, 600, 30, FB); x.fillStyle = Y; x.textAlign = 'left'; x.fillText(kick.toUpperCase().split('').join(' '), P, y);
     const tl = D.circuit.toUpperCase(), px = fit(x, tl, 700, FB, sq ? 96 : 124, 54, W - 2 * P); x.fillStyle = TXT; y += px * 0.95 + 4; x.fillText(tl, P, y);
@@ -472,9 +491,9 @@
         para(x, K.weak ? 'Ranking orientativo: con estas sesiones aún cuesta separar el kart del piloto. Los porcentajes ya lo tienen en cuenta: fíate solo de los altos.' : `Segundos por vuelta frente a un kart medio (negativo = más rápido), con el nivel de cada piloto descontado (${D.methodTxt}).`, P, y + 30, W - 2 * P, 30, 3); }
     }]);
     // 2 · ranking completo, en tantas láminas como haga falta
-    const pages = chunk(K.list, perPage(H, 13, 21, 9));
-    pages.forEach((rows, pi) => defs.push(['Ranking de karts' + (pages.length > 1 ? ` · ${pi + 1} de ${pages.length}` : ''), 'Todos los karts, del mejor al peor', (x, y0, y1, sq) => {
-      const hh = 38, foot = pi === pages.length - 1 ? 96 : 10, rh = Math.min(76, (y1 - y0 - hh - foot) / perPage(H, 13, 21, 9)), maxK = Math.max(0.05, ...K.list.map(k => Math.abs(k.effect)));
+    const KPP = 36, pages = chunk(K.list, KPP);
+    pages.forEach((rows, pi) => defs.push(['Ranking de karts' + (pages.length > 1 ? ` · ${pi + 1} de ${pages.length}` : ''), 'Ranking de karts', (x, y0, y1, sq) => {
+      const hh = 34, foot = pi === pages.length - 1 ? 82 : 6, rh = Math.min(76, (y1 - y0 - hh - foot) / Math.max(rows.length, 8)), maxK = Math.max(0.05, ...K.list.map(k => Math.abs(k.effect)));
       const cN = P + 18, cK = P + 66, cC = P + 150, bx = D.etqK !== false ? P + 330 : P + 200, bw = D.etqK !== false ? 190 : 300, mid = bx + bw / 2, cV = P + 620, cT = P + 722, cF = P + 798, cR = W - P - 18;
       font(x, 600, 16, FI); x.fillStyle = MUTE; x.textAlign = 'left'; x.fillText('#', cN, y0 + 22); x.fillText('KART', cK, y0 + 22); if (D.etqK !== false) x.fillText('CLASE', cC, y0 + 22); x.fillText('VENTAJA (S/VUELTA)', bx, y0 + 22);
       x.textAlign = 'right'; if (K.hasP) x.fillText('TOP ' + K.topN, cT, y0 + 22); x.textAlign = 'center'; x.fillText('FIAB.', cF, y0 + 22); x.textAlign = 'right'; x.fillText('V. RÁPIDA', cR, y0 + 22);
@@ -487,8 +506,8 @@
         if (K.hasP) { font(x, 600, Math.min(22, rh * 0.32), FM); x.fillStyle = k.pTop >= 0.7 ? GOOD : k.pTop >= 0.3 ? '#a6e36a' : DIM; x.fillText(Math.round(k.pTop * 100) + ' %', cT, by); }
         x.textAlign = 'center'; font(x, 600, Math.min(18, rh * 0.28), FI); x.fillStyle = k.conf === 'Alta' ? GOOD : k.conf === 'Media' ? '#4cc3ff' : '#ffa24c'; x.fillText(k.conf, cF, by);
         x.textAlign = 'right'; font(x, 500, Math.min(22, rh * 0.32), FM); x.fillStyle = k.vrBest ? '#b38cff' : TXT; x.fillText(D.fmtT(k.best), cR, by); y += rh; });
-      if (pi === pages.length - 1) { font(x, 400, 19, FI); x.fillStyle = MUTE; x.textAlign = 'left'; para(x, `Barra a la izquierda y verde = kart más rápido que la media. ${K.hasP ? `Top ${K.topN} = probabilidad de que esté de verdad entre los ${K.topN} mejores. ` : ''}Fiabilidad alta = lo que se ve es sobre todo kart (3+ pilotos distintos). En morado, la vuelta rápida del periodo.`, P, y + 26, W - 2 * P, 26, 3); }
-    }]));
+      if (pi === pages.length - 1) { font(x, 400, 17, FI); x.fillStyle = MUTE; x.textAlign = 'left'; para(x, `Barra a la izquierda y verde = kart más rápido que la media. ${K.hasP ? `Top ${K.topN} = probabilidad de que esté de verdad entre los ${K.topN} mejores. ` : ''}Fiabilidad alta = lo que se ve es sobre todo kart (3+ pilotos distintos). En morado, la vuelta rápida del periodo.`, P, y + 22, W - 2 * P, 22, 3); }
+    }, true]));
     return defs;
   }
   function pilotsRankDefs(D, H) {
@@ -520,9 +539,9 @@
         if (chh > 190) { font(x, 400, 19, FI); x.fillStyle = '#c9d0e0'; para(x, a.why, ax + 24, ay + 180, cw - 48, 25, Math.max(1, Math.floor((chh - 180) / 25))); } });
     }]);
     // 3 · ranking completo
-    const n = perPage(H, 11, 18, 7), pages = chunk(L, n);
-    pages.forEach((rows, pi) => defs.push(['Ranking de pilotos' + (pages.length > 1 ? ` · ${pi + 1} de ${pages.length}` : ''), 'Nivel de cada piloto', (x, y0, y1, sq) => {
-      const hh = 38, foot = pi === pages.length - 1 ? 96 : 10, rh = Math.min(92, (y1 - y0 - hh - foot) / n), cN = P + 18, cP = P + 70, cL = P + 520, cS = P + 630, cRi = P + 735, cSu = P + 840, cR = W - P - 18;
+    const n = 32, pages = chunk(L, n);
+    pages.forEach((rows, pi) => defs.push(['Ranking de pilotos' + (pages.length > 1 ? ` · ${pi + 1} de ${pages.length}` : ''), 'Ranking de pilotos', (x, y0, y1, sq) => {
+      const hh = 34, foot = pi === pages.length - 1 ? 62 : 6, rh = Math.min(92, (y1 - y0 - hh - foot) / Math.max(rows.length, 7)), cN = P + 18, cP = P + 70, cL = P + 520, cS = P + 630, cRi = P + 735, cSu = P + 840, cR = W - P - 18;
       font(x, 600, 16, FI); x.fillStyle = MUTE; x.textAlign = 'left'; x.fillText('#', cN, y0 + 22); x.fillText(D.etqP !== false ? 'PILOTO · CLASE · KARTS' : 'PILOTO · KARTS', cP, y0 + 22); x.textAlign = 'right'; x.fillText('NIVEL', cL, y0 + 22); x.fillText('VELOC.', cS, y0 + 22); x.fillText('RITMO', cRi, y0 + 22); x.fillText('SUERTE', cSu, y0 + 22); x.fillText('V. RÁPIDA', cR, y0 + 22);
       let y = y0 + hh; rows.forEach(d => { rr(x, P, y, W - 2 * P, rh - 6, 12); x.fillStyle = d.i < 3 ? 'rgba(232,255,0,.10)' : PANEL; x.fill(); if (d.i === 0) { x.strokeStyle = Y; x.lineWidth = 2; x.stroke(); }
         const b1 = y + (rh - 6) * 0.42 + 6, b2 = y + (rh - 6) * 0.80 + 4; x.textAlign = 'left'; font(x, 700, Math.min(30, rh * 0.38), FB); x.fillStyle = d.i < 3 ? Y : MUTE; x.fillText(String(d.i + 1), cN, b1 + 6);
@@ -534,8 +553,8 @@
         font(x, 500, Math.min(21, rh * 0.27), FM); x.fillStyle = TXT; x.fillText(d.spd == null ? '–' : D.fmt(d.spd), cS, b1); x.fillText(d.rit == null ? '–' : D.fmt(d.rit), cRi, b1);
         x.fillStyle = d.luck == null ? MUTE : d.luck <= -0.08 ? GOOD : d.luck >= 0.08 ? '#ffa24c' : TXT; x.fillText(d.luck == null ? '–' : D.fmt(d.luck), cSu, b1);
         x.fillStyle = d.vrBest ? '#b38cff' : TXT; x.fillText(D.fmtT(d.best), cR, b1); y += rh; });
-      if (pi === pages.length - 1) { font(x, 400, 19, FI); x.fillStyle = MUTE; x.textAlign = 'left'; para(x, 'Nivel, velocidad y ritmo en s por vuelta frente al piloto medio (negativo = más rápido). Suerte = calidad media de los karts que le tocaron (negativo = karts buenos). Karts con el color del ranking de karts; ×2 = tandas con ese kart.', P, y + 26, W - 2 * P, 26, 3); }
-    }]));
+      if (pi === pages.length - 1) { font(x, 400, 17, FI); x.fillStyle = MUTE; x.textAlign = 'left'; para(x, 'Nivel, velocidad y ritmo en s por vuelta frente al piloto medio (negativo = más rápido). Suerte = calidad media de los karts que le tocaron (negativo = karts buenos). Karts con el color del ranking de karts; ×2 = tandas con ese kart.', P, y + 22, W - 2 * P, 22, 2); }
+    }, true]));
     return defs;
   }
   const RGROUPS = [['kportada', 'Karts: los mejores y los más lentos', D => !!D.K], ['ktabla', 'Karts: ranking completo', D => !!D.K], ['pportada', 'Pilotos: podio', D => !!D.Q && D.Q.list.length > 0], ['pdest', 'Pilotos: destacados', D => !!D.Q && D.Q.aw.length > 0], ['ptabla', 'Pilotos: ranking completo', D => !!D.Q && D.Q.list.length > 0], ['ayuda', 'Ayuda: cómo se calcula', () => true]];
@@ -544,7 +563,7 @@
     if (D.K) { const kd = kartsRankDefs(D, H); if (sel.kportada) defs.push(kd[0]); if (sel.ktabla) defs = defs.concat(kd.slice(1)); }
     if (D.Q && D.Q.list.length) { const pd = pilotsRankDefs(D, H), hasAw = D.Q.aw.length > 0; if (sel.pportada) defs.push(pd[0]); if (sel.pdest && hasAw) defs.push(pd[1]); if (sel.ptabla) defs = defs.concat(pd.slice(hasAw ? 2 : 1)); }
     if (sel.ayuda && defs.length) { const keys = []; if (sel.kportada || sel.ktabla) keys.push('kventaja', 'ktop', 'kfiab'); if (D.etqK !== false) keys.push('kclase'); if (sel.pportada || sel.pdest || sel.ptabla) keys.push('pnivel', 'pvel', 'psuerte'); if (D.etqP !== false) keys.push('pclase'); keys.push('vueltas', 'metodo'); defs = defs.concat(helpDefs(Object.assign({}, D, { used: null }), keys)); }
-    return defs.map((d, i) => frame(D, H, i, defs.length, d[0], d[1], d[2]));
+    return defs.map((d, i) => frame(D, H, i, defs.length, d[0], d[1], d[2], d[3]));
   }
 
   // ---------- qué se exporta: bloques que se pueden combinar ----------
@@ -560,7 +579,7 @@
     if (sel.mismo && D.sk) defs = defs.concat(sameDefs(D));
     if (sel.ayuda && defs.length) { const keys = []; ['carrera', 'piloto', 'cara', 'vueltas', 'aprende', 'karts', 'mismo'].forEach(g => { if (sel[g]) (g === 'cara' && D.f2fK ? ['ataqueseq', 'confortseq', 'margen', 'ritmo', 'meta', 'ataque', 'confort'] : HELP_KEYS[g]).forEach(k => { if (!keys.includes(k)) keys.push(k); }); });
       const onlyRace = !sel.piloto && !sel.cara && !sel.vueltas && !sel.aprende; defs = defs.concat(helpDefs(onlyRace ? Object.assign({}, D, { used: null }) : D, keys)); }
-    return defs.map((d, i) => frame(D, H, i, defs.length, d[0], d[1], d[2]));
+    return defs.map((d, i) => frame(D, H, i, defs.length, d[0], d[1], d[2], d[3]));
   }
   let cur = null, urls = [];
   // preset = lista de bloques marcados al abrir, p. ej. ['cara', 'ayuda']
