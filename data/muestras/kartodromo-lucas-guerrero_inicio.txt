@@ -932,3 +932,9 @@ r30c1|gs| ⏎ r30c2|sd| ⏎ r30c3||3 ⏎ r30c6|ti|1:37.779 ⏎ r30c7|ib|6.371 �
 r31c2|sr| ⏎ 
 r29c2|sr| ⏎ 
 r30c2|sr| ⏎ 
+ ⏎ 
+dyn1|text|Vuelta 2/10 ⏎ 
+r31c6|tn|1:33.276 ⏎ r31c7|in|Vuelta 2 ⏎ r31c10|in|2 ⏎ r29c2|in| ⏎ r30c2|in| ⏎ r31|*|91451| ⏎ r29c1|gf| ⏎ r29c2|su| ⏎ r29c3||1 ⏎ r29c6|tb|1:27.990 ⏎ r29c7|in|Vuelta 2 ⏎ r29c8|in| ⏎ r29c9|tb|1:27.990 ⏎ r29c10|in|2 ⏎ r31c1|gl| ⏎ r31c2|sd| ⏎ r31c3||2 ⏎ r31c7|ib|0.015 ⏎ r31c8|in|0.015 ⏎ r31c9|in|1:31.451 ⏎ r30c7|ib|1.100 ⏎ r30c8|in|6.371 ⏎ r29|*|87990| ⏎ r29|#|1 ⏎ r31|#|2 ⏎ msg||Mejor vuelta : KART 32 - 1:27.990 (58.42 Km/h) ⏎ 
+r30c2|sr| ⏎ 
+r30c6|ti|1:29.187 ⏎ r30c7|ib|2.297 ⏎ r30c8|in|2.282 ⏎ r30c9|in|1:29.187 ⏎ r30c10|in|2 ⏎ r30|*|89187| ⏎ 
+r29c2|sr| ⏎ r31c2|sr| ⏎ 
