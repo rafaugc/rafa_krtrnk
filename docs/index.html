@@ -328,7 +328,7 @@ function fillCircSelect() {
 function start() {
   C = CIRCS.find(c => c.slug === $('circ').value) || CIRCS[0];
   if (!C) return;
-  recorded = {}; openSes = null; excluded.clear();
+  recorded = {}; openSes = null; excluded.clear(); envivo = null;
   DAYS = new Set([today()]);
   loadDays();
   $('apexFrame').removeAttribute('src');
@@ -392,7 +392,8 @@ async function refreshRecorded() {
     if (isToday()) {
       try {
         const e = await fetch(RAW + 'data/envivo/' + slug + '.json?t=' + Date.now(), { cache: 'no-store' });
-        if (e.ok) { const x = await e.json(); if (x.date === today()) envivo = x; }
+        // si ya no hay foto (la sesión terminó y se guardó) hay que olvidar la anterior: si no, se quedaba la foto vieja a medias
+        if (e.ok) { const x = await e.json(); envivo = x.date === today() && (!x.slug || x.slug === slug) ? x : null; } else if (e.status === 404) envivo = null;
       } catch {}
     }
     if (slug !== C.slug) return;
@@ -535,7 +536,10 @@ function cell(rid, col, val, ts, cls) {
 let rTimer = null;
 const scheduleRender = () => { if (!rTimer) rTimer = setTimeout(() => { rTimer = null; render(); }, 3000); };
 function sessionsToday() {
-  const rec = [...DAYS].flatMap(d => Object.values(recorded[d] || {})).filter(x => !isDel(x)).concat(envivo && !(live && live.laps.length >= 5 && live.ws && live.ws.readyState === 1) ? [envivo] : []);
+  const recG = [...DAYS].flatMap(d => Object.values(recorded[d] || {})).filter(x => !isDel(x));
+  // la foto "en curso" sobra en cuanto la sesión ya está grabada entera
+  const envOk = envivo && !recG.some(r => r.date === envivo.date && r.title === envivo.title && Math.abs(toMin(r.time) - toMin(envivo.time)) <= 3);
+  const rec = recG.concat(envOk && !(live && live.laps.length >= 5 && live.ws && live.ws.readyState === 1) ? [envivo] : []);
   const liveS = isToday() && live && live.slug === C.slug ? live.sessions.slice() : [];
   if (isToday() && live && live.laps.length >= 5) liveS.push(buildLive(false));
   const dup = s => rec.some(r => r.date === s.date && r.title === s.title && Math.abs(toMin(r.time) - toMin(s.time)) <= 3);

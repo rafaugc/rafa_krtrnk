@@ -220,7 +220,7 @@ async def relevo(t0: float, deadline: float):
 
 
 PUB: 'Publisher | None' = None
-LIVE_EVERY = 3 * 60
+LIVE_EVERY = 15   # la foto local se refresca cada 15 s; se sube con cada publicación (las clasificaciones duran ~2 min)
 
 
 def live_path(slug):
