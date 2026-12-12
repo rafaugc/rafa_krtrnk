@@ -450,11 +450,11 @@
   }
   function kartsRankDefs(D, H) {
     const K = D.K, defs = [], sq = H <= 1080;
-    // 1 · portada: pide / evita
+    // 1 · portada: los mejores / los más lentos
     defs.push(['', '', (x, y0, y1, sq) => {
       let y = coverHead(x, D, 'Karts del día', sq) + (sq ? 28 : 46);
       const gap = 20, cw = (W - 2 * P - gap) / 2, bh = sq ? 330 : 470, n = Math.max(K.best.length, K.worst.length, 1), rh = (bh - 74) / n;
-      [[K.best, 'PIDE ESTOS KARTS', true], [K.worst, 'EVITA ESTOS KARTS', false]].forEach(([list, lab, good], c) => {
+      [[K.best, 'LOS MEJORES KARTS', true], [K.worst, 'LOS KARTS MÁS LENTOS', false]].forEach(([list, lab, good], c) => {
         const a = P + c * (cw + gap); rr(x, a, y, cw, bh, 28);
         if (good) { const g = x.createLinearGradient(a, y, a + cw, y + bh); g.addColorStop(0, Y); g.addColorStop(1, '#b8d400'); x.fillStyle = g; x.fill(); } else { x.fillStyle = 'rgba(255,95,95,.10)'; x.fill(); x.strokeStyle = 'rgba(255,120,80,.55)'; x.lineWidth = 2; x.stroke(); }
         const ink = good ? '#0a1020' : TXT; font(x, 600, 22, FI); x.fillStyle = good ? '#0a1020' : '#ffa24c'; x.textAlign = 'left'; x.fillText(lab, a + 28, y + 46);
@@ -538,7 +538,7 @@
     }]));
     return defs;
   }
-  const RGROUPS = [['kportada', 'Karts: pide y evita', D => !!D.K], ['ktabla', 'Karts: ranking completo', D => !!D.K], ['pportada', 'Pilotos: podio', D => !!D.Q && D.Q.list.length > 0], ['pdest', 'Pilotos: destacados', D => !!D.Q && D.Q.aw.length > 0], ['ptabla', 'Pilotos: ranking completo', D => !!D.Q && D.Q.list.length > 0], ['ayuda', 'Ayuda: cómo se calcula', () => true]];
+  const RGROUPS = [['kportada', 'Karts: los mejores y los más lentos', D => !!D.K], ['ktabla', 'Karts: ranking completo', D => !!D.K], ['pportada', 'Pilotos: podio', D => !!D.Q && D.Q.list.length > 0], ['pdest', 'Pilotos: destacados', D => !!D.Q && D.Q.aw.length > 0], ['ptabla', 'Pilotos: ranking completo', D => !!D.Q && D.Q.list.length > 0], ['ayuda', 'Ayuda: cómo se calcula', () => true]];
   function buildRank(D, sel, H) {
     let defs = [];
     if (D.K) { const kd = kartsRankDefs(D, H); if (sel.kportada) defs.push(kd[0]); if (sel.ktabla) defs = defs.concat(kd.slice(1)); }

@@ -23,7 +23,7 @@ try{const t=JSON.parse(localStorage.getItem('blr_tema')||'null')||{},h=document.
 <script src="racebox.js?v=20261128a"></script>
 <script src="analisis.js?v=20261211c"></script>
 <script src="analisis-ui.js?v=20261211c"></script>
-<script src="analisis-export.js?v=20261212r"></script>
+<script src="analisis-export.js?v=20261212s"></script>
 <script src="insta.js?v=20261212c"></script>
 <link rel="stylesheet" href="tema.css?v=2">
 <link rel="stylesheet" href="fuentes.css?v=1">
@@ -271,7 +271,7 @@ function openAlgo() {
     '<b>Se compara dentro de su sesión.</b> Cada ritmo se mide contra los demás karts que rodaban en esa misma sesión: misma pista, mismo momento y mismo peso. Por eso al kart no le afectan la lluvia, la categoría ni el lastre.',
     '<b>Se separa el piloto del kart</b> (modo “Modelo”). Cada ritmo se explica como sesión + piloto + kart. Se resuelve cruzando datos: el mismo piloto con otros karts y el mismo kart con otros pilotos. Un kart que va rápido con varios pilotos distintos es bueno; uno que solo va rápido con un piloto rápido, no necesariamente.',
     '<b>Prudencia con pocos datos.</b> Cuánto se diferencian de verdad los karts y los pilotos se aprende de las sesiones elegidas. Con pocas tandas, la ventaja de un kart se acerca a cero y sale con más margen de error (±), menos fiabilidad y menos probabilidad de “Top 5”.',
-    '<b>Resultado.</b> “Ventaja” = segundos por vuelta frente a un kart medio (negativo = más rápido). “Pide” y “Evita” eligen por probabilidad de estar entre los 5 mejores o peores. Esto es el modo “Modelo”; los otros dos se explican justo debajo.'])}
+    '<b>Resultado.</b> “Ventaja” = segundos por vuelta frente a un kart medio (negativo = más rápido). “Los mejores karts” y “Los karts más lentos” se eligen por probabilidad de estar entre los 5 mejores o peores. Esto es el modo “Modelo”; los otros dos se explican justo debajo.'])}
   <h3 style="margin:16px 0 2px">Los tres modos de “Nivelar pilotos”</h3>
   <div class="mini">Los tres parten de lo mismo: el ritmo de cada tanda (media de sus 3 mejores vueltas limpias) frente a la mediana de su sesión. Cambia cómo se quita el efecto del piloto para quedarse con el del kart.</div>
   ${li([
@@ -1491,8 +1491,8 @@ function renderRanking(ses) {
   const worst = (hasP ? ks.slice().sort((a, b) => b.pBot - a.pBot || b.effect - a.effect).slice(0, 3) : pool.slice(-3).reverse()).filter(k => !best.includes(k));
   const bk = (k, bad) => { const [c] = tier(k.effect); return `<div class="bk"><b class="${c}">${k.kart}</b><span class="num ${c}">${fmt(k.effect)} s</span>${hasP ? `<span class="mini" style="display:block">${bad ? topN + ' peores' : 'top ' + topN}: ${pct(bad ? k.pBot : k.pTop)}</span>` : ''}</div>`; };
   const weak = hasP && KartCore.mean(ks.map(k => k.rel ?? 0)) < 0.5;
-  el.innerHTML = `${window.AnaExport ? `<div class="card row" style="border-color:var(--acc-line)"><button class="btn" id="rkExp">📤 Exportar (Instagram o PDF)</button><span class="mini" style="white-space:normal">Láminas de «Pide / evita» y el ranking completo de karts de esta selección (${esc(daysLabel())}). En la ventana puedes sumar también el ranking de pilotos.</span></div>` : ''}<div class="summary"><div class="card"><h4>Pide estos karts</h4><div class="bigk">${best.map(k => bk(k)).join('')}</div></div>
-    <div class="card"><h4>Evita estos karts</h4><div class="bigk">${worst.map(k => bk(k, true)).join('')}</div></div></div>
+  el.innerHTML = `${window.AnaExport ? `<div class="card row" style="border-color:var(--acc-line)"><button class="btn" id="rkExp">📤 Exportar (Instagram o PDF)</button><span class="mini" style="white-space:normal">Láminas de «Los mejores / los más lentos» y el ranking completo de karts de esta selección (${esc(daysLabel())}). En la ventana puedes sumar también el ranking de pilotos.</span></div>` : ''}<div class="summary"><div class="card"><h4>Los mejores karts</h4><div class="bigk">${best.map(k => bk(k)).join('')}</div></div>
+    <div class="card"><h4>Los karts más lentos</h4><div class="bigk">${worst.map(k => bk(k, true)).join('')}</div></div></div>
   ${weak ? `<div class="card" style="border-color:#4a3520"><b style="color:var(--slow)">Ranking orientativo.</b> <span class="mini">Con estas sesiones aún no se puede separar bien el kart del piloto (pocos pilotos distintos por kart, o pilotos que no cambian de kart). Los porcentajes ya lo tienen en cuenta: fíate solo de los altos.</span></div>` : ''}
   ${spreadBox(ks)}
   <div class="card scroll"><div class="mini" style="margin-bottom:6px">${daysLabel()} · ${ses.length} sesiones · ${A.stints.length} tandas. Segundos por vuelta frente a un kart medio (negativo = más rápido).</div>
@@ -1556,7 +1556,7 @@ function rankExport(ses, preset) {
   const topN = K ? K.topN : 5, dirW = Math.round(((A.pil && A.pil.dirW) ?? 0.2) * 100);
   const HELP = {
     kventaja: ['Ventaja del kart', 'Segundos por vuelta que el kart va más rápido (−) o más lento (+) que un kart medio, con el nivel de cada piloto que lo llevó descontado. Se calcula con el ritmo de cada tanda (media de sus 3 mejores vueltas limpias).'],
-    ktop: ['Top ' + topN, `Probabilidad de que el kart esté de verdad entre los ${topN} mejores, contando el margen de error. «Pide estos karts» son los ${Math.min(3, topN)} con más probabilidad; «Evita estos» los que más tienen de estar entre los ${topN} peores.`],
+    ktop: ['Top ' + topN, `Probabilidad de que el kart esté de verdad entre los ${topN} mejores, contando el margen de error. «Los mejores karts» son los ${Math.min(3, topN)} con más probabilidad; «Los karts más lentos», los que más tienen de estar entre los ${topN} peores.`],
     kfiab: ['Fiabilidad', 'Alta si lo que se ve es sobre todo kart y no margen de error y lo han llevado 3 o más pilotos distintos; media con 2; baja con menos datos.'],
     kclase: ['Clase del kart', 'Los 2 mejores son ✈ Avión y los 2 peores Cepo; el resto según su ventaja: Rápido (≤ −0,3 % de la vuelta), Buen ritmo, Normal (±0,1 %), Lento y Muy lento (≥ +0,3 %).'],
     pnivel: ['Nivel del piloto', `Segundos por vuelta frente al piloto medio (negativo = más rápido). Con cada kart que llevó: ${100 - dirW} % su tiempo descontando la calidad del kart y ${dirW} % el cara a cara con los demás que llevaron ese kart. Mitad velocidad y mitad ritmo, peso igualado a 85 kg y la sesión cuenta solo un poco.`],
