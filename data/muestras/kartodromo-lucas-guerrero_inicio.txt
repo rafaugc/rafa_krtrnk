@@ -826,3 +826,5 @@ light|lf| ⏎
 com||<p><b>16:28</b><span data-flag="chequered"></span>Llegada</p> ⏎ r109c2|sf| ⏎ r106c2|sf| ⏎ r112c2|sf| ⏎ r123c2|sf| ⏎ r117c2|sf| ⏎ r111c2|sf| ⏎ r105c2|sf| ⏎ r124c2|sf| ⏎ r125c2|sf| ⏎ r121c2|sf| ⏎ r108c2|sf| ⏎ r126c2|sf| ⏎ r114c2|sf| ⏎ r110c2|sf| ⏎ r107c2|sf| ⏎ r103c2|sf| ⏎ r102c2|sf| ⏎ r104c2|sf| ⏎ r122c2|sf| ⏎ r113c2|sf| ⏎ r119c2|sf| ⏎ r116c2|sf| ⏎ r120c2|sf| ⏎ r115c2|sf| ⏎ 
 dyn1|text| ⏎ 
  ⏎ 
+ ⏎ 
+ ⏎ 
